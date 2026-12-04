@@ -15,6 +15,10 @@ Short, self-contained results in mathematics: proofs, counterexamples, exact sta
 
 Each package lives at `results/<area>/<result>/`. Start with its README for an exact statement of scope and links to the PDF, an indexable Markdown proof, the LaTeX source, and any bibliography or computational check. The PDFs build with `latexmk -pdf note.tex` from their package directories. A computational check is supplementary unless the note says otherwise. No Lean verification is claimed for these packages.
 
+## Authorship and AI use
+
+Alexey Kravatskiy maintains and is the sole human contributor to this collection. OpenAI’s Dot assisted with mathematical exploration, drafting, and computational checks. References to prior results and verification dependencies are given in the individual notes.
+
 ## Citation
 
 Cite a specific note using its title and a commit-pinned link. See [CITING.md](CITING.md) and the [BibTeX entries](CITATIONS.bib); use [CITATION.cff](CITATION.cff) for the collection as a whole.
