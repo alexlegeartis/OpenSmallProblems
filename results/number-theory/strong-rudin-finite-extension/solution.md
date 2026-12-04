@@ -1,10 +1,10 @@
-# The strong Rudin conjecture through length 101
+# The strong Rudin conjecture through length 118
 
 **Author:** Alexey Kravatsky.
 
 **Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-04.
 
-For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le101$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
+For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le118$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
 
 ## Bounding square-index patterns
 
@@ -42,7 +42,22 @@ Take exactly 16 hits at length 92 or 17 at length 100 and translate the first on
 | 92 | 16 | 130407 | 1319840 | 0 |
 | 100 | 17 | 510741 | 2466781 | 0 |
 
-The reference progression jumps to 16 squares at length 93 and to 17 at length 101. Monotonicity fills each plateau, and $Q(N+1)\le Q(N)+1$ fills each jump. Thus equality holds at all lengths 6 through 101. This uses no bound on the common difference. The reported range through 223 still needs further unrestricted checks.
+The reference progression jumps to 16 squares at length 93 and to 17 at length 118. Monotonicity fills each plateau, and $Q(N+1)\le Q(N)+1$ fills each jump. Thus equality holds at all lengths 6 through 101. This uses no bound on the common difference. The reported range through 223 still needs further unrestricted checks.
+
+
+## Length 117: an additional rank-zero exclusion
+
+The five-pattern relaxation still admits 18 positions at length 117. Add a certified symmetric four-pattern filter. For coprime integers $0<u<v$, [González–Jiménez and Xarles, §4, Lemma 11 and Corollary 12](https://arxiv.org/pdf/1301.5122) identify the genus-one curve for $0,u,v,u+v$ with $y^2=x(x+u^2)(x+v^2)$. If $u,v,u+v$ are not all squares, the torsion is exactly the eight trivial points, so rank zero rules out nonconstant square progressions on the quartet.
+
+Translate any rational two-torsion root to zero and write the curve as $y^2=x(x^2+Ax+B)$. Its two-isogenous curve has coefficients $(-2A,A^2-4B)$. The two-isogeny formula is $2^{r+2}=|\alpha(E)|\,|\alpha(E')|$; see [Silverman, X.4](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=350). For either curve, each possible image class has a representative $D$ among the signed squarefree divisors of its coefficient $B$. A necessary condition is
+$$
+W^2 = D U^4+A U^2 V^2+(B/D)V^4,\qquad \gcd(U,V)=1.
+$$
+At every tested prime power one of $U,V$ is a unit, so one of the residue charts $(1,t)$ or $(t,1)$ must give a square. Check both charts (including zero squares). If neither works, or the quartic is strictly negative over the reals, discard the class. Upper bounds on the sizes suffice: if their product is at most four the rank is zero. The replay verifies 762 primitive forbidden quartets by this procedure, without a parity or rank conjecture. The optional certificate output lists the local reason for every discarded class.
+
+The 52-slot windows at both ends can contain at most 10 generic hits, and the 13 middle slots at most five. Reflect so the left count is at least the right count, and translate the first index to zero. A target of 18 hits needs 7–10 hits in the first window. Repeat the exact prefix/suffix search with the new forbidden symmetric quartets. In addition to the short-span bounds, 12 generic hits need span at least 53 because 11 generic hits need span 52. The verified caps at 57, 70, 77, 92, and 100 give respective minimum spans for 13–17 hits; 18 hits need at least one more integer slot. No bound from the target length enters its own proof.
+
+The complete-model scan gives at most 17 hits, and the generic search exhausts 13,928,399 states without an 18-hit witness. Thus $Q(117)=17$. The benchmark attains 18 first at $N=118$; monotonicity and one-term deletion fill the range through 118.
 
 ## Why overlap with the reference progression is restrictive
 

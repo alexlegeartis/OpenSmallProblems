@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{1em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\releaseinfo}[1]{\date{#1}}
-\title{The strong Rudin conjecture through length 101}
+\title{The strong Rudin conjecture through length 118}
 \author{Alexey Kravatsky}
 \hypersetup{pdfauthor={Alexey Kravatsky}}
 \releaseinfo{December 4, 2026}
@@ -22,9 +22,9 @@ For a nonconstant integer arithmetic progression of length \(N\), let
 conjecture of González-Jiménez and Xarles (2014) says that, for
 \(N\ge6\), the progression \(1+24j\), \(0\le j<N\), attains this
 maximum. Their paper proves the conjecture up to length 52. We extend
-that range to \(6\le N\le101\) using exact computations and their
+that range to \(6\le N\le118\) using exact computations and their
 published rational-point classifications. We do not rerun the underlying
-rational-point proofs. Caps at lengths 92 and 100 supplement the earlier
+rational-point proofs. Caps at lengths 92, 100 and 117 supplement the earlier
 checks at 57, 70 and 77.
 
 \section{Bounding square-index
@@ -47,8 +47,8 @@ that it agrees with the source tables.
 To exclude \(m\) squares in an \(N\)-term progression, choose exactly
 \(m\) of their positions and split the positions into the first 52 and
 the remaining \(N-52\). In the first block there are at most 12 chosen
-positions. The tail length is at most 25 in the endpoint computations
-below, so its maximum is also known from the published theorem.
+positions. The tail length is at most 25 in the original endpoint checks
+in the next section, so its maximum is also known from the published theorem.
 Enumerate every possible pair of patterns by reversing the normalization
 (trying both orientations, all feasible dilations, and translations).
 Reject a pattern whenever any 52-position window contains more than 12
@@ -133,6 +133,47 @@ at lengths 93 and 101. Together with monotonicity and
 \(Q(N+1)\le Q(N)+1\), the two caps give every remaining length through
 101. No bound on the common difference is used. Later historical
 reports through 223 are not part of this replay.
+
+\section{Length 117: symmetric four-point exclusions}
+
+Five-point data alone leave some 18-position patterns at length 117.
+We strengthen the search by 762 certified symmetric four-point
+exclusions. For primitive \(0,u,v,u+v\), \(0<u<v\), González--Jiménez
+and Xarles (Section 4, Corollary 12) identify the relevant genus-one
+curve with \(y^2=x(x+u^2)(x+v^2)\). If \(u,v,u+v\) are not all squares,
+its torsion consists of the eight trivial points, so rank zero excludes
+a nonconstant progression on those four indices.
+
+After translating a rational two-torsion point to zero, write the
+curve \(y^2=x(x^2+A x+B)\); the two-isogenous curve has coefficients
+\((-2A,A^2-4 B)\). The two-isogeny descent formula is
+\(2^{r+2}=|\alpha(E)|\,|\alpha(E')|\); see Silverman,
+\href{https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf\#page=350}{\emph{The Arithmetic of Elliptic Curves}, X.4}.
+For either curve, the class \(D\) can be taken as a signed squarefree
+divisor of its coefficient \(B\). A necessary local condition is
+\[
+ W^2=D U^4+A U^2V^2+(B/D)V^4
+\]
+with coprime integral \(U,V\). At any modulus \(p^e\) at least one
+coordinate is a unit. We check both projective charts \((1,t)\) and
+\((t,1)\) for all residues. An absent square residue rules out \(D\);
+so can a negative right-hand side over the reals. The product of the two
+remaining class counts bounds \(2^{r+2}\) from above. Use a quartet only
+when this product is at most four and the torsion exception is absent.
+
+The two end windows have 52 slots each and at most 10 generic hits each.
+The 13 middle slots have at most five. Reflect so the left window has
+at least as many hits as the right, then translate the first hit to zero.
+The left window has 7 to 10 hits. Exhaust all such prefixes as before,
+now also excluding certified quartets. The minimum span for 12 generic
+hits is at least 53 from the 11-hit bound. For 13 through 17 hits we use
+the previously verified endpoint caps at 57, 70, 77, 92 and 100; an
+18th hit needs one further slot. These bounds do not use \(Q(117)\).
+
+The complete-model scan gives 17 and the strengthened generic search
+exhausts 13,928,399 states with no 18-hit witness. Thus \(Q(117)=17\).
+The reference progression attains its eighteenth square first at 118.
+Together with the earlier caps, this proves the conjecture through 118.
 
 \section{Why overlap with the reference progression is
 restrictive}\label{why-overlap-with-the-reference-progression-is-restrictive}

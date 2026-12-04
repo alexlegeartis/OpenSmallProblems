@@ -26,3 +26,13 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 replay_92_100.py gjx.zip
 ```
 
 This scans the exact affine embeddings of all published complete nonconstant five-point models separately, then excludes patterns using none of the complete shapes. The generic branches exhaust 1,319,840 states at length 92 and 2,466,781 at length 100. Both must print `survivors 0`; a timeout, a nonzero exit code or missing rows do not count as a replay. For each tested endpoint, this covers all nonzero common differences. For later endpoints the complete-model scan alone does **not** replace the generic search. The input data and original arithmetic geometry are still independent published dependencies.
+
+## Full replay through 118
+
+Use the same official archive and tools as above:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 replay_92_100_117.py gjx.zip
+```
+
+This independently repeats 92 and 100, then generates the 762 symmetric rank-zero exclusions for 117, verifies their table hash, and exhausts all four generic 117 branches (13,928,399 states total). The upper cap $Q(117)\le17$ applies to every common difference; the reference jump gives equality at 118. To print the exact quartic local obstructions, append `--print-certificates`. No timeout or trial-only result is accepted for the three endpoints. The published Magma classifications remain a dependency.
