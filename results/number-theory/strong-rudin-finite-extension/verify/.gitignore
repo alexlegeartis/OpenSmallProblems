@@ -1,0 +1,4 @@
+*.zip
+finite_extension/gjx_data/
+finite_extension/*.json
+finite_extension/windows_*.txt
