@@ -2,9 +2,9 @@
 
 ## A specific mathematical result
 
-Cite the individual note, not just the repository. Give the author, title, year, and a commit-pinned link to the exact version you used. Cite Alexey Kravatsky for the current notes; if an individual note later supplies a different credit line, use that note’s credit line. The examples in [CITATIONS.bib](CITATIONS.bib) cite the snapshot at [`45800ec4`](https://github.com/alexlegeartis/OpenSmallProblems/tree/45800ec4f991f578faa8def0bdf00fb98e321be1).
+Cite the individual note, not just the repository. Give the author, title, year, and a commit-pinned link to the exact version you used. Cite Alexey Kravatsky for the current notes; if an individual note later supplies a different credit line, use that note’s credit line. The examples in [CITATIONS.bib](CITATIONS.bib) cite the snapshot at [`e76c627a`](https://github.com/alexlegeartis/OpenSmallProblems/tree/e76c627a38ab7ed6fef2acdefa1023e8db32ecb5).
 
-Example: Alexey Kravatsky (2026), *The strong Rudin conjecture through length 78*, OpenSmallProblems, commit `45800ec4`. [Note and verification package](https://github.com/alexlegeartis/OpenSmallProblems/tree/45800ec4f991f578faa8def0bdf00fb98e321be1/results/number-theory/strong-rudin-finite-extension/).
+Example: Alexey Kravatsky (2026), *The strong Rudin conjecture through length 101*, OpenSmallProblems, commit `e76c627a`. [Note and verification package](https://github.com/alexlegeartis/OpenSmallProblems/tree/e76c627a38ab7ed6fef2acdefa1023e8db32ecb5/results/number-theory/strong-rudin-finite-extension/).
 
 When using a result based on prior work or a published data set, cite the cited upstream source as well as the note. For the conditional Rudin theorem, cite the [separate preprint](https://arxiv.org/abs/2611.37753) rather than this collection. Do not change a conditional implication or a finite verification into an unconditional claim in your citation.
 
