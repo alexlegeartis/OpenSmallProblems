@@ -1,5 +1,7 @@
 # Periodic tails in star-binary expansions
 
+**Author:** Alexey Kravatsky.
+
 **Status:** unconditional result. **Date:** 2026-12-04.
 
 A star-binary expansion assigns weight $n/2^n$, instead of $2^{-n}$, to the digit in position $n$. Borwein and Loring asked whether every rational in the represented interval has a periodic star-binary expansion, and singled out $1/3$ after computing a million digits of its canonical expansion [1, p. 391]. We show that no expansion of $1/3$ is eventually periodic. The obstruction applies to all reduced denominators whose odd part is squarefree and greater than one.

@@ -11,7 +11,8 @@
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\releaseinfo}[1]{\date{#1}}
 \title{One prediction does not determine the value of another sample}
-\author{OpenSmallProblems}
+\author{Alexey Kravatsky}
+\hypersetup{pdfauthor={Alexey Kravatsky}}
 \releaseinfo{December 4, 2026}
 \begin{document}
 \maketitle
@@ -19,6 +20,28 @@ Under log loss, identical Bayesian forecasts after one observation can
 lead to different gains from taking a second one. The counterexample
 below has a binary observation, a binary target, and four latent states.
 It also identifies the information discarded by the first forecast.
+
+\section{Motivation: the value of a second measurement}
+
+After an initial observation, a decision-maker may choose whether it is
+worth paying for another measurement. DeGroot's framework for sequential
+experiments measures information by the expected reduction in posterior
+uncertainty~\cite{degroot}. Under the logarithmic scoring rule, the
+optimal forecast is the posterior law of the target~\cite{gneiting}.
+Writing \(p_1=\Pr(Y\in\cdot\mid X_1)\) and
+\(p_{12}=\Pr(Y\in\cdot\mid X_1,X_2)\), the expected gain is
+\[
+ H(Y\mid X_1)-H(Y\mid X_1,X_2)
+ =I(Y;X_2\mid X_1)
+ =\mathbb E\,D_{\mathrm{KL}}(p_{12}\Vert p_1).
+\]
+The question here is whether this gain can be inferred from the first
+forecast, even if the full one-observation joint law of \((X_1,Y)\) is
+known. In the language of comparison of experiments \cite{blackwell},
+the two one-draw experiments for \(Y\) below are identical; the two-draw
+experiments are not, because the draws share a more detailed latent
+state. This is a specific sequential-identification question motivated
+by that literature, not a claim to solve a named open conjecture.
 
 \section{Two indistinguishable first
 forecasts}\label{two-indistinguishable-first-forecasts}
@@ -86,5 +109,22 @@ precisely \(w\). Pairs with \(w=0\) contribute no mass.
 The identity is a finite-model result about Bayes forecasts. It does not
 give a scaling law for a particular learning system without a model
 connecting its data and predictions to the latent states.
+
+\begin{thebibliography}{9}
+\bibitem{blackwell}
+David Blackwell.
+\href{https://doi.org/10.1214/aoms/1177729032}{Equivalent comparisons of experiments}.
+\emph{Annals of Mathematical Statistics} 24(2):265--272, 1953.
+
+\bibitem{degroot}
+Morris H. DeGroot.
+\href{https://doi.org/10.1214/aoms/1177704567}{Uncertainty, information, and sequential experiments}.
+\emph{Annals of Mathematical Statistics} 33(2):404--419, 1962.
+
+\bibitem{gneiting}
+Tilmann Gneiting and Adrian E. Raftery.
+\href{https://doi.org/10.1198/016214506000001437}{Strictly proper scoring rules, prediction, and estimation}.
+\emph{Journal of the American Statistical Association} 102(477):359--378, 2007.
+\end{thebibliography}
 
 \end{document}

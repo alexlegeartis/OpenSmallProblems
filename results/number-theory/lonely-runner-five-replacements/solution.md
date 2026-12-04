@@ -1,5 +1,7 @@
 # Lonely Runner: an exact five-replacement bound for sixteen runners
 
+**Author:** Alexey Kravatsky.
+
 **Status:** exact computer-assisted result for a specified finite family. **Date:** 2026-11-20.
 
 In the ordinary Lonely Runner Conjecture, all runners start together. After subtracting the speed of the designated runner, it suffices to find a time $t$ such that $\|v t\|\ge 1/(k+1)$ for each of the $k$ nonzero relative speeds $v$. Here $\|x\|$ is the distance to the nearest integer. We consider $k=15$ (sixteen total runners) and a finite family close to the speed set $\{1,\ldots,15\}$.

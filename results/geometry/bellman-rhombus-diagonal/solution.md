@@ -1,5 +1,7 @@
 # When the long diagonal is optimal for escaping a rhombus
 
+**Author:** Alexey Kravatsky.
+
 **Status:** exact classification of diagonal optimality for rhombi. **Date:** 2026-12-04.
 
 In Bellman's forest problem the path is chosen before its starting point and orientation are known. For a rhombus, the long diagonal gives a straight escape path. We show that it is optimal precisely when the smaller angle is at least $60^\circ$. Below that angle, a three-segment path works in every placement and is shorter than the diagonal. We do not determine the exact optimum below the threshold.

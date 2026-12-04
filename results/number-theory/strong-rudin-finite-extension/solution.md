@@ -1,5 +1,7 @@
 # The strong Rudin conjecture through length 78
 
+**Author:** Alexey Kravatsky.
+
 **Status:** exact computer-assisted extension using published small-pattern classifications. **Date:** 2026-11-20.
 
 For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le78$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.

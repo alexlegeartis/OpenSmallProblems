@@ -1,8 +1,19 @@
 # One prediction does not determine the value of another sample
 
+**Author:** Alexey Kravatsky.
+
 **Status:** unconditional counterexample in a finite statistical model. **Date:** 2026-12-04.
 
 Under log loss, identical Bayesian forecasts after one observation can lead to different gains from taking a second one. The counterexample below has a binary observation, a binary target, and four latent states. It also identifies the information discarded by the first forecast.
+
+## Motivation: the value of a second measurement
+
+Suppose you have a calibrated forecast and must decide whether a second observation is worth paying for. The classical Bayesian framework is to value an observation by its expected reduction in posterior uncertainty (DeGroot, 1962). The logarithmic score is strictly proper (Gneiting and Raftery, 2007), so its expected Bayes improvement equals
+$
+H(Y\mid X_1)-H(Y\mid X_1,X_2)=I(Y;X_2\mid X_1)
+=\mathbb E D_{\mathrm{KL}}\!\bigl(\Pr(Y\in\cdot\mid X_1,X_2)\,\Vert\,\Pr(Y\in\cdot\mid X_1)\bigr).
+$
+The question is whether even the entire law of the first observation and target determines this gain. In the comparison-of-experiments framework (Blackwell, 1953), the two one-draw experiments for the target below are the same, while the joint two-draw experiments differ because draws share more latent information than the target itself. This note gives a small explicit obstruction, not a solution to a previously named open conjecture.
 
 ## Two indistinguishable first forecasts
 
@@ -38,3 +49,9 @@ Keep the full posterior $r$ on the source states, not only its probability assig
 There is also an exact way to combine the **laws** of the two posteriors. If one independently samples $r,s$ from their marginal laws, the resulting pair must be reweighted by $w(r,s)=\sum_\theta r_\theta s_\theta/\pi_\theta$ before applying the normalized posterior formula. To see this, the conditional law of $r$ under state $\theta$ has density $r_\theta/\pi_\theta$ relative to its marginal law, by Bayes' rule. Multiplying the densities for the two conditionally independent blocks and averaging over $\theta$ gives precisely $w$. Pairs with $w=0$ contribute no mass.
 
 The identity is a finite-model result about Bayes forecasts. It does not give a scaling law for a particular learning system without a model connecting its data and predictions to the latent states.
+
+## References
+
+- [David Blackwell (1953), *Equivalent Comparisons of Experiments*](https://doi.org/10.1214/aoms/1177729032)
+- [Morris H. DeGroot (1962), *Uncertainty, Information, and Sequential Experiments*](https://doi.org/10.1214/aoms/1177704567)
+- [Tilmann Gneiting and Adrian E. Raftery (2007), *Strictly Proper Scoring Rules, Prediction, and Estimation*](https://doi.org/10.1198/016214506000001437)

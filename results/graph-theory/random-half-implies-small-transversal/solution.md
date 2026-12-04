@@ -1,5 +1,7 @@
 # The random-half conjecture implies a small independent-set transversal
 
+**Author:** Alexey Kravatsky.
+
 **Status:** proved one-way implication; the application to transversals is conditional. **Date:** 2026-12-03.
 
 We prove that the random-half conjecture of Alon, Friedgut, Kalai, and Kindler implies the Bollobás–Erdős–Tuza conjecture. The idea is to turn half-sampling into low-probability independent deletion by replacing each vertex with a clique.

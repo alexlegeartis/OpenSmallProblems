@@ -1,5 +1,7 @@
 # The random-half conjecture implies a small independent-set transversal
 
+**Author:** Alexey Kravatsky.
+
 **Proved implication, not an unconditional solution to either conjecture.** The random-half conjecture of Alon, Friedgut, Kalai, and Kindler implies the Bollobás–Erdős–Tuza conjecture on hitting all maximum independent sets.
 
 - [PDF note](note.pdf)
