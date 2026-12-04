@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{1em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\releaseinfo}[1]{\date{#1}}
-\title{The strong Rudin conjecture through length 127}
+\title{The strong Rudin conjecture through length 146}
 \author{Alexey Kravatsky}
 \hypersetup{pdfauthor={Alexey Kravatsky}}
 \releaseinfo{December 4, 2026}
@@ -22,9 +22,9 @@ For a nonconstant integer arithmetic progression of length \(N\), let
 conjecture of González-Jiménez and Xarles (2014) says that, for
 \(N\ge6\), the progression \(1+24j\), \(0\le j<N\), attains this
 maximum. Their paper proves the conjecture up to length 52. We extend
-that range to \(6\le N\le127\) using exact computations and their
+that range to \(6\le N\le146\) using exact computations and their
 published rational-point classifications. We do not rerun the underlying
-rational-point proofs. Caps at lengths 92, 100, 117 and 126 supplement the earlier
+rational-point proofs. Caps at lengths 92, 100, 117, 126 and 145 supplement the earlier
 checks at 57, 70 and 77.
 
 \section{Bounding square-index
@@ -195,6 +195,26 @@ span bounds and the actual-endpoint constraint the four prefix branches
 exhaust 39,299,043 search states with no qualifying 19-hit pattern.
 Thus \(Q(126)=18\); the reference progression reaches 19 at length
 127, which gives equality throughout the extended range.
+
+\section{Length 145: a sharded replay}
+The classified-model scan gives at most 19 squares. In the generic
+case choose the orientation with at least as many hits in the left
+52-slot endpoint window as in the right window. At most 41 slots lie
+between them, containing at most eight generic hits because nine
+require span 41. Thus a 20-hit counterexample would put 6 to 10
+hits in the left block. Use the same actual-span constraint, now
+\(x_{19}\ge x_{19-k}+52\), and the spacing constraints inherited from
+the earlier caps. In particular \(Q(126)=18\) implies that 19 hits
+need span at least 126, and 20 hits need at least 127.
+
+The two-isogeny test now provides 1,111 forbidden primitive symmetric
+quartets. There are 1,323,348 anchored prefixes across the five block
+cardinalities. Their sorted arrays are split into twelve disjoint
+half-open ranges, each with a pinned prefix fingerprint. The full
+replay visits 229,394,300 search states; all ranges complete without
+a surviving 20-hit pattern. This proves \(Q(145)=19\). The reference
+progression gains its twentieth square at index 145, so the complete
+range extends through length 146.
 
 \section{Why overlap with the reference progression is
 restrictive}\label{why-overlap-with-the-reference-progression-is-restrictive}

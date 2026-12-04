@@ -46,3 +46,13 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 replay_126.py gjx.zip --full
 ```
 
 The same official ZIP is used. The complete-model maximum 18 for 126 is printed by the preceding unified checker. This script regenerates 876 rank-zero classes and completes the four generic branches; the final line must be `COMPLETE N126 generic branch: no size-19 set`. The default, without `--full`, is only a preflight; `--range` is likewise partial. The complete run visits 39,299,043 states and uses the previously verified caps as spacing bounds. Neither replay script embeds upstream data.
+
+## Extension through 146
+
+After the earlier replays, run:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 replay_145.py gjx.zip --full
+```
+
+The unified 92–117 checker already prints the complete-classified branch maximum 19 for length 145. The new script regenerates the rank-zero table (1,111 certified quartets) and tests the generic branch in twelve deterministic shards. The expected complete marker is `COMPLETE N145 generic branch: no size-20 set`. [The full shard ledger](replay_145_shards.jsonl) records ranges, prefix fingerprints, and node counts; total coverage is 1,323,348 prefixes and 229,394,300 nodes. A `--full --range K LO HI` run is only a single shard; `--resume` covers only the specific remaining ranges from the archived interruption. A pilot, an isolated range or an incomplete resume does not prove the cap. The complete run is about 3.5 minutes of single-core search on the audit machine, plus setup.
