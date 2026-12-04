@@ -1,0 +1,86 @@
+{
+  "three_changes_matches_independent_python_certificate": true,
+  "three_changes_cases": 576,
+  "tiny_random_incidence_checks_against_full_combinations": [
+    {
+      "case": 0,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 1,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 2,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 3,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 4,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 5,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 6,
+      "expected_finite_cover": true,
+      "matched": true
+    },
+    {
+      "case": 7,
+      "expected_finite_cover": true,
+      "matched": true
+    },
+    {
+      "case": 8,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 9,
+      "expected_finite_cover": true,
+      "matched": true
+    },
+    {
+      "case": 10,
+      "expected_finite_cover": true,
+      "matched": true
+    },
+    {
+      "case": 11,
+      "expected_finite_cover": true,
+      "matched": true
+    },
+    {
+      "case": 12,
+      "expected_finite_cover": true,
+      "matched": true
+    },
+    {
+      "case": 13,
+      "expected_finite_cover": false,
+      "matched": true
+    },
+    {
+      "case": 14,
+      "expected_finite_cover": true,
+      "matched": true
+    },
+    {
+      "case": 15,
+      "expected_finite_cover": true,
+      "matched": true
+    }
+  ]
+}
