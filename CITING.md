@@ -2,14 +2,14 @@
 
 ## A specific mathematical result
 
-Cite the individual note, not just the repository. Give the author, title, year, and a commit-pinned link to the exact version you used. Cite Alexey Kravatskiy for the current notes; if an individual note later supplies a different credit line, use that note’s credit line. The examples in [CITATIONS.bib](CITATIONS.bib) cite the snapshot at [`ee5815fb`](https://github.com/alexlegeartis/OpenSmallProblems/tree/ee5815fbf768d26fd5029d0ab1d3a3b7d63e8284).
+Cite the individual note, not just the repository. Give the author, title, year, and a commit-pinned link to the exact version you used. Cite Alexey Kravatsky for the current notes; if an individual note later supplies a different credit line, use that note’s credit line. The examples in [CITATIONS.bib](CITATIONS.bib) cite the snapshot at [`45800ec4`](https://github.com/alexlegeartis/OpenSmallProblems/tree/45800ec4f991f578faa8def0bdf00fb98e321be1).
 
-Example: Alexey Kravatskiy (2026), *The strong Rudin conjecture through length 78*, OpenSmallProblems, commit `ee5815fb`. [Note and verification package](https://github.com/alexlegeartis/OpenSmallProblems/tree/ee5815fbf768d26fd5029d0ab1d3a3b7d63e8284/results/number-theory/strong-rudin-finite-extension/).
+Example: Alexey Kravatsky (2026), *The strong Rudin conjecture through length 78*, OpenSmallProblems, commit `45800ec4`. [Note and verification package](https://github.com/alexlegeartis/OpenSmallProblems/tree/45800ec4f991f578faa8def0bdf00fb98e321be1/results/number-theory/strong-rudin-finite-extension/).
 
 When using a result based on prior work or a published data set, cite the cited upstream source as well as the note. For the conditional Rudin theorem, cite the [separate preprint](https://arxiv.org/abs/2611.37753) rather than this collection. Do not change a conditional implication or a finite verification into an unconditional claim in your citation.
 
 ## The whole collection
 
-For a reference to the collection as a whole, use [CITATION.cff](CITATION.cff). To identify an archival snapshot, append the full Git commit to the repository link. The commit above pins the first six public packages; no DOI or release identifier is asserted for that snapshot.
+For a reference to the collection as a whole, use [CITATION.cff](CITATION.cff). To identify an archival snapshot, append the full Git commit to the repository link. The commit above pins the revised, author-credited versions of the six public packages; no DOI or release identifier is asserted for that snapshot.
 
 OpenAI’s Dot is acknowledged for research assistance, not listed as a coauthor. This credit line does not assert priority over earlier results.
