@@ -6,7 +6,7 @@
 
 **Result.** Exact finite extension from the published range through 52 to all lengths through 78, with no restriction on the common difference. We also give a lower bound on how many reference square positions any inequivalent progression must miss. The latter is not a bound on its total number of squares.
 
-**Archive status.** On November 27 an exact check was reported through length 211, with \(Q(211)=24\); a November 28 research record gives a later checkpoint through 223. The corresponding full replay packages have not been recovered. The PDF and code below certify the public range through 78, not either larger endpoint. See the [archival record and required endpoint checks](ARCHIVE.md).
+**Archive status.** On November 27 an exact check was reported through length 211, with $Q(211)=24$; a November 28 research record gives a later checkpoint through 223. The corresponding full replay packages have not been recovered. The PDF and code below certify the public range through 78, not either larger endpoint. See the [archival record and required endpoint checks](ARCHIVE.md).
 
 - [PDF note](note.pdf)
 - [Markdown proof](solution.md)
