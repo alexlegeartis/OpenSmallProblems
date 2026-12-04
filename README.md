@@ -15,6 +15,10 @@ Short, self-contained results in mathematics: proofs, counterexamples, exact sta
 
 Each package lives at `results/<area>/<result>/`. Start with its README for an exact statement of scope and links to the PDF, an indexable Markdown proof, the LaTeX source, and any bibliography or computational check. The PDFs build with `latexmk -pdf note.tex` from their package directories. A computational check is supplementary unless the note says otherwise. No Lean verification is claimed for these packages.
 
+## Citation
+
+Cite a specific note using its title and a commit-pinned link. See [CITING.md](CITING.md) and the [BibTeX entries](CITATIONS.bib); use [CITATION.cff](CITATION.cff) for the collection as a whole.
+
 ## Related work hosted separately
 
 - [Rudin's conjecture on squares in arithmetic progressions from the abc conjecture](https://arxiv.org/abs/2611.37753): conditional square-root bound. The preprint and [separate Lean repository](https://github.com/alexlegeartis/RudinConjecture) are the canonical locations; neither is duplicated here.

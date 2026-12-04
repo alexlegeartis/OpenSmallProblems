@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the specific note and commit for a mathematical result; use this entry for the collection as a whole."
+title: "OpenSmallProblems"
+authors:
+  - name: "OpenSmallProblems contributors"
+date-released: "2026-12-04"
+repository-code: "https://github.com/alexlegeartis/OpenSmallProblems"
+url: "https://github.com/alexlegeartis/OpenSmallProblems"
+abstract: "Short mathematical proofs, counterexamples, restricted results, and reductions, with explicit scope and reproducible checks where applicable."
