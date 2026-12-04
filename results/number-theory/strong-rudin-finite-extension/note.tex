@@ -11,10 +11,10 @@
 \setlength{\emergencystretch}{1em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\releaseinfo}[1]{\date{#1}}
-\title{The strong Rudin conjecture through length 78}
+\title{The strong Rudin conjecture through length 101}
 \author{Alexey Kravatsky}
 \hypersetup{pdfauthor={Alexey Kravatsky}}
-\releaseinfo{November 20, 2026}
+\releaseinfo{December 4, 2026}
 \begin{document}
 \maketitle
 For a nonconstant integer arithmetic progression of length \(N\), let
@@ -22,9 +22,10 @@ For a nonconstant integer arithmetic progression of length \(N\), let
 conjecture of González-Jiménez and Xarles (2014) says that, for
 \(N\ge6\), the progression \(1+24j\), \(0\le j<N\), attains this
 maximum. Their paper proves the conjecture up to length 52. We extend
-that range to \(6\le N\le78\) using exact computations and their
+that range to \(6\le N\le101\) using exact computations and their
 published rational-point classifications. We do not rerun the underlying
-rational-point proofs.
+rational-point proofs. Caps at lengths 92 and 100 supplement the earlier
+checks at 57, 70 and 77.
 
 \section{Bounding square-index
 patterns}\label{bounding-square-index-patterns}
@@ -91,6 +92,48 @@ and monotonicity of \(Q(N)\) fill the preceding plateaux. Also,
 bound 14 at 77 gives the upper bound 15 at 78. Together with the
 published range this proves the extension.
 
+\section{Two further endpoints: 92 and 100}
+For a putative pattern with 16 (respectively 17) hits, translate its
+first index to zero. Each normalized five-point pattern of span at most
+51 is either impossible by the source tables, completely classified, or
+still unclassified. A normalization subtracts the minimum, divides
+integer index differences by their gcd, and allows reflection.
+
+\paragraph{Patterns containing a classified subpattern.}
+There are 424 complete nonconstant classes, with 425 listed affine
+models in total. Enumerate their embeddings directly. For a model with
+span \(H\) and square endpoints \(z_0,z_H\), at integer dilation \(d\)
+the value at relative index \(j\) is \(z_0+(z_H-z_0)j/(dH)\). It is a
+rational square exactly when the numerator times \(dH\) is a
+nonnegative integer square. A sliding length-\(N\) window covers all
+feasible translations; reflection simply reverses the whole progression.
+A rational-square rescaling does not affect the answer. The maximum
+counts are 15 at length 92 and 16 at length 100.
+
+\paragraph{Patterns avoiding all classified subpatterns.}
+Discard all classified five-patterns as well as the forbidden ones.
+Filter the published short-span tables by this stronger rule: the
+minimum spans for 5,6,7,8,9,10 surviving hits are
+\(10,15,23,30,41,48\), where span is last index minus first. There is
+no surviving 11-hit pattern of span at most 51. Thus a \(44+48\)
+split at 92 needs 7, 8 or 9 hits in the first block; a \(50+50\)
+split at 100 needs 7, 8, 9 or 10. All first blocks come from those
+filtered tables by reflection and dilation, anchored at zero. The
+verifier extends each block in increasing order, intersecting bitsets
+of compatible choices for every selected quadruple. It also uses a
+safe upper bound from the minimum spans alone: greedily placing the
+earliest permitted next hit cannot make completion harder, since it
+preserves the checks against prior hits and only increases distances
+to unchanged later hits. The search visits 1,319,840 and 2,466,781
+states respectively with no qualifying pattern. Saturation of the
+node limit is an error, not a certificate.
+
+The reference progression gains its sixteenth and seventeenth squares
+at lengths 93 and 101. Together with monotonicity and
+\(Q(N+1)\le Q(N)+1\), the two caps give every remaining length through
+101. No bound on the common difference is used. Later historical
+reports through 223 are not part of this replay.
+
 \section{Why overlap with the reference progression is
 restrictive}\label{why-overlap-with-the-reference-progression-is-restrictive}
 
@@ -99,8 +142,7 @@ indices \(0,1,2,5,7\) (mask 167) in the same supplement. Its only
 nonconstant model, up to rational square scaling, has values
 \(1,25,49,121,169\). For each \[
 1\le u\le\frac{\sqrt{24N-23}}{13},\qquad \gcd(u,30030)=1,
-\] consider the five square positions of the reference progression
-corresponding to roots \(u\{1,5,7,11,13\}\). Their indices equal
+\] take the five square positions with roots \(u\{1,5,7,11,13\}\). Their indices equal
 \((u^2-1)/24+u^2\{0,1,2,5,7\}\). The copies are disjoint: an equality
 \(u b=u' b'\) with \(b,b'\in\{1,5,7,11,13\}\) forces \(b=b'\) by
 coprimality, and then \(u=u'\).

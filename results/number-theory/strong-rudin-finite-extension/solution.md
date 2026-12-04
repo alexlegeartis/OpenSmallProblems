@@ -1,10 +1,10 @@
-# The strong Rudin conjecture through length 78
+# The strong Rudin conjecture through length 101
 
 **Author:** Alexey Kravatsky.
 
-**Status:** exact computer-assisted extension using published small-pattern classifications. **Date:** 2026-11-20.
+**Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-04.
 
-For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le78$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
+For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le101$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
 
 ## Bounding square-index patterns
 
@@ -26,7 +26,23 @@ The table below records the input count, the survivors of the 52-window sieve an
 
 For each final pattern, a five-subset has a complete classification in the official supplementary Magma data. Either the five-subset is forbidden for nonconstant progressions, or every published nonconstant model fails to give a square at another selected index. To see why checking a normalized model suffices, pick one nonzero square coordinate. Its value in any realization and its value in the model differ by a rational square factor, so the same factor relates all coordinates of the two proportional progressions. Such a factor cannot turn a rational nonsquare into a square. All final nonsquare witnesses are checked by integer square roots of rational numerators and denominators.
 
-The reference progression attains 13, 14 and 15 squares for the first time at lengths 58, 71 and 78 respectively. The endpoint upper bounds and monotonicity of $Q(N)$ fill the preceding plateaux. Also, $Q(N+1)\le Q(N)+1$ by deleting the last term; in particular the upper bound 14 at 77 gives the upper bound 15 at 78. Together with the published range this proves the extension.
+The reference progression attains 13, 14 and 15 squares for the first time at lengths 58, 71 and 78 respectively. The endpoint upper bounds and monotonicity of $Q(N)$ fill the preceding plateaux. Also, $Q(N+1)\le Q(N)+1$ by deleting the last term; in particular the upper bound 14 at 77 gives the upper bound 15 at 78. Together with the published range this proves the original extension through 78. The next section extends the verified range further.
+
+
+## Two further endpoints: 92 and 100
+
+Take exactly 16 hits at length 92 or 17 at length 100 and translate the first one to index zero. A normalized five-point shape of span at most 51 is either ruled out by the published tables, completely classified, or not completely classified. Normalize by subtracting the minimum, dividing by the gcd of differences, and taking the canonical reflected orientation.
+
+**A completed five-point classification occurs.** A nonconstant progression containing such a shape is a rational-square multiple of a listed affine model, after reflecting, dilating and translating the index set. Scan the 425 listed nonconstant models from 424 complete classes. If a normalized model has endpoints $z_0,z_H$ at span $H$, at dilation $d$ its rational value at relative index $j$ has numerator $dH z_0+(z_H-z_0)j$ and denominator $dH$. That value is a square exactly when the numerator times the denominator is a nonnegative integer square. A sliding window of length $N$ scans all translates of the embedding; reversal gives the same counts. The maxima are 15 at length 92 and 16 at length 100.
+
+**No completed five-point classification occurs.** Every normalized short five-point subpattern survives the original forbidden list and avoids every complete record. Filtering the short-span tables by that condition gives minimum physical spans 10, 15, 23, 30, 41, 48 for 5 through 10 hits and no possible 11 hits with span at most 51. Spans are last index minus first, not slot counts. Split the 92 slots as 44 + 48 and the 100 slots as 50 + 50. The first block can have respectively 7–9 and 7–10 hits, anchored at 0. Enumerate those blocks from the filtered, normalized tables by both reflections and all dilations. Every suffix is generated in increasing order, using exact bitsets to exclude all forbidden or complete five-shapes. Pruning uses only candidate counts and an upper bound obtained by greedy earliest placement under the minimum-span constraints. Each earliest placement passes the checks against previous positions and only increases distances to fixed later choices, so this relaxation is safe.
+
+| Length | Target to exclude | Anchored prefixes | Search states | Surviving shapes |
+| ---: | ---: | ---: | ---: | ---: |
+| 92 | 16 | 130407 | 1319840 | 0 |
+| 100 | 17 | 510741 | 2466781 | 0 |
+
+The reference progression jumps to 16 squares at length 93 and to 17 at length 101. Monotonicity fills each plateau, and $Q(N+1)\le Q(N)+1$ fills each jump. Thus equality holds at all lengths 6 through 101. This uses no bound on the common difference. The reported range through 223 still needs further unrestricted checks.
 
 ## Why overlap with the reference progression is restrictive
 

@@ -16,3 +16,13 @@ python3 finite_extension/audit_classified_records_independent.py 70:14 77:15
 The candidate counts and remaining window survivors are 98,760/0, 118,977,462/421 and 257,189,102/1,160. The classification and independent audit must then eliminate all 421 and 1,160 survivors, respectively. The independent audit recomputes the exact rational nonsquare for each relevant source model; it does not validate the external completeness theorem. An optional independent enumeration for the first endpoint is `python3 finite_extension/audit_extension_independent.py 57:13`.
 
 The complete entry for the overlap lemma is mask 167, positions 0,1,2,5,7 in the extracted `5tuples_output.m`; it is marked complete and has the single nonconstant model displayed in the note (besides the constant model).
+
+## Extending the replay through 101
+
+Run the following in the same directory using the same official ZIP. Requires NumPy and Linux GCC/binutils (the short C checker is compiled into temporary anonymous descriptors).
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 replay_92_100.py gjx.zip
+```
+
+This scans the exact affine embeddings of all published complete nonconstant five-point models separately, then excludes patterns using none of the complete shapes. The generic branches exhaust 1,319,840 states at length 92 and 2,466,781 at length 100. Both must print `survivors 0`; a timeout, a nonzero exit code or missing rows do not count as a replay. For each tested endpoint, this covers all nonzero common differences. For later endpoints the complete-model scan alone does **not** replace the generic search. The input data and original arithmetic geometry are still independent published dependencies.
