@@ -2,12 +2,12 @@
 
 Short, self-contained results in mathematics: proofs, counterexamples, exact statements for restricted classes, and reductions between conjectures. Each entry states its scope and points to the proof. A reduction is not listed as an unconditional solution of its conclusion.
 
-| Area | Result | Status |
-| --- | --- | --- |
-| Number theory | [Periodic tails in star-binary expansions](results/number-theory/star-binary-periodicity/) | Unconditional counterexample to the periodicity question of Borwein–Loring (1990); broader denominator obstruction. |
-| Geometry | [When the long diagonal is optimal for escaping a rhombus](results/geometry/bellman-rhombus-diagonal/) | Exact threshold within rhombi; no exact optimum claimed below the threshold. |
-| Graph theory | [The random-half conjecture implies a small independent-set transversal](results/graph-theory/random-half-implies-small-transversal/) | Proved one-way implication: AFKK (2022/2023) ⇒ Bollobás–Erdős–Tuza (1991/1994). |
-| Probability and statistics | [One prediction does not determine the value of another sample](results/probability-and-statistics/one-sample-forecast/) | Unconditional finite-model counterexample; includes exact replay of the probability calculations. |
+| Area | Problem | Result | Status | Proof package |
+| --- | --- | --- | --- | --- |
+| Number theory | **Borwein–Loring periodicity question (1990).** Does every rational number in the represented interval have an eventually periodic star-binary expansion? | No. A periodic expansion of a non-dyadic rational forces an odd prime square in its reduced denominator. In particular, 1/3 has no periodic tail in any expansion. | Unconditional counterexample to the periodicity question only; other parts of Erdős #261 remain open. | [Read the proof and PDF](results/number-theory/star-binary-periodicity/) |
+| Geometry | **Bellman's lost-in-a-forest problem for a rhombus.** At which angles is walking straight for the length of the long diagonal optimal? | Exactly when the smaller angle is at least 60°. Below 60°, an explicit three-segment path is shorter, regardless of starting point or orientation. | Exact threshold for rhombi. The optimum below 60° is not determined. | [Read the proof and PDF](results/geometry/bellman-rhombus-diagonal/) |
+| Graph theory | **Hitting all maximum independent sets.** Do graphs with a linear-size independent set always have a sublinear set meeting every maximum independent set (Bollobás–Erdős–Tuza, 1991/1994)? | The random-half conjecture of Alon–Friedgut–Kalai–Kindler (2022/2023) implies this statement, with an explicit finite bound. | Proved one-way implication; neither conjecture is resolved unconditionally. | [Read the proof and PDF](results/graph-theory/random-half-implies-small-transversal/) |
+| Probability and statistics | **Value of a second sample.** Does the joint law of the first observation and its Bayes forecast determine how much another observation improves log loss? | No. Two four-state experiments have the same first-sample law and forecast but different gains from the second sample: 0 versus 0.216 nats. | Unconditional finite-model counterexample with exact replay. | [Read the proof, PDF, and check](results/probability-and-statistics/one-sample-forecast/) |
 
 ## Reading and verification
 
