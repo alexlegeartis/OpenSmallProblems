@@ -1,10 +1,10 @@
-# The strong Rudin conjecture through length 118
+# The strong Rudin conjecture through length 127
 
 **Author:** Alexey Kravatsky.
 
 **Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-04.
 
-For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le118$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
+For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le127$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
 
 ## Bounding square-index patterns
 
@@ -42,7 +42,7 @@ Take exactly 16 hits at length 92 or 17 at length 100 and translate the first on
 | 92 | 16 | 130407 | 1319840 | 0 |
 | 100 | 17 | 510741 | 2466781 | 0 |
 
-The reference progression jumps to 16 squares at length 93 and to 17 at length 118. Monotonicity fills each plateau, and $Q(N+1)\le Q(N)+1$ fills each jump. Thus equality holds at all lengths 6 through 101. This uses no bound on the common difference. The reported range through 223 still needs further unrestricted checks.
+The reference progression jumps to 16 squares at length 93 and to 17 at length 127. Monotonicity fills each plateau, and $Q(N+1)\le Q(N)+1$ fills each jump. Thus equality holds at all lengths 6 through 101. This uses no bound on the common difference. The reported range through 223 still needs further unrestricted checks.
 
 
 ## Length 117: an additional rank-zero exclusion
@@ -58,6 +58,12 @@ At every tested prime power one of $U,V$ is a unit, so one of the residue charts
 The 52-slot windows at both ends can contain at most 10 generic hits, and the 13 middle slots at most five. Reflect so the left count is at least the right count, and translate the first index to zero. A target of 18 hits needs 7–10 hits in the first window. Repeat the exact prefix/suffix search with the new forbidden symmetric quartets. In addition to the short-span bounds, 12 generic hits need span at least 53 because 11 generic hits need span 52. The verified caps at 57, 70, 77, 92, and 100 give respective minimum spans for 13–17 hits; 18 hits need at least one more integer slot. No bound from the target length enters its own proof.
 
 The complete-model scan gives at most 17 hits, and the generic search exhausts 13,928,399 states without an 18-hit witness. Thus $Q(117)=17$. The benchmark attains 18 first at $N=118$; monotonicity and one-term deletion fill the range through 118.
+
+## Length 126: using the actual span
+
+The independent complete-model scan gives at most 18 squares at length 126. For the other branch, write the 19 selected generic hits as $0=x_0<\cdots<x_{18}=s\le125$. Reflect the actual interval $[0,s]$ to ensure its first 52 slots contain at least as many hits as its last 52 slots. The ends are disjoint because the cap at 117 forces a span of at least 118 for 19 hits. At most 22 middle slots remain, so they contain at most six generic hits: seven require span at least 23.
+
+The first block has $k=7,8,9$ or $10$ hits. The orientation is exactly the terminal constraint $x_{18}\ge x_{18-k}+52$, which is monotone in preceding choices and hence preserves the earliest-fit upper-bound argument. The replay uses the previous caps and the same unconditional arithmetic rule, regenerated for span up to 125: it checks 876 primitive forbidden symmetric quartets. The four generic branches exhaust 39,299,043 states without a surviving 19-hit index set. Thus $Q(126)=18$ and the next reference jump gives $Q(127)=19$. With the earlier endpoints this completes the range through 127.
 
 ## Why overlap with the reference progression is restrictive
 

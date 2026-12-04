@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{1em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\releaseinfo}[1]{\date{#1}}
-\title{The strong Rudin conjecture through length 118}
+\title{The strong Rudin conjecture through length 127}
 \author{Alexey Kravatsky}
 \hypersetup{pdfauthor={Alexey Kravatsky}}
 \releaseinfo{December 4, 2026}
@@ -22,9 +22,9 @@ For a nonconstant integer arithmetic progression of length \(N\), let
 conjecture of González-Jiménez and Xarles (2014) says that, for
 \(N\ge6\), the progression \(1+24j\), \(0\le j<N\), attains this
 maximum. Their paper proves the conjecture up to length 52. We extend
-that range to \(6\le N\le118\) using exact computations and their
+that range to \(6\le N\le127\) using exact computations and their
 published rational-point classifications. We do not rerun the underlying
-rational-point proofs. Caps at lengths 92, 100 and 117 supplement the earlier
+rational-point proofs. Caps at lengths 92, 100, 117 and 126 supplement the earlier
 checks at 57, 70 and 77.
 
 \section{Bounding square-index
@@ -174,6 +174,27 @@ The complete-model scan gives 17 and the strengthened generic search
 exhausts 13,928,399 states with no 18-hit witness. Thus \(Q(117)=17\).
 The reference progression attains its eighteenth square first at 118.
 Together with the earlier caps, this proves the conjecture through 118.
+
+\section{Length 126: using the actual span}
+The complete-model scan gives at most 18 at length 126. For the
+other branch, suppose \(0=x_0<\cdots <x_{18}=s\le125\) are selected
+generic hits. Choose the reflected orientation in which the first
+52 slots have at least as many hits as the last 52 slots of the
+\emph{actual} interval \([0,s]\). The two ends are disjoint, since
+the already verified cap at 117 forces span at least 118 for 19
+hits. There are at most 22 middle slots, with at most six generic
+hits, since seven require span at least 23. The left end thus has
+\(k=7,8,9,\) or \(10\) hits and the orientation implies the exact
+constraint \(x_{18}\ge x_{18-k}+52\). This last-coordinate bound is
+monotone in the preceding coordinates, so the earlier greedy
+relaxation remains valid.
+
+The replay regenerates 876 rank-zero symmetric quartet exclusions by
+the same two-isogeny argument, now up to span 125. With the earlier
+span bounds and the actual-endpoint constraint the four prefix branches
+exhaust 39,299,043 search states with no qualifying 19-hit pattern.
+Thus \(Q(126)=18\); the reference progression reaches 19 at length
+127, which gives equality throughout the extended range.
 
 \section{Why overlap with the reference progression is
 restrictive}\label{why-overlap-with-the-reference-progression-is-restrictive}

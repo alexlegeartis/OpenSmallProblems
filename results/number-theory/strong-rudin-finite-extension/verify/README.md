@@ -36,3 +36,13 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 replay_92_100_117.py gjx.zip
 ```
 
 This independently repeats 92 and 100, then generates the 762 symmetric rank-zero exclusions for 117, verifies their table hash, and exhausts all four generic 117 branches (13,928,399 states total). The upper cap $Q(117)\le17$ applies to every common difference; the reference jump gives equality at 118. To print the exact quartic local obstructions, append `--print-certificates`. No timeout or trial-only result is accepted for the three endpoints. The published Magma classifications remain a dependency.
+
+## Extension through 127
+
+After replaying the checks above, run:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 replay_126.py gjx.zip --full
+```
+
+The same official ZIP is used. The complete-model maximum 18 for 126 is printed by the preceding unified checker. This script regenerates 876 rank-zero classes and completes the four generic branches; the final line must be `COMPLETE N126 generic branch: no size-19 set`. The default, without `--full`, is only a preflight; `--range` is likewise partial. The complete run visits 39,299,043 states and uses the previously verified caps as spacing bounds. Neither replay script embeds upstream data.
