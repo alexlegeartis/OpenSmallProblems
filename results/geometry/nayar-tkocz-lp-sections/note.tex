@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Alexey Kravatsky},pdftitle={The Nayar--Tkocz section conjecture from log--Brunn--Minkowski}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\title{The Nayar--Tkocz Section Conjecture\\from Log--Brunn--Minkowski}
+\author{Alexey Kravatsky}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nayar and Tkocz conjectured that the volume of every central section of an
+$\ell_p$ unit ball is jointly log-concave in the logarithms of the coordinate
+dilation factors. We deduce their conjecture from the origin-symmetric
+logarithmic Brunn--Minkowski theorem proved by OpenAI. The argument works for
+all $p>0$: an elementary integral identity expresses section volumes as
+marginals of the log-concave profile of rectangular sections.
+\end{abstract}
+
+\section{Statement}
+For $p>0$, let $B_p^n=\{x\in\R^n:\sum_{i=1}^n |x_i|^p\le1\}$ and write
+$D_t=\operatorname{diag}(e^{t_1},\ldots,e^{t_n})$ for $t\in\R^n$.
+The volume on a linear subspace $H$ is its intrinsic Lebesgue measure.
+Nayar and Tkocz proved the case $p=1$, noted the Gaussian case $p=2$, and
+conjectured the statement for all $p>1$ in \cite[Section~1, after Theorem 1]{NT}.
+
+\begin{theorem}
+For every $p>0$, every $n\ge1$, and every linear subspace $H\subseteq\R^n$,
+the function
+\[
+ V_{p,H}(t)=\vol_H\!\left(H\cap D_t B_p^n\right)
+\]
+is log-concave on $\R^n$. In particular the Nayar--Tkocz conjecture holds
+throughout its stated range.
+\end{theorem}
+
+\section{Proof}
+The case $H=\{0\}$ is constant, so let $k=\dim H\ge1$. Put
+$Q(t)=\prod_i[-e^{t_i},e^{t_i}]$, $K_t=H\cap Q(t)$ and $F(t)=\vol_H(K_t)$.
+
+\paragraph{Rectangular sections.}
+Fix $s,t\in\R^n$ and $0<\lambda<1$. The bodies $K_s,K_t$ are
+origin-symmetric convex bodies with nonempty relative interiors in $H$.
+Their logarithmic Wulff interpolation is
+\[
+ W=\{x\in H:\langle x,v\rangle\le
+             h_{K_s}(v)^{1-\lambda}h_{K_t}(v)^\lambda
+             \text{ for all }v\in H,\ \|v\|=1\},
+\]
+where $h_K(v)=\sup_{x\in K}\langle x,v\rangle$. By homogeneity the
+inequalities also hold for any nonzero $v\in H$. Taking $v=\pm\pi_H e_i$,
+where $\pi_H$ is orthogonal projection onto $H$ and $e_i$ is the $i$th
+coordinate vector, gives
+$|x_i|\le e^{(1-\lambda)s_i+\lambda t_i}$ for every $x\in W$ (a zero
+projection gives a vacuous constraint). Thus $W\subseteq K_{(1-\lambda)s+\lambda t}$.
+The symmetric logarithmic Brunn--Minkowski theorem, conjectured in
+\cite{BLYZ} and proved in \cite[Theorem 1.1]{OAI}, applied inside $H$, yields
+\[
+ F((1-\lambda)s+\lambda t)\ge \vol_H(W)
+   \ge F(s)^{1-\lambda}F(t)^\lambda .
+\]
+
+\paragraph{From boxes to \texorpdfstring{$\ell_p$}{ell-p} balls.}
+For $p>0$, let $\rho_p(u)=p\exp(pu-e^{pu})$ on $\R$.
+This is a log-concave probability density:
+$\log\rho_p(u)=\log p+pu-e^{pu}$ is concave, and substituting
+$v=e^{pu}$ gives
+\[
+ e^{-r^p}=\int_{\log r}^{\infty}\rho_p(u)\,du
+ \qquad (r\ge0,\ \log 0=-\infty).
+\]
+Apply this identity to $r=e^{-t_i}|x_i|$ for each coordinate. Tonelli's
+theorem gives
+\begin{align}
+ I(t)&=\int_H \exp\!\left(-\sum_{i=1}^n(e^{-t_i}|x_i|)^p\right)\,d x \notag\\
+     &=\int_{\R^n}F(t+u)\prod_{i=1}^n\rho_p(u_i)\,d u. \label{eq:mixture}
+\end{align}
+Here $dx$ is intrinsic Lebesgue measure on $H$. The integrand on the
+right is jointly log-concave in $(t,u)$, by the box result and concavity of
+$\log\rho_p$. Pr\'ekopa's marginal theorem \cite{Prekopa} makes $I$
+log-concave. Finally, the sublevel set at level $a>0$ of the sum in the
+exponent has intrinsic volume $a^{k/p}V_{p,H}(t)$, by homogeneity.
+Another application of Tonelli yields
+\[
+ I(t)=\int_0^\infty e^{-a}a^{k/p}V_{p,H}(t)\,d a
+     =\Gamma(1+k/p)V_{p,H}(t).
+\]
+Division by this positive constant proves the theorem. The use of convexity
+is confined to the rectangular sections, so the argument also applies when
+$0<p<1$ and $B_p^n$ is not convex.
+
+\paragraph{Scope.}
+Across all dimensions the family of assertions for $p>1$ is equivalent to
+the symmetric logarithmic Brunn--Minkowski statement: as $p\to\infty$,
+$n^{-1/p}Q(t)\subseteq D_t B_p^n\subseteq Q(t)$, so section volumes tend to
+$F(t)$. The reverse implication from the box property is the known
+cube formulation of Saroglou \cite{Saroglou}, also recalled in \cite[Section~1]{NT}.
+The forward passage from rectangular sections to finite $p$ is
+\eqref{eq:mixture}. The external log--Brunn--Minkowski input has a
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/091.md}{Lean formalization};
+no formalization of this note's transfer is claimed.
+
+\paragraph{Acknowledgment.}
+OpenAI's Dot assisted with mathematical exploration and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{NT}
+P.~Nayar and T.~Tkocz,
+\href{https://arxiv.org/html/1810.02038v2\#S1}{On a convexity property of sections of the cross-polytope},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{148} (2020), no.~3, first page~1271.
+Preprint first posted in 2018.
+\bibitem{BLYZ}
+K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang, and G.~Zhang,
+\href{https://www.renyi.hu/~carlos/log-brunn-minkowski-planar-pub.pdf}{The log-Brunn--Minkowski inequality},
+Adv.\ Math.\ \textbf{231} (2012), 1974--1997, conjecture~(1.4).
+\bibitem{OAI}
+OpenAI, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf}{The logarithmic Brunn--Minkowski conjecture},
+preprint, September~23, 2026.
+\bibitem{Prekopa}
+A.~Pr\'ekopa,
+\href{https://doi.org/10.1016/0047-259X(73)90024-9}{On logarithmic concave measures and functions},
+J.\ Multivariate Anal.\ \textbf{3} (1973), 335--343.
+\bibitem{Saroglou}
+C.~Saroglou,
+\href{https://arxiv.org/abs/1311.4954}{Remarks on the conjectured log-Brunn--Minkowski inequality},
+Geom.\ Dedicata \textbf{177} (2015), 353--365.
+\end{thebibliography}
+\end{document}
