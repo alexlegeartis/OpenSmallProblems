@@ -1,10 +1,10 @@
-# The strong Rudin conjecture through length 146
+# The strong Rudin conjecture through length 156
 
 **Author:** Alexey Kravatsky.
 
-**Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-04.
+**Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-05.
 
-For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le146$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
+For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le156$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
 
 ## Bounding square-index patterns
 
@@ -42,7 +42,7 @@ Take exactly 16 hits at length 92 or 17 at length 100 and translate the first on
 | 92 | 16 | 130407 | 1319840 | 0 |
 | 100 | 17 | 510741 | 2466781 | 0 |
 
-The reference progression jumps to 16 squares at length 93 and to 17 at length 146. Monotonicity fills each plateau, and $Q(N+1)\le Q(N)+1$ fills each jump. Thus equality holds at all lengths 6 through 101. This uses no bound on the common difference. The reported range through 223 still needs further unrestricted checks.
+The reference progression jumps to 16 squares at length 93 and to 17 at length 101. Monotonicity fills each plateau, and $Q(N+1)\le Q(N)+1$ fills each jump. Thus equality holds at all lengths 6 through 101. This uses no bound on the common difference. The reported range through 223 still needs further unrestricted checks.
 
 
 ## Length 117: an additional rank-zero exclusion
@@ -70,6 +70,12 @@ The first block has $k=7,8,9$ or $10$ hits. The orientation is exactly the termi
 The complete-model scan gives at most 19 squares. In the generic case take the orientation for which the left 52-slot endpoint window of the actual span has at least as many hits as the right one. The at most 41 middle slots can contain at most eight hits because nine generic hits require span at least 41. A 20-hit counterexample must therefore put $k=6,\ldots,10$ hits in the left window. Use the terminal constraint $x_{19}\ge x_{19-k}+52$ and the previously verified spacing bounds. In particular $Q(126)=18$ requires a span of at least 126 for 19 hits and at least 127 for 20.
 
 The replay regenerates 1,111 rank-zero primitive symmetric quartets. The 1,323,348 anchored prefixes are sorted into twelve disjoint half-open ranges. Each prefix array has a pinned fingerprint, and the run fails rather than silently accepting an interrupted range. The final coverage log has no gaps and no surviving 20-hit pattern over 229,394,300 search states. Therefore $Q(145)=19$. The reference progression gains its twentieth square at index 145, giving the entire range through 146.
+
+## Length 155: extending the exact range through 156
+
+The completed-model branch has at most 20 squares. If 21 generic square positions occur, normalize their first index to zero and reflect about their actual span so the first 52 positions have at least as many hits as the last 52. The first, middle and last fixed windows each admit at most ten generic hits, and the last fixed window cannot exceed the heavier first window. Thus the first window has between six and ten hits. For six, the middle and fixed-right counts are (9,6) or (10,5), so the replay enumerates middle profiles instead. For seven through ten, it enumerates anchored first-window profiles. The same published five-pattern data and 1,253 certified primitive rank-zero quartet exclusions are used. Both searches exhaust the five branches without a witness. See the [PDF addendum](through156.pdf) for the proof and the [new replay instructions and logs](verify/README-155.md).
+
+Thus $Q(155)=20$. The reference hits its twentieth square at index 145 and its twenty-first at index 155. Monotonicity and one-term deletion give $Q(N)=20$ at lengths 147–155 and $Q(156)=21$. This determines the maxima, not their uniqueness.
 
 ## Why overlap with the reference progression is restrictive
 

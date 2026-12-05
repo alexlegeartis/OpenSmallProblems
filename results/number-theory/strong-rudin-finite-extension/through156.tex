@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[OT1]{fontenc}
+\renewcommand{\rmdefault}{cmr}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{An exact finite extension of the strong Rudin conjecture to length 156}
+\author{Alexey Kravatsky}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+
+For an integer \(N\), let \(Q(N)\) be the maximum number of square terms in a nonconstant \(N\)-term integer arithmetic progression, and let \(R(N)\) be this number in \(1,25,49,\ldots,1+24(N-1)\). This addendum extends the replayable range for \(Q(N)=R(N)\) from \(6\le N\le146\) to \(6\le N\le156\). It determines the optimal counts, not the progressions attaining them.
+
+\paragraph{New endpoint.}
+We prove \(Q(155)\le20\). Suppose \(21\) square positions have been chosen, and let \(S\) be their set of indices. Normalize an index subpattern by subtracting its minimum, dividing the differences by their gcd, and taking the canonical reflected orientation. These operations preserve realizability by a nonconstant rational progression with square values at the selected indices. Following the previous proof, split the argument according to whether \(S\) contains a five-point pattern with a complete classification in the official data of Gonz\'alez--Jim\'enez and Xarles~\cite{gjx}.
+
+\paragraph{Complete five-point pattern.}
+We read all \(26{,}589\) complete records, covering \(424\) patterns with a total of \(425\) nonconstant affine models. Matching a nonzero square value with the corresponding model value shows that the progression differs from a listed model by rational-square scaling and an affine change of index. For a model of span \(H\) with initial value \(z_0\) and endpoint difference \(\Delta\), one tests
+\[
+   (dH z_0+\Delta j)\,dH\quad\text{for being a nonnegative integer square}
+\]
+for each dilation \(d\) with \(dH<155\) and relative index \(-(154-dH)\le j\le154\). A sliding interval of length \(155\) covers every in-window placement of the model; reflection does not change the square count. The \(1{,}877\) model--dilation pairs give maximum \(20\).
+
+\paragraph{No complete five-point pattern.}
+Every short normalized five-subset must survive the published forbidden table and must avoid every complete record. Filtering the published short-span tables accordingly leaves no generic eleven-point pattern of span at most \(51\). Here span means the difference of the extreme indices. We also use the previously proved minimum spacings of larger supports and the same rank-zero exclusions for primitive symmetric quartets \(0,u,v,u+v\). In the new search the two-isogeny local tests certify \(1{,}253\) such exclusions. These exclusions use both projective residue charts and impose no bound on the common difference.
+
+Translate \(S\) to start at \(0\), and let its last index be \(s\le154\). Reflect if needed so that the first \(52\) positions contain at least as many chosen items as the last \(52\) positions of \([0,s]\). Put \(k=|S\cap[0,51]|\). On the support, \([103,154]\) is contained in the last actual endpoint window, and so has at most \(k\) hits. The middle \([52,102]\) contains at most \(10\). It follows that \(21\le2k+10\), so \(6\le k\le10\).
+
+For \(k=7,8,9,10\) we enumerate every anchored first-window profile and visit all permitted completions in increasing order. The pruning rules use only forbidden subpatterns and necessary span and capacity bounds. At termination the actual endpoint condition is \(x_{20}\ge x_{20-k}+52\), where \(0=x_0<\cdots<x_{20}=s\). For \(k=6\) the middle and fixed-right counts must be \((9,6)\) or \((10,5)\). Thus it suffices to enumerate the \(8{,}736\) translated nine- and ten-point middle profiles. Choose the six left positions right to left while tracking possible right positions, and then complete the right wing in increasing order. Each carried right mask was also recomputed from the selected positions by the audit run. The disjoint exact search ranges give the following exhaustive totals:
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+$k$ & Profiles & Search states & Survivors \\
+\hline
+ 6&8,736&24,793&0\\
+ 7&599,742&387,128,192&0\\
+ 8&138,472&51,411,679&0\\
+ 9&4,164&714,748&0\\
+10&4&319&0\\
+\hline
+\end{tabular}
+\end{center}
+The first row counts middle profiles, the others anchored first-window profiles. In particular no generic \(21\)-hit set remains.
+
+\paragraph{The plateau and next jump.}
+The reference count is \(20\) at every length \(146,\ldots,155\), with twentieth square \(59^2=1+24\cdot145\). Monotonicity and \(Q(155)\le20\) give equality throughout this plateau. By deleting the last term, \(Q(156)\le Q(155)+1\); the reference attains \(21\) because \(61^2=1+24\cdot155\). Together with the earlier finite proof this verifies the strong conjecture through \(156\).
+
+\paragraph{Replay.}
+The classified-model scan and the two generic drivers use the original official ZIP, pinned in the verifier by SHA--256. The ledger reader checks the fingerprints, ranges, shard status flags, and node counts. The original published classifications are a dependency; we do not recertify their arithmetic-geometry calculations here.
+
+\begin{thebibliography}{9}
+\bibitem{gjx} E. Gonz\'alez--Jim\'enez and X. Xarles,
+\emph{On a conjecture of Rudin on squares in arithmetic progressions},
+LMS J. Comput. Math. \textbf{17} (2014), 58--76,
+\href{https://doi.org/10.1112/S1461157013000259}{doi:10.1112/S1461157013000259}.
+\end{thebibliography}
+\end{document}
