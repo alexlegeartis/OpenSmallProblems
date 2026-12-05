@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The factorial-exponent asymptotic from uniform Hardy--Littlewood},pdfauthor={Alexey Kravatsky}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\SSer}{\mathfrak S}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\title{The factorial-exponent asymptotic\\from uniform Hardy--Littlewood}
+\author{Alexey Kravatsky}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(h(n!)\) count the distinct exponents in the prime factorization of \(n!\).
+We prove \(h(n!)\sim\sqrt{2\pi n/\log n}\) as \(n\) tends to infinity through the integers, conditional on the uniform quantitative Hardy--Littlewood prime-tuple hypothesis used by Montgomery and Soundararajan. The key step is a van der Corput estimate for the reciprocal phase \(n/m\); it controls tuples crossing the boundaries of \((n/(k+1),n/k]\) without averaging over \(n\).
+\end{abstract}
+
+\section{Statement}
+Erd\H{o}s \cite[p.~27, display (4)]{erdos} wrote in 1982 that there should be a positive constant \(c\) such that \(h(n!)\sim c\sqrt{n/\log n}\). This is \href{https://www.erdosproblems.com/912}{Erd\H{o}s Problem 912}. The order of magnitude is due to Erd\H{o}s and Selfridge \cite[Theorem~1]{erdos}. The constant \(\sqrt{2\pi}\) was predicted by Sawin \cite{sawin} and Tao \cite{tao} using the Cram\'er model; Gabdullin and Iudelevich \cite[Theorem~1.2]{gi} prove an expansion in that model. Here we work with genuine primes.
+
+For a set \(D\) of distinct integer shifts let \(\SSer(D)=\prod_p(1-\nu_p(D)/p)(1-1/p)^{-|D|}\), where \(\nu_p(D)\) counts classes represented by \(D\) modulo \(p\). Assume the quantitative uniform form of the Hardy--Littlewood prime-tuple conjecture \cite[p.~61]{hl} used in Montgomery--Soundararajan \cite[Eq.~(20)]{ms}, restricted to polylogarithmic shifts: for each fixed \(k,A\) and \(\epsilon>0\), uniformly for \(0\le x\le N\) and \(k\) distinct integers \(1\le d_i\le(\log N)^A\),
+\begin{equation}
+ \sum_{1\le m\le x}\prod_{d\in D}\Lambda(m+d)
+   =\SSer(D)x+O_{k,A,\epsilon}(N^{1/2+\epsilon}).
+ \tag{HL}\label{eq:hl}
+\end{equation}
+Shifts starting at zero are included by translating \(m\) by one and adjusting the endpoint. This hypothesis is stronger than the unquantified fixed-shift conjecture and distinct from the Gaussian conjecture for longer intervals also stated in \cite{ms}.
+\begin{theorem}
+Under \eqref{eq:hl}, as \(n\to\infty\) through every integer,
+\[
+h(n!)=\bigl(\sqrt{2\pi}+o(1)\bigr)\sqrt{\frac{n}{\log n}} .
+\]
+\end{theorem}
+
+\section{Reciprocal phase decorrelation}
+Write \(L=\log n\), \(X=\sqrt{nL}\), \(B=X/L\), \(\e(t)=\exp(2\pi i t)\), and \(w_D(m)=\prod_{d\in D}\Lambda(m+d)\).
+\begin{lemma}\label{lem:decor}
+Fix \(0<c<C\), a tuple size \(r\), a nonzero integer \(j\), and \(M>0\). Under \eqref{eq:hl}, uniformly over \(r\)-element sets \(D\subset[0,CL]\cap\Z\) and intervals \(I\subset[cX,CX]\),
+\[
+ \sum_{m\in I}w_D(m)\e(j n/m)\ll_{c,C,r,j,M} X L^{-M}.
+\]
+\end{lemma}
+\begin{proof}
+Extend the summand \(a_m\) by zero outside \(I\). For \(J=\lfloor L^A\rfloor\), van der Corput gives
+\[
+ |\sum_m a_m|^2\ll \frac XJ
+ \left(\sum_m|a_m|^2+
+ \sum_{1\le h<J}\left|\sum_m a_{m+h}\overline{a_m}\right|\right).
+\]
+This follows by summing \(J\) translates, applying Cauchy--Schwarz on a support of size \(O(X)\), and expanding. At most \(r^2\) positive \(h\) cause \(D\) to intersect \(D+h\); each such correlation and the diagonal cost \(O(X L^{2r})\) inside the parentheses.
+
+Otherwise the correlation is a \(2r\)-tuple sum for \(D\cup(D+h)\) weighted by \(\e(g_h(u))\) on the intersection of the supports, where \(g_h(u)=jn((u+h)^{-1}-u^{-1})\). Its derivative has monotone magnitude comparable to \(|j|h/(XL)\), so the first derivative bound for the integral of \(\e(g_h(u))\) over any subinterval is \(O(XL/(|j|h))\). Partial summation of \eqref{eq:hl}, with \(N\asymp X\), bounds the correlation by
+\[
+ O\!\left(\SSer(D\cup(D+h))\,\frac{XL}{|j|h}
+       +X^{1/2+\epsilon}\bigl(1+|j|h/L\bigr)\right).
+\]
+The second term includes endpoint error and phase total variation. The shifts are polylogarithmic. Factors of \(\SSer(D\cup(D+h))\) at primes exceeding the diameter of the tuple are at most one; Mertens' product bound bounds the rest by \(O_r(L^{2r})\). Thus
+\[
+ |\sum_m a_m|^2\ll X^2 L^{2r+1}\frac{\log(2J)}J
+                      +X^{3/2+\epsilon}(1+J/L).
+\]
+Fix \(\epsilon<1/2\) and take \(A>2r+2M+3\).
+\end{proof}
+
+The zero mode is \(\SSer(D)|I|+O(X^{1/2+\epsilon})\) by \eqref{eq:hl}. Trigonometric upper and lower approximation of circle intervals and Lemma~\ref{lem:decor} therefore give, for any fixed \(\eta>0\) and \(M>0\), uniformly over circle intervals \(U\),
+\begin{equation}
+\sum_{\substack{m\in I\\ \{n/m\}\in U}}w_D(m)
+= \SSer(D)|I||U|+O(\eta X\SSer(D))+O_\eta(XL^{-M}).
+\label{eq:interval}
+\end{equation}
+Here \(|I|\) is length, \(|U|\) is normalized length, and \(\{\,\cdot\,\}\) is fractional part. For instance, use continuous upper and lower ramps of width small compared with \(\eta\), then uniformly approximate them by Fej\'er polynomials and adjust by the uniform errors. Degree and coefficient bounds depend only on \(\eta\) by the common Lipschitz bound. This handles either boundary convention, including singletons.
+
+\section{Prime counts in reciprocal bins}
+Fix \(0<a<b<\infty\) and \(r\ge1\). Let \(P_k\) count the primes in \(I_k=(n/(k+1),n/k]\). We show
+\begin{equation}
+ \frac1B\sum_{aB<k\le bB}\binom{P_k}{r}
+  \longrightarrow \frac1{r!}\int_a^b (2/t^2)^r\,dt .
+ \label{eq:moments}
+\end{equation}
+Count tuples by smallest prime \(m\) and offsets \(D=\{0=d_1<\cdots<d_r=d\}\).
+The bin widths in this range are \(O_{a,b}(L)\), so restrict to \(d\le C_0L\) for a fixed \(C_0>1/a^2\). Replacing the exact range of \(m\) by \(m/X\in[1/b,1/a]\) displaces its endpoints by \(O_{a,b}(L)\), affecting only \(O_{a,b,r}(L^r)\) unweighted tuples. All \(m+d_i\) lie in the bin of \(m\) if and only if
+\[
+ \lfloor n/m\rfloor=\lfloor n/(m+d)\rfloor
+ \quad\Longleftrightarrow\quad
+ \{n/m\}\ge n/m-n/(m+d).
+\]
+For \(s=m/X\in[1/b,1/a]\), the right side uses the threshold \(d/(Ls^2)+O_{a,b}(L/X)\), so its phase window has length \(F_d(s)=(1-d/(Ls^2))_+\) up to \(O_{a,b}(L/X)\). These functions are uniformly Lipschitz in \(s\) on this compact interval. Partition the \(s\)-range into finitely many small parts, squeeze the threshold by its infimum and supremum on each part, and apply \eqref{eq:interval} with phase accuracy small compared with the number of parts. For any fixed \(\delta>0\), the weighted tuple count for each \(D\) is
+\begin{equation}
+ X\,\SSer(D)\int_{1/b}^{1/a}F_d(s)\,ds
+  +O(\delta X\SSer(D))+O_\delta(XL^{-M})
+ \label{eq:weighted}
+\end{equation}
+uniformly in \(D\). No averaging over \(n\) is used.
+
+Let \(G_r(R)=\sum_{D'\subset\{1,\dots,R\},\,|D'|=r}\SSer(D')\) for integer \(R\). Gallagher's singular-series mean \cite{gallagher,ms} says \(G_r(R)\sim R^r/r!\). Translation gives
+\[
+ G_r(R)=\sum_{\min D=0,\ |D|=r}(R-\max D)_+\SSer(D).
+\]
+Extend this to real \(R\) by the right side; monotonicity allows squeezing between neighboring integers. Apply it with integer \(R\ge 2C_0L+1\) of order \(L\) to get \(\sum_{d\le C_0L}\SSer(D)=O_{a,b,r}(L^{r-1})\). Thus the summed errors in \eqref{eq:weighted} are \(o(XL^{r-1})\), by taking \(M\ge1\) and then \(\delta\downarrow0\). With \(R=s^2L\) the same identity gives, uniformly on the \(s\)-interval,
+\[
+ \sum_{\min D=0,\ |D|=r}\SSer(D)F_d(s)
+ =\frac{G_r(s^2L)}{s^2L}
+ \sim \frac{(s^2L)^{r-1}}{r!}.
+\]
+Terms with \(d>C_0L\) here vanish. Remove prime powers of degree at least two in the weighted count: for each fixed \(D\) and offset there are \(O(X^{1/2}\log X)\) possible anchors, with weight at most \(O_r(L^r)\). Summing over \(O(L^{r-1})\) choices of \(D\) is negligible. On true prime tuples the log weight is \((L/2)^r(1+O_r(\log L/L))\) uniformly. Since the weights are nonnegative, removing them gives the unweighted count
+\[
+  (2/L)^r X\,\frac{L^{r-1}}{r!}
+  \left(\int_{1/b}^{1/a}s^{2r-2}\,ds+o(1)\right).
+\]
+Substituting \(t=1/s\) proves \eqref{eq:moments}.
+
+\section{Occupancy and the constant}
+Successive odd and even Bonferroni sums in \(\binom{P}{r}\) bound the indicator that the integer \(P\) is positive. Apply these inequalities to each \(P_k\), let \(n\to\infty\) for fixed truncations in \eqref{eq:moments}, and then let the truncations grow. The exponential series converges uniformly for \(t\in[a,b]\), giving
+\[
+ \frac1B\sum_{aB<k\le bB}\ind_{\{P_k>0\}}
+   \longrightarrow \int_a^b(1-\e^{-2/t^2})\,dt .
+\]
+The bins \(k\le aB\) contribute at most \(aB\). For \(k>bB\), each occupied bin contains a distinct prime no larger than \(X/b\); the prime number theorem bounds this tail by \((2/b+o(1))B\). Legendre's formula gives \(v_p(n!)=\lfloor n/p\rfloor\) for \(p>\sqrt n\), and the smaller primes number \(o(B)\). Hence the number of occupied bins and \(h(n!)\) differ by \(o(B)\). Send \(a\downarrow0\), \(b\uparrow\infty\), and substitute \(u=\sqrt2/t\) to obtain
+\[
+ \int_0^\infty(1-\e^{-2/t^2})\,dt
+    =\sqrt2\int_0^\infty\frac{1-\e^{-u^2}}{u^2}\,du
+    =2\sqrt2\int_0^\infty\e^{-u^2}\,du=\sqrt{2\pi}.
+\]
+The result is conditional on \eqref{eq:hl}; no second-term asymptotic is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P.~Erd\H{o}s, \emph{Miscellaneous problems in number theory},
+  Congr. Numer. \textbf{34} (1982), 25--45.
+  \href{https://users.renyi.hu/~p_erdos/1982-08.pdf}{Original paper}.
+\bibitem{hl} G.~H.~Hardy and J.~E.~Littlewood, \emph{Some problems of Partitio Numerorum. III: On the expression of a number as a sum of primes},
+  Acta Math. \textbf{44} (1923), 1--70.
+  \href{https://doi.org/10.1007/BF02403921}{DOI}.
+\bibitem{ms} H.~L.~Montgomery and K.~Soundararajan,
+  \emph{Primes in short intervals}, Comm. Math. Phys. \textbf{252} (2004), 589--617.
+  \href{https://arxiv.org/pdf/math/0409258}{arXiv:math/0409258}.
+\bibitem{gallagher} P.~X.~Gallagher, \emph{On the distribution of primes in short intervals},
+  Mathematika \textbf{23} (1976), 4--9.
+  \href{https://doi.org/10.1112/S0025579300016442}{DOI}.
+\bibitem{sawin} W.~Sawin, \href{https://mathoverflow.net/a/413344}{\emph{Distinct exponents in the factorization of the factorial, a problem of Erd\H{o}s}},
+  MathOverflow answer and discussion (2022).
+\bibitem{tao} T.~Tao, \href{https://www.erdosproblems.com/forum/thread/912}{Comment on Erd\H{o}s Problem 912}, August 31, 2025.
+\bibitem{gi} M.~R.~Gabdullin and V.~V.~Iudelevich, \emph{Distinct exponents in the prime factorization},
+  \href{https://arxiv.org/abs/2609.25341}{arXiv:2609.25341} (2026).
+\end{thebibliography}
+\end{document}
