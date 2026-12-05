@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Alexey Kravatsky}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\title{The rank-four Hasse principle over\\algebraically closed threefold fields}
+\author{Alexey Kravatsky}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the rank-four local--global principle for isotropy at the prime divisors of a fixed normal projective threefold over an algebraically closed field of characteristic not two, other than the algebraic closure of a finite field. This answers the question in Cassady's Example~3.5 (2022 preprint, 2023 publication) over its entire stated range. The proof detects the discriminant-cover quaternion by specialization to a suitable ample divisor.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+Let $k$ be algebraically closed and not be the algebraic closure of a finite field. Let $X$ be a normal integral projective threefold over $k$, with function field $K$. For a prime divisor $D$ on $X$, write $K_D$ for the completion at its discrete valuation.
+\begin{enumerate}
+\item If $m$ is invertible in $k$, the map
+\[
+\Br(K)[m]\longrightarrow \prod_{D\in X^{(1)}}\Br(K_D)[m]
+\]
+is injective.
+\item If $\operatorname{char} k\ne2$, every nonsingular quadratic form of rank four over $K$ that is isotropic over each $K_D$ is isotropic over $K$.
+\end{enumerate}
+\end{theorem}
+
+Cassady \cite[Example 3.5]{cassady} records the case $X=\mathbf P^3_k$ with nonsquare determinant as open, in contrast to the square-determinant case and the counterexamples in ranks five through eight. Our argument uses the Noether--Lefschetz theorem of Ji \cite{ji}, including its specialization step over countable fields. We use the standard residue and purity theorems for the prime-to-characteristic Brauer group \cite[Chapter~3]{ctsk}.
+
+\begin{lemma}\label{lem:cut}
+Suppose $k$ is as in Theorem~\ref{thm:main}, and let $Y$ be a smooth integral projective threefold over $k$. Fix a very ample line bundle $A$ and an integer $m$ invertible in $k$. Given finitely many nonzero classes in $\Br(k(Y))[m]$, there is a smooth integral $S\in|A^8|$, satisfying any prescribed nonempty open condition on this linear system, at whose generic point all the classes are unramified and specialize to nonzero classes in $\Br(k(S))[m]$.
+\end{lemma}
+\begin{proof}
+First consider classes unramified everywhere on $Y$. By purity they belong to $\Br(Y)[m]$. For any smooth $S\in|A^8|$, weak Lefschetz gives an isomorphism on $H^1(-,\mu_{\ell})$ and an injection on $H^2(-,\mu_{\ell})$ for every prime $\ell\ne\operatorname{char} k$. These statements follow, for example, by applying Artin vanishing and Poincar\'e duality to the smooth affine complement. They imply that $\Pic(S)/\Pic(Y)|_S$ has no $\ell$-torsion. Indeed, if $M^\ell=L|_S$, the Kummer image of $L$ vanishes upon restriction, hence vanishes on $Y$. Thus $L=N^\ell$ on $Y$, and $M/N|_S$ lifts by the isomorphism on $H^1(-,\mu_{\ell})$ and the Kummer sequence, since $k^\times$ is divisible.
+
+Ji's Proposition~4.13(1), applied with its line bundle $A^4$, gives a section for which the Picard cokernel is torsion. Its proof first gives equality of Picard rank on the geometric generic fiber. Ji's Theorem~4.11 can then be applied to the smooth family over \emph{any} nonempty open of the parameter space; this gives equality of ranks for a $k$-point in that open, with the same torsion-cokernel conclusion as in Proposition~4.13. This is important for countable $k$. By the preceding paragraph, the torsion that remains is characteristic-primary, so $\Pic(Y)/m\to\Pic(S)/m$ is surjective. The Kummer sequences and the injection on $H^2(-,\mu_m)$ now give an injection $\Br(Y)[m]\to\Br(S)[m]$. Regularity gives an injection from $\Br(S)$ to $\Br(k(S))$.
+
+Now let $\alpha$ be ramified along a prime divisor $E\subset Y$. Its residue, of some order $e>1$ dividing $m$, defines a cyclic degree-$e$ extension of $k(E)$. Let $E'\to E$ be the finite normalization in this extension. By geometric Bertini irreducibility \cite{bertini}, a general $S$ meets $E$ transversely along a generically smooth integral curve $C$, and the preimage of $C$ in $E'$ is geometrically irreducible. Indeed, the pullback hyperplane system on $E'$ is basepoint-free and its image has dimension two. Choose $S$ so that the generic point of $C$ is in the finite \'{e}tale locus of the cover and off every other ramification divisor of $\alpha$. The residue character then specializes to a character of order $e$ on $k(C)$.
+
+For the local computation let $R=\mathcal O_{Y,\eta_C}$ and choose regular parameters $t,s$ cutting out $E,S$. Since $k$ contains the $m$th roots of unity, represent the residue character at $E$ by a unit of $R/(t)$ and lift it to $u\in R^\times$. With the appropriate residue sign, subtract the symbol $(u,t)_m$ from $\alpha$. Its residue at $(t)$ now vanishes; the difference has no other height-one residue on $R$. By purity this difference belongs to $\Br(R)[m]$. Specializing at $S$ leaves the symbol $(\bar u,\bar t)_m$ plus a class unramified at $C$. Its residue at $C$ is the nonzero specialized character, so the specialization of $\alpha$ is nonzero. The finitely many Bertini conditions for all ramified classes can be imposed before the Picard-rank choice for the unramified classes. In particular all the choices meet the prescribed open condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We record the transfer to the specified model. If $L/K$ is finite, normalize $X$ in $L$ and take a smooth projective resolution $Y$. This exists by resolution in characteristic zero and by Cossart--Piltant \cite{cp} for threefolds in positive characteristic. Apply Lemma~\ref{lem:cut}, insisting that $S$ meet the locus where $Y\to X$ is quasi-finite. Then $D=f(S)$ is a prime divisor of $X$ and $w_S|_K$ is a positive integral multiple of the valuation at $D$: the local homomorphism from the base DVR to the upstairs DVR takes units to units and a uniformizer to the maximal ideal. Hence $K_D$ embeds in $L_{w_S}$. An unramified class with nonzero specialization at $S$ is nonzero in $\Br(L_{w_S})$, because the Brauer group of the complete DVR identifies with that of its residue field and embeds into that of its fraction field. Taking $L=K$ proves (1).
+
+For (2), up to similarity write $q=\langle1,-a,-b,abd\rangle$, where $d$ represents its determinant. Over $L=K(\sqrt d)$, with $L=K$ for square $d$, this is the norm form of the quaternion $(a,b)_L$. Local isotropy of $q$ implies that this quaternion splits over every $L_w$ with $w$ over a prime divisor of $X$. The transfer and Lemma~\ref{lem:cut} imply that its global Brauer class is zero. Thus $q_L$ is isotropic. Here is the elementary rank-four descent (compare \cite[Propositions 4.1--4.2]{as}): if $d$ is nonsquare and $q$ were anisotropic, an isotropic vector $x+\sqrt d\,y$ would give $B_q(x,y)=0$ and $q(x)=-d q(y)\ne0$. The vectors $x,y$ span a binary form of determinant $-d$ modulo squares, so its binary orthogonal complement has determinant $-1$ modulo squares and is already isotropic over $K$. This contradiction proves the claim.
+\end{proof}
+
+\paragraph{Scope.}
+Theorem~\ref{thm:main} answers Cassady's whole rank-four case, not the analogous statements with fewer valuations or with the excluded constant fields. The Brauer lemma is related to the dimension-four-and-higher result of Krashen--Lieblich--Shin \cite[Theorem~1.9]{kls}; it does not assert their full Question~3.11 over general perfect constants. No publication-priority claim is made.
+
+\paragraph{Acknowledgment.}
+OpenAI's Dot assisted with mathematical exploration and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{cassady} C.~Cassady, Hasse principles for quadratic forms over function fields, J.~Algebra \textbf{628} (2023), 613--633. \href{https://arxiv.org/pdf/2204.06368v2#page=9}{arXiv:2204.06368}, Example 3.6 in v1 (2022), Example 3.5 in v2 (2023).
+\bibitem{ji} L.~Ji, The Noether--Lefschetz theorem in arbitrary characteristic, J.~Algebraic Geom. \textbf{33} (2024), 567--600. \href{https://arxiv.org/abs/2107.12962}{arXiv:2107.12962}.
+\bibitem{ctsk} J.-L.~Colliot-Th\'el\`ene and A.~N.~Skorobogatov, \emph{The Brauer--Grothendieck Group}, Springer, 2021.
+\bibitem{bertini} J.-P.~Jouanolou, \emph{Th\'eor\`emes de Bertini et applications}, Birkh\"auser, 1983, Thm.~6.3(4); \href{https://stacks.math.columbia.edu/tag/0G4F}{Stacks Project, Tag 0G4F}.
+\bibitem{cp} V.~Cossart and O.~Piltant, Resolution of singularities of threefolds in positive characteristic I--II, J.~Algebra \textbf{320} (2008), 1051--1082 and \textbf{321} (2009), 1836--1976.
+\bibitem{as} A.~Auel and V.~Suresh, Failure of the local-global principle for isotropy of quadratic forms over function fields, Algebra Number Theory \textbf{18} (2024). \href{https://arxiv.org/abs/1709.03707}{arXiv:1709.03707}.
+\bibitem{kls} D.~Krashen, M.~Lieblich and M.~Shin, Brauertsch fields, 2023. \href{https://arxiv.org/abs/2305.06464}{arXiv:2305.06464}.
+\end{thebibliography}
+\end{document}
