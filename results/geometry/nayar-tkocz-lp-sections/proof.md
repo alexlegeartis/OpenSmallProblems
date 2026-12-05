@@ -31,6 +31,20 @@ $$
 $$
 Division by this positive constant completes the proof, including $0<p<1$, since only the boxes had to be convex.
 
+## Equality for finite $p$
+
+For $0<p<\infty$ and $0<\lambda<1$, equality in the log-concavity inequality between $s$ and $t$ holds precisely when $D_{t-s}H=H$. Equivalently, $d=t-s$ has the same sum over every coordinate basis $B$ (a set of $k=\dim H$ coordinate functionals forming a basis of $H^*$).
+
+The cases $H=\{0\}$ and $d=0$ are immediate. Otherwise consider
+$$
+ J(z)=\int_H \exp\left(-\sum_i e^{-p(s_i+zd_i)}|x_i|^p\right)\,dx .
+$$
+This is holomorphic on the strip $|\operatorname{Im} z|<\pi/(2p\max_i|d_i|)$: on any compact subset its integrand is dominated in modulus by $e^{-c\|x\|^p}$ for some $c>0$. On the real axis $J(r)=\Gamma(1+k/p)V_{p,H}(s+rd)$. Equality at an interior chord point forces $\log V_{p,H}(s+rd)$ to be affine on $[0,1]$ by concavity. The identity theorem applied to $J(r)=J(0)e^{ar}$ then extends this affinity to the whole line.
+
+Let $a_i$ be the coordinate row restricted to $H$, written in an orthonormal basis. Set $M(t)=\max_B |\det(a_i)_{i\in B}| \exp(-\sum_{i\in B}t_i)$. Keeping only the constraints for a maximizing basis gives $F(t)\le 2^k/M(t)$. Conversely, all the scaled rows $e^{-t_i}a_i$ have coefficients of modulus at most 1 in the maximizing scaled basis, by Cramer's rule. The box with basis coordinates bounded by $1/k$ is therefore contained in the section, giving $F(t)\ge (2/k)^k/M(t)$. Since $n^{-k/p} F(t)\le V_{p,H}(t)\le F(t)$, the slopes of $\log V_{p,H}(s+rd)$ at positive and negative infinity are the minimum and maximum of $\sum_{i\in B}d_i$, respectively. Global affinity forces these to coincide.
+
+Conversely, under the equal-sums condition, choose one basis $B$. If $a_i$ has a nonzero $a_b$-coefficient, replacing $b$ by $i$ gives another basis (or leaves it unchanged), so $d_i=d_b$. The linear map scaling the basis coordinates by $e^{rd_b}$ therefore acts as $D_{rd}$ on $H$, with determinant $\exp(r\sum_{b\in B}d_b)$. This proves invariance and affinity by change of variables. Conversely the determinant of $D_d|_H$ in each basis shows that invariance forces equal basis sums. Thus for a subspace in general position of dimension between 1 and $n-1$, only uniform rescaling gives equality; the conclusion about equality does not extend to the cube $p=\infty$.
+
 ## Scope and attribution
 
 As $p\to\infty$, the inclusions $n^{-1/p}Q(t)\subseteq D_tB_p^n\subseteq Q(t)$ give convergence to the box profile. Its all-dimensional equivalence to symmetric log–Brunn–Minkowski is the known cube formulation of [Saroglou (2013 preprint, 2015 publication)](https://arxiv.org/abs/1311.4954). The finite-$p$ transfer above uses the [logarithmic inequality proposed by Böröczky–Lutwak–Yang–Zhang (2012), (1.4)](https://www.renyi.hu/~carlos/log-brunn-minkowski-planar-pub.pdf) and proved by OpenAI in 2026. The upstream theorem has a [Lean formalization](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/091.md); this note's transfer is not formalized. No priority claim is made. OpenAI's Dot assisted with mathematical exploration and drafting.

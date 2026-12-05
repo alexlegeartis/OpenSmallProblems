@@ -16,7 +16,9 @@ $\ell_p$ unit ball is jointly log-concave in the logarithms of the coordinate
 dilation factors. We deduce their conjecture from the origin-symmetric
 logarithmic Brunn--Minkowski theorem proved by OpenAI. The argument works for
 all $p>0$: an elementary integral identity expresses section volumes as
-marginals of the log-concave profile of rectangular sections.
+marginals of the log-concave profile of rectangular sections. We also
+characterize equality: the relative diagonal dilation must preserve the
+sectioning subspace.
 \end{abstract}
 
 \section{Statement}
@@ -90,6 +92,74 @@ Another application of Tonelli yields
 Division by this positive constant proves the theorem. The use of convexity
 is confined to the rectangular sections, so the argument also applies when
 $0<p<1$ and $B_p^n$ is not convex.
+
+\section{When equality holds}
+\begin{theorem}[Equality criterion]\label{thm:equality}
+Let $0<p<\infty$, let $s,t\in\R^n$, and let $0<\lambda<1$.
+Equality in log-concavity of $V_{p,H}$ between $s$ and $t$ holds if and only
+if $D_{t-s}H=H$. Equivalently, writing $d=t-s$, the sums
+$\sum_{i\in B}d_i$ are the same for all coordinate bases $B$ of $H$:
+sets of $\dim H$ indices whose coordinate functionals on $H$ form a basis of $H^*$.
+\end{theorem}
+
+\begin{proof}
+The zero-dimensional case is immediate, and the case $d=0$ is trivial.
+Put $k=\dim H\ge1$. For complex $z$ in the strip
+$|\operatorname{Im}z|<\pi/(2p\max_i|d_i|)$, define
+\[
+ J(z)=\int_H\exp\!\left(-\sum_i e^{-p(s_i+z d_i)}|x_i|^p\right)\,dx .
+\]
+The coefficients have positive real part throughout the strip.
+On each compact subset of the strip, the real part of the sum in the
+exponent is at least $c\|x\|^p$ for some $c>0$. Thus the integral is
+holomorphic, and for real $r$ it is $\Gamma(1+k/p)V_{p,H}(s+rd)$.
+If equality holds at an interior point of the segment, the concave function
+$r\mapsto\log V_{p,H}(s+rd)$ is affine on $[0,1]$.
+Then $J(r)=J(0)e^{ar}$ there for some real $a$, so the identity theorem
+gives this formula for every real $r$.
+
+To identify when the two far-end slopes can agree, write $a_i$ for the
+coordinate row restricted to $H$ in an orthonormal basis of $H$. Put
+\[
+ M(t)=\max_B |\det(a_i)_{i\in B}|\exp\!\left(-\sum_{i\in B}t_i\right).
+\]
+Keeping only the slabs belonging to a maximizing basis gives
+$F(t)\le 2^k/M(t)$. For the opposite bound, write
+$b_i=e^{-t_i}a_i$ and choose a maximizing basis of the $b_i$.
+Every $b_i$ has coefficients of absolute value at most $1$ in this basis,
+by Cramer's rule and maximality of the determinant.
+Therefore the inner box in which the absolute values of the basis
+coordinates are at most $1/k$ meets every slab constraint, giving
+$F(t)\ge (2/k)^k/M(t)$. The inclusions
+$n^{-1/p}Q(t)\subseteq D_t B_p^n\subseteq Q(t)$ also give
+$n^{-k/p}F(t)\le V_{p,H}(t)\le F(t)$.
+Consequently $\log V_{p,H}(s+rd)=-\log M(s+rd)+O(1)$, uniformly in $r$.
+Its slopes at $+\infty$ and $-\infty$, in the sense of dividing by $r$,
+are respectively $\min_B\sum_{i\in B}d_i$ and $\max_B\sum_{i\in B}d_i$.
+Global affinity forces these to agree.
+
+Conversely, suppose all the basis sums agree. Fix a basis $B$. If $i\notin B$
+and the coefficient of $a_b$ in the expansion of $a_i$ in this basis is
+nonzero, then $B-\{b\}+\{i\}$ is also a basis, so $d_i=d_b$.
+The map on $H$ scaling the basis coordinates by $e^{rd_b}$
+therefore scales every coordinate by $e^{rd_i}$, including zero
+coordinates trivially. It is the restriction of $D_{rd}$ to $H$ and
+has determinant $\exp(r\sum_{b\in B}d_b)$.
+In particular $D_dH=H$. In the other direction, if $D_dH=H$, the
+determinant of this restriction in any coordinate basis is
+$\exp(\sum_{i\in B}d_i)$, so the basis sums agree.
+Finally, since $D_{rd}$ preserves $H$ and sends $D_sB_p^n$ onto
+$D_{s+rd}B_p^n$, its determinant gives
+$V_{p,H}(s+rd)=V_{p,H}(s)\exp(r\sum_{b\in B}d_b)$.
+This yields equality for every $\lambda$.
+\end{proof}
+
+For a subspace in general position of dimension $1\le k<n$,
+every $k$-subset is a coordinate basis, so the equal-sums condition forces
+$d_1=\cdots=d_n$. The case $p=\infty$ is different: on the line
+$H=\{(x,x):x\in\R\}$ the logarithm of the rectangular section volume is
+a constant plus $\min(t_1,t_2)$, with affine segments that do not come
+from rescalings preserving $H$.
 
 \paragraph{Scope.}
 Across all dimensions the family of assertions for $p>1$ is equivalent to
