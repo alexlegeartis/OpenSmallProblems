@@ -90,5 +90,9 @@
   "explicit-k-grid-dense-forests": {
     "inputs": "Dirichlet's pigeonhole approximation, standard facts on finite fields and determinants. Shirandami's generic bound is a comparator, not an assumption.",
     "work": "Formalize short dual normals, the determinant rank deficiencies and the polynomial norm argument modulo p. The JavaScript replay checks small finite-field cases outside Lean."
+  },
+  "green25-monochromatic-sums": {
+    "inputs": "[Hoeffding’s inequality (1963), Theorem 2](https://doi.org/10.1080/01621459.1963.10500830) for independent bounded variables.",
+    "work": "Check the mixed-radix encoding, the midpoint at the highest differing bit, and the coloring and concentration bounds. The package does not contain a Lean proof."
   }
 }
