@@ -658,3 +658,70 @@ theorem cyclic_family_no_polynomial {p : Nat} {V : Fin p → Type}
 end OSP.HajebiCore
 #print axioms OSP.HajebiCore.cyclic_family_counterexamples
 #print axioms OSP.HajebiCore.cyclic_family_no_polynomial
+
+namespace OSP.HajebiCore
+
+/-- An oriented graph which is not acyclic has a closed walk of length at least three. -/
+theorem closed_walk_of_not_acyclic {V : Type u} {H : Digraph V}
+    (hor : Oriented H) (hcyc : ¬ AcyclicOn H (fun _ => True)) :
+    ∃ l : Nat, 3 ≤ l ∧ ClosedWalk H l := by
+  have hw : ∃ l : Nat, 0 < l ∧ CycleIn H (fun _ => True) l := by
+    apply Classical.byContradiction
+    intro h
+    apply hcyc
+    intro l hl cyc
+    exact h ⟨l, hl, cyc⟩
+  obtain ⟨l, hl, x, hx, harc, _, _⟩ := hw
+  refine ⟨l, ?_, x, hx, harc⟩
+  apply Nat.le_of_not_gt
+  intro hlt
+  have h0 := harc ⟨0, hl⟩
+  change H (x 0) (x 1) at h0
+  by_cases h1 : l = 1
+  · rw [h1] at hx
+    rw [hx] at h0
+    exact hor.1 _ h0
+  · have h2 : l = 2 := by omega
+    have hback := harc ⟨1, by omega⟩
+    change H (x 1) (x 2) at hback
+    rw [h2] at hx
+    rw [hx] at hback
+    exact hor.2 _ _ h0 hback
+
+/-- The negative direction for a finite family stated directly with the negation
+of the same acyclicity predicate used in the positive direction. -/
+theorem nonacyclic_family_counterexamples {p : Nat} {V : Fin p → Type}
+    (H : (i : Fin p) → Digraph (V i)) (hor : ∀ i, Oriented (H i))
+    (hcyc : ∀ i, ¬ AcyclicOn (H i) (fun _ => True))
+    (amplify : AmplificationInput) (c N : Nat) (hc : 0 < c) :
+    ∃ n : Nat, N < n ∧ ∃ D : Digraph (Fin n), Oriented D ∧
+      (∀ i, ¬ SubdigraphCopy (H i) D) ∧
+      (∀ k : Nat, ∀ s : Fin k → Fin n, Function.Injective s →
+        AcyclicOn D (fun v => ∃ j, v = s j) → k^c < n) ∧
+      (∀ q : Nat, ∀ col : Fin n → Fin q, AcyclicColoring D col → n^(c-1) < q^c) := by
+  have hw := fun i => closed_walk_of_not_acyclic (hor i) (hcyc i)
+  exact cyclic_family_counterexamples H
+    (fun i => Classical.choose (hw i))
+    (fun i => Nat.le_trans (by decide : 2 ≤ 3) (Classical.choose_spec (hw i)).1)
+    (fun i => (Classical.choose_spec (hw i)).2) amplify c N hc
+
+/-- The corresponding statement for every polynomial upper envelope. -/
+theorem nonacyclic_family_no_polynomial {p : Nat} {V : Fin p → Type}
+    (H : (i : Fin p) → Digraph (V i)) (hor : ∀ i, Oriented (H i))
+    (hcyc : ∀ i, ¬ AcyclicOn (H i) (fun _ => True))
+    (amplify : AmplificationInput) (B d N : Nat) :
+    ∃ n : Nat, N < n ∧ ∃ D : Digraph (Fin n), Oriented D ∧
+      (∀ i, ¬ SubdigraphCopy (H i) D) ∧
+      ∀ a q : Nat, ∀ s : Fin a → Fin n, Function.Injective s →
+        IndependentOn D (fun v => ∃ j, v = s j) →
+        ∀ col : Fin n → Fin q, AcyclicColoring D col → B * (max 1 a)^d < q := by
+  have hw := fun i => closed_walk_of_not_acyclic (hor i) (hcyc i)
+  exact cyclic_family_no_polynomial H
+    (fun i => Classical.choose (hw i))
+    (fun i => Nat.le_trans (by decide : 2 ≤ 3) (Classical.choose_spec (hw i)).1)
+    (fun i => (Classical.choose_spec (hw i)).2) amplify B d N
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.closed_walk_of_not_acyclic
+#print axioms OSP.HajebiCore.nonacyclic_family_counterexamples
+#print axioms OSP.HajebiCore.nonacyclic_family_no_polynomial
