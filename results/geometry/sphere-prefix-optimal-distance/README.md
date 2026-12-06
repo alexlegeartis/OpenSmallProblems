@@ -1,6 +1,6 @@
 # Optimal Distance Sums at Every Prefix on the Sphere
 
-**Author:** Alexey Kravatsky · Proof completed December 6, 2026.
+**Author:** Alexey Kravatskiy · Proof completed December 6, 2026.
 
 **Acknowledgment:** OpenAI’s Dot assisted with mathematical exploration, drafting, and verification.
 

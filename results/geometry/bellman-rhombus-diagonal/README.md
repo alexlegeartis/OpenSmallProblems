@@ -1,6 +1,6 @@
 # When the long diagonal is optimal for escaping a rhombus
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Exact rhombus criterion.** The long diagonal is optimal if and only if the smaller angle is at least 60 degrees. A shorter universal escape path is proved for smaller angles; its optimality is not asserted.
 

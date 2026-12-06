@@ -1,6 +1,6 @@
 # The factorial-exponent asymptotic from uniform Hardy–Littlewood
 
-**Alexey Kravatsky · December 2026**
+**Alexey Kravatskiy · December 2026**
 
 Let $h(n!)$ count the number of different prime exponents in $n!$. This note proves the full asymptotic asked for by Erdős, conditional on a standard quantitative form of the Hardy–Littlewood prime-tuple conjecture. There is no unconditional claim.
 

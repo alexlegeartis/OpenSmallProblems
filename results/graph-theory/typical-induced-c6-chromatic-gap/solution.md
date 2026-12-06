@@ -1,6 +1,6 @@
 # The chromatic–clique gap in typical induced $C_6$-free graphs
 
-Alexey Kravatsky · 6 December 2026
+Alexey Kravatskiy · 6 December 2026
 
 ## Abstract
 
@@ -85,7 +85,7 @@ The theorem concerns typical graphs. It does not settle the classical Erdős–H
 
 ## AI Usage
 
-OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatsky directs the project and curates the results.
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

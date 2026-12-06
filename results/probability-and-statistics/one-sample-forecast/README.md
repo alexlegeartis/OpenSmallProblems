@@ -1,6 +1,6 @@
 # One prediction does not determine the value of another sample
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Unconditional finite-model counterexample.** Two experiments give the same Bayesian prediction and data law after one observation, but differ in the expected log-loss improvement from a second observation.
 

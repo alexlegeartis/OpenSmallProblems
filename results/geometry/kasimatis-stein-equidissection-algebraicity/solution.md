@@ -1,6 +1,6 @@
 # Algebraicity of polygon equidissections without a face-to-face assumption
 
-**Alexey Kravatsky · December 6, 2026**
+**Alexey Kravatskiy · December 6, 2026**
 
 ## Abstract
 

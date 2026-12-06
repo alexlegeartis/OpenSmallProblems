@@ -1,6 +1,6 @@
 # Sun’s prime–pronic conjecture implies MacHale’s odd-order class spectrum
 
-**Alexey Kravatsky · December 2026**
+**Alexey Kravatskiy · December 2026**
 
 Sun's Conjecture 3.4(i), documented in 2008, implies MacHale's 2022 Kourovka Notebook Problem 20.51: every odd integer greater than three is the number of conjugacy classes of some finite nonabelian group of odd order. In fact, the group may be chosen to have prime cyclic kernel and cyclic complement. This is a conditional implication, not an unconditional solution to either conjecture.
 

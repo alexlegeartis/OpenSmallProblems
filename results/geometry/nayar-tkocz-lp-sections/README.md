@@ -1,6 +1,6 @@
 # The Nayar–Tkocz section conjecture from log–Brunn–Minkowski
 
-**Author:** Alexey Kravatsky (2026)
+**Author:** Alexey Kravatskiy (2026)
 
 **Area:** Convex geometry
 
@@ -14,4 +14,4 @@
 
 Build with `latexmk -pdf note.tex`. The source references are also included in the LaTeX document, so BibTeX is not required to build it. There is no computational verification step.
 
-To cite, use Alexey Kravatsky (2026), *The Nayar–Tkocz Section Conjecture from Log–Brunn–Minkowski*, OpenSmallProblems, with a commit-pinned link to this package. Please also cite the original conjecture and OpenAI theorem when using the result.
+To cite, use Alexey Kravatskiy (2026), *The Nayar–Tkocz Section Conjecture from Log–Brunn–Minkowski*, OpenSmallProblems, with a commit-pinned link to this package. Please also cite the original conjecture and OpenAI theorem when using the result.

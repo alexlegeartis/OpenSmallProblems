@@ -1,6 +1,6 @@
 # Periodic tails in star-binary expansions
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Unconditional result.** No star-binary expansion of \(1/3\) is eventually periodic. More generally, a non-dyadic rational with squarefree odd part in its reduced denominator has no eventually periodic expansion. This answers the periodicity question of Borwein and Loring (1990, p. 391), not all of Erdős Problem 261.
 

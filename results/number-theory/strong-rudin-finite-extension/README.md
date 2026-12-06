@@ -1,6 +1,6 @@
 # Strong Rudin: exact verification through length 156
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Problem.** Does the progression $1,25,49,\ldots$ maximize the number of squares among all nonconstant integer arithmetic progressions of length $N\ge6$?
 

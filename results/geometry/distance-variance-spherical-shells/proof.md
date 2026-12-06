@@ -1,6 +1,6 @@
 # Minimizing the Variance of Distances: Balls and Spherical Shells
 
-Alexey Kravatsky · December 6, 2026
+Alexey Kravatskiy · December 6, 2026
 
 ## Abstract
 

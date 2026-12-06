@@ -3,7 +3,7 @@ message: "Cite the specific note and commit for a mathematical result; use this 
 title: "OpenSmallProblems"
 authors:
   - given-names: Alexey
-    family-names: Kravatsky
+    family-names: Kravatskiy
 date-released: "2026-12-04"
 repository-code: "https://github.com/alexlegeartis/OpenSmallProblems"
 url: "https://github.com/alexlegeartis/OpenSmallProblems"

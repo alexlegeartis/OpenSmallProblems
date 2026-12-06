@@ -1,6 +1,6 @@
 # Periodic tails in star-binary expansions
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Status:** unconditional result. **Date:** 2026-12-04.
 

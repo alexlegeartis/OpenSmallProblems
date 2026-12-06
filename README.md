@@ -57,7 +57,7 @@ Each package lives at `results/<area>/<result>/`. Start with its README for an e
 
 ## Authorship and AI use
 
-Alexey Kravatsky maintains and is the sole human contributor to this collection. OpenAI’s Dot assisted with mathematical exploration, drafting, and computational checks. References to prior results and verification dependencies are given in the individual notes.
+Alexey Kravatskiy maintains and is the sole human contributor to this collection. OpenAI’s Dot assisted with mathematical exploration, drafting, and computational checks. References to prior results and verification dependencies are given in the individual notes.
 
 ## Citation
 

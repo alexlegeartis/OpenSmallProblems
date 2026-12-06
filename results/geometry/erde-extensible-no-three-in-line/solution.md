@@ -1,6 +1,6 @@
 # A deterministic polynomial-time construction for the extensible no-three-in-line problem
 
-**Alexey Kravatsky · December 6, 2026**
+**Alexey Kravatskiy · December 6, 2026**
 
 ## Abstract
 

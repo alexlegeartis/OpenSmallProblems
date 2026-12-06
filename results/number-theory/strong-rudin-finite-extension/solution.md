@@ -1,6 +1,6 @@
 # The strong Rudin conjecture through length 156
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-05.
 

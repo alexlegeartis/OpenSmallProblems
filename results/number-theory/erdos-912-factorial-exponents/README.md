@@ -1,6 +1,6 @@
 # The factorial-exponent asymptotic from uniform Hardy–Littlewood
 
-**Alexey Kravatsky · December 2026**
+**Alexey Kravatskiy · December 2026**
 
 For $n!$, let $h(n!)$ count the distinct exponents in its prime factorization. We show
 $$

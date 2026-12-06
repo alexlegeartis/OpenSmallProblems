@@ -1,6 +1,6 @@
 # Strong Rudin: later computational milestones
 
-**Alexey Kravatsky · archive status, December 2026**
+**Alexey Kravatskiy · archive status, December 2026**
 
 This page distinguishes previously reported checks from the replayable proof in [the note](note.pdf) and [the addendum](through156.pdf). The publicly replayable range is $6\le N\le156$, with no restriction on common difference, using the published classifications and [the included verifier](verify/).
 

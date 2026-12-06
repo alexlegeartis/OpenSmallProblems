@@ -6,7 +6,7 @@
 | **Problem** | Eventual exponential growth of the count of binary Ulam words, asked by [Adutwum et al. (2025), p. 2](https://math.colgate.edu/~integers/z102/z102.pdf#page=2). |
 | **Result** | For every n ≥ 95, u(n) ≥ ρ^(n−103), where ρ ≈ 1.1002762355 is the root > 1 of ρ^(−4) + ρ^(−12) = 1. |
 | **Status** | Unconditional proof of eventual exponential growth; the density conjecture and exact growth rate remain open here. |
-| **Author** | Alexey Kravatsky |
+| **Author** | Alexey Kravatskiy |
 
 [PDF note](note.pdf) · [TeX source](note.tex) · [Complete Markdown proof](solution.md) · [Certificate checker](verify.py)
 

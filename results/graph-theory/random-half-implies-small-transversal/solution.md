@@ -1,6 +1,6 @@
 # The random-half conjecture implies a small independent-set transversal
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Status:** proved one-way implication; the application to transversals is conditional. **Date:** 2026-12-03.
 

@@ -1,6 +1,6 @@
 # The rank-four Hasse principle over algebraically closed threefold fields
 
-**Alexey Kravatsky · December 2026**
+**Alexey Kravatskiy · December 2026**
 
 We prove the rank-four local–global principle for isotropy at the prime divisors of a fixed normal projective threefold over an algebraically closed field of characteristic not two, other than the algebraic closure of a finite field. This answers the question in Cassady's Example 3.5 (2022 preprint, 2023 publication) over its entire stated range. The proof detects the discriminant-cover quaternion by specialization to a suitable ample divisor.
 

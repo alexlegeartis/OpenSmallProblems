@@ -1,6 +1,6 @@
 # One prediction does not determine the value of another sample
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Status:** unconditional counterexample in a finite statistical model. **Date:** 2026-12-04.
 

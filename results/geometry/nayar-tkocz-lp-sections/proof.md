@@ -1,6 +1,6 @@
 # The Nayar–Tkocz section conjecture from log–Brunn–Minkowski
 
-Alexey Kravatsky · December 5, 2026
+Alexey Kravatskiy · December 5, 2026
 
 ## Statement
 

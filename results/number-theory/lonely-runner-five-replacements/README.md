@@ -1,6 +1,6 @@
 # Lonely Runner: an exact five-replacement bound for sixteen runners
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Problem.** In the ordinary Lonely Runner Conjecture, can a designated runner among sixteen become at least 1/16 of a lap from every other runner?
 

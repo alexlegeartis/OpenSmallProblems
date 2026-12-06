@@ -1,6 +1,6 @@
 # When the long diagonal is optimal for escaping a rhombus
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Status:** exact classification of diagonal optimality for rhombi. **Date:** 2026-12-04.
 

@@ -1,6 +1,6 @@
 # Lonely Runner: an exact five-replacement bound for sixteen runners
 
-**Author:** Alexey Kravatsky.
+**Author:** Alexey Kravatskiy.
 
 **Status:** exact computer-assisted result for a specified finite family. **Date:** 2026-11-20.
 

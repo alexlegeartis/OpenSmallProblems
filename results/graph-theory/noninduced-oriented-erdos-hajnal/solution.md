@@ -1,6 +1,6 @@
 # The non-induced oriented Erdős–Hajnal dichotomy
 
-Alexey Kravatsky  
+Alexey Kravatskiy  
 6 December 2026
 
 For a finite oriented graph \(D\), let \(\vec\alpha(D)\) be the largest order of an acyclic induced subdigraph, \(\vec\chi(D)\) the minimum number of acyclic sets partitioning its vertices, and \(\alpha(D)\) its ordinary independence number. An oriented graph has no loops or digons. Here \(H\)-free means that \(D\) does not contain \(H\) as a subdigraph; the copy need not be induced.

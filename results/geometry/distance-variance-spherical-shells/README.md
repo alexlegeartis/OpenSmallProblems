@@ -1,6 +1,6 @@
 # Minimizing the Variance of Distances: Balls and Spherical Shells
 
-**Author:** Alexey Kravatsky · Proof completed December 6, 2026.
+**Author:** Alexey Kravatskiy · Proof completed December 6, 2026.
 
 **Acknowledgment:** OpenAI’s Dot assisted with mathematical exploration, drafting, and verification.
 

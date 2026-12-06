@@ -1,6 +1,6 @@
 # Exponential growth of binary Ulam words at every sufficiently large length
 
-**Alexey Kravatsky · December 6, 2026**
+**Alexey Kravatskiy · December 6, 2026**
 
 ## Abstract
 
