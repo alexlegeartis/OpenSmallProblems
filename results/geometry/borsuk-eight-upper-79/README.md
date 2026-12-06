@@ -2,7 +2,7 @@
 
 **Area:** Discrete geometry.  
 **Problem:** How many strictly smaller-diameter pieces suffice for a bounded set in dimensions 6 and 8–20?  
-**Result:** At most 30 in dimension 6, and at most 79, 145, 275, 533, 1047, 2073 and 4123 in dimensions 8–14, and at most 6085, 11233, 20737, 39457, 75077 and 145769 in dimensions 15–20, improving [Tolmachev (2026, Table 1)](https://arxiv.org/html/2611.16775v1#S1).  
+**Result:** At most 30 in dimension 6, and at most 79, 145, 275, 533, 1047, 1937 and 3433 in dimensions 8–14, and at most 6085, 11233, 20737, 39457, 75077 and 145769 in dimensions 15–20, improving [Tolmachev (2026, Table 1)](https://arxiv.org/html/2611.16775v1#S1).  
 **Status:** Unconditional upper bounds for arbitrary bounded sets of positive diameter, not exact values. No new bound in dimensions 4, 5 or 7. The acute construction improves Tolmachev’s general formula for every dimension at least 20.
 
 Alexey Kravatskiy · 6 December 2026

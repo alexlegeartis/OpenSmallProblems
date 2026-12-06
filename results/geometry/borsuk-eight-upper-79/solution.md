@@ -3,7 +3,7 @@ title: "Improved Borsuk Upper Bounds in Low Dimensions"
 author: Alexey Kravatskiy
 date: 6 December 2026
 abstract: |-
-  We prove that the Borsuk number is at most 30 in dimension six and at most 79, 145, 275, 533, 1047, 2073, and 4123 in dimensions eight through fourteen. For dimensions fifteen through twenty, the bounds are 6085, 11233, 20737, 39457, 75077, and 145769. A single acute angular construction gives the bounds from dimension eight onward and improves Tolmachev's general formula for every dimension at least twenty. The constructions split Lassak’s lens into bands that reuse horizontal labels. In six dimensions, four extra labels handle the directions not covered by the same-label estimates.
+  We prove that the Borsuk number is at most 30 in dimension six and at most 79, 145, 275, 533, 1047, 1937, and 3433 in dimensions eight through fourteen. For dimensions fifteen through twenty, the bounds are 6085, 11233, 20737, 39457, 75077, and 145769. A single acute angular construction gives the displayed bounds from dimension eight onward and improves Tolmachev's general formula for every dimension at least twenty. The constructions split Lassak’s lens into bands that reuse horizontal labels. In six dimensions, four extra labels handle the directions not covered by the same-label estimates.
 documentclass: article
 fontsize: 11pt
 geometry: margin=0.85in
@@ -233,7 +233,7 @@ The accompanying [dimension-six verifier](verify-six.py) checks the strict param
 
 # Acute angular blocks and dimensions fifteen and higher
 
-**Theorem 4.** For every integer $m\ge7$, the unit sphere in $\mathbb R^m$ has a closed cover of $2m+2^{m-1}$ sets in each of which all inner products are nonnegative. In particular,
+**Theorem 4.** For every integer $m\ge6$, the unit sphere in $\mathbb R^m$ has a closed cover of $2m+2^{m-1}$ sets in each of which all inner products are nonnegative. In particular,
 $$
 \begin{array}{c|rrrrrr}
  n&15&16&17&18&19&20\\ \hline
@@ -266,7 +266,9 @@ $$
 $$
 inside the original corner. At $x_i=0$ the remaining coordinates are nonnegative and this inequality gives $x_j\ge\sum_{k\ne i,j}x_k$, so the extra seam is in the same circular cone. Retained portions use the reverse weak inequalities for all $j\ne i$, together with the original all-nonnegative portion. There are finitely many closed portions and they cover the sphere. This proves the angular assertion.
 
-For an angular block of dimension one use the two rays. Products of the acute blocks are acute by adding dot products across orthogonal factors. Tolmachev's reduction [2, Proposition 3.3] now gives one cap in addition to the product count. For $n=15,16,17,18,19,20$, the block dimensions are respectively $7+7$, $7+8$, $8+8$, $8+9$, $9+9$, and $9+10$. Single blocks also recover all seven bounds of Theorems 1 and 2. Thus the original band constructions remain independent proofs of those bounds.
+**The six-dimensional block.** The same transfer with $B=2$ works in $m=6$, although the circular-cone bound is no longer available for the transferred points. An original axis vector normalized to axial coordinate $1$ has each tail magnitude at most $1$; if its sign word is even its tail sum $W$ is at most $1$, and otherwise $W-2c\le1$, where $c$ is its least tail magnitude. Both follow by comparison with the matching even corner, flipping a smallest tail coordinate if necessary. A transferred vector with an actual negative coordinate has odd sign word, all its tail magnitudes are $1$ plus nonnegative excess of total $P$, and its axis coordinate is $b\ge2+P$. For original even vectors paired with transferred vectors, the adverse dot product on the tail is at most $1+P$. For original odd vectors paired with transferred ones, at least one of the five tail signs agrees (both have the same axial sign and same parity). Thus the adverse tail term is at most $W-2c+P\le1+P$. For two transferred vectors at least one tail sign again agrees, so the adverse term is at most $3+P+P'+PP'\le(2+P)(2+P')$. In each case the axial term covers the adverse tail. A transferred direction on the zero seam has tail sum at most its axis magnitude, and can be paired with any original or transferred vector, whose tail magnitudes are at most its axis magnitude. This proves the claim for $m=6$ as well.
+
+For an angular block of dimension one use the two rays. Products of the acute blocks are acute by adding dot products across orthogonal factors. Tolmachev's reduction [2, Proposition 3.3] now gives one cap in addition to the product count. For $n=15,16,17,18,19,20$, the block dimensions are respectively $7+7$, $7+8$, $8+8$, $8+9$, $9+9$, and $9+10$. Single blocks recover the bounds for dimensions eight through twelve; blocks $6+6$ and $6+7$ give $b(13)\le1937$ and $b(14)\le3433$, respectively, improving Theorem 2.
 
 For every $n\ge20$, compare to any factorization in [2, Theorem 3]. Replace its factors $88$ and $156$ by $78$ and $144$, respectively, using the same dimensions. When neither factor occurs, replace seven of the one-dimensional blocks by one seven-dimensional block; $78<2^7$. Thus the minimum of our product counts is strictly smaller than even the optimized bound in [2, Eq. (1.3)]. The [integer check](verify-acute.py) reproduces the tabulated product counts. The $20$-dimensional bound also improves the explicit Schramm bound quoted in [2, Eq. (1.2)]. The asymptotic comparison here is with Tolmachev's formula, not with Schramm's. $\square$
 
