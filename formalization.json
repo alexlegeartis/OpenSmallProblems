@@ -30,7 +30,7 @@
     "work": "Formalize the cap-discrepancy identity, the reflected block construction, and the discrepancy bound for every prefix. The identity is derived in the note."
   },
   "noninduced-oriented-erdos-hajnal": {
-    "inputs": "For the cyclic case, [Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1). The acyclic polynomial bound has no external theorem inputs.",
+    "inputs": "For the cyclic case, [Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1). The acyclic polynomial bound has no external theorem inputs. For the negative conclusion it suffices to have amplification at arbitrarily large orders.",
     "work": "Lean checks the finite projection in [HajebiCore.lean](HajebiCore.lean), the negative cyclic direction in integer-power and polynomial-envelope forms [for a single forbidden digraph](HajebiCyclic.lean) and [for finite families](HajebiFamily.lean) directly from non-acyclicity, and the [positive polynomial bound](HajebiAcyclic.lean) with topological ordering, transitive tournaments and the Ramsey alternative proved in the same file. The file also checks the large acyclic-set power bound. It also checks the threshold-greedy coloring inequality. It also proves both positive bounds of Theorem 1(2) simultaneously in integer powers, with the same explicit exponent and unit constants."
   },
   "random-half-implies-small-transversal": {
