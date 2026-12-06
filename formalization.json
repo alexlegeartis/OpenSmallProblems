@@ -104,11 +104,7 @@
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
   "borsuk-eight-upper-79": {
-    "inputs": "[Tolmachev, 2026, Propositions 3.3 and 5.2](https://arxiv.org/html/2611.16775v1): the standard Jung–Lassak lens and the estimates for the 78 half-cube and axis cells.",
-    "work": "Formalize the directed angular assignment, the six mixed-sign cases it controls, and the lens diameter inequalities. No Lean file is included."
-  },
-  "borsuk-upper-nine-fourteen": {
-    "inputs": "[Tolmachev, 2026, Propositions 3.3 and 5.2](https://arxiv.org/html/2611.16775v1): Jung–Lassak lens containment and the half-cube-plus-axes spherical cell estimate.",
-    "work": "Formalize the improved middle-band angular estimate, the directed cross-band assignment, and the lens distance inequalities. The supplied rational parameter check runs outside Lean."
+    "inputs": "[Tolmachev, 2026, Propositions 3.3 and 5.2](https://arxiv.org/html/2611.16775v1): Jung–Lassak lens containment and exact inner-product estimates for normal cells of the half-cube-plus-axes configuration.",
+    "work": "Formalize the directed reassignment in each band and the lens diameter inequalities. The supplied rational parameter check runs outside Lean."
   }
 }
