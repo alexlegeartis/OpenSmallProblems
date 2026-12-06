@@ -57,7 +57,7 @@ Each package lives at `results/<area>/<result>/`. Start with its README for an e
 
 ## Authorship and AI use
 
-Alexey Kravatskiy maintains and is the sole human contributor to this collection. OpenAI’s Dot assisted with mathematical exploration, drafting, and computational checks. References to prior results and verification dependencies are given in the individual notes.
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results. References to prior results and verification dependencies are given in the individual notes.
 
 ## Citation
 
