@@ -25,5 +25,6 @@
   "explicit-k-grid-dense-forests": "Restricted proof",
   "green25-monochromatic-sums": "Restricted proof",
   "cubic-uniformly-discrete-three-grid-forest": "Restricted proof",
-  "borsuk-projector-orthogonal-compressions": "Restricted proof"
+  "borsuk-projector-orthogonal-compressions": "Restricted proof",
+  "borsuk-unitary-invariant-eight": "Restricted proof"
 }
