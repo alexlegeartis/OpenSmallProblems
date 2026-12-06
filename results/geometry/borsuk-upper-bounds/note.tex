@@ -61,15 +61,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that the Borsuk number is at most 30 in dimension six and at
-most 79, 145, 275, 533, 1047, 1937, and 3433 in dimensions eight through
-fourteen. For dimensions fifteen through twenty, the bounds are 6085,
-11233, 20737, 39457, 75077, and 145769. A single acute angular
-construction gives the displayed bounds from dimension eight onward and
-improves Tolmachev's general formula for every dimension at least
-twenty. The constructions split Lassak's lens into bands that reuse
-horizontal labels. In six dimensions, four extra labels handle the
-directions not covered by the same-label estimates.
+We prove that the Borsuk number is at most 30 and 44 in dimensions six
+and seven, respectively, and at most 79, 145, 275, 533, 1047, 1937, and
+3433 in dimensions eight through fourteen. For dimensions fifteen
+through twenty, the bounds are 6085, 11233, 20737, 39457, 75077, and
+145769. A single acute angular construction gives the displayed bounds
+from dimension eight onward and improves Tolmachev's general formula for
+every dimension at least twenty. The constructions split Lassak's lens
+into bands that reuse horizontal labels. In six dimensions, four extra
+labels handle the directions not covered by the same-label estimates.
 \end{abstract}
 
 \section{Statement and setup}\label{statement-and-setup}
@@ -652,6 +652,30 @@ counts. The \(20\)-dimensional bound also improves the explicit Schramm
 bound quoted in {[}2, Eq. (1.2){]}. The asymptotic comparison here is
 with Tolmachev's formula, not with Schramm's. \(\square\)
 
+\clearpage
+\section{Dimension seven: forty-four
+pieces}\label{dimension-seven-forty-four-pieces}
+
+\textbf{Theorem 5.} \(b(7)\le44\), improving Tolmachev's bound of 45
+{[}2, Theorem 2{]}.
+
+The proof first modifies the acute six-dimensional angular cover from
+Theorem 4 to a 43-label cover with inner products at least \(-17/200\)
+within each label. Those labels and one cap suffice at small
+circumradius. At larger radii, the actual supporting contacts of a
+minimum enclosing ball constrain the points that cannot use their
+original angular label. The proof treats supports of size at most seven,
+then eight-contact supports with circumradius at least \(0.6576\), then
+the remaining eight-contact range. In the last range, a thin nearest
+facet permits projection to seven sites; when all facets are thick, a
+separate dual-facet estimate puts the remaining points in the existing
+cap. The cases cover all possible supporting sets and radii.
+
+The \href{proof-seven.pdf}{full proof appendix} gives the precise
+assignments, inequalities, and a replay of the rational checks. The
+bound is computer-assisted; 44 is an upper bound, not a claimed exact
+value.
+
 \section*{AI Usage}\label{ai-usage}
 \addcontentsline{toc}{section}{AI Usage}
 
@@ -672,3 +696,4 @@ spherical partitions, \href{https://arxiv.org/abs/2611.16775v1}{arXiv:2611.16775
 2026.
 \end{thebibliography}
 \end{document}
+

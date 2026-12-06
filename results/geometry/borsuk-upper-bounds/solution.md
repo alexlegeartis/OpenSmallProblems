@@ -3,7 +3,7 @@ title: "Improved Borsuk Upper Bounds in Low Dimensions"
 author: Alexey Kravatskiy
 date: 6 December 2026
 abstract: |-
-  We prove that the Borsuk number is at most 30 in dimension six and at most 79, 145, 275, 533, 1047, 1937, and 3433 in dimensions eight through fourteen. For dimensions fifteen through twenty, the bounds are 6085, 11233, 20737, 39457, 75077, and 145769. A single acute angular construction gives the displayed bounds from dimension eight onward and improves Tolmachev's general formula for every dimension at least twenty. The constructions split Lassak’s lens into bands that reuse horizontal labels. In six dimensions, four extra labels handle the directions not covered by the same-label estimates.
+  We prove that the Borsuk number is at most 30 and 44 in dimensions six and seven, respectively, and at most 79, 145, 275, 533, 1047, 1937, and 3433 in dimensions eight through fourteen. For dimensions fifteen through twenty, the bounds are 6085, 11233, 20737, 39457, 75077, and 145769. A single acute angular construction gives the displayed bounds from dimension eight onward and improves Tolmachev's general formula for every dimension at least twenty. The constructions split Lassak’s lens into bands that reuse horizontal labels. In six dimensions, four extra labels handle the directions not covered by the same-label estimates.
 documentclass: article
 fontsize: 11pt
 geometry: margin=0.85in
@@ -273,6 +273,14 @@ For an angular block of dimension one use the two rays. Products of the acute bl
 For every $n\ge20$, compare to any factorization in [2, Theorem 3]. Replace its factors $88$ and $156$ by $78$ and $144$, respectively, using the same dimensions. When neither factor occurs, replace seven of the one-dimensional blocks by one seven-dimensional block; $78<2^7$. Thus the minimum of our product counts is strictly smaller than even the optimized bound in [2, Eq. (1.3)]. The [integer check](verify-acute.py) reproduces the tabulated product counts. The $20$-dimensional bound also improves the explicit Schramm bound quoted in [2, Eq. (1.2)]. The asymptotic comparison here is with Tolmachev's formula, not with Schramm's. $\square$
 
 
+# Dimension seven: forty-four pieces
+
+**Theorem 5.** \(b(7)\le44\), improving Tolmachev’s bound of 45 [2, Theorem 2].
+
+The proof first modifies the acute six-dimensional angular cover from Theorem 4 to a 43-label cover with inner products at least \(-17/200\) within each label. Those labels and one cap suffice at small circumradius. At larger radii, the actual supporting contacts of a minimum enclosing ball constrain the points that cannot use their original angular label. The proof treats supports of size at most seven, then eight-contact supports with circumradius at least \(0.6576\), then the remaining eight-contact range. In the last range, a thin nearest facet permits projection to seven sites; when all facets are thick, a separate dual-facet estimate puts the remaining points in the existing cap. The cases cover all possible supporting sets and radii.
+
+The [full proof appendix](proof-seven.pdf) gives the precise assignments, inequalities, and a replay of the rational checks. The bound is computer-assisted; 44 is an upper bound, not a claimed exact value.
+
 # AI Usage {-}
 
 OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
@@ -281,3 +289,4 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot 
 
 1. K. Borsuk, Drei Sätze über die $n$-dimensionale euklidische Sphäre, *Fundamenta Mathematicae* **20** (1933), 177–190. [doi:10.4064/fm-20-1-177-190](https://doi.org/10.4064/fm-20-1-177-190).
 2. A. Tolmachev, Novel upper bounds for Borsuk numbers from contact points and spherical partitions, [arXiv:2611.16775v1](https://arxiv.org/abs/2611.16775v1), 2026.
+

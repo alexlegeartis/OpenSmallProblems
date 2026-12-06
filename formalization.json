@@ -106,6 +106,6 @@
   },
   "borsuk-upper-bounds": {
     "inputs": "[Tolmachev, 2026, Lemma 3.9 and Propositions 3.3 and 5.2](https://arxiv.org/html/2611.16775v1): Jung–Lassak lens containment and angular estimates for the half-cube-plus-axes configuration. Dimension six uses the sign-cone lemma and a separate axis-cell computation.",
-    "work": "Formalize the directed reassignment in each band and the lens diameter inequalities, including the four additional pieces for dimension six. The supplied rational parameter checks run outside Lean."
+    "work": "Formalize the directed reassignment in each band and the lens diameter inequalities, including the four additional pieces for dimension six. The supplied rational parameter checks run outside Lean. Dimension seven uses the complete 43-label construction and seven-/eight-contact casework; all supplied rational certificates run outside Lean."
   }
 }
