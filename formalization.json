@@ -66,7 +66,8 @@
     "work": "The dependency-heavy step is detecting the quaternion class on a divisor and transporting that detection to completions at the specified places."
   },
   "star-binary-periodicity": {
-    "work": "Prove the rational identity for an eventually periodic tail and check the odd-prime valuation argument. The exact denominator refinement also uses the odd-prime lifting-the-exponent formula."
+    "inputs": "The cross-multiplied rational identity for a periodic tail, the Euclidean prime property and the prime factorizations/order inequality from the prose proof are explicit inputs.",
+    "work": "[Lean checks](lean/StarBinaryDenominator.lean) noncancellation of the denominator’s prime square and the contradiction for $1/3$ from the supplied period data. The periodic series and order inequality are not derived in Lean."
   },
   "strong-rudin-finite-extension": {
     "inputs": "[González-Jiménez–Xarles's five-square classifications and supplementary data, plus the symmetric-quartet criterion](https://arxiv.org/abs/1301.5122). Their rational-point proofs are external inputs, not rerun by the package.",

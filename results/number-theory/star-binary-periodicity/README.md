@@ -8,4 +8,4 @@
 - [Markdown proof](solution.md)
 - [LaTeX source](note.tex) and [bibliographic record](references.bib)
 
-Verify by reading the proof in Section 2 of the note. To reproduce the PDF, run `latexmk -pdf note.tex` from this directory. No code or formal proof is required.
+Verify by reading the proof in Section 2 of the note. To reproduce the PDF, run `latexmk -pdf note.tex` from this directory. There is also a partial [Lean replay](lean/README.md) of the denominator argument.
