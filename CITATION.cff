@@ -10,5 +10,5 @@ authors:
     family-names: Oseledets
 date-released: "2026-12-06"
 repository-code: "https://github.com/alexlegeartis/OpenSmallProblems"
-url: "https://opensmallproblems.github.io/"
+url: "https://opensmallproblems.github.io/overview/"
 abstract: "An online collection of proofs, counterexamples, restricted results, and reductions, with explicit scope and reproducible checks where applicable."

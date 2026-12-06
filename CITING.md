@@ -2,14 +2,14 @@
 
 ## Reference for the online collection
 
-Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/](https://opensmallproblems.github.io/)
+Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/overview/](https://opensmallproblems.github.io/overview/)
 
 ```bibtex
 @misc{kravatskiy2026opensmallproblems,
   author = {Kravatskiy, Alexey and Khrulkov, Valentin and Oseledets, Ivan},
   title  = {{OpenSmallProblems}: Automated Mathematical Discovery with {OpenAI Dot}},
   year   = {2026},
-  url    = {https://opensmallproblems.github.io/}
+  url    = {https://opensmallproblems.github.io/overview/}
 }
 ```
 
@@ -23,7 +23,7 @@ If you need to show the note title in the bibliography itself, keep the same col
 note = {Section: The non-induced oriented Erd{\H{o}}s--Hajnal dichotomy},
 ```
 
-The URL identifies the online collection, not a separately released PDF or a DOI.
+The URL identifies the living overview and its current PDF. The overview records its first publication date and edition; use a commit-pinned version from its history if you need to specify exactly which edition you cited. The bibliography year is the first publication year.
 
 ## Citing a standalone note or checking an exact version
 
