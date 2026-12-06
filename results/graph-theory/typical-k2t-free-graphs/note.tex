@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The edge distribution of typical K2,t-free graphs},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Pp}{\mathbb P}
+\title{The edge distribution of typical \(K_{2,t}\)-free graphs}
+\author{Alexey Kravatskiy}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed \(t\ge2\), a uniformly chosen labelled graph with no
+\(K_{2,t}\) subgraph has asymptotically half the extremal number of edges.
+The edge density is uniform across all macroscopic vertex sets and cuts,
+with exponentially small failure probabilities on the \(n^{3/2}\) scale.
+We prove a weighted version of Yang's matching inequality and apply it
+to his container encoding with the original edge activities preserved.
+A scalar specialization also gives an exact logarithmic count of the
+graphs at any fixed edge density at least half the extremal density.
+\end{abstract}
+
+\section{Results}
+
+Here \(H\)-free means containing no copy of \(H\) as a subgraph, not
+just as an induced subgraph. Write \(E_n=\operatorname{ex}(n,K_{2,t})\)
+and \(\mu=t-1\). Füredi's extremal result gives
+\(E_n=(\sqrt{\mu}/2+o(1))n^{3/2}\) \cite{Furedi}.
+Balogh and Samotij \cite[p.~1012]{BSfour} entertained half-extremal
+concentration for bipartite forbidden graphs. Their result on \(C_4\),
+and their subsequent bounds for \(K_{2,t}\) \cite{BSbip}, establish
+separation by a fixed fraction from the extremal edge count, not the
+half-extremal limit. Yang \cite{YCfour,Ydef} determined the leading
+logarithm of the unweighted count. We obtain the following edge and
+cut statistics.
+
+\begin{theorem}\label{thm:cuts}
+Fix \(t\ge2\). Let \(G_n\) be uniformly distributed on the labelled
+\(K_{2,t}\)-free graphs on \([n]\), and set \(p_n=\sqrt{\mu}/(2\sqrt n)\).
+For every \(\varepsilon>0\), there is \(c>0\) such that, for all large \(n\),
+with probability at least \(1-\exp(-c n^{3/2})\), simultaneously
+\[
+  \max_{A\cap B=\varnothing}
+  \left|e_{G_n}(A,B)-p_n|A||B|\right|\le \varepsilon n^{3/2},
+  \qquad
+  \max_A\left|e_{G_n}(A)-\tfrac12 p_n|A|^2\right|
+  \le \varepsilon n^{3/2}.
+\]
+In particular \(e(G_n)/E_n\to 1/2\) in probability and
+\(\alpha(G_n)=o(n)\) with high probability.
+\end{theorem}
+
+For a positive activity \(\lambda\), put
+\(Z_n(\lambda)=\sum_{I\ K_{2,t}\text{-free}}\lambda^{e(I)}\), where all
+graphs in the sum have vertex set \([n]\). All unmarked logarithms are
+natural logarithms.
+
+\begin{theorem}\label{thm:scalar}
+There is \(\eta>0\) such that, uniformly on compact subintervals of
+\([1-\eta,\infty)\),
+\[
+ \log Z_n(\lambda)=E_n\log(1+\lambda)+o(n^{3/2}).
+\]
+If \(0\le m\le E_n\) and \(m/E_n\to\rho\) for
+\(\rho\in[(1-\eta)/(2-\eta),1]\), then the logarithm of the number of
+labelled \(n\)-vertex \(K_{2,t}\)-free graphs with \(m\) edges equals
+\((h(\rho)+o(1))E_n\), where
+\(h(\rho)=-\rho\log\rho-(1-\rho)\log(1-\rho)\).
+\end{theorem}
+
+\section{A weighted bound for matchings}
+
+For a finite simple graph \(F\) with edge activities \(w_e>0\), define
+\(M_w(F)=\sum_{M}\prod_{e\in M}w_e\), summed over the matchings \(M\).
+Set \(\ell_e=\log(1+w_e)\) and
+\[
+ \Psi_w(F)=\frac12\sum_{\substack{v\in V(F)\\d_F(v)>0}}
+              \frac{\sum_{e\ni v}\ell_e}{\sqrt{d_F(v)}}.
+\]
+
+\begin{lemma}\label{lem:matching}
+For some \(\eta>0\), if all \(w_e\in[1-\eta,1+\eta]\), then
+\(\log M_w(F)\le\Psi_w(F)\). The same inequality holds if all \(w_e\)
+equal any fixed \(\lambda\ge1\).
+\end{lemma}
+
+\begin{proof}
+We perturb the induction of Yang \cite[\S5]{YCfour}. Write
+\(L_-\le \ell_e\le L_+\) and \(L=2L_--L_+>0\), which is possible in
+a neighborhood of unit activities. If an edge is deleted at a
+vertex of current degree \(d\ge2\), its contribution to \(\Psi_w\)
+drops by at least
+\[
+ \frac12(\sqrt d-\sqrt{d-1})\bigl((1+k)L_- - kL_+\bigr),
+ \qquad k=\sqrt{(d-1)/d}.
+\]
+Indeed, put \(L_-\) on the deleted edge and \(L_+\) on the \(d-1\)
+remaining incidences in the difference of the two contributions.
+This lower bound is at least \(L(\sqrt d-\sqrt{d-1})/2\). A degree-one
+vertex loses its entire contribution, at least \(L/2\). Removing a
+whole vertex of degree \(d\) removes its contribution, at least
+\(L\sqrt d/2\). These inequalities also show that adding incidences
+with permitted activities does not decrease the local contribution.
+
+Both sides of the claimed bound factor over components after
+exponentiation. Isolated vertices have no effect, and a single-edge
+component attains equality at its own activity. In a connected graph
+with at least two edges, choose a vertex \(u\) of maximum degree \(d\)
+and a neighbor \(v\) of largest degree \(s\) among its neighbors.
+Write \(b(j)=\sqrt j-\sqrt{j-1}\), and set
+\[
+ \alpha=\tfrac12(b(d)+b(s)),\qquad
+ \beta=\tfrac12\bigl(\sqrt d+\sqrt s+(d-1)b(s)+(s-1)b(d)\bigr).
+\]
+The two branches of the matching recursion at \(uv\) discard the edge
+\(uv\), or include \(uv\) and remove its endpoints. Their potential
+losses are at least \(L\alpha\) and \(L\beta\), respectively.
+For the second branch account for \(u,v\) in full and then charge
+the lost incidences of surviving neighbors. Neighbors of \(u\) have
+degree at most \(s\) and all vertices have degree at most \(d\).
+At a common neighbor charge the edge to \(u\) first. On the second
+charge its degree only decreases, and \(b(j)\) increases as \(j\)
+decreases.
+
+For \((d,s)\notin\{(2,2),(3,2)\}\), Yang's Lemma~5.1 and its proof
+give \(2^{-\alpha}+2^{-\beta}<1\) for all \(d\ge2\).
+Consequently \(e^{-L\alpha}+\max_e w_e\,e^{-L\beta}\le1\) for all
+bounded degrees if the activity neighborhood is small enough.
+This works uniformly in the remaining degrees: \(\alpha\le1\),
+\(\alpha\ge 1/(2\sqrt d)\), and \(\beta\ge\sqrt d/2\); hence
+\(1-e^{-L\alpha}\) is bounded below by a positive constant times
+\(d^{-1/2}\), while \(\max_e w_e\,e^{-L\beta}\) decays exponentially
+in \(\sqrt d\). All constants can be fixed on a small closed
+neighborhood of~1.
+
+For \((d,s)=(3,2)\), let \(x\) be the other neighbor of \(v\).
+If \(d_F(x)\le2\), all three outer incidences of \(\{u,v\}\) land at
+vertices of degree at most two. Replace \(\beta\) by
+\((\sqrt3+\sqrt2+3b(2))/2\), giving the strict inequality in
+\cite[\S5.1, Case 1(a)]{YCfour}. If \(d_F(x)=3\), then \(u,x\) are
+not adjacent. Split at \(v\) according to whether it is unmatched,
+matched to \(u\), or matched to \(x\). Removing \(v\) costs at least
+\(La\), where \(a=\sqrt3-\sqrt2/2>1\), by the two degree-three
+neighbors. After this removal, either \(u\) or \(x\) has degree two
+and both its neighbors have degree at most three. Removing that
+vertex costs at least another \(La\). The induction is valid since
+\(e^{-La}+2\max_e w_e\,e^{-2La}<1\) near unit activities.
+
+For \((d,s)=(2,2)\), the connected graph is a path or a cycle.
+At an end edge of a path the two losses are at least \(L/\sqrt2\)
+and \(L\sqrt2\), a strict case at unit activities
+\cite[\S5.1, Case 2(a)]{YCfour}. For a cycle \(C_m\), the unweighted
+matching counts \(c_3=4,c_4=7\) and \(c_m=c_{m-1}+c_{m-2}\) for
+\(m\ge5\) give \(c_m\le r^m\) with
+\[
+ r=\max\{4^{1/3},7^{1/4},(1+\sqrt5)/2\}<2^{1/\sqrt2}.
+\]
+Any matching in \(C_m\) uses at most \(m/2\) edges. Thus
+\(M_w(C_m)\le r^m\max(1,\max_e w_e)^{m/2}\) and
+\(\Psi_w(C_m)\ge mL_-/\sqrt2\). The strict gap per vertex persists
+uniformly in \(m\). This finishes the induction near~1.
+
+For the homogeneous extension, put \(q=1+\lambda\ge2\), so
+\(L=\log q\). In the two-branch inequalities \(0<\alpha\le1\) and
+\(\beta\ge1\). The ratio
+\[
+ R(q)=\frac{(q-1)q^{-\beta}}{1-q^{-\alpha}}
+\]
+is nonincreasing: its logarithmic derivative with respect to \(\log q\)
+is \(q/(q-1)-\beta-\alpha/(q^\alpha-1)\le1-\beta\), by concavity of
+\(q^\alpha\). For the three-branch case \((3,2)\) use the ratio
+\(2(q-1)q^{-2a}/(1-q^{-a})\), whose logarithmic derivative is less
+than \(2-2a<0\). The cycle polynomials obey
+\(c_m(\lambda)=c_{m-1}(\lambda)+\lambda c_{m-2}(\lambda)\) for \(m\ge5\):
+combine the recursion at an edge of a cycle with the path recursion.
+The same two-branch comparison applies with
+\(\alpha=1/\sqrt2,\beta=\sqrt2\). The base polynomials for \(C_3,C_4\)
+are \(3q-2,2q^2-1\), whose logarithmic derivatives with respect to
+\(\log q\) are at most \(3/2,16/7\) on \(q\ge2\). These are below
+their respective target exponents \(3/\sqrt2,4/\sqrt2\), so the strict
+base inequalities at \(q=2\) persist. This proves the homogeneous bound.
+\end{proof}
+
+\section{Counting with activities on the original edges}
+
+Let \(A_1,\ldots,A_k\) be a partition of \([n]\) into a fixed number
+of classes; empty classes are permitted. An edge between classes
+\(i,j\) has activity \(w_{ij}=w_{ji}\in[1-\eta,1+\eta]\).
+Write \(Z_n(w)\) for the corresponding weighted count. We claim,
+uniformly in the partition and its activities, that
+\begin{equation}\label{eq:pressure}
+ \log Z_n(w)\le
+ \frac{\sqrt{\mu}}2\sum_i |A_i|
+       \left(\sum_j |A_j|\log^2(1+w_{ij})\right)^{1/2}
+       +o(n^{3/2}).
+\end{equation}
+For a single class the same inequality holds for all homogeneous
+activities in Lemma~\ref{lem:matching}, with uniform error on compact
+intervals. The proof uses the \(s=2\) case of Yang's deferred-constraint
+encoding \cite[\S3]{Ydef}. We record how the weights enter it.
+
+First, the initial container index and the discarded edges at
+high-degree vertices in \cite[Lemma~3.3]{Ydef} can be recorded at
+arbitrarily small cost on the \(n^{3/2}\) scale. More precisely, for
+a prescribed small error choose the coarse parameter \(K\) large
+enough to make the index cost small, then choose the discarded fraction
+\(\delta\) so that both \(\delta K\log(e/\delta)\) and
+\(\delta K\log\max(1,\max_{ij} w_{ij})\) are small. The host degree cap
+is chosen afterwards as in that lemma. This also accounts for the
+weight of the at most \(\delta K n^{3/2}\) selected discarded edges.
+Thus it suffices to work in a host of fixed degree bound \(O(\sqrt n)\).
+The initial error is taken to zero after \(n\to\infty\).
+
+In the bounded-degree host, \cite[Lemma~3.7]{Ydef} removes
+\(o(n^{3/2})\) selected edges and encodes the removal with
+\(\exp(o(n^{3/2}))\) records. The remaining graph \(I\) is represented
+by a container \(C\) and a retained subgraph \(J\subseteq C\).
+In \cite[Theorem~2.3 and Lemmas~3.9--3.10]{Ydef}, choose an endpoint
+of every short pair and delete the union of chosen edges
+(\(n^{1+o(1)}\) edges at most). Each large part now has at most one
+surviving selected edge. Deleting those, too, costs
+\(O(e(C)/L)=o(n^{3/2})\) edges, where \(L\to\infty\) is Yang's
+part-size parameter. The retained graph \(J\) uses at most one edge
+per small part at each endpoint and no large part.
+The total number of container and edge-removal records has logarithm
+\(o(n^{3/2})\). All removed edges keep their original labels, so the
+weight of each record is bounded by \(\max(1,\max_{ij}w_{ij})\)
+raised to its number of removed edges. It follows that the inner
+encoding loses only a factor \(\exp(o(n^{3/2}))\) also for the
+weighted count, for activities above or below~1.
+
+Write \(\mathcal P_a\) for the small parts at row \(a\), viewed as
+sets of its neighbors. The split graph has one vertex \((a,P)\)
+per small part. An edge of \(C\) retained in a small part at both
+endpoints joins the two corresponding split vertices, with its
+original activity. The permitted \(J\)'s correspond to matchings
+of this split graph by \cite[proof of Proposition~3.6 for \(s=2\)]{Ydef}.
+The degree of a split vertex \((a,P)\) may be smaller than \(|P|\);
+we may extend its activity list to the full \(|P|\) incidences
+without lowering its contribution, by the local monotonicity in
+Lemma~\ref{lem:matching}. Define \(f_a(b)=|P|^{-1/2}\) if \(b\in
+P\in\mathcal P_a\), and zero otherwise. The matching estimate is
+therefore bounded by
+\[
+ \log M_w(\widehat C)\le
+ \frac12\sum_{a,b} f_a(b)\log(1+w_{i(a),i(b)}),
+\]
+where \(i(a)\) denotes the original class of vertex \(a\).
+
+For every set \(A\subseteq[n]\) of rows we have the restricted norm bound
+\begin{equation}\label{eq:norm}
+ \left\|\sum_{a\in A}f_a\right\|_2^2\le
+ \mu |A|^2+2e(C)+2(\mu+1)B(C)=\mu|A|^2+o(n^2).
+\end{equation}
+Indeed, the diagonal sum is at most \(2e(C)\) because the parts
+at each row are disjoint. For distinct \(a,b\), Yang's Claim~3.12
+bounds their inner product by \(\mu+(\mu+1)|\mathcal B_{\{a,b\}}(C)|\):
+group their common columns by the pair of small parts they occupy.
+Each group contributes at most one, and after deleting all columns
+of the maximum packing \(\mathcal B_{\{a,b\}}(C)\) at most \(\mu\)
+groups can remain, since columns in distinct groups are not partners.
+The sum of packing sizes \(B(C)\) is \(o(n^2)\) uniformly by
+\cite[Lemma~3.8]{Ydef}; \(e(C)=O(n^{3/2})\).
+This gives \eqref{eq:norm} for an arbitrary row set.
+
+Apply Cauchy--Schwarz to \(\sum_{a\in A_i} f_a\) with the vector
+whose coordinate in \(A_j\) is \(\log(1+w_{ij})\), then sum over \(i\).
+The \(o(n^2)\) error in \eqref{eq:norm} contributes \(o(n^{3/2})\)
+uniformly, even for empty or small classes. Including the
+record overhead proves \eqref{eq:pressure}.
+
+\section{Concentration and fixed edge counts}
+
+The subgraphs of one extremal graph give the scalar lower bound
+\(Z_n(\lambda)\ge(1+\lambda)^{E_n}\). A single class in
+\eqref{eq:pressure}, together with Füredi's extremal asymptotic,
+proves the scalar partition-function estimate. For fixed
+\(0<\rho<1\) in the asserted interval, bound the coefficient of
+\(\lambda^m\) by \(Z_n(\lambda)\lambda^{-m}\), using
+\(\lambda=\rho/(1-\rho)\). The lower bound is
+\(\binom{E_n}{m}\) from the extremal graph. Stirling's formula gives
+the stated entropy. At \(\rho=1\) take fixed \(\lambda\) arbitrarily
+large after \(n\to\infty\); the lower bound is one. This proves
+Theorem~\ref{thm:scalar}.
+
+For Theorem~\ref{thm:cuts}, mark selected class pairs by a symmetric
+matrix \((\tau_{ij})\) with entries in \(\{0,1\}\), and let
+\(w_{ij}=\exp(h\tau_{ij})\) for \(h\) close to zero. Write \(a_i=|A_i|/n\).
+The right side of \eqref{eq:pressure}, divided by \(n^{3/2}\) and with
+the error omitted, is
+\[
+ B(h)=\frac{\sqrt{\mu}}2\sum_i a_i
+ \left(\sum_j a_j \log^2(1+e^{h\tau_{ij}})\right)^{1/2}.
+\]
+It has \(B(0)=\sqrt{\mu}\log2/2\) and
+\(B'(0)=(\sqrt{\mu}/4)\sum_{i,j}a_i a_j\tau_{ij}\), with a uniform
+\(O(h^2)\) remainder since the square-root arguments are bounded
+away from zero. The normalizing partition function \(Z_n(1)\) has
+exactly this leading logarithm at \(h=0\). Thus exponential Markov
+bounds with a fixed sufficiently small \(h\) of either sign show that
+the marked edge count differs from \(B'(0)n^{3/2}\) by more than
+\(\varepsilon n^{3/2}\) with probability \(\exp(-\Omega(n^{3/2}))\),
+uniformly over the marked classes. Mark \(A\times B\) and
+\(B\times A\) for a disjoint pair, or \(A\times A\) for internal
+edges. These give the asserted centers. A union bound over
+at most \(3^n\) disjoint ordered pairs and \(2^n\) internal sets
+preserves the exponential bound. Taking \(A=[n]\) proves the edge-count
+conclusion. Any independent set of fixed positive fractional size
+violates the internal estimate for suitably small \(\varepsilon\),
+so \(\alpha(G_n)=o(n)\) with high probability.
+
+The statement concerns uniformly sampled ordinary forbidden-subgraph
+graphs. It does not concern the largest permitted subgraph of a random
+host, or graphs in which only induced copies are forbidden.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{BSfour}
+J. Balogh and W. Samotij, Almost all \(C_4\)-free graphs have fewer
+than \((1-\varepsilon)\operatorname{ex}(n,C_4)\) edges,
+\emph{SIAM J. Discrete Math.} \textbf{24} (2010), 1011--1018.
+\href{https://doi.org/10.1137/09074989X}{doi:10.1137/09074989X}.
+\href{https://www.math.tau.ac.il/~samotij/papers/C4-free-dist-corrected.pdf#page=2}{\S1, p.~2}.
+\bibitem{BSbip}
+J. Balogh and W. Samotij, The number of \(K_{s,t}\)-free graphs,
+\emph{J. Lond. Math. Soc.} \textbf{83} (2011), 368--388.
+\href{https://doi.org/10.1112/jlms/jdq086}{doi:10.1112/jlms/jdq086}.
+\bibitem{Furedi}
+Z. Füredi, New asymptotics for bipartite Turán numbers,
+\emph{J. Combin. Theory Ser. A} \textbf{75} (1996), 141--144.
+\href{https://doi.org/10.1006/jcta.1996.0067}{doi:10.1006/jcta.1996.0067}.
+\bibitem{YCfour}
+T. Yang, The number of \(C_4\)-free graphs, 29 October 2026.
+\href{https://arxiv.org/abs/2610.39595v1}{arXiv:2610.39595v1},
+\href{https://arxiv.org/html/2610.39595v1#S5}{\S5}.
+\bibitem{Ydef}
+T. Yang, Hypergraph containers with deferred constraints, 29 November 2026.
+\href{https://arxiv.org/abs/2611.39808v1}{arXiv:2611.39808v1},
+\href{https://arxiv.org/html/2611.39808v1#S3}{\S3}.
+\end{thebibliography}
+\end{document}
