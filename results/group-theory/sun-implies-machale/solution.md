@@ -42,5 +42,5 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## References
 
-- [Sun](https://arxiv.org/pdf/0803.3737v7#page=11). Z.-W. Sun, On sums of primes and triangular numbers, *J. Combin. Number Theory* **1** (2009), no. 1, 65–76. Conjecture 3.4(i) appears in the 2008 preprint.
-- [Kourovka Notebook](https://arxiv.org/pdf/1401.0300v51#page=165). D. MacHale, Problem 20.51, *The Kourovka Notebook*, 20th ed. (2022), p. 165 in the current arXiv version.
+1. Z.-W. Sun, On sums of primes and triangular numbers, *J. Combin. Number Theory* **1** (2009), no. 1, 65–76. [arXiv:0803.3737v7, Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11) (first posed in the 2008 preprint).
+2. D. MacHale, Problem 20.51, [*The Kourovka Notebook*](https://arxiv.org/pdf/1401.0300v51#page=165), 20th ed. (2022), p. 165 of arXiv v51.

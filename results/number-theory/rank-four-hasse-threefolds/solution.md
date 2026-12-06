@@ -48,10 +48,10 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## References
 
-- [Cassady](https://arxiv.org/pdf/2204.06368v2#page=9). C. Cassady, Hasse principles for quadratic forms over function fields, *J. Algebra* **628** (2023), 613–633; 2022 preprint Example 3.6, 2023 revision Example 3.5.
-- [Ji](https://arxiv.org/pdf/2107.12962v2). L. Ji, The Noether–Lefschetz theorem in arbitrary characteristic, *J. Algebraic Geom.* **33** (2024), 567–600.
-- [Colliot-Thélène–Skorobogatov](https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/BGgroup_book.pdf). J.-L. Colliot-Thélène and A. N. Skorobogatov, *The Brauer–Grothendieck Group*, Springer, 2021.
-- [Jouanolou](https://stacks.math.columbia.edu/tag/0G4F). J.-P. Jouanolou, *Théorèmes de Bertini et applications*, Birkhäuser, 1983, Theorem 6.3(4); Stacks Project, Tag 0G4F.
-- [Cossart–Piltant](https://doi.org/10.1016/j.jalgebra.2008.11.030). V. Cossart and O. Piltant, Resolution of singularities of threefolds in positive characteristic I–II, *J. Algebra* **320** (2008), 1051–1082 and **321** (2009), 1836–1976.
-- [Auel–Suresh](https://arxiv.org/abs/1709.03707). A. Auel and V. Suresh, Failure of the local-global principle for isotropy of quadratic forms over function fields, *Algebra Number Theory* **18** (2024), preprint 2017.
-- [Krashen–Lieblich–Shin](https://arxiv.org/abs/2305.06464). D. Krashen, M. Lieblich, and M. Shin, *Brauertsch fields*, 2023.
+1. C. Cassady, [Hasse principles for quadratic forms over function fields](https://arxiv.org/pdf/2204.06368v2#page=9), *J. Algebra* **628** (2023), 613–633. Example 3.6 in arXiv v1 (2022), Example 3.5 in v2 (2023).
+2. L. Ji, [The Noether–Lefschetz theorem in arbitrary characteristic](https://arxiv.org/pdf/2107.12962v2), *J. Algebraic Geom.* **33** (2024), 567–600.
+3. J.-L. Colliot-Thélène and A. N. Skorobogatov, [*The Brauer–Grothendieck Group*](https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/BGgroup_book.pdf), Springer, 2021.
+4. J.-P. Jouanolou, *Théorèmes de Bertini et applications*, Birkhäuser, 1983, Theorem 6.3(4); see also [Stacks Project, Tag 0G4F](https://stacks.math.columbia.edu/tag/0G4F).
+5. V. Cossart and O. Piltant, Resolution of singularities of threefolds in positive characteristic I–II, *J. Algebra* **320** (2008), 1051–1082 and **321** (2009), 1836–1976. Part II: [doi:10.1016/j.jalgebra.2008.11.030](https://doi.org/10.1016/j.jalgebra.2008.11.030).
+6. A. Auel and V. Suresh, Failure of the local-global principle for isotropy of quadratic forms over function fields, *Algebra Number Theory* **18** (2024). [arXiv:1709.03707](https://arxiv.org/abs/1709.03707) (2017).
+7. D. Krashen, M. Lieblich and M. Shin, *Brauertsch fields*, [arXiv:2305.06464](https://arxiv.org/abs/2305.06464), 2023.
