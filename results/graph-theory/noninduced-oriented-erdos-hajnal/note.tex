@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The non-induced oriented Erd\H{o}s--Hajnal dichotomy},pdfauthor={Alexey Kravatsky}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{The non-induced oriented Erd\H{o}s--Hajnal dichotomy}
+\author{Alexey Kravatsky\thanks{OpenAI's Dot assisted with proof development, checking, and exposition.}}
+\date{Proof completed 6 December 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the forbidden patterns in the ordinary subdigraph version
+of the Harutyunyan--McDiarmid conjecture. A fixed oriented graph \(H\), forbidden
+as an ordinary subdigraph, forces polynomial-size acyclic sets if
+and only if \(H\) itself is acyclic. The positive direction is a Ramsey
+argument. For the negative direction we project Sepehr Hajebi's
+lexicographic amplification to directed cycles of prescribed length.
+This is a direct consequence of Hajebi's theorem, extending his
+cyclic-triangle counterexample to every cyclic forbidden pattern.
+\end{abstract}
+
+For a finite oriented graph \(D\), let \(\vec\alpha(D)\) be the largest
+order of an acyclic induced subdigraph, \(\vec\chi(D)\) the minimum number
+of acyclic sets partitioning its vertices, and \(\alpha(D)\) its ordinary
+independence number. Oriented graphs have no loops or digons.
+Here \(H\)-free means that \(D\) does not contain \(H\) as a subdigraph;
+the copy need not be induced.
+
+Harutyunyan and McDiarmid's conjecture is recorded in \cite[Conjecture~3]{EJC}
+with exactly this convention and allows any oriented forbidden graph.
+The tournament formulation is also discussed in \cite[Section~3]{JGT}.
+Hajebi \cite[Theorem~2.10]{Hajebi} already disproved the cyclic-triangle
+instance. His Corollary~2.11 classifies the \emph{induced} property, for
+which the positive patterns are the transitive tournaments.
+We derive the corresponding classification for ordinary subdigraphs.
+
+\begin{theorem}
+For any finite oriented graph \(H\), the following are equivalent.
+\begin{enumerate}
+\item \(H\) is acyclic.
+\item There is \(\varepsilon>0\) such that every nonempty \(H\)-free oriented
+graph \(D\) on \(N\) vertices satisfies
+\(\vec\alpha(D)\ge N^\varepsilon\) and
+\(\vec\chi(D)\le N^{1-\varepsilon}\).
+\item On the same class, \(\vec\chi(D)\) is bounded by a polynomial
+in \(\alpha(D)\), with the polynomial allowed to depend on \(H\).
+\end{enumerate}
+For a nonempty finite family of forbidden oriented graphs, the same
+positive conclusions hold if and only if at least one member is acyclic.
+\end{theorem}
+
+\paragraph{Acyclic forbidden graphs.}
+An acyclic \(H\) on \(k\) vertices is a subdigraph of the transitive
+\(k\)-vertex tournament by a topological ordering. Every tournament
+on at least \(2^{k-1}\) vertices contains that transitive tournament,
+by induction in the larger of a vertex's in- and out-neighborhoods.
+Thus the underlying graph of an \(H\)-free orientation excludes a
+clique of some fixed size \(K\). The off-diagonal Ramsey bound
+\(R(K,t)\le\binom{K+t-2}{K-1}\) gives an independent set of size at
+least \(aN^\delta\), where \(a>0\) and \(0<\delta\le1/2\) depend only on
+\(H\). This holds in all induced remainders. Remove independent sets
+greedily. At a scale where between \(2^j\) and \(2^{j+1}-1\) vertices
+remain, each step removes at least \(a2^{\delta j}\), so there are
+\(O_H(2^{(1-\delta)j})\) steps at that scale. Summing gives
+\(\vec\chi(D)=O_H(N^{1-\delta})\). Reduce the common exponent to
+absorb constants and finitely many small orders: every two vertices
+are acyclic, and \(\vec\chi(D)\le\lceil N/2\rceil<N\) for \(N\ge2\).
+Finally \(N<R(K,\alpha(D)+1)\) gives the claimed polynomial bound on
+\(\vec\chi(D)\le N\). For \(H\) of order at most one the assertion
+over nonempty hosts is vacuous.
+
+\begin{proposition}
+For any fixed integers \(r\ge3\) and \(c\ge1\), all sufficiently large
+integers \(m\) admit an oriented graph \(D\) on \(m^c\) vertices with
+directed girth exactly \(r\) and \(\vec\alpha(D)<m\).
+\end{proposition}
+\begin{proof}
+Apply Hajebi \cite[Theorem~1.1]{Hajebi} with \(h=r-1\) and arity \(r\).
+It gives an \(h\)-lexicographic \(r\)-digraph \(A\) on \(m^c\) vertices
+with \(\alpha(A)<m\). For any collection of at most \(h\) arcs,
+\(h\)-lexicographicity supplies an injective labeling of their
+vertices by words over \(\mathbb Z/r\mathbb Z\).
+For each chosen ordered \(r\)-arc, the entries at the first coordinate
+where not all its endpoint words agree are \(0,1,\ldots,r-1\) in
+the prescribed order.
+
+Project every \(r\)-arc \((x_0,\ldots,x_{r-1})\) onto the ordinary arcs
+\(x_i\to x_{i+1\pmod r}\) for \(0\le i<r\), and take their union \(D\).
+Every \(m\)-set contains an arc of \(A\) and hence a directed
+\(r\)-cycle in \(D\). In particular, \(\vec\alpha(D)<m\).
+
+Suppose \(D\) has a directed cycle of length \(2\le\ell<r\), counting
+a digon as length two. Take one witnessing \(r\)-arc for each directed
+arc of this cycle. There are at most \(\ell\le h\) witnesses, so the
+word labeling applies. Along a projected arc, at the first differing
+coordinate the label advances by \(1\) modulo \(r\).
+Take the first coordinate at which the \(\ell\) cycle vertices do
+not all have the same label. At that coordinate every step either
+leaves the label unchanged or advances it by \(1\). The number of
+advances is positive and divisible by \(r\), since the cycle returns
+to its starting label. It is at most \(\ell<r\), a contradiction.
+The projection has no loops because the \(r\)-arcs have distinct
+endpoints. It therefore gives an oriented graph of directed girth \(r\).
+\end{proof}
+
+\paragraph{Cyclic forbidden graphs.}
+For each cyclic \(H\), choose \(r\) larger than the length of one
+of its directed cycles. The graphs from Proposition~2 are \(H\)-free
+even as ordinary subdigraphs. Since \(c\) can be arbitrarily large,
+\(\vec\alpha(D)<N^{1/c}\) and
+\(\vec\chi(D)\ge N/\vec\alpha(D)>N^{1-1/c}\) rule out the two proposed
+exponents. Moreover, \(\alpha(D)<m\) and \(\vec\chi(D)>m^{c-1}\)
+rule out any polynomial relation of the stated type. For a finite
+family of cyclic patterns, take \(r\) larger than one selected cycle
+length in each member. If one member is acyclic, its positive bound
+applies to the entire family.
+
+The \(r=4\) projection is the one used in \cite[Theorem~2.10]{Hajebi}.
+The extension to arbitrary \(r\) removes the tournament condition in
+the non-induced classification. This result does not address the
+classical two-color Erd\H{o}s--Hajnal conjecture or the undirected girth.
+
+\begin{thebibliography}{9}
+\bibitem{EJC} P. Aboulker, F. Havet, F. Pirot, and J. Schabanel,
+Minimum acyclic number and maximum dichromatic number of oriented
+triangle-free graphs of a given order,
+\emph{Electron.\ J.\ Combin.} 32 (2025), no.~4, P4.27.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p27/pdf#page=4}{Conjecture~3}
+\(\cdot\) \href{https://doi.org/10.37236/12862}{DOI}.
+\bibitem{Hajebi} S. Hajebi, Lexicographic amplification for directed
+hypergraphs, \href{https://arxiv.org/abs/2612.06264v1}{arXiv:2612.06264v1},
+3 December 2026.
+\href{https://arxiv.org/html/2612.06264v1}{Theorem~1.1 and Section~2.3}.
+\bibitem{JGT} A. Harutyunyan, C. McDiarmid, and G. Puig i Surroca,
+Acyclic sets and colorings in digraphs under restrictions on degrees
+and cycle lengths, \emph{J.\ Graph Theory} (2026).
+\href{https://arxiv.org/html/2603.02947v1#S3}{Conjecture~3.1}
+\(\cdot\) \href{https://doi.org/10.1002/jgt.70130}{DOI}.
+\end{thebibliography}
+\end{document}
