@@ -82,5 +82,9 @@
   "alexander-square-endpoint-perimeter": {
     "inputs": "[Bezdek–Connelly–Csikós (2006), Corollary 1 and Proposition 3](https://pi.math.cornell.edu/~connelly/Bezdek-Connelly-Csikos.pdf#page=3): ball-hull perimeter duality and the case with all source points on the ball-hull boundary.",
     "work": "Formalize the circular-cap geometry and perimeter comparison, including the rational interval checks. The JavaScript verifier checks numerical inequalities outside Lean."
+  },
+  "square-grid-dense-forests": {
+    "inputs": "Dirichlet's pigeonhole approximation and elementary identities for Pell solutions and planar rotations; the argument does not assume the generic visibility theorem.",
+    "work": "Formalize the segment-to-dual-vector lemma, quadratic field norm estimates and Pell lower-bound construction. No Lean file is included."
   }
 }
