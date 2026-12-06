@@ -1,9 +1,9 @@
 ---
-title: "Borsuk Upper Bounds in Dimensions Eight through Fourteen"
+title: "Improved Borsuk Upper Bounds in Low Dimensions"
 author: Alexey Kravatskiy
 date: 6 December 2026
 abstract: |-
-  We prove upper bounds of 79, 145, 275, 533, 1047, 2073, and 4123 for the Borsuk numbers in dimensions eight through fourteen. The construction partitions Lassak’s lens into bands that share the same family of horizontal labels. In dimension eight the intermediate band requires a positive lower cut. A sharper estimate for reassigned half-cube directions moves the cut to the equator in dimensions nine through fourteen.
+  We prove that the Borsuk number is at most 30 in dimension six and at most 79, 145, 275, 533, 1047, 2073, and 4123 in dimensions eight through fourteen. The constructions split Lassak’s lens into bands that reuse horizontal labels. In six dimensions, four extra labels handle the directions not covered by the same-label estimates.
 documentclass: article
 fontsize: 11pt
 geometry: margin=0.85in
@@ -156,6 +156,80 @@ $$
 which decreases with $b$ and agrees with $F(\alpha,b_0)$ at the boundary. All cross-band squared distances are therefore bounded by $\max(2R^2(1+C),F(s,b_0))$. The remaining cap lies in the ball of radius $\sqrt{R^2-s^2}$ centered at $se_n$.
 
 The table makes each angular estimate valid and gives $2R^2(1+A)<1$, $2R^2(1+M)<1$, $2R^2(1+C)<1$, $F(s,b_0)<1$, and $R^2-s^2<1/4$. For reproducibility, all comparisons can be made with rationals: enclose every positive square root between consecutive multiples of $10^{-6}$ by checking their squares. The accompanying [verifier](verify.py) checks these parameter inequalities with exact rational arithmetic; it does not search for a covering. Intersect the pieces with the original set and remove overlaps in any fixed order to obtain the partition.
+
+# Dimension six
+
+**Theorem 3.** $b(6)\le30$, improving 31 in [2, Theorem 2].
+
+Normalize the diameter to one and take the closure. By Jung's theorem and Lassak's standard argument ([2, Proposition 3.3]), after rigid motions it is contained in the compact lens $L=B(0,R)\cap B(Re_6,1)$, $R^2=3/7$. Indeed, a smallest enclosing ball of radius $r\le R$ may be extended internally tangent at one contact point to a ball of radius $R$; the body also lies in the unit ball at that contact. We exhibit a cover of the entire lens, with strict diameter bounds; assigning a point to the first set containing it gives a partition.
+
+Write a lens point as $(\xi y,z)$, $\xi\ge0$, $y\in S^4$. An axial point may use any direction in a prescription (the sole exception is the top pole, which uses the extra top label only). Put
+$$
+ q=547/500,\quad a=1+q,\quad \ell=2/q,\quad
+ t=73/200,\quad T=53/125,\quad U=3/5,\quad
+ h=7/10,\quad d=81/250.
+$$
+Let $H$ be the 16 vectors in $\{\pm1\}^5$ of product $+1$.
+
+## The 26 lower labels and their angular properties
+
+Below height $t$, use the normal regions on $S^4$ of $\{\pm a e_i:1\le i\le5\}\cup H$, one label for each generator. These closed regions cover the sphere by taking any maximizing generator. We claim the same-label inner products are at least $-A$ for $A=897/10000$.
+
+For an axis label, change signs/indices to $+a e_1$. Scale an arbitrary nonzero cone vector so its first coordinate is 1. Its decreasingly rearranged tail magnitudes $b_1\ge\cdots\ge b_4$ obey $b_1\le1$ and $b_1+b_2+b_3-b_4\le q$: choose a sign vector in $H$ agreeing with the coordinates except, when needed, at the smallest tail coordinate. Put $v_i=b_i-b_{i+1}$ with $b_5=0$. Then $v_i\ge0,\ \sum v_i\le1,\ v_1+2v_2+3v_3+2v_4\le q$. The convex quadratic $\sum b_i^2$ attains its maximum at a vertex. Besides the origin, a vertex has one nonzero entry (values of the quadratic $1,q^2/2,q^2/3,q^2$), or two nonzeros and both non-coordinate constraints active. Because $1<q<2$, the latter pairs are $\{1,i\}$, $i=2,3,4$, yielding $1+(q-1)^2$, $1+(q-1)^2/2$, $1+3(q-1)^2$, respectively. All are $\le q^2$. Thus every unit vector in the axis region has signed first coordinate $\ge1/\sqrt{1+q^2}$, and unit-vector Cauchy–Schwarz gives inner product $\ge-(q^2-1)/(q^2+1)>-A$. We also retain the coordinatewise tail bound $|x_i|\le x_1$.
+
+For a halfcube label, multiply coordinates by its signs. Every vector $x$ in its cone satisfies
+$$
+ x_i+x_j\ge0\ (i\ne j),\qquad a|x_i|\le S_x:=\sum_j x_j.
+$$
+These follow by comparison with the halfcube vector obtained by flipping the indicated pair and with the signed axes. There is at most one negative coordinate. Only two vectors with negatives in different positions can have negative product: if $x_i=-v$ and $y\ge0$, then $x\cdot y\ge v(S_y-2y_i)\ge0$; the other cases are automatic or symmetric. With two negative positions, scale the respective negatives to $-1$, writing the vectors as $(-1,b,1+p_1,1+p_2,1+p_3)$ and $(c,-1,1+p'_1,1+p'_2,1+p'_3)$, where all increments are nonnegative and $b,c\ge1$. The axis comparison gives $\sum p_i\ge q(b-\ell)_+$ and similarly for $c$. Apply [2, Lemma 3.9] (valid here for $k=3$, $q\ge1$, $1\le\ell<3$); the normalized product is at least $-(2\ell-3)/(\ell^2+4)>-A$. Alternatively truncate $b,c$ at $\ell$, use $x\cdot x'\ge 3-\min(b,\ell)-\min(c,\ell)$, and if negative divide by the lower product of norms; the resulting fraction decreases in each truncated coordinate.
+
+## Reassignment at middle and upper heights
+
+Allow every representation of the signs at a zero coordinate, and take ties in all classifications inclusively. For $t\le z\le T$, use the following directions:
+ 
+- If $r=\max_i|y_i|\ge h$, use the signed axis of any largest-magnitude coordinate.
+- If $r\le h$ and the sign word is even, use the matching halfcube label.
+- If $r\le h$, the sign word is odd, and $e=\min_i|y_i|\le d$, use the even label formed by flipping a least-magnitude coordinate.
+- If $r\le h$, the sign word is odd, and $e\ge d$, use one of four **extra** labels, specified by the signs of coordinates 4 and 5.
+
+For $T\le z\le U$, assign each even sign word to its matching halfcube if $r\le\sum_{i\ne j}|y_i|$, where $j$ is a largest coordinate; otherwise (including equality as a tie) assign it to the signed axis at $j$. For all $z\ge T$, assign odd sign words according to their extra label. Also assign the entire cap $z\ge U$ to one of the four extra labels. These rules cover the axis and every point including the pole; they define compact subsets by using the compact direction sphere and weak inequalities on each individual sign case. An axial point has no horizontal cross term irrespective of representation.
+
+**Directed angular estimate at middle heights.** The product of a middle direction and any lower direction of its assigned original label is $\ge-C$, where $C=77/1000$. In an axis label the bound follows from the unit axial coordinates and is at least $(h-q\sqrt{1-h^2})/\sqrt{1+q^2}$. For an even middle direction in its matching halfcube, the nonnegative coordinates obey that their sum other than any one coordinate is at least that coordinate (because $r\le h<1/\sqrt2$). Consequently the product is nonnegative by the lower cone's pair-positive constraints.
+
+For an odd middle direction assigned to an original halfcube, in that label's signed frame its one negative is $-e$, $0\le e\le d$, at position $i$. A lower cone vector $x$ with no negative has $x\cdot y\ge e(S_x-2x_i)\ge0$; if the only negative is also $i$ the product is nonnegative. Otherwise scale $x_j=-1$ with $j\ne i$, put $b=x_i$, and write its three remaining coordinates as $1+p_k$. Then $b\ge1,\ \sum p_k\ge q(b-\ell)_+$. Write $r_j=y_j\le h$. The sum of the three remaining coordinates of $y$ is at least $2e+\sqrt{1-r_j^2-3e^2}$: for three numbers $\ge e$ of fixed sum of squares this is the minimum, by moving excess above $e$ from a smaller to a larger number until only one exceeds $e$. Hence
+$$
+ x\cdot y\ge K-e\min(b,\ell),\qquad K=2e+\sqrt{1-r_j^2-3e^2}-r_j .
+$$
+For $0\le e\le\sqrt{1-r_j^2}/2$ (the feasible interval), $K$ is concave in $e$ and positive or zero at both endpoints: these are $\sqrt{1-r_j^2}-r_j$ and $3\sqrt{1-r_j^2}/2-r_j$, both nonnegative for $r_j\le h$. If the product lower bound is negative, divide by the lower norm $\sqrt{\min(b,\ell)^2+4}$. Since $K\ge0$, the resulting fraction decreases with $\min(b,\ell)$ (its derivative has numerator $-4e-K\min(b,\ell)$). Now $K$ decreases with $r_j$, so use $r_j=h$. Concavity in $e$ of $(2-\ell)e+\sqrt{1-h^2-3e^2}-h$ gives its minimum at $0$ or $d$. The first is positive; the second divided by $\sqrt{\ell^2+4}$ is $>-C$.
+
+**Remaining angular estimates.** An even upper direction in an axis label has nonnegative product with every lower vector of that axis label, by $|x_i|\le x_j$ and axial dominance of the upper direction. An even upper direction in its matching halfcube similarly has nonnegative product with every lower vector there, by the pair-positive constraints and its assignment inequality $r\le\sum_{i\ne j}|y_i|$.
+
+For any two points of the same original label with heights above $t$, angular product is $\ge-2/3$. In an axis label both signed axial coordinates are $\ge h$ (upper dominance implies $\ge1/\sqrt2$), so their product is $\ge2h^2-1$. In a halfcube label two middle directions have at most one negative coordinate each, with magnitude $\le1/\sqrt5$, and all magnitudes $\le h$; product is at least $-2h/\sqrt5>-2/3$. If an upper replaces one of them, it is nonnegative in every coordinate, so product is $\ge-1/\sqrt5$; two upper directions have nonnegative product.
+
+In the same extra label two odd sign words differ in at most two coordinates: the last two signs are fixed, and the first three have fixed parity. For two hard middle directions, each of the at least three matching coordinates has magnitude $\ge d$; Cauchy–Schwarz on mismatched coordinates bounds the angular product below by $-1+6d^2$. For hard middle against odd upper the same argument gives $-\sqrt{1-3d^2}$, since only the middle point has its magnitudes bounded below.
+
+## Strict squared diameters
+
+Put $b_0=(1-2R^2)/(2R)=1/(14R)$, $B=\sqrt{R^2-b_0^2}=\sqrt{5/12}$, and $S(z)=\sqrt{R^2-z^2}$.
+If the angular product is $\ge-\mu$ and the heights have the same sign, the squared distance is at most $2R^2(1+\mu)$. If the heights are $\alpha\in[0,V]$ and $-b$, for $0\le b\le b_0$ the bound is
+$$
+ F(\alpha,b)=2R^2+2\alpha b+2\mu S(\alpha)S(b).
+$$
+Its maximum on this rectangle is at most $\max(2R^2(1+\mu),F(V,b_0))$ for the two pairs $(V,\mu)=(t,A),(T,C)$. The positive-coordinate stationary conditions imply $\mu^2=1$; zero-coordinate edges obey the first bound, and the derivatives along the other two edges are nonnegative by $b_0>\mu VB/S(V)$ and $V>\mu b_0 S(V)/B$, respectively. For $b\ge b_0$, using the second ball gives the bound
+$$
+ 1-2(R-\alpha)b+2\mu S(\alpha)\sqrt{1-(R+b)^2},
+$$
+decreasing in $b$ for $\alpha\le V<R$ and equaling $F(\alpha,b_0)$ at the rim. Thus lower/lower and lower/middle squared distances of original labels are $<0.99975$ and $<0.9994$, respectively. For even upper/lower, take $\mu=0,V=U<R$ and the bound $2R^2+2Ub_0<0.99$.
+
+For two positive heights both $\ge t$, angular defect $\mu$ yields squared distance at most $2(1+\mu)(R^2-t^2)$; this is $<0.985$ for two nonlower points of an original label and $<0.81$ for two hard middle points in an extra label. For a hard middle point and a point above $W\in\{T,U\}$, the upper estimate is
+$$
+ G(W,\nu)=2R^2-2Wt+2\nu S(W)S(t),
+$$
+since the corresponding expression decreases with both positive heights. For odd upper use $W=T,\ \nu=\sqrt{1-3d^2}$, giving $G<0.997$; for arbitrary top use $W=U,\nu=1$, giving $G<0.705$. Finally all points above $T$ jointly lie in the ball centered at $Te_6$ of radius $S(T)$, so squared distances there are $\le4S(T)^2<0.996$. This includes any overlaps of the odd upper and arbitrary top labels. All seams are accounted for by weak inequalities. With the 26 original and four extra labels every diameter is strictly less than one.
+
+
+The accompanying [dimension-six verifier](verify-six.py) checks the strict parameter inequalities by rational arithmetic with outward square-root enclosures.
+
 
 # AI Usage {-}
 
