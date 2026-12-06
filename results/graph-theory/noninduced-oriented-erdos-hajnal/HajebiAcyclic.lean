@@ -728,3 +728,174 @@ theorem acyclic_forbidden_polynomial_of_topological_ramsey {n k a : Nat}
 end OSP.HajebiCore
 #print axioms OSP.HajebiCore.acyclic_forbidden_polynomial_of_topological_ramsey
 #print axioms OSP.HajebiCore.tournament_input_proved
+
+namespace OSP.HajebiCore
+
+/-- Pascal bound for clique size a+1 or independent size b+1. -/
+def pascalRamsey : Nat → Nat → Nat
+  | 0, _ => 1
+  | _+1, 0 => 1
+  | a+1, b+1 => pascalRamsey a (b+1) + pascalRamsey (a+1) b
+
+private theorem pascal_positive (a b : Nat) : 0 < pascalRamsey a b := by
+  induction a generalizing b with
+  | zero => simp [pascalRamsey]
+  | succ a ia =>
+    induction b with
+    | zero => simp [pascalRamsey]
+    | succ b ib =>
+      have h := ia (b+1)
+      simp only [pascalRamsey]
+      omega
+
+private def MonoIn {V : Type u} (E : Digraph V) (k : Nat) (xs : List V) : Prop :=
+  ∃ ys : List V, ys.length = k ∧ ys.Nodup ∧ ys.Pairwise E ∧ ∀ y, y ∈ ys → y ∈ xs
+
+private theorem mono_single {V : Type u} (E : Digraph V) {xs : List V} (h : 0 < xs.length) :
+    MonoIn E 1 xs := by
+  cases xs with
+  | nil => simp at h
+  | cons x xs => exact ⟨[x], rfl, by simp, by simp, by simp⟩
+
+private theorem mono_lift {V : Type u} {E : Digraph V} {k : Nat} {xs : List V} {p : V → Bool}
+    (h : MonoIn E k (xs.filter p)) (x : V) : MonoIn E k (x::xs) := by
+  obtain ⟨ys, hy, hn, hp, hm⟩ := h
+  exact ⟨ys, hy, hn, hp, fun y h => List.mem_cons.mpr (Or.inr (List.mem_filter.mp (hm y h)).1)⟩
+
+private theorem mono_prepend {V : Type u} {E : Digraph V} {k : Nat} {xs : List V} {p : V → Bool}
+    (h : MonoIn E k (xs.filter p)) (x : V) (hx : x ∉ xs) (hp : ∀ y, p y = true → E x y) :
+    MonoIn E (k+1) (x::xs) := by
+  obtain ⟨ys, hy, hn, hpair, hm⟩ := h
+  refine ⟨x::ys, by simp [hy], List.nodup_cons.mpr ⟨?_,hn⟩,
+    List.pairwise_cons.mpr ⟨?_,hpair⟩, ?_⟩
+  · intro hm'
+    exact hx (List.mem_filter.mp (hm x hm')).1
+  · intro y hmem
+    exact hp y (List.mem_filter.mp (hm y hmem)).2
+  · intro y hym
+    rcases List.mem_cons.mp hym with he | hh
+    · exact List.mem_cons.mpr (Or.inl he)
+    · exact List.mem_cons.mpr (Or.inr (List.mem_filter.mp (hm y hh)).1)
+
+private theorem ramsey_lists {V : Type u} (E : Digraph V) (a b : Nat)
+    (xs : List V) (nd : xs.Nodup) (hs : pascalRamsey a b ≤ xs.length) :
+    MonoIn E (a+1) xs ∨ MonoIn (fun x y => ¬ E x y) (b+1) xs := by
+  classical
+  induction a generalizing b xs with
+  | zero => exact Or.inl (mono_single E (by simp only [pascalRamsey] at hs; omega))
+  | succ a ia =>
+    induction b generalizing xs with
+    | zero => exact Or.inr (mono_single _ (by simp only [pascalRamsey] at hs; omega))
+    | succ b ib =>
+      cases xs with
+      | nil => have hp := pascal_positive (a+1) (b+1); simp at hs; omega
+      | cons x xs =>
+        have hn := List.nodup_cons.mp nd
+        let p (z : V) : Bool := decide (E x z)
+        let adj := xs.filter p
+        let non := xs.filter (fun z => !p z)
+        have hsum : adj.length + non.length = xs.length := split_length p xs
+        have hb : pascalRamsey a (b+1) ≤ adj.length ∨ pascalRamsey (a+1) b ≤ non.length := by
+          simp only [pascalRamsey, List.length_cons] at hs
+          omega
+        cases hb with
+        | inl h =>
+          cases ia (b+1) adj (List.Pairwise.filter _ hn.2) h with
+          | inl h' => exact Or.inl (mono_prepend h' x hn.1 (fun _ hz => of_decide_eq_true hz))
+          | inr h' => exact Or.inr (mono_lift h' x)
+        | inr h =>
+          cases ib non (List.Pairwise.filter _ hn.2) h with
+          | inl h' => exact Or.inl (mono_lift h' x)
+          | inr h' => exact Or.inr (mono_prepend h' x hn.1 (fun _ hz => by simpa [p] using hz))
+
+private theorem pascal_polynomial (a b : Nat) : pascalRamsey a b ≤ (a+b+1)^a := by
+  induction a generalizing b with
+  | zero => simp [pascalRamsey]
+  | succ a ia =>
+    induction b with
+    | zero => have hp : 0 < (a+1+0+1)^(a+1) := Nat.pow_pos (by omega); simp only [pascalRamsey]; omega
+    | succ b ib =>
+      let s := a+b+2
+      have ha : pascalRamsey a (b+1) ≤ s^a := ia (b+1)
+      have hb : pascalRamsey (a+1) b ≤ s^(a+1) := by simpa only [s, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using ib
+      have hsum : pascalRamsey (a+1) (b+1) ≤ s^a + s^(a+1) := by
+        simpa only [pascalRamsey] using Nat.add_le_add ha hb
+      have he : s^a + s^(a+1) = s^a * (s+1) := by
+        calc
+          s^a + s^(a+1) = s^a * 1 + s^a * s := by rw [Nat.mul_one, Nat.pow_succ]
+          _ = s^a * (s+1) := by rw [← Nat.mul_add, Nat.add_comm 1 s]
+      have hmo := Nat.mul_le_mul_right (s+1) (Nat.pow_le_pow_left (show s ≤ s+1 by omega) a)
+      rw [← Nat.pow_succ] at hmo
+      rw [he] at hsum
+      have hbase : s+1 = (a+1)+(b+1)+1 := by omega
+      calc
+        pascalRamsey (a+1) (b+1) ≤ (s+1)^(a+1) := Nat.le_trans hsum hmo
+        _ = ((a+1)+(b+1)+1)^(a+1) := by rw [hbase]
+
+private theorem mono_indices {V : Type u} {E : Digraph V} {k : Nat} {xs : List V}
+    (h : MonoIn E k xs) :
+    ∃ f : Fin k → V, Function.Injective f ∧ ∀ i j, i.val < j.val → E (f i) (f j) := by
+  obtain ⟨ys, hy, hn, hp,_⟩ := h
+  let idx (i : Fin k) : Fin ys.length := ⟨i.val, by simpa only [hy] using i.isLt⟩
+  let f (i : Fin k) : V := ys[(idx i).val]
+  have he : Function.Injective idx := by intro i j hh; exact Fin.ext (congrArg (fun v : Fin ys.length => v.val) hh)
+  exact ⟨f, fun i j heq => he (list_index_injective hn heq), fun i j hl =>
+    (List.pairwise_iff_getElem.mp hp) i.val j.val (idx i).isLt (idx j).isLt hl⟩
+
+/-- The off-diagonal Ramsey alternative, discharged internally in core Lean. -/
+theorem ramsey_input_proved (K : Nat) : OffDiagonalRamseyInput K := by
+  intro n t hK ht hnt E symm irr
+  let a := K-1
+  let b := t-1
+  have ha : a+1 = K := by omega
+  have hb : b+1 = t := by omega
+  let xs := List.finRange n
+  have hbase : a+b+1 ≤ K+t := by omega
+  have hexp : a ≤ K := by omega
+  have hpos : 0 < K+t := by omega
+  have hpas : pascalRamsey a b ≤ xs.length := by
+    have h1 := pascal_polynomial a b
+    have h2 := Nat.pow_le_pow_left hbase a
+    have h3 := Nat.pow_le_pow_right hpos hexp
+    have h4 : (K+t)^K ≤ xs.length := by simpa [xs] using Nat.le_of_lt hnt
+    exact Nat.le_trans h1 (Nat.le_trans h2 (Nat.le_trans h3 h4))
+  cases ramsey_lists E a b xs (List.nodup_finRange _) hpas with
+  | inl h =>
+    rw [ha] at h
+    obtain ⟨f,hf,hm⟩ := mono_indices h
+    refine Or.inl ⟨f,hf,?_⟩
+    intro i j hne
+    rcases Nat.lt_trichotomy i.val j.val with hl | he | hr
+    · exact hm i j hl
+    · exact False.elim (hne (Fin.ext he))
+    · exact symm _ _ (hm j i hr)
+  | inr h =>
+    rw [hb] at h
+    obtain ⟨f,hf,hm⟩ := mono_indices h
+    refine Or.inr ⟨f,hf,?_⟩
+    intro x y hx hy hed
+    obtain ⟨i,hi⟩ := hx
+    obtain ⟨j,hj⟩ := hy
+    subst x
+    subst y
+    rcases Nat.lt_trichotomy i.val j.val with hl | he | hr
+    · exact hm i j hl hed
+    · have h := Fin.ext he
+      subst j
+      exact irr _ hed
+    · exact hm j i hr (symm _ _ hed)
+
+/-- The positive polynomial bound from a topological ordering alone. -/
+theorem acyclic_forbidden_polynomial_of_topological {n k a : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)}
+    (topological : SubdigraphCopy H (Forward k))
+    (hor : Oriented D) (free : ¬ SubdigraphCopy H D)
+    (amax : ∀ t, IndependentOfSize D t → t ≤ a) :
+    ∃ q : Nat, q ≤ (2^(k-1) + 2)^(2^(k-1)) * (max 1 a)^(2^(k-1)) ∧
+      ∃ col : Fin n → Fin q, AcyclicColoring D col :=
+  acyclic_forbidden_polynomial_of_topological_ramsey topological
+    (ramsey_input_proved _) hor free amax
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.acyclic_forbidden_polynomial_of_topological
+#print axioms OSP.HajebiCore.ramsey_input_proved
