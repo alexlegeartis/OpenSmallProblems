@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Weighted Sidon sets: exact pressure, phase transitions, and typical spatial profile},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\parts}{\mathcal P}
+\title{Weighted Sidon sets: exact pressure, phase transitions, and typical spatial profile}
+\author{Alexey Kravatskiy}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(Z_n(\lambda)\) be the sum of \(\lambda^{|A|}\) over Sidon subsets \(A\)
+of \([n]\). We show that
+\(\log Z_n(\lambda)/\sqrt n\) tends to
+\(\max_{a\ge 1,\ a\in\mathbb Z}\log(1+a\lambda)/\sqrt a\)
+at every positive activity. The maximizing width changes at infinitely
+many first-order transitions accumulating at zero. Away from the
+transitions we prove exponential concentration of the spatial profile,
+uniformly over intervals. In particular, a uniformly chosen Sidon set
+has \((2/5+o(1))\sqrt n\) elements, spread uniformly on the macroscopic
+scale. The proof uses the deferred-constraint containers of Yang,
+whose unweighted enumeration theorem supplies the case \(\lambda=1\)
+of the total count.
+\end{abstract}
+
+\section{Statements}
+
+For \(n\ge1\), write \([n]=\{1,\ldots,n\}\). A set \(A\subseteq[n]\) is
+\emph{Sidon} if the sums from unordered pairs in \(A\), allowing
+repetitions, are distinct. All logarithms here are natural. Define
+\[
+  Z_n(\lambda)=\sum_{A\subseteq[n]\text{ Sidon}}\lambda^{|A|},
+  \qquad
+  \Pp_{n,\lambda}(A)=\lambda^{|A|}/Z_n(\lambda)
+  \quad(\lambda>0).
+\]
+Cameron and Erd\H{o}s \cite{CE} initiated the enumeration problem
+(\href{https://www.erdosproblems.com/861}{Erd\H{o}s Problem 861}).
+Yang's Theorem~1.3 \cite{Yang} already determines the asymptotic
+\(\log Z_n(1)\sim \tfrac12\log(5)\sqrt n\); our results are weighted and
+spatial extensions. Earlier bounds for fixed cardinalities and results
+about Sidon sets in a random host can be found in \cite{KLRS}. A random
+host and the above probability distribution on Sidon sets are
+different models.
+
+\begin{theorem}[Pressure and transitions]\label{th:pressure}
+For \(\lambda>0\), let
+\[
+  f_a(\lambda)=\frac{\log(1+a\lambda)}{\sqrt a},
+  \qquad C(\lambda)=\max_{a\in\NN,\ a\ge1} f_a(\lambda).
+\]
+Then \(\log Z_n(\lambda)=(C(\lambda)+o(1))\sqrt n\), uniformly on
+compact subsets of \((0,\infty)\).
+
+Let \(z_*\) be the unique positive solution of
+\(\log(1+z)=2z/(1+z)\). For every integer \(a\ge1\) there is exactly
+one transition \(\lambda_a\) in
+\((z_*/(a+1),z_*/a)\). Its only maximizing widths are \(a,a+1\);
+at every other activity the maximizing width is unique. At
+\(\lambda_a\), as \(\lambda\) increases, the maximizing width changes
+from \(a+1\) to \(a\). As a function of \(\log\lambda\), \(C\) has a
+strict upward derivative jump there. The transitions accumulate only
+at zero.
+\end{theorem}
+
+\begin{theorem}[Spatial profile]\label{th:spatial}
+Suppose \(\lambda\) has a unique maximizing width \(a\), and put
+\[
+    T=\frac{\lambda\sqrt a}{1+a\lambda}.
+\]
+For every \(\varepsilon>0\) there is \(c>0\) such that, for all large
+\(n\), a Sidon set drawn under \(\Pp_{n,\lambda}\) satisfies
+\[
+ \Pp_{n,\lambda}\left(
+   \max_{J\subseteq[n]\text{ interval}}
+   \left|\,|A\cap J|-\frac{T|J|}{\sqrt n}\,\right|>
+   \varepsilon\sqrt n
+ \right)\le \exp(-c\sqrt n).
+\]
+At \(\lambda=1\), the width is \(a=4\), so \(T=2/5\).
+\end{theorem}
+
+\begin{corollary}[Fixed sizes and coexistence]\label{cor:size}
+Let \(\lambda>0\), and let \(a\) be any maximizing width at \(\lambda\).
+Write \(\rho=\lambda\sqrt a/(1+a\lambda)\) and
+\(H(x)=-x\log x-(1-x)\log(1-x)\). If \(k/\sqrt n\to\rho\), then
+\[
+ \log\#\{A\subseteq[n]\text{ Sidon}:|A|=k\}
+     =\left(\frac{H(\rho\sqrt a)}{\sqrt a}+\rho\log a+o(1)\right)\sqrt n.
+\]
+At a transition, both one-sided slopes with respect to \(\log\lambda\)
+are exponentially relevant cardinality scales: every fixed positive
+neighborhood of either slope has probability \(\exp(-o(\sqrt n))\)
+for \(|A|/\sqrt n\). For any fixed positive enlargement of the interval
+between the slopes, its complement has probability
+\(\exp(-\Omega(\sqrt n))\). These assertions do not determine limiting
+mixture weights or the counts at intermediate cardinalities.
+
+If the width is unique, the conclusion of Theorem~\ref{th:spatial}
+also holds after conditioning on any such sequence of cardinalities \(k\)
+(with possibly a different \(c\)).
+\end{corollary}
+
+\section{Weighted use of the container estimates}
+
+We recall the precise inputs from Yang \cite[\S4, especially
+Lemmas~4.1 and 4.4--4.7 and Claim~4.8]{Yang}. For an arbitrarily small
+fixed \(\delta>0\), the Sidon subsets lie in coarse containers \(U\)
+of size \(O_\delta(\sqrt n)\), with at most
+\(\exp(\delta\sqrt n)\) choices of \(U\) (rescale \(\delta\) to use
+natural logarithms). Inside \(U\) the proof of Theorem~2.3 and
+Lemma~4.6 encodes each Sidon set by an inner container \(C\), a record
+of removed elements, and a remaining set selecting at most one element
+in each small part \(P\in\parts(C)\). The small parts are disjoint.
+There are \(\exp(o(\sqrt n))\) possible inner-container and removal
+records per \(U\), uniformly for the fixed coarse parameter. Each
+record removes at most \(n^{o(1)}+O_\delta(\sqrt n/L)=o(\sqrt n)\)
+elements: one endpoint of each short pair as needed, and at most one
+element per large part, where \(L=(\log n)^{1/3}\) up to the immaterial
+constant from the log base. In particular the removed and retained
+elements are all recorded in their original positions.
+
+For \(x\) in a small part \(P\) set \(\phi_C(x)=|P|^{-1/2}\); set
+\(\phi_C(x)=0\) otherwise. With the convention that \(\phi_C\) is
+zero outside \([n]\), Yang's estimates also give, uniformly in the
+containers for each fixed coarse parameter,
+\begin{align}
+  \Phi(C)&=\sum_{P\in\parts(C)}\sqrt{|P|}
+           =\sum_x\phi_C(x)\le(1+o(1))\sqrt n, \label{eq:Phi}\\
+  R(C)&=\sum_{d\ge1}
+       \left(\sum_x\phi_C(x)\phi_C(x+d)-1\right)_+=o(n).
+       \label{eq:R}
+\end{align}
+
+For positive site weights \(w_x\le M\) with \(M\) fixed, denote their
+partition sum by \(Z_n(w)\): the weight of \(A\) is \(\prod_{x\in A}w_x\).
+For each record, its removed weights cost at most
+\(\max(1,M)^{o(\sqrt n)}\), while the sum over retained sets is
+bounded above by the unrestricted product of the one-element choices.
+Thus the same encoding gives
+\begin{equation}
+ \log Z_n(w)
+ \le \delta\sqrt n+o(\sqrt n)+
+   \max_C\sum_{P\in\parts(C)}\log\left(1+\sum_{x\in P}w_x\right).
+ \label{eq:encoding}
+\end{equation}
+The small error is uniform over these weights for fixed \(\delta,M\).
+This passes from Yang's unweighted encoding to a weighted one
+without any assumption of independent choices in the original Sidon
+family.
+
+\section{Exact pressure, widths, and fixed sizes}
+
+Set \(w_x=\lambda\) in \eqref{eq:encoding}. Each part of size \(m\)
+contributes at most \(C(\lambda)\sqrt m\), so \eqref{eq:Phi} bounds
+the leading rate above by \(C(\lambda)\) after sending \(\delta\) to
+zero. The maximum in \(C(\lambda)\) exists; on any compact activity
+interval the large-width values tend uniformly to zero and
+\(f_1\) is bounded away from zero. Thus the relevant widths form a
+fixed finite set there.
+
+For the lower bound fix a width \(a\) and take the largest prime \(q\)
+with \(a q(q-1)\le n\). The prime number theorem gives
+\(q=(1+o(1))\sqrt{n/a}\). The modular Sidon set of Ruzsa
+\cite[\S2]{Ruzsa} has \(q-1\) residues in \(\ZZ/(q(q-1))\).
+Indeed, for a generator \(g\) of \(\mathbb F_q^\times\), define \(x_i\)
+by \(x_i\equiv i\pmod{q-1}\), \(x_i\equiv g^i\pmod q\), indexed by
+\(i\) modulo \(q-1\). A sum collision gives the product and sum of
+the corresponding two field elements, hence their unordered pair,
+with multiplicity. For each such residue choose no representative or
+one of its \(a\) representatives in \([a q(q-1)]\). The chosen set
+is Sidon, since reducing any putative collision modulo \(q(q-1)\)
+identifies its unordered residues, each with a unique representative
+in the set. This is the modular lifting used at width four in
+Saxton--Thomason \cite{ST}. At arbitrary width \(a\) the construction
+contributes \((1+a\lambda)^{q-1}\), giving the matching pressure.
+Only the finitely many relevant \(a\)'s need be used on a compact
+activity interval, so both bounds hold uniformly.
+
+For the maximizing widths, the derivative of
+\(u\mapsto \log(1+\lambda u)/\sqrt u\) for real \(u>0\) has the sign
+of \(G(\lambda u)\), where
+\(G(z)=2z/(1+z)-\log(1+z)\). Here
+\(G'(z)=(1-z)/(1+z)^2\); \(G(0)=0\), \(G(2)>0\), and \(G(z)\to-\infty\).
+Thus the continuous width increases up to \(z_*/\lambda\) and decreases
+thereafter, with \(z_*>2\). The competing integer widths are the floor
+and ceiling of \(z_*/\lambda\) (or only 1 when that point is below 1).
+For \(\lambda\in(z_*/(a+1),z_*/a)\), put \(D=f_a-f_{a+1}\).
+Strict unimodality makes \(D\) negative at the left endpoint and
+positive at the right. Moreover
+\[
+ D'(\lambda)
+ =\frac{\sqrt a}{1+a\lambda}
+  -\frac{\sqrt{a+1}}{1+(a+1)\lambda}
+\]
+has the sign of \(\lambda\sqrt{a(a+1)}-1\), positive throughout
+this interval because \(z_*>2\). This proves the claimed uniqueness
+and locations, and the strict derivative jumps
+\(\lambda_a D'(\lambda_a)>0\). Yang \cite[(4.8)]{Yang} explicitly
+checks that the maximizing width at 1 is uniquely four.
+
+The same lower construction has
+\(\binom{q-1}{k}a^k\) distinct sets of size \(k\).
+For \(k/\sqrt n\to\rho=\lambda\sqrt a/(1+a\lambda)\), note
+\(0<\rho\sqrt a<1\). Stirling's formula gives the rate in
+Corollary~\ref{cor:size}. Its leading constant equals
+\(C(\lambda)-\rho\log\lambda\), confirming the matching upper by
+\(\lambda^k\#\{|A|=k\}\le Z_n(\lambda)\).
+Taking a single \(k\) tending to either slope at a critical activity
+proves each neighborhood has full exponential rate. For the upper tail
+beyond the interval between slopes use
+\[
+ \mathbb E_{n,\lambda}\exp(h|A|)
+       =Z_n(\lambda e^h)/Z_n(\lambda)
+\]
+with a small \(h>0\) and the right derivative of \(C(\lambda e^h)\) at
+zero. For the lower tail use \(h<0\) and the left derivative. This
+proves the asserted coexistence only at exponential scale.
+
+\section{Concentration for every interval}
+
+Fix \(\lambda\) with unique maximizing width \(a\) and set \(T\) as in
+Theorem~\ref{th:spatial}. For an interval \(J\subseteq[n]\) change
+its site weights to \(\lambda e^h\), leaving the rest at \(\lambda\).
+Write the partition sum as \(Z_{n,J}(\lambda,h)\). A small part with
+\(m=|P|\), \(r=|P\cap J|\), contributes
+\[
+ F_P(h)=\log(1+\lambda(m-r)+\lambda r e^h).
+\]
+For all sufficiently small \(|h|\), uniformly in \(m,r\), there is a
+constant \(K\) such that
+\begin{equation}
+ F_P(h)\le C(\lambda)\sqrt m+\frac{hTr}{\sqrt m}+Kh^2\sqrt m .
+ \label{eq:site}
+\end{equation}
+When \(m=a\), equality holds at zero,
+\(F_P'(0)=Tr/\sqrt a\), and \(0\le F_P''(h)\le1/4\).
+For \(m\ne a\) there is a uniformly positive normalized gap at zero:
+\(C(\lambda)-\sup_{m\ne a}f_m(\lambda)>0\).
+The change of the difference
+\(F_P(h)/\sqrt m-hTr/m\) from its value at zero is at most
+\(|h|(1+T)\), since \(|F_P'|\le1\) and \(r\le m\). This proves
+\eqref{eq:site} for both signs of \(h\).
+
+Fix the coarse parameter \(\delta\). By \eqref{eq:R} choose an integer
+\(u=o(n)\), common to all these containers, with
+\((\sqrt n+\max_C R(C))/u\to0\). For \(\phi=\phi_C\) define the
+averages \(g(y)=u^{-1}\sum_{x=y}^{y+u-1}\phi(x)\) for integers \(y\).
+Their support is in \(I=[2-u,n]\cap\ZZ\), and
+\(\sum_y g(y)=\sum_x\phi(x)\). Moreover,
+\begin{align*}
+ \|g\|_2^2
+ &=\frac{1}{u}\sum_x\phi(x)^2+
+   \frac{2}{u^2}\sum_{1\le d<u}(u-d)\sum_x\phi(x)\phi(x+d)\\
+ &\le \frac{\Phi(C)}{u}+\frac{u-1}{u}+\frac{2R(C)}{u}
+ \le 1+o(1).
+\end{align*}
+We used \(0\le\phi\le1\) in the second line.
+The difference
+\(\big|\sum_{x\in J}\phi(x)-\sum_{y\in J}g(y)\big|\)
+is at most the \(\phi\)-mass in two boundary neighborhoods with total
+length \(O(u)\). For any union \(V\) of a fixed number of intervals
+of total length \(O(u)\), every \(x\in V\) contributes its full mass
+to \(\sum_{y\in V-\{0,\ldots,u-1\}}g(y)\).
+The latter is \(O(\sqrt u)\) by Cauchy--Schwarz and the displayed
+norm bound. Thus the replacement costs \(o(\sqrt n)\) uniformly
+over all intervals \(J\).
+
+Summing \eqref{eq:site}, making this replacement and using
+Cauchy--Schwarz once more, the inner contribution in
+\eqref{eq:encoding} is at most
+\[
+ (1+o(1))
+ \sqrt{(|I|-|J|)(C(\lambda)+Kh^2)^2
+                  +|J|(C(\lambda)+Kh^2+hT)^2}
+       +o(\sqrt n).
+\]
+Since \(|I|=n+o(n)\) and \(C(\lambda)>0\), writing
+\(\tau=|J|/n\) and expanding the square root gives
+\[
+ \frac{\log Z_{n,J}(\lambda,h)}{\sqrt n}
+  \le C(\lambda)+hT\tau+O(h^2)+\delta+o(1)
+ \quad\text{uniformly in }J.
+\]
+The coefficient of \(O(h^2)\) is independent of \(J,\delta\).
+The denominator \(Z_n(\lambda)\) has exact leading constant.
+Use exponential Markov with a fixed sufficiently small
+\(h\) of either sign and then choose \(\delta\) smaller than
+\(|h|\varepsilon/4\). The probability for one interval is then
+at most \(\exp(-c'\sqrt n)\) for some \(c'>0\), uniformly in \(J\).
+There are at most \((n+1)^2\) intervals, so their union preserves
+the exponential bound. Finally, at any fixed cardinality sequence
+from Corollary~\ref{cor:size}, the conditioning event has
+probability \(\exp(-o(\sqrt n))\) under \(\Pp_{n,\lambda}\).
+Dividing by it proves the conditional form of the spatial estimate.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops proofs
+and reductions, checks the arguments, and drafts the notes. Alexey
+Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+
+\bibitem{CE}
+P.~J. Cameron and P.~Erd\H{o}s.
+On the number of sets of integers with various properties.
+In \emph{Number Theory: Proceedings of the First Conference of the
+Canadian Number Theory Association, Banff 1988}, pp.~61--80.
+de Gruyter, Berlin, 1990.
+\href{https://doi.org/10.1515/9783110848632-008}{doi:10.1515/9783110848632-008}.
+
+\bibitem{Yang}
+T.~Yang.
+Hypergraph containers with deferred constraints.
+\href{https://arxiv.org/abs/2611.39808v1}{arXiv:2611.39808v1},
+29 November 2026.
+
+\bibitem{Ruzsa}
+I.~Z. Ruzsa.
+Solving a linear equation in a set of integers I.
+\emph{Acta Arith.}\ \textbf{65}(3) (1993), 259--282.
+\href{https://doi.org/10.4064/aa-65-3-259-282}{doi:10.4064/aa-65-3-259-282}.
+
+\bibitem{ST}
+D.~Saxton and A.~Thomason.
+Hypergraph containers.
+\emph{Invent. Math.}\ \textbf{201}(3) (2015), 925--992.
+\href{https://doi.org/10.1007/s00222-014-0562-8}{doi:10.1007/s00222-014-0562-8}.
+
+\bibitem{KLRS}
+Y.~Kohayakawa, S.~J. Lee, V.~R\"odl, and W.~Samotij.
+The number of Sidon sets and the maximum size of Sidon sets contained
+in a sparse random set of integers.
+\emph{Random Structures Algorithms}\ \textbf{46}(1) (2015), 1--25.
+\href{https://doi.org/10.1002/rsa.20496}{doi:10.1002/rsa.20496}.
+
+\end{thebibliography}
+\end{document}
