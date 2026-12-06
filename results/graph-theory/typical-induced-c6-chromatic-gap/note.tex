@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The chromatic--clique gap in typical induced C6-free graphs},pdfauthor={Alexey Kravatsky}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The chromatic--clique gap in typical induced \(C_6\)-free graphs}
+\author{Alexey Kravatsky}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G\) be uniformly random among labelled graphs on \(n\) vertices
+with no induced six-cycle. With probability tending to one,
+\(\chi(G)\ge (1/4-o(1))n\) and \(\omega(G)\le (7/40+o(1))n\).
+The strict inequality \(\chi>\omega\) survives every deletion of at
+most \(n/8\) vertices. The counting argument shows that a typical
+graph with neither a triangle nor a four-cycle has independence
+number less than \(7n/20\).
+\end{abstract}
+
+\section{Introduction}
+
+Reed and Yuditsky \cite[Theorem~3]{RY} showed that for \(k\ne6\),
+almost all graphs with no induced \(C_k\) have chromatic number
+equal to their clique number. For \(k=6\) they gave an asymptotic
+upper bound instead \cite[Theorem~4 and Section~3]{RY}. We show that
+equality fails with high probability in the remaining case.
+
+We write \(\alpha(F)\), \(\chi(F)\), and \(\omega(F)\) for the
+independence, chromatic, and clique numbers of a finite simple graph
+\(F\). All graph counts are labelled, and all logarithms used for
+counting are to base two. A \(C_4\)-free graph in the counting lemmas
+has no ordinary four-cycle, whether induced or not. A graph of
+girth at least five means one with neither an ordinary triangle nor
+a four-cycle, and includes forests.
+
+\begin{theorem}\label{main}
+Let \(G_n\) be uniform among the labelled graphs on \([n]\) with no
+induced \(C_6\). With probability \(1-o(1)\),
+\[
+  \chi(G_n)\ge (1/4-o(1))n,\qquad
+  \omega(G_n)\le (7/40+o(1))n.
+\]
+On the same event, for every \(Z\subseteq[n]\) with \(|Z|\le n/8\),
+\[
+  \chi(G_n-Z)-\omega(G_n-Z)\ge (1/80-o(1))n.
+\]
+\end{theorem}
+
+\section{Counting with a prescribed independent set}
+
+\begin{lemma}\label{support}
+For a prescribed \(A\subseteq[m]\), the number of \(C_4\)-free graphs
+on \([m]\) with \(A\) independent has logarithm at most
+\[
+  \frac{|A|\sqrt{m-|A|}+(m-|A|)\sqrt m}{2}+o(m^{3/2}),
+\]
+uniformly over the choice of \(A\).
+\end{lemma}
+
+\begin{proof}
+Fix \(\varepsilon>0\). The sparse container theorem of Morris and
+Saxton \cite{MS}, in the form of \cite[Theorem~2.1]{Yang}, covers
+all \(C_4\)-free graphs on \([m]\) by at most
+\(2^{\varepsilon m^{3/2}}\) graphs with at most
+\(c(\varepsilon)m^{3/2}\) edges each. Remove from each container
+all edges with both endpoints in \(A\). This still covers all the
+graphs counted in the lemma.
+
+Let \(G\) be one such sparse host. Use Yang's Proposition~3.1
+\cite{Yang} with \(t=\lceil\sqrt{\log_2 m}\rceil\) and \(r=t^{16}\).
+It gives a diagonal graph \(D\) with maximum degree less than \(r\)
+and a collection of subgraphs \(C\subseteq G\). In each \(C\) the
+family \(\mathcal Q_D(C)\) of four-cycles with neither diagonal in
+\(D\) has at most \(m^2/t\) members. The number of \(C_4\)-free
+subgraphs of \(G\) is at most \(2^{o(m^{3/2})}\) times the maximum
+of their counts in these \(C\).
+
+In Yang's encoding \cite[Section~4.1 and Lemma~4.2]{Yang}, repeatedly
+remove a connected \(t\)-vertex set from \(D[N_C(u)]\) until none
+remains; let \(\mathcal K_u\) be the component vertex sets in the
+remainder. The removed sets together with \(\mathcal K_u\)
+partition \(N_C(u)\). Each set \(S\) of the partition corresponds to
+a vertex of degree \(|S|\) in a split-vertex graph. The \(C_4\)-free
+subgraphs of \(C\) are encoded by a record with
+\((m+1)^{e(D^t)}\) possibilities and a matching in that graph.
+Here \(e(D^t)\le mr^t=m^{1+o(1)}\); the record costs \(o(m^{3/2})\)
+bits. By Yang's matching bound \cite[Proposition~2.3]{Yang}, the
+logarithm of the number of matchings is at most half the sum of
+the square roots of the split degrees. The removed \(t\)-sets
+contribute at most \(2e(C)/\sqrt t=o(m^{3/2})\) to this sum.
+
+We refine the remaining estimate in \cite[Lemma~4.3]{Yang} by
+retaining the supports. If \(T,W\subseteq[m]\) and
+\(N_C(u)\subseteq W\) for each \(u\in T\), we claim
+\begin{equation}\label{sel}
+ \sum_{u\in T}\sum_{S\in\mathcal K_u}\sqrt{|S|}
+ \le |T|\sqrt{|W|}+o(m^{3/2}).
+\end{equation}
+Set \(f_u=\sum_{S\in\mathcal K_u}\mathbf 1_S/\sqrt{|S|}\).
+The vectors for \(u\in T\) are supported on \(W\).
+They satisfy \( \sum_{u\in T}\|f_u\|_2^2\le2e(C)\).
+Over pairs \(ab\) in \(D\), their inner products sum to at most
+\(\sum_v e(D[N_C(v)])\le r e(C)\), since
+\(f_u\le\mathbf 1_{N_C(u)}\) entrywise.
+
+For \(ab\notin D\), choose one point \(x\) in the common support
+if it is nonempty. Let \(S_a,S_b\) be the residual components
+containing \(x\). The contribution from \(S_a\cap S_b\) is at most
+one. Each other point \(y\) of the common support lies in a
+different residual component from \(x\) for at least one endpoint.
+Thus \(xy\notin D\), so \(a,x,b,y\) form a member of
+\(\mathcal Q_D(C)\). Each such cycle is charged for at most its
+two diagonals. It follows that
+\[
+ \left\|\sum_{u\in T} f_u\right\|_2^2
+ \le |T|^2+2(r+1)e(C)+4|\mathcal Q_D(C)|
+ = |T|^2+o(m^2).
+\]
+Cauchy--Schwarz against \(\mathbf 1_W\) proves \eqref{sel}.
+The errors are uniform in \(T,W\) because
+\(r=O((\log m)^8)\), \(e(C)=O_\varepsilon(m^{3/2})\), and
+\(|\mathcal Q_D(C)|\le m^2/t\).
+
+Apply \eqref{sel} to \(T=A,\ W=[m]\setminus A\), and then to
+\(T=[m]\setminus A,\ W=[m]\). Add the estimates and apply the
+factor \(1/2\) in the matching bound. Restore the record and container
+costs, sum over the initial hosts, and let the arbitrary fixed
+\(\varepsilon\) tend to zero. This proves the claimed upper bound.
+\end{proof}
+
+Let \(g(a)=(a\sqrt{1-a}+1-a)/2\), for \(0\le a\le1\).
+The lemma, summed over the at most \(2^m\) choices of an independent
+set of size \(\lceil 7m/20\rceil\), counts all \(C_4\)-free graphs
+with independence number at least \(7m/20\).
+Since \(g\) decreases on \((0,1)\) and
+\(\sqrt{13/20}<807/1000\), this count is at most
+\begin{equation}\label{bad}
+  2^{(18649/40000+o(1))m^{3/2}}.
+\end{equation}
+
+\section{A lower count for graphs of girth at least five}
+
+For every sufficiently large \(m\), take a \(C_4\)-free graph \(P\)
+on \(m\) vertices with \(e\ge(1/2-o(1))m^{3/2}\) edges, using the
+classical polarity construction \cite[Section~3]{Brown}.
+In brief, take the one-dimensional subspaces of \(\mathbb F_p^3\)
+and join distinct orthogonal subspaces. Any pair has at most one
+common neighbour, since two distinct orthogonal planes intersect
+in one line. The degrees are at least \(p\). Take a prime
+\(p=(1-o(1))\sqrt m\) with \(p^2+p+1\le m\), possible by the prime
+number theorem, and pad with isolated vertices.
+
+In a \(C_4\)-free graph the triangles are edge-disjoint: two triangles
+sharing an edge would give a four-cycle through their two distinct
+third vertices. If \(P\) has \(j\) triangles, independently select
+one of the seven proper edge subsets of each, and choose an
+arbitrary subset of the other edges. These
+\(7^j 2^{e-3j}\ge 7^{e/3}\) distinct graphs have girth at least five.
+Thus the number of such graphs on \([m]\) is at least
+\begin{equation}\label{good}
+  2^{(\log_2(7)/6-o(1))m^{3/2}}.
+\end{equation}
+The comparison is strict:
+\(18649/40000<7/15<\log_2(7)/6\), the last inequality following
+from \(7^5>2^{14}\). Equations~\eqref{bad} and \eqref{good} show
+that a uniform graph of girth at least five has independence
+number less than \(7m/20\) except with probability
+\(2^{-\Omega(m^{3/2})}\).
+
+\section{Transfer to induced six-cycle exclusion}
+
+By Reed's partition theorem \cite[Theorem~2 and Section~8]{Reed},
+all but an \(o(1)\) fraction of labelled induced-\(C_6\)-free graphs
+admit a partition \(X\sqcup Y\) with \(X\) independent and
+\(G[Y]=\overline H\) for a graph \(H\) of girth at least five.
+Conversely such a partition certifies induced-\(C_6\)-freeness
+regardless of the cross edges. Indeed deleting an independent
+subset from a six-cycle leaves a stable triple or two disjoint
+edges as an induced subgraph. For a stable triple one deletes
+alternate vertices; for an independent pair, removing vertices at
+distance two leaves a three-vertex path and an isolate, and removing
+opposite vertices leaves two disjoint edges. Smaller independent
+sets extend to an independent pair. Neither obstruction can occur
+in \(\overline H\).
+
+Fix a partition with \(|Y|=m=\lfloor n/2\rfloor\). Choose \(H\)
+as in \eqref{good} and choose the cross edges arbitrarily. This
+gives a denominator count of at least
+\[
+  2^{\lfloor n^2/4\rfloor+(\log_2(7)/6-o(1))m^{3/2}}.
+\]
+For \(b=|Y|\), each partition has \(2^{b(n-b)}\) cross-edge choices
+for each possible \(H\). If \(|b-n/2|\ge n^{4/5}\), the cross
+exponent is at most \(n^2/4-n^{8/5}\), dominating the
+\(O(n^{3/2})\) logarithm for choices of \(H\)
+\cite[Theorem~1.1]{Yang}. Even after summing over at most \(2^n\)
+partitions, this count is negligible. In the complementary range,
+\(b^{3/2}=(1+o(1))m^{3/2}\). The number of graphs with such a
+partition and \(\alpha(H)\ge7b/20\) is at most
+\[
+  2^{\lfloor n^2/4\rfloor+(18649/40000+o(1))m^{3/2}}
+\]
+by \eqref{bad}; again it is negligible. Counting a graph more
+than once only increases these upper bounds. Including Reed's
+\(o(1)\) exceptional fraction, a typical \(G\) therefore has
+\(b=(1/2+o(1))n\) and \(\alpha(H)<7b/20\) in a certifying partition.
+
+Any colour class meets \(Y\) in at most two vertices, since \(H\)
+is triangle-free. A clique meets \(X\) in at most one vertex.
+Consequently \(\chi(G)\ge b/2\) and \(\omega(G)\le7b/20+1\).
+For any \(|Z|\le n/8\), the same partition gives
+\[
+ \chi(G-Z)\ge (b-|Z|)/2\ge(3/16-o(1))n,\qquad
+ \omega(G-Z)\le\omega(G)\le(7/40+o(1))n .
+\]
+This completes the proof of Theorem~\ref{main}. It is a statement
+about typical graphs, not the classical Erd\H{o}s--Hajnal conjecture,
+which quantifies over every graph in a forbidden induced-subgraph
+class.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatsky directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{RY}
+B. Reed and Y. Yuditsky, The asymptotic \(\chi\)-boundedness of
+hereditary families, \href{https://arxiv.org/abs/2506.01070v1}{arXiv:2506.01070v1},
+2025. \href{https://arxiv.org/html/2506.01070v1#S3}{Section~3}.
+\bibitem{MS}
+R. Morris and D. Saxton, The number of \(C_{2\ell}\)-free graphs,
+\emph{Adv. Math.} \textbf{298} (2016), 534--580.
+\href{https://doi.org/10.1016/j.aim.2016.05.001}{DOI}.
+\bibitem{Yang}
+T. Yang, The number of \(C_4\)-free graphs,
+\href{https://arxiv.org/abs/2610.39595v1}{arXiv:2610.39595v1}, 2026.
+\href{https://arxiv.org/html/2610.39595v1#S4}{Section~4}.
+\bibitem{Brown}
+W. G. Brown, On graphs that do not contain a Thomsen graph,
+\emph{Canad. Math. Bull.} \textbf{9} (1966), 281--285.
+\href{https://doi.org/10.4153/CMB-1966-036-2}{DOI}.
+\bibitem{Reed}
+B. Reed, The global structure of a typical graph without \(H\) as
+an induced subgraph when \(H\) is a cycle,
+\href{https://arxiv.org/abs/2506.03544v1}{arXiv:2506.03544v1}, 2025.
+\href{https://arxiv.org/html/2506.03544v1#S8}{Section~8}.
+\end{thebibliography}
+\end{document}
