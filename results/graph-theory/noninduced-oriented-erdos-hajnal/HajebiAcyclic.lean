@@ -1199,3 +1199,182 @@ theorem acyclic_forbidden_large_set {n k : Nat}
 
 end OSP.HajebiCore
 #print axioms OSP.HajebiCore.acyclic_forbidden_large_set
+
+namespace OSP.HajebiCore
+
+private theorem acyclic_mono {V : Type u} {D : Digraph V} {S T : V → Prop}
+    (h : AcyclicOn D T) (sub : ∀ x, S x → T x) : AcyclicOn D S := by
+  intro k hk cyc
+  obtain ⟨f,hclose,hedge,hinj,hm⟩ := cyc
+  exact h k hk ⟨f,hclose,hedge,hinj,fun i => sub _ (hm i)⟩
+
+private theorem acyclic_image {V W : Type u} (D : Digraph W) (f : V → W) (S : V → Prop)
+    (h : AcyclicOn (fun a b => D (f a) (f b)) S) :
+    AcyclicOn D (fun y => ∃ a, S a ∧ y = f a) := by
+  classical
+  intro k hk cyc
+  obtain ⟨x,hclose,hedge,hinj,hm⟩ := cyc
+  let repr (i : Fin k) := Classical.choose (hm i)
+  have hrepr (i : Fin k) : S (repr i) ∧ x i.val = f (repr i) := Classical.choose_spec (hm i)
+  let g (j : Nat) := repr ⟨j%k,Nat.mod_lt _ hk⟩
+  have lift (i : Nat) (hi : i < k) : f (g i) = x i := by
+    change f (repr ⟨i%k,_⟩) = _
+    rw [show (⟨i%k,Nat.mod_lt _ hk⟩ : Fin k) = ⟨i,hi⟩ from Fin.ext (Nat.mod_eq_of_lt hi)]
+    exact (hrepr ⟨i,hi⟩).2.symm
+  have hgc : g k = g 0 := by simp [g]
+  have cover (i : Nat) (hi : i ≤ k) : f (g i) = x i := by
+    by_cases hlt : i < k
+    · exact lift i hlt
+    · have he : i=k := by omega
+      subst i
+      rw [hgc,hclose]
+      exact lift 0 hk
+  refine h k hk ⟨g,hgc,?_,?_,?_⟩
+  · intro i
+    change D (f (g i.val)) (f (g (i.val+1)))
+    rw [lift _ i.isLt, cover _ (by have hi := i.isLt; omega)]
+    exact hedge i
+  · intro i j he
+    apply hinj
+    change x i.val = x j.val
+    change g i.val = g j.val at he
+    rw [← lift _ i.isLt,← lift _ j.isLt, he]
+  · intro i
+    exact (hrepr ⟨i.val%k,Nat.mod_lt _ hk⟩).1
+
+private def exponentFor (k : Nat) : Nat := 2^(k-1)*(2^(k-1)+2)
+
+private theorem hereditary_chunk {V : Type} {k : Nat} {H : Digraph (Fin k)} {D : Digraph V}
+    (ha : AcyclicOn H (fun _ => True)) (hor : Oriented D) (free : ¬ SubdigraphCopy H D)
+    (t : Nat) (xs : List V) (nd : xs.Nodup) (hs : t^(exponentFor k) ≤ xs.length) :
+    ∃ ys : List V, ys.length = t ∧ ys.Nodup ∧ (∀ y, y ∈ ys → y ∈ xs) ∧ AcyclicOn D (fun y => y ∈ ys) := by
+  let f (i : Fin xs.length) := xs[i.val]
+  let E (i j : Fin xs.length) := D (f i) (f j)
+  have hi : Function.Injective f := list_index_injective nd
+  have he : Oriented E := ⟨fun i => hor.1 _,fun i j => hor.2 (f i) (f j)⟩
+  have hf : ¬ SubdigraphCopy H E := fun h => free (subdigraph_copy_trans h ⟨f,hi,fun _ _ h' => h'⟩)
+  obtain ⟨a,⟨z,hz,hac⟩,hpow⟩ := acyclic_forbidden_large_set ha he hf
+  have hpos : exponentFor k ≠ 0 := by
+    have hp : (0 : Nat) < 2^(k-1) := Nat.pow_pos (by decide)
+    exact Nat.ne_of_gt (Nat.mul_pos hp (by omega))
+  have ht : t ≤ a := by
+    apply Nat.le_of_not_gt
+    intro hlt
+    exact Nat.not_lt_of_ge (Nat.le_trans hs hpow) (Nat.pow_lt_pow_left hlt hpos)
+  let e (i : Fin t) : Fin a := ⟨i.val,Nat.lt_of_lt_of_le i.isLt ht⟩
+  let g (i : Fin t) := f (z (e i))
+  let ys := List.ofFn g
+  have hnd : ys.Nodup := by
+    change List.Pairwise (fun i j => i ≠ j) ys
+    apply List.pairwise_iff_getElem.mpr
+    intro i j hix hjx hij heq
+    have hget (j : Nat) (hj : j < ys.length) : ys[j] = g ⟨j, by simpa [ys] using hj⟩ := List.getElem_ofFn hj
+    rw [hget i hix,hget j hjx] at heq
+    have hij' := congrArg (fun u : Fin a => u.val) (hz (hi heq))
+    exact Nat.ne_of_lt hij hij'
+  refine ⟨ys, by simp [ys], hnd, ?_, ?_⟩
+  · intro y hy
+    obtain ⟨i,hi⟩ := List.mem_ofFn.mp hy
+    rw [← hi]
+    exact List.getElem_mem (z (e i)).isLt
+  · apply acyclic_mono (acyclic_image D f (fun w => ∃ j, w = z j) hac)
+    intro y hy
+    obtain ⟨i,hi⟩ := List.mem_ofFn.mp hy
+    exact ⟨z (e i), ⟨e i,rfl⟩, hi.symm⟩
+
+private def RankedColoring {V : Type u} (D : Digraph V) (xs : List V) (q : Nat) (f : V → Nat) : Prop :=
+  (∀ x, x ∈ xs → f x < q) ∧ ∀ j, AcyclicOn D (fun x => x ∈ xs ∧ f x = j)
+
+private theorem greedy_lists {V : Type u} {D : Digraph V} (hor : Oriented D)
+    (t T : Nat) (ht : 0 < t)
+    (find : ∀ xs : List V, xs.Nodup → T ≤ xs.length →
+      ∃ ys : List V, ys.length = t ∧ ys.Nodup ∧ (∀ y, y ∈ ys → y ∈ xs) ∧ AcyclicOn D (fun y => y ∈ ys))
+    (xs : List V) (nd : xs.Nodup) :
+    ∃ q : Nat, q*t ≤ xs.length+T*t ∧ ∃ f : V → Nat, RankedColoring D xs q f := by
+  classical
+  generalize leq : xs.length = n
+  induction n using Nat.strongRecOn generalizing xs with
+  | ind n ih =>
+    by_cases hT : T ≤ n
+    · obtain ⟨ys,hy,hynd,hsub,hay⟩ := find xs nd (by rw [leq]; exact hT)
+      let p (x : V) : Bool := decide (x ∈ ys)
+      let part := xs.filter p
+      let rem := xs.filter (fun x => !p x)
+      have hndp : part.Nodup := List.Pairwise.filter _ nd
+      have hnd : rem.Nodup := List.Pairwise.filter _ nd
+      have one (x : V) : x ∈ part ↔ x ∈ ys := by
+        constructor
+        · intro h
+          exact of_decide_eq_true (List.mem_filter.mp h).2
+        · intro h
+          exact List.mem_filter.mpr ⟨hsub x h, decide_eq_true h⟩
+      have hnpart : part.length = t := by
+        have hl := length_le_of_nodup_covered part ys hndp (fun x h => (one x).mp h)
+        have hr := length_le_of_nodup_covered ys part hynd (fun x h => (one x).mpr h)
+        omega
+      have hsum : t+rem.length = n := by
+        have hh : part.length+rem.length = xs.length := split_length p xs
+        omega
+      obtain ⟨q,hq,f,hf,hcols⟩ := ih rem.length (by omega) rem hnd rfl
+      let g (x : V) := if x ∈ ys then q else f x
+      have isrem (x : V) (hx : x ∈ xs) (hy : x ∉ ys) : x ∈ rem := by
+        apply List.mem_filter.mpr
+        exact ⟨hx,by simp [p,hy]⟩
+      refine ⟨q+1, ?_, g, ?_, ?_⟩
+      · rw [Nat.add_mul,Nat.one_mul]
+        omega
+      · intro x hx
+        by_cases h : x ∈ ys
+        · simp [g,h]
+        · have hh := hf x (isrem x hx h)
+          simpa only [g,if_neg h] using Nat.lt_trans hh (Nat.lt_succ_self q)
+      · intro j
+        by_cases h : j=q
+        · apply acyclic_mono hay
+          intro x hx
+          by_cases hy : x ∈ ys
+          · exact hy
+          · have hh := hf x (isrem x hx.1 hy)
+            have hz : f x = q := by simpa only [g,if_neg hy,h] using hx.2
+            omega
+        · apply acyclic_mono (hcols j)
+          intro x hx
+          have hy : x ∉ ys := by
+            intro hy
+            have he : q=j := by simpa only [g,if_pos hy] using hx.2
+            exact h he.symm
+          exact ⟨isrem x hx.1 hy,by simpa only [g,if_neg hy] using hx.2⟩
+    · refine ⟨n,?_,fun x => xs.idxOf x,?_,?_⟩
+      · have hh := Nat.mul_le_mul_right t (show n ≤ T by omega)
+        omega
+      · intro x hx
+        rw [← leq]
+        exact List.idxOf_lt_length_iff.mpr hx
+      · intro j
+        apply independent_is_acyclic
+        intro x y hx hy hed
+        have h1 := List.getElem_idxOf (List.idxOf_lt_length_iff.mpr hx.1)
+        have h2 := List.getElem_idxOf (List.idxOf_lt_length_iff.mpr hy.1)
+        have he : xs.idxOf x = xs.idxOf y := hx.2.trans hy.2.symm
+        have eq : x = y := by rw [← h1,← h2]; congr
+        subst y
+        exact hor.1 x hed
+
+/-- Exact threshold-greedy coloring with no external theorem arguments. -/
+theorem acyclic_forbidden_greedy {n k t : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)} (ht : 0 < t)
+    (ha : AcyclicOn H (fun _ => True)) (hor : Oriented D) (free : ¬ SubdigraphCopy H D) :
+    ∃ q : Nat, q*t ≤ n + t^(2^(k-1)*(2^(k-1)+2))*t ∧
+      ∃ col : Fin n → Fin q, AcyclicColoring D col := by
+  let xs := List.finRange n
+  obtain ⟨q,hq,f,hf,hc⟩ := greedy_lists hor t (t^(exponentFor k)) ht
+    (hereditary_chunk ha hor free t) xs (List.nodup_finRange n)
+  let col (x : Fin n) : Fin q := ⟨f x,hf x (List.mem_finRange x)⟩
+  refine ⟨q,by simpa [xs,exponentFor] using hq,col,?_⟩
+  intro j
+  apply acyclic_mono (hc j.val)
+  intro x hx
+  exact ⟨List.mem_finRange x,congrArg (fun i : Fin q => i.val) hx⟩
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.acyclic_forbidden_greedy
