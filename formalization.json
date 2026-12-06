@@ -103,7 +103,7 @@
     "inputs": "Hartshorne (1977), Chapter II, Exercise 7.9, the projective-bundle Picard formula; standard dimension bounds for semialgebraic incidence sets.",
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
-  "borsuk-eight-upper-79": {
+  "borsuk-upper-bounds": {
     "inputs": "[Tolmachev, 2026, Lemma 3.9 and Propositions 3.3 and 5.2](https://arxiv.org/html/2611.16775v1): Jung–Lassak lens containment and angular estimates for the half-cube-plus-axes configuration. Dimension six uses the sign-cone lemma and a separate axis-cell computation.",
     "work": "Formalize the directed reassignment in each band and the lens diameter inequalities, including the four additional pieces for dimension six. The supplied rational parameter checks run outside Lean."
   }
