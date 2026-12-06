@@ -2,11 +2,11 @@
 
 ## Reference for the online collection
 
-Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/overview/](https://opensmallproblems.github.io/overview/)
+Alexey Kravatskiy. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/overview/](https://opensmallproblems.github.io/overview/)
 
 ```bibtex
 @misc{kravatskiy2026opensmallproblems,
-  author = {Kravatskiy, Alexey and Khrulkov, Valentin and Oseledets, Ivan},
+  author = {Kravatskiy, Alexey},
   title  = {{OpenSmallProblems}: Automated Mathematical Discovery with {OpenAI Dot}},
   year   = {2026},
   url    = {https://opensmallproblems.github.io/overview/}
@@ -15,7 +15,7 @@ Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets. *OpenSmallProblems: Au
 
 Use one bibliography entry for the collection. In the text, identify the result by the full title of the note and, where useful, a theorem or section number. Link the title directly to the note.
 
-> See Kravatskiy et al. (2026), [“The non-induced oriented Erdős–Hajnal dichotomy”](https://opensmallproblems.github.io/notes/noninduced-oriented-erdos-hajnal/), Theorem 1.
+> See Kravatskiy (2026), [“The non-induced oriented Erdős–Hajnal dichotomy”](https://opensmallproblems.github.io/notes/noninduced-oriented-erdos-hajnal/), Theorem 1.
 
 If you need to show the note title in the bibliography itself, keep the same collection author list, title, year and URL, and append a section locator. BibTeX styles that print `note` can display it.
 

@@ -1,6 +1,6 @@
 # OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot
 
-**Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets** · First edition on 6 December 2026 · Revised on 6 December 2026.
+**Alexey Kravatskiy** · First edition on 6 December 2026 · Revised on 6 December 2026.
 
 [Canonical overview page](https://opensmallproblems.github.io/overview/) · [PDF](OpenSmallProblems-Overview.pdf) · [LaTeX source](overview.tex)
 

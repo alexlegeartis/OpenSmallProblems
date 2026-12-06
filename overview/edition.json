@@ -1,9 +1,7 @@
 {
   "title": "OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot",
   "authors": [
-    "Alexey Kravatskiy",
-    "Valentin Khrulkov",
-    "Ivan Oseledets"
+    "Alexey Kravatskiy"
   ],
   "abstract": "OpenSmallProblems collects proofs, counterexamples, and reductions developed with OpenAI Dot. A reduction does useful work even before its hypothesis is proved: a single advance on a large conjecture can settle several questions already linked to it. Four examples from graph theory, additive combinatorics, and number theory illustrate the approach. Each note pairs a readable proof with links to the original question and, when needed, a reproducible computation.",
   "first_published": "2026-12-06",

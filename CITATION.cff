@@ -4,10 +4,6 @@ title: "OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot"
 authors:
   - given-names: Alexey
     family-names: Kravatskiy
-  - given-names: Valentin
-    family-names: Khrulkov
-  - given-names: Ivan
-    family-names: Oseledets
 date-released: "2026-12-06"
 repository-code: "https://github.com/alexlegeartis/OpenSmallProblems"
 url: "https://opensmallproblems.github.io/overview/"

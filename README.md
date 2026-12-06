@@ -65,7 +65,7 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## Citation
 
-Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/overview/](https://opensmallproblems.github.io/overview/)
+Alexey Kravatskiy. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/overview/](https://opensmallproblems.github.io/overview/)
 
 Use this bibliography entry for the online collection. When citing a particular result, put the full note title and, where useful, the theorem number in the text. [Citation examples](CITING.md) · [BibTeX](CITATIONS.bib) · [CFF](CITATION.cff)
 
