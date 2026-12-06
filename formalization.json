@@ -4,8 +4,7 @@
     "work": "Prove that the finite lists cover the 12- and 13-edge cases, then check the exact linear and cubic certificates. The package supplies executable verifiers outside Lean."
   },
   "ulam-words-exponential-growth": {
-    "inputs": "The unique-splitting definition of binary Ulam words from [Bade–Cui–Labelle–Li, §3](https://math.colgate.edu/~integers/u102/u102.pdf).",
-    "work": "Verify the bounded-memory transition and return certificate, then prove the recurrence that gives exponential growth. The density conjecture is not a premise."
+    "work": "Start from the [unique-splitting definition of binary Ulam words](https://math.colgate.edu/~integers/u102/u102.pdf). Verify the bounded-memory transition and return certificate, then prove the recurrence that gives exponential growth. The density conjecture is not a premise."
   },
   "bellman-rhombus-diagonal": {
     "inputs": "[Gerriets and Poole's 60-degree rhombus covering theorem](https://doi.org/10.2307/2318909): that rhombus contains an isometric copy of every unit-length planar arc.",
