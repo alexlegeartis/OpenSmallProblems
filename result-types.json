@@ -1,0 +1,23 @@
+{
+  "erdos-frankl-rodl-12-13": "Proof",
+  "ulam-words-exponential-growth": "Proof",
+  "bellman-rhombus-diagonal": "Restricted proof",
+  "distance-variance-spherical-shells": "Proof",
+  "erde-extensible-no-three-in-line": "Proof",
+  "kasimatis-stein-equidissection-algebraicity": "Proof",
+  "nayar-tkocz-lp-sections": "Proof via reduction",
+  "sphere-prefix-optimal-distance": "Proof",
+  "noninduced-oriented-erdos-hajnal": "Proof via reduction",
+  "random-half-implies-small-transversal": "Reduction",
+  "typical-induced-c6-chromatic-gap": "Refutation",
+  "typical-k2t-free-graphs": "Proof",
+  "weighted-k33-free-graphs": "Proof",
+  "sun-implies-machale": "Reduction",
+  "erdos-912-factorial-exponents": "Reduction",
+  "lonely-runner-five-replacements": "Finite verification",
+  "rank-four-hasse-threefolds": "Proof",
+  "star-binary-periodicity": "Refutation",
+  "strong-rudin-finite-extension": "Finite verification",
+  "weighted-sidon-sets": "Proof",
+  "one-sample-forecast": "Example"
+}

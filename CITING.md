@@ -27,4 +27,4 @@ The URL identifies the living overview and its current PDF. The overview records
 
 ## Citing a standalone note or checking an exact version
 
-The note pages give their own bylines and commit-pinned sources; the collection byline does not transfer to individual notes. [CITATIONS.bib](CITATIONS.bib) retains individual-note entries for readers who specifically need them. To pin an exact proof version, use its commit-pinned link from the result table or note page. Cite the relevant original work separately when relying on it; preserve any stated hypotheses or limits.
+The note pages give their own bylines and commit-pinned sources; the collection byline does not transfer to individual notes. [CITATIONS.bib](CITATIONS.bib) contains only the recommended collection entry. [NOTE-CITATIONS.bib](NOTE-CITATIONS.bib) preserves optional standalone-note records for exact attribution. To pin an exact proof version, use its commit-pinned link from the result table or note page. Cite the relevant original work separately when relying on it; preserve any stated hypotheses or limits.
