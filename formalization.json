@@ -78,5 +78,9 @@
   },
   "one-sample-forecast": {
     "work": "A suitable starter formalization: encode the two finite experiments, verify their joint probability tables and posterior decision values, then prove the finite-model formula. The cited decision theory gives context; the counterexample is an explicit calculation."
+  },
+  "alexander-square-endpoint-perimeter": {
+    "inputs": "[Bezdek–Connelly–Csikós (2006), Corollary 1 and Proposition 3](https://pi.math.cornell.edu/~connelly/Bezdek-Connelly-Csikos.pdf#page=3): ball-hull perimeter duality and the case with all source points on the ball-hull boundary.",
+    "work": "Formalize the circular-cap geometry and perimeter comparison, including the rational interval checks. The JavaScript verifier checks numerical inequalities outside Lean."
   }
 }
