@@ -14,6 +14,8 @@ From this directory, run `python3 verify.py` (standard library only). The checke
 
 Build the typeset note with `latexmk -pdf note.tex`; the numbered references are included in the TeX source.
 
+[Lean verification](lean/README.md) proves growth with rational base 1.1 from the explicit local certificate inputs.
+
 ## AI Usage
 
 OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.

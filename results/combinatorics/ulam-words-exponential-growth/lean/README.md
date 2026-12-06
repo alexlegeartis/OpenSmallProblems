@@ -1,0 +1,7 @@
+# Lean verification: binary Ulam words, certificate to growth
+
+[UlamPathGrowth.lean](UlamPathGrowth.lean) checks the path-counting and length-completion argument in §4 of [Exponential growth of binary Ulam words at every sufficiently large length](../solution.md). The question is from [Adutwum et al. (2025), p. 2](https://math.colgate.edu/~integers/z102/z102.pdf#page=2).
+
+The main theorem, `OSP.UlamPathGrowth.eventual_words_of_local_certificate`, takes a 28-bit seed in its start state, local closure under the 4- and 12-bit branches with different first bits, and an accepting return plus ending of length 53+k for k in {0,1,14,11}. Those are typed inputs furnished by the bounded-memory proof and the six-state checker in §§2–3. Lean checks that the hypotheses give a duplicate-free list of accepted n-bit words for every n≥95. For its length N, it proves 11^(n−103) ≤ N·10^n. This is a rational-base lower bound of 1.1, slightly weaker than the note's exact real base. The automaton's specific Ulam memberships and the bounded-memory proof connecting the local rules to the recursive Ulam definition are not checked in this file.
+
+Replay with a compatible toolchain: `lean UlamPathGrowth.lean`. Verified in local Lean 4.33.0-pre WASM, Problems 0. All six printed declarations use [propext, Quot.sound] only. SHA-256: `1109a456e718a8f5a486d640bb922d21c8543ac5f082d849303a67573bab29d9`.
