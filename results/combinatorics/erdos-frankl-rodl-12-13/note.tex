@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Near-quadratic lower bounds for the (15,12) and (16,13) problems},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\title{Near-quadratic lower bounds for the \((15,12)\) and \((16,13)\) problems}
+\author{Alexey Kravatskiy}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every sufficiently large integer \(n\), we construct a linear
+tripartite \(3\)-uniform hypergraph on \(n\) vertices with at least
+\(n^2\exp(-C(\log n)^{2/3})\) edges in which every twelve distinct edges
+span at least sixteen vertices and every thirteen span at least
+seventeen. This proves the \(e=12\) and \(e=13\) lower-bound
+cases of a question of Erd\H{o}s, Frankl and R\"odl from 1986. We use the
+construction of Kong, Shangguan and Wang, with a strengthened Behrend
+set. An exact finite certificate excludes the remaining configurations
+using convex mean relations and cubic identities.
+\end{abstract}
+
+For \(m\ge3\), a \(3\)-uniform hypergraph is \((m+3,m)\)-free if every
+\(m\) distinct edges span more than \(m+3\) vertices. Write
+\(f_3(n,m+3,m)\) for its largest possible edge count on \(n\) vertices.
+The near-quadratic lower bound for every fixed \(m\) was asked by
+Erd\H{o}s, Frankl and R\"odl \cite[Problem 6.2, p.~120]{EFR}.
+Kong, Shangguan and Wang \cite[Remark 1.2 and Appendix A]{KSW}
+gave one construction proving it simultaneously through \(m=11\).
+
+\begin{theorem}\label{th:main}
+There is an absolute constant \(C>0\) such that, for every sufficiently
+large integer \(n\), there is a linear tripartite \(3\)-uniform
+hypergraph on \(n\) vertices with at least
+\(n^2\exp(-C(\log n)^{2/3})\) edges that is \((m+3,m)\)-free for each
+\(3\le m\le13\). In particular,
+\[
+ \min\{f_3(n,15,12),f_3(n,16,13)\}
+     \ge n^2\exp(-C(\log n)^{2/3}).
+\]
+\end{theorem}
+
+This settles the \(m=12,13\) lower-bound cases. It does not settle the
+Brown--Erd\H{o}s--S\'os upper-bound question \cite{BES}, or either
+bound for all fixed \(m\).
+
+\section{The construction and the first varying coordinate}
+
+\begin{lemma}\label{lem:behrend}
+For each sufficiently large prime \(p\), there is a set \(S\subseteq\Fp\)
+with \(|S|\ge p\exp(-O(\sqrt{\log p}))\) such that if
+\(s_0,s_1,\ldots,s_\ell\in S\) and positive integers
+\(a_1,\ldots,a_\ell\) have sum \(k\le6\), then
+\[
+  k s_0 = \sum_{i=1}^{\ell}a_i s_i
+  \quad\Longrightarrow\quad s_1=\cdots=s_\ell=s_0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the sphere shell in Behrend's construction \cite{Behrend}.
+Let \(h=\lfloor\sqrt{\log p}\rfloor\),
+\(q=\lfloor(p/12)^{1/h}/12\rfloor\), and \(B=12q\).
+Among the \(h\)-digit base-\(B\) words using digits \(0,\ldots,q-1\),
+retain the largest squared Euclidean norm shell, of size at least
+\(q^h/(1+h(q-1)^2)\). The numerical values of the words are less than
+\(B^h\le p/12\). The weighted sums in the assertion are below \(p\) and
+carry-free. Thus the equation holds for the digit vectors, and strict
+convexity of squared Euclidean norm forces their equality. As
+\(q\ge(p/12)^{1/h}/24\) for large \(p\), the displayed size bound gives
+the stated estimate.
+\end{proof}
+
+Take \(S\) from Lemma~\ref{lem:behrend}. We use the construction
+of \cite[\S2]{KSW} on three disjoint copies of \(\Fp^d\), where \(d\ge2\).
+Include the triple \((X,Y,Z)\) whenever
+\(Y_j-X_j\in S\) for \(1\le j<d\), \(Y_d=X_d\), and
+\begin{equation}\label{eq:construction}
+ Z_1=X_1+Y_1,\qquad
+ Z_j=X_j+Y_j+X_{j-1}Y_{j-1}^2\quad(2\le j\le d).
+\end{equation}
+It is linear, has \(3p^d\) vertices and \(p^d|S|^{d-1}\) edges,
+and is \((m+3,m)\)-free for \(3\le m\le11\) by
+\cite[Lemma 2.1, \S2.2 and Appendix A]{KSW}, since \(S\) has
+no nontrivial three-term arithmetic progression.
+
+We exclude the cases \(m=12,13\) in order. At each step assume
+\((m'+3,m')\)-freeness for \(3\le m'<m\) and suppose that \(m\) distinct
+edges span at most \(m+3\) vertices. Write \(F\) for their configuration.
+They span exactly \(m+3\) and have minimum degree at least two:
+otherwise deleting one edge leaves \(m-1\) edges on at most \(m+2\)
+vertices. Each proper subset of \(j\ge3\) edges spans at least \(j+4\)
+vertices. By \cite[Lemma A.1]{KSW}, the maximum degree is at most four.
+Indeed, a degree-\(q_0\) star has \(2q_0\) other vertices, each requiring
+an edge outside the star, and no such edge can meet the star in two
+vertices by linearity and absence of loose triangles. Therefore
+\(m-q_0\ge2q_0\). The configuration is connected: a component has at
+least three edges by linearity and minimum degree two, and two
+components would already give at least \(m+8\) vertices.
+The sorted part sizes are \((3,6,6),(4,5,6),(5,5,5)\) for \(m=12\)
+and \((4,6,6),(5,5,6)\) for \(m=13\); in each case this follows
+from the part degree sums \(m\) and degree range two to four.
+
+Take the first coordinate in which the \(X\) or \(Y\) labels are
+nonconstant on their parts of \(F\). By \cite[Lemma A.4]{KSW},
+this coordinate is less than \(d\) and, after subtracting the common
+contribution of the preceding coordinate from the \(Z\) labels,
+the resulting scalars satisfy
+\begin{equation}\label{eq:line}
+ z=x+y,\qquad s_e=y-x\in S \quad\text{for }e=(x,y,z).
+\end{equation}
+For an edge weighting \(\eta\) whose sum at each vertex is zero,
+the same lemma gives \(\sum_e\eta_e s_e^3=0\).
+For clarity, multiply the next coordinate in
+\eqref{eq:construction} by \(\eta_e\) and sum over the edges.
+All linear terms cancel, so \(\sum_e\eta_e xy^2=0\).
+The identity \(6xy^2=(x+y)^3-(y-x)^3-2x^3\)
+and vertex balance give the cubic relation when \(p>3\).
+
+Center the scalar labels by fixing one \(x\) and one \(y\) label to zero
+and subtract their sum from all \(z\) labels. Write \(r_e=y-x\)
+for the new difference; then \(s_e=r_e+c_0\) for a common constant
+\(c_0\). The weighted sums of \(1,r_e,r_e^2\) vanish by vertex
+balance, using \(r_e^2=2x^2+2y^2-z^2\) for the centered labels.
+Consequently
+\begin{equation}\label{eq:stress}
+ \sum_e\eta_e r_e^3=0 .
+\end{equation}
+Positive mean relations among the \(r_e\) hold with the same
+coefficients among the \(s_e\).
+
+\section{The exact finite exclusion}
+
+The accompanying \texttt{verify-12.js} and \texttt{verify-13.js}
+implement the finite exclusion described below. They use exact
+integer arithmetic for all linear algebra and polynomial comparisons.
+
+\paragraph{Hypergraph enumeration.}
+Use the parts of sizes \(a,b\) as rows and columns. By linearity,
+each occupied cell is one triple. The remaining part of size \(c\)
+partitions the \(m\) cells into induced matchings: cells carrying a
+common label must be in distinct rows and columns, and neither
+off-diagonal corner of their rectangle can be occupied, since it
+would create a loose triangle. Enumerate all row degree types with
+entries from two to four and sum \(m\), order rows by decreasing
+size, and order equal-size row masks increasingly. The generator
+tries all masks of each size, maintaining column degrees between
+the feasible minimum and maximum. To reduce duplication it compares
+a support with a column permutation followed by resorting the rows;
+the least comma-separated row vector in each orbit always survives.
+For each third-part degree type, partition the cells into induced
+matchings of those sizes, by taking the smallest unused cell in
+the next matching. Discard if some proper subset of three to \(m-1\)
+edges spans at most its number of edges plus three vertices.
+
+\paragraph{Convex elimination.}
+In each retained array, choose which vertex part plays the role of
+\(z\), with one ordering of the other two parts: interchanging
+\(x,y\) negates differences and the cubic, preserving the tests.
+The centered linear equations \(z=x+y\) give a nullspace. In its
+integer basis each difference is a linear form \(r_e=u_e\cdot t\).
+If \(u_e\) lies strictly inside a segment, triangle, or tetrahedron
+of other coefficient vectors, their positive rational mean gives a
+relation on the differences. The verifier obtains the coefficients from
+coordinate differences or signed minors, and checks that after making
+the coefficients primitive, their total is at most three for \(m=12\)
+and at most six for \(m=13\). Lemma~\ref{lem:behrend} forces equality; add
+these linear equalities and repeat. Each step reduces the nullity.
+The exact calculations can be carried out over \(\mathbb Q\): for every
+sufficiently large prime, all rank tests, bases, identities and nonzero
+coefficients in this fixed finite certificate transfer to \(\Fp\).
+Equivalently, exclude prime divisors of the finitely many nonzero minors
+and denominators appearing in these calculations.
+
+\paragraph{The cubic tests.}
+Nullity zero contradicts the choice of a first varying coordinate.
+For \(m=12\), the remaining systems have nullity two and a one-dimensional
+space of vertex-balanced edge weights. For a spanning weight vector,
+the polynomial in \eqref{eq:stress}, expressed in the basis coordinates
+\(u,v\), is checked to be a nonzero multiple of either \(uv(u-v)\) or
+\(u(u-v)(2u-v)\). On each vanishing line the verifier finds exactly three
+distinct coefficients of the line parameter among the difference forms,
+in arithmetic progression. A nonzero parameter gives a nontrivial
+progression among the \(s_e\), while a zero parameter contradicts the
+first varying coordinate.
+
+For \(m=13\), the remaining systems have nullity three. The verifier
+chooses a nonzero cubic from the vertex-balanced weights and certifies
+that it is a scalar multiple of a product of three integer linear forms.
+It finds the factors by testing primitive integer normals with
+coordinates between \(-3\) and \(3\), and checks the product identity
+on the entire grid \(\{0,1,2,3\}^3\). A polynomial of degree at most
+three in each coordinate is determined by this grid, so this certifies
+a formal polynomial identity. One of the three factors must vanish
+over \(\Fp\). After restricting the nullspace to each such plane, all
+remaining directions vanish by the same convex mean elimination.
+
+\begin{center}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+\(m\)& Part sizes & Arrays & Role tests & Convex only & Cubics & Branches\\
+\midrule
+12 & \((3,6,6)\) & 4 & 12 & 0 & 12 & 36\\
+12 & \((4,5,6)\) & 45 & 135 & 135 & 0 & 0\\
+12 & \((5,5,5)\) & 628 & 1884 & 1794 & 90 & 270\\
+13 & \((4,6,6)\) & 1932 & 5796 & 5796 & 0 & 0\\
+13 & \((5,5,6)\) & 2519 & 7557 & 7461 & 96 & 288\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table counts labelled arrays after the proper-subset test;
+different labellings can represent the same configuration. Branches
+are counted with multiplicity of the factors. Running
+\texttt{node verify-12.js} and \texttt{node verify-13.js} reproduces
+the counts and coefficient bounds. No configuration survives.
+
+\section{Every sufficiently large order}
+For given sufficiently large \(n\), set \(d=\lfloor(\log n)^{1/3}\rfloor\)
+and \(Q=(n/3)^{1/d}\). By Bertrand's postulate choose a prime
+\(Q/2<p\le Q\); it tends to infinity past all finite exclusions and
+\(3p^d\le n\). The edge count is at least
+\[
+ p^d|S|^{d-1}
+ \ge \exp\bigl((2d-1)\log p-O(d\sqrt{\log p})\bigr)
+ \ge n^2\exp(-O((\log n)^{2/3})).
+\]
+Adding isolated vertices gives exactly \(n\) vertices and proves
+Theorem~\ref{th:main}.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{EFR}
+P.~Erd\H{o}s, P.~Frankl and V.~R\"odl.
+The asymptotic number of graphs not containing a fixed subgraph
+and a problem for hypergraphs having no exponent.
+\emph{Graphs Combin.} \textbf{2} (1986), 113--121.
+\href{https://doi.org/10.1007/BF01788085}{doi:10.1007/BF01788085}.
+\bibitem{KSW}
+X.~Kong, C.~Shangguan and X.~Wang.
+A near-quadratic lower bound for the Brown--Erd\H{o}s--S\'os
+\((9,6)\)-problem.
+\href{https://arxiv.org/abs/2611.05261v2}{arXiv:2611.05261v2},
+8 November 2026.
+\bibitem{BES}
+V.~T.~S\'os, P.~Erd\H{o}s and W.~G.~Brown.
+On the existence of triangulated spheres in \(3\)-graphs, and related problems.
+\emph{Period. Math. Hungar.} \textbf{3} (1973), 221--228.
+\href{https://doi.org/10.1007/BF02018585}{doi:10.1007/BF02018585}.
+\bibitem{Behrend}
+F.~A.~Behrend.
+On sets of integers which contain no three terms in arithmetical progression.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\end{thebibliography}
+\end{document}
