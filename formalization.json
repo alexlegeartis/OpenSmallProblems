@@ -1,7 +1,7 @@
 {
   "erdos-frankl-rodl-12-13": {
-    "inputs": "[Kong–Shangguan–Wang, §2 and Appendix A](https://arxiv.org/html/2611.05261v2): the triangular construction, first-varying-coordinate lemma, and exclusions through 11 edges.",
-    "work": "Prove that the finite lists cover the 12- and 13-edge cases, then check the exact linear and cubic certificates. The package supplies executable verifiers outside Lean."
+    "inputs": "[Kong–Shangguan–Wang, §2 and Appendix A](https://arxiv.org/html/2611.05261v2): triangular construction and exclusions through 11 edges; in the Lean theorem the two scalar coordinate congruences and the modular vertex balances are explicit hypotheses.",
+    "work": "[Lean checks](lean/EFRCenteredCubic.lean) that these hypotheses imply the centered cubic stress identity for every shift. Enumeration, factor branches and the asymptotic count are outside this replay."
   },
   "ulam-words-exponential-growth": {
     "work": "Start from the [unique-splitting definition of binary Ulam words](https://math.colgate.edu/~integers/u102/u102.pdf). Verify the bounded-memory transition and return certificate, then prove the recurrence that gives exponential growth. The density conjecture is not a premise."

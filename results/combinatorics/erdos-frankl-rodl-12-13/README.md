@@ -11,3 +11,4 @@ For every sufficiently large $n$ there is one linear tripartite $3$-uniform hype
 - [Article (PDF)](note.pdf) · [LaTeX source](note.tex)
 - [Written proof](solution.md) · [Bibliography](refs.bib)
 - Exact checkers for [$e=12$](verify-12.js) and [$e=13$](verify-13.js). Run `node verify-12.js` and `node verify-13.js`. Neither requires additional packages.
+- [Lean verification](lean/README.md): the centered cubic reduction in section 1, with its hypotheses and scope.
