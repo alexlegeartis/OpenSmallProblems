@@ -16,7 +16,9 @@ Alexey Kravatskiy · 6 December 2026
 The file was checked with Lean 4.33.0-pre on 6 December 2026. Run `lean HajebiCore.lean` from this directory. The five included `#print axioms` checks report only `propext`, `Classical.choice`, and `Quot.sound`. Hajebi's existence theorem is an explicit input, not a Lean axiom. This file checks the finite projection.
 
 [Lean source for the cyclic direction](HajebiCyclic.lean). This standalone file includes the unchanged finite core and was checked together with it. Run `lean HajebiCyclic.lean`. Given Hajebi's eventual amplification hypothesis and a fixed forbidden digraph containing a directed cycle, `cyclic_counterexamples` constructs arbitrarily large avoiding graphs with the required integer-power bounds. The theorem `cyclic_no_polynomial` rules out any fixed natural-coefficient monomial bound on their dichromatic number in terms of independence number. 
-[Lean source for finite cyclic families](HajebiFamily.lean). This standalone file extends the same arguments to any finite family of forbidden digraphs each containing a directed cycle. Run `lean HajebiFamily.lean`. The two included axiom checks report only `propext`, `Classical.choice`, and `Quot.sound`. The positive Ramsey direction and the conversion to arbitrary real exponents stay in the prose proof.
+[Lean source for finite cyclic families](HajebiFamily.lean). This standalone file extends the same arguments to any finite family of forbidden digraphs each containing a directed cycle. Run `lean HajebiFamily.lean`. The two included axiom checks report only `propext`, `Classical.choice`, and `Quot.sound`. The conversion to arbitrary real exponents stays in the prose proof.
+
+[Lean source for the positive polynomial bound](HajebiAcyclic.lean). The file checks the polynomial bound for a single acyclic forbidden digraph, given its topological enumeration, the transitive tournament theorem and the off-diagonal Ramsey alternative as explicit inputs. The stronger positive power bound in Theorem 1 is not checked here. Run `lean HajebiAcyclic.lean`.
 
 ## AI Usage
 
