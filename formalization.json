@@ -98,5 +98,8 @@
   "cubic-uniformly-discrete-three-grid-forest": {
     "inputs": "[Xiao (2024), Theorem 2.1 and Lemma 2.11](https://arxiv.org/html/2110.01751v3): the Subspace Theorem and finiteness of nondegenerate almost-unit equations.",
     "work": "Check the primitive dual vectors, the integer plane, and the conjugate ratios; then carry the two external Diophantine inputs through the upper bound. The lower bound uses a cubic unit."
+  },
+  "borsuk-projector-orthogonal-compressions": {
+    "work": "Check the projected diameter identities and the nine compact covers, including boundary transfers in all eigenvalue cases. The extension to some oblique images uses semialgebraic incidence dimension."
   }
 }
