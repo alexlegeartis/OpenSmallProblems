@@ -21,5 +21,6 @@
   "weighted-sidon-sets": "Proof",
   "one-sample-forecast": "Example",
   "alexander-square-endpoint-perimeter": "Restricted proof",
-  "square-grid-dense-forests": "Proof"
+  "square-grid-dense-forests": "Proof",
+  "explicit-k-grid-dense-forests": "Restricted proof"
 }

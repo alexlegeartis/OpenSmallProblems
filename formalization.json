@@ -86,5 +86,9 @@
   "square-grid-dense-forests": {
     "inputs": "Dirichlet's pigeonhole approximation and elementary identities for Pell solutions and planar rotations; the argument does not assume the generic visibility theorem.",
     "work": "Formalize the segment-to-dual-vector lemma, quadratic field norm estimates, and the two Pell corridor constructions. No Lean file is included."
+  },
+  "explicit-k-grid-dense-forests": {
+    "inputs": "Dirichlet's pigeonhole approximation, standard facts on finite fields and determinants. Shirandami's generic bound is a comparator, not an assumption.",
+    "work": "Formalize short dual normals, the determinant rank deficiencies and the polynomial norm argument modulo p. The JavaScript replay checks small finite-field cases outside Lean."
   }
 }
