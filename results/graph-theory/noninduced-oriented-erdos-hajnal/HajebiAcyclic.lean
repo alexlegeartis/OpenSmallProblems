@@ -634,3 +634,97 @@ theorem acyclic_forbidden_polynomial_of_finite_inputs {n k a : Nat}
 end OSP.HajebiCore
 #print axioms OSP.HajebiCore.no_large_underlying_clique
 #print axioms OSP.HajebiCore.acyclic_forbidden_polynomial_of_finite_inputs
+
+namespace OSP.HajebiCore
+
+private theorem split_length {V : Type u} (p : V → Bool) (xs : List V) :
+    (xs.filter p).length + (xs.filter fun x => !(p x)).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    cases h : p x <;> simp [h] <;> omega
+
+private theorem tournament_list {V : Type u} {D : Digraph V} (t : Tournament D)
+    (m : Nat) (xs : List V) (nd : xs.Nodup) (hs : 2^m ≤ xs.length) :
+    ∃ ys : List V, ys.length = m+1 ∧ ys.Pairwise D ∧ ∀ y, y ∈ ys → y ∈ xs := by
+  classical
+  induction m generalizing xs with
+  | zero =>
+    cases xs with
+    | nil => simp at hs
+    | cons x xs => exact ⟨[x], rfl, by simp, by simp⟩
+  | succ m ih =>
+    cases xs with
+    | nil => simp at hs
+    | cons x xs =>
+      have hn := List.nodup_cons.mp nd
+      let p (z : V) : Bool := decide (D x z)
+      let out := xs.filter p
+      let inn := xs.filter (fun z => !(p z))
+      have hsum : out.length + inn.length = xs.length := split_length p xs
+      have hb : 2^m ≤ out.length ∨ 2^m ≤ inn.length := by
+        rw [Nat.pow_succ, Nat.mul_two, List.length_cons] at hs
+        omega
+      cases hb with
+      | inl h =>
+        obtain ⟨ys, hy, hpair, hmem⟩ := ih out (List.Pairwise.filter _ hn.2) h
+        refine ⟨x :: ys, by simp [hy], List.pairwise_cons.mpr ⟨?_, hpair⟩, ?_⟩
+        · intro y hym
+          exact of_decide_eq_true (List.mem_filter.mp (hmem y hym)).2
+        · intro y hym
+          rcases List.mem_cons.mp hym with he | hh
+          · exact List.mem_cons.mpr (Or.inl he)
+          · exact List.mem_cons.mpr (Or.inr (List.mem_filter.mp (hmem y hh)).1)
+      | inr h =>
+        obtain ⟨ys, hy, hpair, hmem⟩ := ih inn (List.Pairwise.filter _ hn.2) h
+        refine ⟨ys ++ [x], by simp [hy], ?_, ?_⟩
+        · rw [List.pairwise_append]
+          refine ⟨hpair, by simp, ?_⟩
+          intro y hym z hzm
+          have he : z = x := List.mem_singleton.mp hzm
+          subst z
+          have hh := List.mem_filter.mp (hmem y hym)
+          have hnx : x ≠ y := fun he => hn.1 (he.symm ▸ hh.1)
+          have hnot : ¬ D x y := by simpa [p] using hh.2
+          exact (t.2 x y hnx).resolve_left hnot
+        · intro y hym
+          rcases List.mem_append.mp hym with hh | he
+          · exact List.mem_cons.mpr (Or.inr (List.mem_filter.mp (hmem y hh)).1)
+          · exact List.mem_cons.mpr (Or.inl (List.mem_singleton.mp he))
+
+/-- The classical tournament threshold, proved here by exact list partition. -/
+theorem tournament_input_proved (k : Nat) : TournamentInput k := by
+  intro T ht
+  cases k with
+  | zero => exact ⟨Fin.elim0, fun i => Fin.elim0 i, fun i => Fin.elim0 i⟩
+  | succ k =>
+    let xs := List.finRange (2^k)
+    have hx : 2^k ≤ xs.length := by simp [xs]
+    obtain ⟨ys, hy, hp, _⟩ := tournament_list ht k xs (List.nodup_finRange _) hx
+    let f (i : Fin (k+1)) : Fin (2^k) := ys[i.val]'(by simpa only [hy] using i.isLt)
+    have hmap (i j : Fin (k+1)) (h : i.val < j.val) : T (f i) (f j) :=
+      (List.pairwise_iff_getElem.mp hp) i.val j.val (by simpa only [hy] using i.isLt) (by simpa only [hy] using j.isLt) h
+    have hinj : Function.Injective f := by
+      intro i j he
+      apply Fin.ext
+      rcases Nat.lt_trichotomy i.val j.val with h | h | h
+      · exact False.elim (ht.1.1 _ (he ▸ hmap i j h))
+      · exact h
+      · exact False.elim (ht.1.1 _ (he ▸ hmap j i h))
+    exact ⟨f, hinj, hmap⟩
+
+/-- The positive polynomial bound, now with no tournament assumption. -/
+theorem acyclic_forbidden_polynomial_of_topological_ramsey {n k a : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)}
+    (topological : SubdigraphCopy H (Forward k))
+    (ramsey : OffDiagonalRamseyInput (2^(k-1)))
+    (hor : Oriented D) (free : ¬ SubdigraphCopy H D)
+    (amax : ∀ t, IndependentOfSize D t → t ≤ a) :
+    ∃ q : Nat, q ≤ (2^(k-1) + 2)^(2^(k-1)) * (max 1 a)^(2^(k-1)) ∧
+      ∃ col : Fin n → Fin q, AcyclicColoring D col :=
+  acyclic_forbidden_polynomial_of_finite_inputs topological (tournament_input_proved k)
+    ramsey hor free amax
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.acyclic_forbidden_polynomial_of_topological_ramsey
+#print axioms OSP.HajebiCore.tournament_input_proved

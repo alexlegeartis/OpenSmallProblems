@@ -30,7 +30,7 @@
     "work": "Formalize the cap-discrepancy identity, the reflected block construction, and the discrepancy bound for every prefix. The identity is derived in the note."
   },
   "noninduced-oriented-erdos-hajnal": {
-    "inputs": "For the cyclic case, [Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1). For the acyclic polynomial bound, a topological enumeration, the transitive tournament theorem and the off-diagonal Ramsey alternative.",
+    "inputs": "For the cyclic case, [Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1). For the acyclic polynomial bound, a topological enumeration and the off-diagonal Ramsey alternative. The transitive tournament theorem is proved in Lean.",
     "work": "Lean checks the finite projection in [HajebiCore.lean](HajebiCore.lean), the negative cyclic direction in integer-power and polynomial-envelope forms [for a single forbidden digraph](HajebiCyclic.lean) and [for finite families](HajebiFamily.lean), and the [positive polynomial bound](HajebiAcyclic.lean) from the stated finite inputs. The stronger positive power bound is not formalized."
   },
   "random-half-implies-small-transversal": {
