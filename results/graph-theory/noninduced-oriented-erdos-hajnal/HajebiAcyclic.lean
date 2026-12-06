@@ -1378,3 +1378,61 @@ theorem acyclic_forbidden_greedy {n k t : Nat}
 
 end OSP.HajebiCore
 #print axioms OSP.HajebiCore.acyclic_forbidden_greedy
+
+namespace OSP.HajebiCore
+
+private theorem natural_power_bracket {n m : Nat} (hn : 0 < n) (hm : 0 < m) :
+    ∃ t : Nat, 0 < t ∧ t^m ≤ n ∧ n < (t+1)^m := by
+  obtain ⟨t, htn, hlo, hmax⟩ := finite_max (fun t => t^m ≤ n) n
+    (by rw [Nat.zero_pow_of_pos m hm]; exact Nat.zero_le _)
+  have htpos : 0 < t := by
+    have hl := hmax 1 hn (by simp; omega)
+    omega
+  refine ⟨t,htpos,hlo,?_⟩
+  apply Nat.lt_of_not_ge
+  intro hhi
+  have htpos' : 0 < t+1 := Nat.succ_pos t
+  have hmono : t+1 ≤ (t+1)^m := by
+    simpa only [Nat.pow_one] using Nat.pow_le_pow_right htpos' (show 1 ≤ m by omega)
+  have hh := hmax (t+1) (Nat.le_trans hmono hhi) hhi
+  omega
+
+private theorem sublinear_arithmetic {n q t e : Nat} (hn : 0 < n) (ht : 0 < t)
+    (hlo : t^(e+1) ≤ n) (hhi : n < (t+1)^(e+1)) (hbudget : q*t ≤ n + t^e*t) :
+    q^(e+1) ≤ 4^(e+1) * n^e := by
+  let m := e+1
+  have htop : n ≤ (2*t)^m := Nat.le_trans (Nat.le_of_lt hhi)
+    (Nat.pow_le_pow_left (show t+1 ≤ 2*t by omega) m)
+  have hp : t^e*t = t^(e+1) := (Nat.pow_succ t e).symm
+  have hb : q*t ≤ 2*n := by rw [hp] at hbudget; omega
+  have hb4 : (q*t)*2 ≤ 4*n := by
+    have h := Nat.mul_le_mul_right 2 hb
+    omega
+  apply Nat.le_of_mul_le_mul_right (c := n) _ hn
+  calc
+    q^m*n ≤ q^m*(2*t)^m := Nat.mul_le_mul_left _ htop
+    _ = ((q*t)*2)^m := by rw [← Nat.mul_pow, Nat.mul_comm 2 t, ← Nat.mul_assoc]
+    _ ≤ (4*n)^m := Nat.pow_le_pow_left hb4 m
+    _ = (4^m*n^e)*n := by
+      rw [Nat.mul_pow, Nat.mul_assoc]
+      rfl
+
+/-- Uniform sublinear dichromatic bound in integer powers, with constant 4
+outside the root and no external theorem arguments. -/
+theorem acyclic_forbidden_sublinear_coloring {n k : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)}
+    (ha : AcyclicOn H (fun _ => True)) (hor : Oriented D) (free : ¬ SubdigraphCopy H D) :
+    ∃ q : Nat, q^(exponentFor k+1) ≤ 4^(exponentFor k+1)*n^(exponentFor k) ∧
+      ∃ col : Fin n → Fin q, AcyclicColoring D col := by
+  by_cases hn : n=0
+  · subst n
+    refine ⟨0, ?_, id, singleton_coloring hor⟩
+    rw [Nat.zero_pow_of_pos (exponentFor k+1) (Nat.succ_pos _)]
+    exact Nat.zero_le _
+  · have hn' : 0 < n := by omega
+    obtain ⟨t,ht,hlo,hhi⟩ := natural_power_bracket hn' (Nat.succ_pos (exponentFor k))
+    obtain ⟨q,hq,col,hcol⟩ := acyclic_forbidden_greedy ht ha hor free
+    exact ⟨q, sublinear_arithmetic hn' ht hlo hhi hq, col, hcol⟩
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.acyclic_forbidden_sublinear_coloring
