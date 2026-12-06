@@ -23,7 +23,7 @@ If you need to show the note title in the bibliography itself, keep the same col
 note = {Section: The non-induced oriented Erd{\H{o}}s--Hajnal dichotomy},
 ```
 
-The URL identifies the living overview and its current PDF. The overview records its first publication date and edition; use a commit-pinned version from its history if you need to specify exactly which edition you cited. The bibliography year is the first publication year.
+The URL identifies the living overview and its current PDF. The overview records its first publication and revision dates; use a commit-pinned version from its history if you need to specify exactly which edition you cited. The bibliography year is the first publication year.
 
 ## Citing a standalone note or checking an exact version
 

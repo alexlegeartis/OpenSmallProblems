@@ -9,7 +9,7 @@ pdfauthor={Alexey Kravatskiy; Valentin Khrulkov; Ivan Oseledets},
 pdfsubject={A living research overview of mathematical proofs, counterexamples, and reductions}}
 \title{OpenSmallProblems:\\[2pt] Automated Mathematical Discovery with OpenAI Dot}
 \author{Alexey Kravatskiy \and Valentin Khrulkov \and Ivan Oseledets}
-\date{6 December 2026\\[3pt]\small Second edition}
+\date{\small First edition on 6 December 2026\\[2pt] Revised on 6 December 2026}
 \newcommand{\osp}{\textsc{OpenSmallProblems}}
 \begin{document}
 \maketitle
@@ -20,7 +20,7 @@ OpenSmallProblems is a collection of AI-assisted mathematical results and reduct
 \section{Why map smaller questions?}
 Recent AI-assisted research has reached the Millennium Prize Problems. OpenAI released a proof of finite-time breakdown for the three-dimensional Navier--Stokes equations with smooth forcing, establishing alternatives (C) and (D) in the official formulation \cite{navier}. Levent Alp\"oge, working with Anthropic's Claude, announced a Lean-formalized proof of the Riemann hypothesis \cite{riemann}. The Clay Mathematics Institute discusses both developments in its December 2026 update \cite{clay}. These are landmark problems. Our project asks a complementary question: what can the same broad class of tools do for the many precise, less prominent questions that arise in ordinary mathematical research?
 
-OpenSmallProblems grew out of an attempt to deduce Rudin's conjecture on squares in arithmetic progressions from the Riemann hypothesis. That route did not yield a reduction. Instead, Kravatskiy's preprint proves that the classical \(abc\) conjecture implies Rudin's \(O(\sqrt{N})\) bound for the number of squares in an \(N\)-term arithmetic progression \cite{rudinabc}. This is the project's guiding idea: reduce smaller questions to larger conjectures. If a larger conjecture later yields to more capable models or to new mathematics, a single proof can settle the smaller questions already reduced to it.
+OpenSmallProblems began with a question we explored using OpenAI Dot: could Rudin's conjecture on squares in arithmetic progressions be deduced from the Riemann hypothesis? Dot found a different route, from the classical \(abc\) conjecture. The argument, presented in Kravatskiy's preprint \cite{rudinabc}, gives the conjectured \(O(\sqrt{N})\) bound on the number of squares in an \(N\)-term arithmetic progression, assuming \(abc\). This is the project's guiding idea: reduce smaller questions to larger conjectures. If a larger conjecture later yields to more capable models or to new mathematics, a single proof can settle the smaller questions already reduced to it.
 
 A question need not be famous to be useful. A classification of a narrowly defined family can show where a general conjecture fails. A reduction can show that a narrow question is a consequence of a broader one. If its hypothesis is still open, the reduction does not settle the conclusion, but it does tell us what would suffice and which parts of the argument can be reused.
 

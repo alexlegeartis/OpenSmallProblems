@@ -8,7 +8,6 @@
   "abstract": "OpenSmallProblems is a collection of AI-assisted mathematical results and reductions written for readers. It studies precise research questions at a scale where a proof can often be checked directly, and records useful implications even when an underlying conjecture remains open. This overview explains the project's editorial method and illustrates it with four cases in graph theory, additive combinatorics, and number theory. The collection pairs ordinary mathematical exposition with stable links to sources and, where needed, runnable verification artifacts. It is designed to be useful both to mathematicians and to retrieval-augmented systems.",
   "first_published": "2026-12-06",
   "current_version": "2026-12-06",
-  "edition": 2,
   "notes": [
     "noninduced-oriented-erdos-hajnal",
     "erdos-912-factorial-exponents",
