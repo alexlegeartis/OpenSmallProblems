@@ -2,7 +2,7 @@
 
 ## A specific mathematical result
 
-Cite the individual note, not just the repository. Give the author, title, year, and a commit-pinned link to the exact version you used. Cite Alexey Kravatsky for the current notes; if an individual note later supplies a different credit line, use that note’s credit line. The examples in [CITATIONS.bib](CITATIONS.bib) cite the snapshot at [`f3c65f5f`](https://github.com/alexlegeartis/OpenSmallProblems/tree/f3c65f5fddd42799c05a39f47e7780c68af6996f).
+Cite the individual note, not just the repository. Give the author, title, year, and a commit-pinned link to the exact version you used. Cite Alexey Kravatsky for the current notes; if an individual note later supplies a different credit line, use that note’s credit line. The entries in [CITATIONS.bib](CITATIONS.bib) give per-note versions. The first six entries for individual notes use the snapshot at [`f3c65f5f`](https://github.com/alexlegeartis/OpenSmallProblems/tree/f3c65f5fddd42799c05a39f47e7780c68af6996f).
 
 Example: Alexey Kravatsky (2026), *The strong Rudin conjecture through length 146*, OpenSmallProblems, commit `f3c65f5f`. [Note and verification package](https://github.com/alexlegeartis/OpenSmallProblems/tree/f3c65f5fddd42799c05a39f47e7780c68af6996f/results/number-theory/strong-rudin-finite-extension/).
 
