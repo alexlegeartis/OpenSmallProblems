@@ -1,15 +1,30 @@
-# How to cite OpenSmallProblems
+# Citing OpenSmallProblems
 
-## A specific mathematical result
+## Reference for the online collection
 
-Cite the individual note, not just the repository. Give the author, title, year, and a commit-pinned link to the exact version you used. Cite Alexey Kravatskiy for the current notes; if an individual note later supplies a different credit line, use that note’s credit line. The entries in [CITATIONS.bib](CITATIONS.bib) give per-note versions.
+Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/](https://opensmallproblems.github.io/)
 
-Example: Alexey Kravatskiy (2026), *The strong Rudin conjecture through length 146*, OpenSmallProblems, commit `d7e5bfc1`. [Note and verification package](https://github.com/alexlegeartis/OpenSmallProblems/tree/d7e5bfc1c6f92dba078f20d74ad4b308c7a6c3ea/results/number-theory/strong-rudin-finite-extension/).
+```bibtex
+@misc{kravatskiy2026opensmallproblems,
+  author = {Kravatskiy, Alexey and Khrulkov, Valentin and Oseledets, Ivan},
+  title  = {{OpenSmallProblems}: Automated Mathematical Discovery with {OpenAI Dot}},
+  year   = {2026},
+  url    = {https://opensmallproblems.github.io/}
+}
+```
 
-When using a result based on prior work or a published data set, cite the cited upstream source as well as the note. For the conditional Rudin theorem, cite the [separate preprint](https://arxiv.org/abs/2611.37753) rather than this collection. Do not change a conditional implication or a finite verification into an unconditional claim in your citation.
+Use one bibliography entry for the collection. In the text, identify the result by the full title of the note and, where useful, a theorem or section number. Link the title directly to the note.
 
-## The whole collection
+> See Kravatskiy et al. (2026), [“The non-induced oriented Erdős–Hajnal dichotomy”](https://opensmallproblems.github.io/notes/noninduced-oriented-erdos-hajnal/), Theorem 1.
 
-For a reference to the collection as a whole, use [CITATION.cff](CITATION.cff). To identify an archival snapshot, append the full Git commit to the repository link. The commit above pins the revised, author-credited versions of the six public packages; no DOI or release identifier is asserted for that snapshot.
+If you need to show the note title in the bibliography itself, keep the same collection author list, title, year and URL, and append a section locator. BibTeX styles that print `note` can display it.
 
-OpenAI’s Dot is acknowledged for research assistance, not listed as a coauthor. This credit line does not assert priority over earlier results.
+```bibtex
+note = {Section: The non-induced oriented Erd{\H{o}}s--Hajnal dichotomy},
+```
+
+The URL identifies the online collection, not a separately released PDF or a DOI.
+
+## Citing a standalone note or checking an exact version
+
+The note pages give their own bylines and commit-pinned sources; the collection byline does not transfer to individual notes. [CITATIONS.bib](CITATIONS.bib) retains individual-note entries for readers who specifically need them. To pin an exact proof version, use its commit-pinned link from the result table or note page. Cite the relevant original work separately when relying on it; preserve any stated hypotheses or limits.

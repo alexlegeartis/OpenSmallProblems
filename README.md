@@ -64,7 +64,9 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## Citation
 
-Cite a specific note using its title and a commit-pinned link. See [CITING.md](CITING.md) and the [BibTeX entries](CITATIONS.bib); use [CITATION.cff](CITATION.cff) for the collection as a whole.
+Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets. *OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*. 2026. [https://opensmallproblems.github.io/](https://opensmallproblems.github.io/)
+
+Use this bibliography entry for the online collection. When citing a particular result, put the full note title and, where useful, the theorem number in the text. [Citation examples](CITING.md) · [BibTeX](CITATIONS.bib) · [CFF](CITATION.cff)
 
 ## Related work hosted separately
 

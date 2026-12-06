@@ -1,10 +1,14 @@
 cff-version: 1.2.0
-message: "Cite the specific note and commit for a mathematical result; use this entry for the collection as a whole."
-title: "OpenSmallProblems"
+message: "Cite the OpenSmallProblems online collection; identify a specific result by its full note title and, where useful, its theorem number."
+title: "OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot"
 authors:
   - given-names: Alexey
     family-names: Kravatskiy
-date-released: "2026-12-04"
+  - given-names: Valentin
+    family-names: Khrulkov
+  - given-names: Ivan
+    family-names: Oseledets
+date-released: "2026-12-06"
 repository-code: "https://github.com/alexlegeartis/OpenSmallProblems"
-url: "https://github.com/alexlegeartis/OpenSmallProblems"
-abstract: "Short mathematical proofs, counterexamples, restricted results, and reductions, with explicit scope and reproducible checks where applicable."
+url: "https://opensmallproblems.github.io/"
+abstract: "An online collection of proofs, counterexamples, restricted results, and reductions, with explicit scope and reproducible checks where applicable."
