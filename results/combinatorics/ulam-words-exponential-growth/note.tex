@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks,pdftitle={Exponential growth of binary Ulam words at every sufficiently large length},pdfauthor={Alexey Kravatsky}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exponential growth of binary Ulam words\\at every sufficiently large length}
+\author{Alexey Kravatsky}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $u(n)$ be the number of binary Ulam words of length $n$. We prove
+$u(n)\ge \rho^{n-103}$ for every $n\ge95$, where $\rho>1$ satisfies
+$\rho^{-4}+\rho^{-12}=1$ (approximately $1.1002762355$).
+This answers the eventual exponential-growth question posed by Adutwum
+et al.\ (2025). The proof uses six explicitly certified states in a
+restricted binary language, with a short finite checker based directly
+on the recursion. It does not settle the separate density conjecture.
+\end{abstract}
+
+\section{Definition and statement}
+
+The letters $0,1$ are Ulam words. A longer binary word is Ulam if exactly
+one cut splits it into two \emph{distinct} nonempty Ulam words. The order
+of the two factors in the word is respected. Write $\mathcal U$ for the
+resulting language and $u(n)$ for its number of words of length $n$.
+Bade, Cui, Labelle and Li introduced binary Ulam words in 2020
+\cite[Section~3]{bcll}. Adutwum et al.\ asked whether $u(n)$ grows
+exponentially and obtained a subsequential exponential lower bound
+\cite[p.~2 and Theorem~2]{acesst}. Here we establish an eventual lower
+bound with no restriction on length.
+
+\begin{theorem}
+Let $\rho>1$ satisfy $\rho^{-4}+\rho^{-12}=1$. For every $n\ge95$,
+\[
+u(n)\ge \rho^{n-103}.
+\]
+In particular, $\liminf_{n\to\infty} u(n)^{1/n}\ge\rho>1$.
+\end{theorem}
+
+\section{Bounded memory}
+
+A word has a \emph{safe tail} if deleting its first letter leaves no
+Ulam factor of length 11 through 20. A factor here is a contiguous
+substring. A safe tail has no Ulam factor of any length at least 11.
+Indeed, the defining exclusions start an induction: every cut of a
+factor of length at least 21 has a part of length at least 11, which
+cannot be Ulam by the induction hypothesis.
+
+For a safe-tailed word $w$ of length $m\ge20$, record its last 19 letters
+and the Ulam indicators $b_{m-9},\ldots,b_m$ of its prefixes of lengths
+$m-9,\ldots,m$, respectively. Call this its \emph{state}. On appending a
+letter, the only new factors of lengths 11 through 20 are suffixes.
+They are determined by the last 19 letters and the appended letter.
+
+For a safe append, any proper suffix of the new word is in the tail;
+only suffixes of lengths $1,\ldots,10$ can contribute a valid cut. In
+these cuts the two parts have unequal lengths, since the new length is
+at least 21. Thus the updated Ulam indicator is one exactly when
+\[
+\sum_{j=1}^{10} b_{m+1-j}\,
+  \mathbf 1_{\mathcal U}(\text{length-}j\text{ suffix})=1 .
+\]
+All terms use only recorded data and the new letter, and the new state
+is obtained by shifting the two records. Consequently, any certified
+multi-letter append works from every safe-tailed word of length at
+least 20 in the same starting state.
+
+\section{Finite certificate}
+
+Use the seed and two return loops
+\begin{align*}
+S&=\texttt{110110010110100110010},\\
+A&=\texttt{110100110010},\\
+B&=\texttt{11010010110100110010110100110010}.
+\end{align*}
+The seed $S$ is safe-tailed and Ulam. Both $SA$ and $SB$ are safe-tailed
+and have the state of $S$. The six states used for branching are
+represented by the safe-tailed words $Sp_i$ in Table~\ref{tab:states}.
+The return $q_i$ takes state $i$ to the state of $S$. The arrows indicate
+the destination states of the two branches.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$i$ & Representative suffix $p_i$ & Return $q_i$ & 4 letters & 12 letters\\
+\midrule
+0 & \texttt{1101001} & \texttt{10010} & \texttt{0110} $\to3$ & \texttt{100101101001} $\to0$ \\
+1 & \texttt{110100101101001} & \texttt{10010110100110010} & \texttt{0110} $\to4$ & \texttt{100101101001} $\to0$ \\
+2 & \texttt{110100101100110100101101001} & \texttt{10010110100110010} & \texttt{0110} $\to4$ & \texttt{100101101001} $\to0$ \\
+3 & \texttt{11010010110} & \texttt{100110010110100110010} & \texttt{1001} $\to1$ & \texttt{011010010110} $\to5$ \\
+4 & \texttt{1101001011010010110} & \texttt{100110010110100110010} & \texttt{1001} $\to1$ & \texttt{011010010110} $\to5$ \\
+5 & \texttt{11010010110011010010110} & \texttt{100110010110100110010} & \texttt{1001} $\to2$ & \texttt{011010010110} $\to5$ \\
+\bottomrule
+\end{tabular}
+\caption{The six branching states. All displayed appends are safe.}
+\label{tab:states}
+\end{table}
+
+After $q_i$, append $A^4,A^3,A^3,B,B,B$ for $i=0,1,2,3,4,5$,
+respectively, where $A^k$ denotes $k$ concatenated copies of $A$.
+Each combined return has length 53. Finally, the four safe
+accepting endings from the state of $S$ are
+\[
+(T_0,T_1,T_2,T_3)
+=(\varepsilon,\texttt{1},\texttt{11010011000101},\texttt{11010011000}),
+\]
+with $|T_d|\equiv d\pmod4$; $\varepsilon$ is the empty string.
+
+The companion Python script \texttt{verify.py} checks each certificate
+directly. For each needed word it assigns a Boolean value to every
+nonempty substring, in order of increasing length. Singletons are
+true. A longer substring is true if exactly one split has two true and
+unequal parts. The script checks all required tail windows and compares
+states computed from the full words. It does not depend on the
+bounded-memory rule for these finite checks or on a search procedure.
+
+\section{Counting at every sufficiently large length}
+
+Begin with $Sp_0$, of length $28$. The two outgoing blocks at each state
+have distinct first letters and lengths 4 and 12. Two paths from the
+same state with the same total length in bits spell different strings
+if they differ: the first differing branch supplies different first
+letters, and a proper prefix of a path has shorter total length.
+
+Let $c_t$ count paths of length $4t$ in bits from any of the six states.
+Induction in $t$ shows that this count is independent of the starting
+state, with $c_0=1$, $c_t=0$ for $t<0$, and
+\[
+c_t=c_{t-1}+c_{t-3}\qquad(t\ge1).
+\]
+Put $\lambda=\rho^4$. Since $\lambda^{-1}+\lambda^{-3}=1$, induction
+gives $c_t\ge\lambda^{t-2}$ for $t\ge0$, starting from $c_0=c_1=c_2=1$.
+
+After a path of length $4t$, append the prescribed 53-letter return.
+This restores the state of $S$ at length $81+4t$. For $n\ge95$, choose
+$d\in\{0,1,2,3\}$ congruent to $n-81$ modulo $4$ and set
+$t=(n-81-|T_d|)/4$. This is a nonnegative integer since $|T_d|\le14$.
+Then append $T_d$. All resulting words are Ulam, and different paths
+give distinct words before the equal-length returns. Therefore
+\[
+u(n)\ge c_t\ge \rho^{\,n-89-|T_d|}\ge \rho^{\,n-103},
+\]
+as claimed.
+
+The theorem does not determine the exact exponential growth rate or
+settle the density conjecture $u(n)/2^n=\Theta(n^{-3/10})$
+\cite[Conjecture~1]{acesst}.
+
+\begin{thebibliography}{9}
+\bibitem{bcll}
+T. Bade, K. Cui, A. Labelle and D. Li,
+\href{https://math.colgate.edu/~integers/u102/u102.pdf}{\emph{Ulam Sets in New Settings}},
+INTEGERS \textbf{20} (2020), A102.
+
+\bibitem{acesst}
+P. Adutwum, H. Clark, R. Emerson, Alexandra Sheydvasser,
+Arseniy Sheydvasser and A. Tougouma,
+\href{https://math.colgate.edu/~integers/z102/z102.pdf#page=2}{\emph{Distributions of Ulam Words up to Length 30}},
+INTEGERS \textbf{25} (2025), A102.
+See also \href{https://arxiv.org/pdf/2410.01217v2#page=1}{arXiv:2410.01217v2}, July 2025.
+\end{thebibliography}
+\end{document}
