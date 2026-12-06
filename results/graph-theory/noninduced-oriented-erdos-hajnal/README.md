@@ -9,6 +9,12 @@ Alexey Kravatskiy · 6 December 2026
 
 [PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
 
+## Lean formalization
+
+[Lean source for Proposition 2](HajebiCore.lean). The finite projection gives an oriented graph of directed girth exactly \(r\), with no induced acyclic set of size \(m\), from the explicit finite lexicographic amplification hypothesis. It includes a concrete directed 4-cycle example.
+
+The file was checked with Lean 4.33.0-pre on 6 December 2026. Run `lean HajebiCore.lean` from this directory. The five included `#print axioms` checks report only `propext`, `Classical.choice`, and `Quot.sound`. Hajebi's existence theorem is an explicit input, not a Lean axiom. This file checks the finite projection, not the full dichotomy.
+
 ## AI Usage
 
 OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.

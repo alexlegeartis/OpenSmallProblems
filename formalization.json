@@ -31,7 +31,7 @@
   },
   "noninduced-oriented-erdos-hajnal": {
     "inputs": "[Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1), for the cyclic case; finite Ramsey theory for the acyclic case.",
-    "work": "First check the projection to a digraph of prescribed directed girth from the exact lexicographic input. A complete formal proof would then discharge that input. This package supplies the prose reduction, not a Lean proof of Hajebi's theorem."
+    "work": "Lean checks the finite projection in [HajebiCore.lean](HajebiCore.lean), from an explicit Hajebi input. The asymptotic transfer and the full dichotomy are not checked in this file."
   },
   "random-half-implies-small-transversal": {
     "hypothesis": "[The random-half conjecture, Alon–Friedgut–Kalai–Kindler, Conjecture 2.9](https://arxiv.org/abs/2208.06858), in the uniform positive-probability form stated in the proof.",
