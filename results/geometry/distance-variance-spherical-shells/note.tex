@@ -1,91 +1,61 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
-%
-\documentclass[
-  11pt,
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
-\usepackage[margin=1in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={Minimizing the Variance of Distances: Balls and Spherical Shells},
-  pdfauthor={Alexey Kravatsky},
-  colorlinks=true,
-  linkcolor={Maroon},
-  filecolor={Maroon},
-  citecolor={Blue},
-  urlcolor={Blue},
-  pdfcreator={LaTeX via pandoc}}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.87in,bottom=.84in,left=.98in,right=.98in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[final]{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\fboxsep}{9pt}
+\setlength{\fboxrule}{.45pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
 
-\title{Minimizing the Variance of Distances: Balls and Spherical Shells}
-\author{Alexey Kravatsky}
-\date{December 6, 2026}
-
+\newsavebox{\theorembox}
+\newenvironment{mainresult}{\par\smallskip\begin{lrbox}{\theorembox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{5pt}\noindent\textbf{Theorem 1.}\enspace\ignorespaces}{\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\theorembox}}\par\smallskip}
+\hypersetup{pdftitle={Minimizing the Variance of Distances: Balls and Spherical Shells},pdfauthor={Alexey Kravatsky},pdfsubject={Geometric probability and variational inequalities}}
 \begin{document}
-\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt minus 1pt}
+\begin{center}
+{\large\textsc{Research Note}}\par\vspace{7pt}
+{\fontsize{23}{27}\selectfont\bfseries Minimizing the Variance of Distances:\\Balls and Spherical Shells\par}
+\vspace{8pt}{\large Alexey Kravatsky\par}
+\vspace{2pt}{December 6, 2026\par}
+\vspace{3pt}{\small\itshape The author acknowledges research assistance from OpenAI's Dot.\par}
+\end{center}
+\vspace{3pt}
 \begin{abstract}
 We minimize the variance of the distance between two independent uniform
-points in a measurable set of fixed volume. The ball is the unique
-minimizer, up to translation and null sets, in dimensions one through
-four. In every higher dimension the minimum is attained and every
-minimizer is a spherical shell with positive inner radius. We
-characterize all optimal radii and the sharp constant by a finite
-one-variable prescription, answering the question in Section 28 of
-Steinerberger's open-problem list.
+points in a measurable set of prescribed volume. The ball is the unique
+minimizer in dimensions one through four. In every higher dimension the
+minimum is attained, and every minimizing set is a spherical shell with
+positive inner radius. A finite scalar prescription determines the sharp
+constant and all optimal radii. In dimension five the optimal radius
+ratio is unique.
 \end{abstract}
 
-\subsection{Result}\label{result}
+\section{Problem and result}
+Steinerberger asks which set of given volume minimizes pairwise distance
+variance and whether an extremal set must be convex. Both questions
+appear in the June 10, 2024 revision of \emph{Some Open Problems}, \S29,
+and in the March 31, 2026 revision as \S28 \cite{steiner-current,steiner-archive}.
+The variance problem is distinct from the corresponding problem for the
+mean distance; see Bonnet et al. \cite{bonnet} for that setting.
 
-For each integer \(d\ge 1\) and fixed volume, the minimum is attained.
-Up to null sets and translations, the unique minimizing shape is the
-ball for d=1,2,3,4. For every \(d\ge 5\), \textbf{no convex domain
-minimizes}. Every minimizer is a concentric spherical annulus with
-positive inner radius. There is an exact finite scalar formula below for
-the sharp constant and all extremizing annuli in each dimension; no
-assertion that the scalar root is unique in every dimension. In d=5 the
-root is unique and algebraic by the check below.
+\begin{mainresult}
+Fix an integer \(d\ge1\) and a volume \(V>0\). Among Lebesgue-measurable
+sets of volume \(V\), the variance of \(|X-Y|\) for independent uniform
+\(X,Y\) attains a minimum. Up to translation and null sets, the ball is
+the unique minimizer for \(1\le d\le4\). For every \(d\ge5\), every
+minimizer is a spherical shell \(\{x:a<|x|<b\}\) with \(a>0\);
+in particular, no convex set minimizes. A finite scalar prescription below
+gives the sharp constant and all minimizing radii. For \(d=5\) the
+minimizing radius ratio is unique.
+\end{mainresult}
 
 Normalize the comparison ball to radius 1, with \(\omega_d=|B_1^d|\). A
 domain of volume \(V\) is rescaled by the factor \((\omega_d/V)^{1/d}\);
@@ -99,10 +69,9 @@ uniform law on a finite-volume set does not have a second moment, then
 positive probability). Its variance in the extended quadratic sense
 \(\inf_a\mathbb E(|X-Y|-a)^2\) is infinite, hence cannot minimize.
 
-\subsection{Strict radialization, coercivity,
-existence}\label{strict-radialization-coercivity-existence}
+\section{Radialization, coercivity and existence}
 
-The distance kernel is strictly conditionally negative definite: on
+The distance kernel is strictly conditionally negative definite (cf. Bj\"orck \cite{bjorck}): on
 finite zero-mass signed measures \(\eta\) with finite first absolute
 moment, \[
 \mathcal E(\eta)=-\iint |x-y|\,d\eta(x)d\eta(y)
@@ -118,8 +87,7 @@ Thus radialization strictly improves unless already radial, and a
 minimizer is radial after centering.
 
 Let \(K_d(r,s)=\mathbb E|r\Theta-s\Phi|\) for independent uniform sphere
-directions. For \(d\ge 3\), \(K_d(\sqrt u,s)\) is concave in \(u\). In
-d=3, directly, \[
+directions. For \(d\ge 3\), \(K_d(\sqrt u,s)\) is concave in \(u\). In \(d=3\), directly, \[
 K_3(r,s)=
 \begin{cases}
 s+r^2/(3s),&0\le r\le s,\\
@@ -127,30 +95,30 @@ r+s^2/(3r),&r\ge s.
 \end{cases}
 \] The derivative in \(u=r^2\) is constant at \(1/(3s)\) initially, then
 \(1/(2r)-s^2/(6r^3)\), strictly decreasing for \(r>s\). For
-d\textgreater3, average orthogonal projection onto a uniformly random
+\(d>3\), average orthogonal projection onto a uniformly random
 3-plane: \(\mathbb E_P|\pi_P v|=c_d''|v|\). A radial law projects to a
 radial 3D law independent of the chosen plane after identifying
 coordinates, and the projected evaluation radius is \(r|\pi_P e_1|\).
 This expresses the d-dimensional radial distance potential, or shell
 kernel, as a positive average of 3D potentials composed with a linear
-scaling in \(u\). For d=3, the potential \(U_f(r)=\int|re_1-y| f(y)dy\)
+scaling in \(u\). For \(d=3\), the potential \(U_f(r)=\int|re_1-y| f(y)dy\)
 is strictly concave in \(u\) above the innermost support radius squared,
-by the 3D derivative formula. For d\textgreater3, the projected radius
+by the 3D derivative formula. For \(d>3\), the projected radius
 of any radial law has positive mass below each \(\rho>0\) (on every
 nonzero-radius sphere, directions can have projection norm arbitrarily
 small), and \(|\pi_P e_1|>0\) a.s. This gives strict concavity for all
-\(u>0\). The ball case is strictly concave there in d=3 also.
+\(u>0\). The ball case is strictly concave there in \(d=3\) also.
 
 Write \(\kappa_d=K_d(1,1)\). For \(d\ge 3\) Jensen in the two radial
 variables separately gives \(M(f)\le\kappa_d\sqrt{I(f)}\) for radial
 \(f\). Also \(\kappa_d<\sqrt2\) by strict Jensen of sqrt for the
 nondegenerate squared sphere distance. Thus \(F\ge(2-\kappa_d^2)I\)
-after radialization. In d=1, any centered law \(Z\) satisfies
+after radialization. In \(d=1\), any centered law \(Z\) satisfies
 \(\mathbb E|Z-Z'|\le(2/\sqrt3)\sqrt{\mathbb E Z^2}\): the quantile
-formula is \(2\int_0^1(2t-1)Q_Z(t)dt\), and use Cauchy--Schwarz. In d=2,
+formula is \(2\int_0^1(2t-1)Q_Z(t)dt\), and use Cauchy--Schwarz. In \(d=2\),
 \(|v|=(\pi/2)\mathbb E_\theta|\theta\cdot v|\), so this 1D inequality
 and Jensen yield \(M\le(\pi/\sqrt6)\sqrt I\). Both squared factors are
-\textless2. These estimates yield a positive isoperimetric constant via
+\(<2\). These estimates yield a positive isoperimetric constant via
 \(I\ge d/(d+2)\) under the density cap: the mass-balanced swap to
 \(B_1\) decreases the integral of \(|x|^2\).
 
@@ -162,9 +130,7 @@ converges along the weakly converging sequence (independent product
 measures converge and their linear growth tail is uniformly integrable).
 Thus a relaxed minimizer is attained.
 
-\subsection{\texorpdfstring{Annulus shape for every \(d\ge 3\) and
-finite
-formula}{Annulus shape for every d\textbackslash ge 3 and finite formula}}\label{annulus-shape-for-every-dge-3-and-finite-formula}
+\section{Shell structure and the sharp constant}
 
 At a radial relaxed minimizer \(f\), the first variation over any other
 radial density satisfying the cap and mass shows that f minimizes the
@@ -190,7 +156,7 @@ and define \(M_x=M(f_x)\), \(I_x=d(1-x^{d+2})/[(d+2)(1-x^d)]\),
 q_d(x):=\frac{2M_x[U_x(1)-U_x(x)]}{1-x^2}=1.
 \] Here are explicit scalar quadratures. Denote by \(H(t)=K_d(1,t)\),
 equivalently the integral average of \(\sqrt{1+t^2-2t z}\) against
-density proportional to \((1-z^2)^{(d-3)/2}\) on {[}-1,1{]}. Put \[
+density proportional to \((1-z^2)^{(d-3)/2}\) on \([-1,1]\). Put \[
 A(x)=\int_x^1 t^{d-1}H(t)\,dt,\qquad
 B(x)=x^{d+1}\int_x^1 t^{-d-2}H(t)\,dt .
 \] Then \(U_x(1)-U_x(x)=d[A(x)-B(x)]/(1-x^d)\) and \[
@@ -218,7 +184,7 @@ volume-rescaled annuli for the \(x\)'s in this finite set achieving the
 least listed value. This is a finite scalar specification via explicit
 one-variable functions, not an infinite-dimensional variational
 characterization. It does not assert uniqueness of the positive ratio in
-all dimensions. In odd d, H is an explicit polynomial in \(t^2\) (from
+all dimensions. In odd \(d\), \(H\) is an explicit polynomial in \(t^2\) (from
 the hypergeometric expression, or integrating the angular polynomial
 \((1-z^2)^{(d-3)/2}\)), so all candidate ratios and constants are
 algebraically specified apart from the volume factor. In \(d\le 4\) the
@@ -226,11 +192,9 @@ sole extremizer is the ball; the same formula at \(x=0\) applies,
 i.e.~\(C_d=\omega_d^{-2/d}(2d/(d+2)-M_d^2)\) with \(M_d\) below. Since a
 spherical shell with positive inner radius is not even equal a.e. to a
 convex set, the convexity question is answered negatively already in
-d=5.
+\(d=5\).
 
-\subsection{\texorpdfstring{Excluding the ball in every \(d\ge 5\),
-exact dimension
-test}{Excluding the ball in every d\textbackslash ge 5, exact dimension test}}\label{excluding-the-ball-in-every-dge-5-exact-dimension-test}
+\section{Why the ball fails in dimensions five and above}
 
 For the unit ball the mean distance is \[
 M_d = \frac{2^{d+1}d}{d+1}\frac{\Gamma(d/2+1)^2}{\sqrt\pi\,\Gamma(d+3/2)}.
@@ -262,9 +226,7 @@ manifestly positive in this range. Now \(M_3=36/35\),
 and \(Q(5,m_5)>1\), \(Q(6,m_6)>1\) (the last already from \(\pi<22/7\)).
 Hence \(2M_dT_d>1\) for every \(d\ge 5\).
 
-\subsection{\texorpdfstring{Global ball optimality for \(d\le 4\) (local
-first variation alone does not
-suffice)}{Global ball optimality for d\textbackslash le 4 (local first variation alone does not suffice)}}\label{global-ball-optimality-for-dle-4-local-first-variation-alone-does-not-suffice}
+\section{Why the ball is optimal in dimensions one to four}
 
 A reusable bound: for any centered competitor \(f\) under the cap put
 \(p=I(f)-I_B\ge0\), \(\delta=M(f)-M_d\). Conditional negative
@@ -275,29 +237,29 @@ concavity of \(U_B(\sqrt u)\) puts its graph above the secant line on
 \delta \le 2T_d p.
 \] If \(\delta\le0\), directly \(F(f)-F_B\ge2p\). Otherwise \[
 F(f)-F_B =2p-\delta(M(f)+M_d).
-\] A strict positive lower bound for p\textgreater0 therefore suffices.
+\] A strict positive lower bound for \(p>0\) therefore suffices.
 At \(p=0\), the mass swap argument for I is strict unless \(f=f_B\) a.e.
 
-\textbf{d=1.} From the quantile bound \(F\ge(2/3)I\). The interval
+\textbf{\(d=1\).} From the quantile bound \(F\ge(2/3)I\). The interval
 uniquely minimizes I and its quantile linear in t attains equality in
 Cauchy--Schwarz.
 
-\textbf{d=2.} We have \(M^2\le(\pi^2/6)I\) as established above. For
+\textbf{\(d=2\).} We have \(M^2\le(\pi^2/6)I\) as established above. For
 \(F\le F_B=1-M_2^2\), \(M_2=128/(45\pi)>0.9\), this gives
 \(M^2\le (1-M_2^2)(\pi^2/6)/(2-\pi^2/6)<.95<1\), using \(\pi^2<10\).
 Also \(M_2<1\). Here \(\Delta U_B=|\cdot|^{-1}*f_B\) is radial
 decreasing (layer cake of intersecting balls), maximized at the origin
 with value 2. The radial ODE thus gives \(dU_B(\sqrt u)/du\le1/2\) for
-all u\textgreater0. Using the tangent-line slope 1/2 on both sides of
+all \(u>0\). Using the tangent-line slope 1/2 on both sides of
 u=1 (integral of the derivative), the same sign argument proves
 \(\delta\le p\) instead. Hence \(F(f)>F_B\) if \(p>0\), since
 \(M+M_2<2\).
 
-\textbf{d=3.} \(\kappa_3=4/3\), \(M_3=36/35\), \(T_3=9/20\). For radial
+\textbf{\(d=3\).} \(\kappa_3=4/3\), \(M_3=36/35\), \(T_3=9/20\). For radial
 \(f\) with \(F\le F_B\) the coercivity bound gives \(I<.64\) and
 \(M<1.067\). Thus \(2T_3(M_3+M)<.9(1.029+1.067)<2\), proving strictness.
 
-\textbf{d=4.} A minimizer is an annulus by the annulus classification,
+\textbf{\(d=4\).} A minimizer is an annulus by the annulus classification,
 so it suffices to exclude a non-ball annular minimizer.
 \(\kappa_4=64/(15\pi)\) by the sphere angular integral. The same
 coercivity bound and explicit \(M_4,T_4\) show that if \(F\le F_B\),
@@ -307,7 +269,7 @@ already from \(3.14159<\pi<3.14160\): e.g.~\(M_4>1.1037\),
 \(p\le .06\), then \(2T_4(M+M_4)\le .884(2\cdot1.104+.884\cdot .06)<2\).
 
 For the remaining \(p>.06\), improve the supporting line strictly inside
-the ball. In d=4 the radial potential \(U=U_B\) satisfies
+the ball. In \(d=4\) the radial potential \(U=U_B\) satisfies
 (distributionally, hence by the radial identities in the interior) \[
 \Delta^2 U=-3 J,\qquad J(r)= (|\cdot|^{-3}*f_B)(r).
 \] Indeed in dimension 4 the distributional identity
@@ -316,7 +278,7 @@ the ball. In d=4 the radial potential \(U=U_B\) satisfies
 continuous, and by layer cake radial nonincreasing. At r=1, polar
 coordinates centered at the boundary evaluation point yield
 \(J(1)=2\omega_3/\omega_4=16/(3\pi)>5/3\): radial integration cancels
-the r\^{}3 Jacobian and integrates the segment up to \(2\cos\theta\) on
+the \(r^3\) Jacobian and integrates the segment up to \(2\cos\theta\) on
 the inward hemisphere. Thus for \(L=\Delta U\),
 \(L'(r)=-3r^{-3}\int_0^r t^3J(t)dt\le-5r/4\) on (0,1), and radial
 integration once more gives, for \(u=r^2\), \[
@@ -338,8 +300,7 @@ gives \[
 \] Consequently \(\delta(M+M_4)\le .879(1.170+1.104)p<2p\), ruling out
 \(p>0\). All decimals here are exact rationals.
 
-\subsection{Exact uniqueness in dimension
-five}\label{exact-uniqueness-in-dimension-five}
+\section{Uniqueness in dimension five}
 
 In dimension 5, \(H(t)=1+(2/5)t^2-(1/35)t^4\), checked by integrating
 the density proportional to \(1-z^2\) or via the terminating
@@ -356,7 +317,7 @@ integer arithmetic from the displayed formula; they can be checked by
 elementary expansion only. Thus dimension 5 has a unique nonconvex
 optimum up to translation/scaling.
 
-For the d=5 exact root, numerical readout (only for orientation):
+For the \(d=5\) exact root, a numerical evaluation gives
 \(a/b\approx 0.2293197771\), \(a\approx 0.2293488738\) and
 \(b\approx 1.0001268828\) at unit-ball volume. The minimum variance is
 about 0.09592663736 versus 0.09592940329 for the ball at the same
@@ -373,26 +334,21 @@ errors. The finite root formula itself is the exact characterization;
 uniqueness of the minimizer within this finite list is proved here in
 dimension five; no uniqueness assertion is made in every dimension.
 
-\subsection{References}\label{references}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Stefan Steinerberger, \emph{Some Open Problems}, §28, p.~30,
-  \href{https://faculty.washington.edu/steinerb/openproblems.pdf\#page=30}{revision
-  of March 31, 2026}. The variance and convexity questions are posed
-  here; the author's June 2024 version already posed them.
-\item
-  Göran Björck, \emph{Distributions of positive mass, which maximize a
-  certain generalized energy integral}, Arkiv för Matematik 3 (1956),
-  255--269. \href{https://doi.org/10.1007/BF02589412}{Journal article}.
-\item
-  Gilles Bonnet, Anna Gusakova, Christoph Thäle and Dmitry Zaporozhets,
-  \emph{Sharp inequalities for the mean distance of random points in
-  convex bodies}, Advances in Mathematics 386 (2021), 107813.
-  \href{https://arxiv.org/abs/2010.03351}{Preprint}. This concerns the
-  mean, not the variance.
-\end{enumerate}
-
+\begin{thebibliography}{9}
+\bibitem{steiner-current} S. Steinerberger, \emph{Some Open Problems},
+revision of March 31, 2026, \S28, p.~30.
+\href{https://faculty.washington.edu/steinerb/openproblems.pdf\#page=30}{Author's current problem list}.
+\setlength{\itemsep}{1pt}
+\bibitem{steiner-archive} S. Steinerberger, \emph{Some Open Problems},
+revision of June 10, 2024, \S29, p.~32.
+\href{https://pdfcoffee.com/open-problems-pdf-free.html}{Archived copy of the author's earlier text}.
+\bibitem{bonnet} G. Bonnet, A. Gusakova, C. Th\"ale and D. Zaporozhets,
+\emph{Sharp inequalities for the mean distance of random points in convex bodies},
+Adv. Math. \textbf{386} (2021), 107813.
+\href{https://arxiv.org/abs/2010.03351}{Author preprint}.
+\bibitem{bjorck} G. Bj\"orck, \emph{Distributions of positive mass,
+which maximize a certain generalized energy integral},
+Ark. Mat. \textbf{3} (1956), 255--269.
+\href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/116/6922-11512_2007_Article_BF02589412.pdf}{Original article}.
+\end{thebibliography}
 \end{document}

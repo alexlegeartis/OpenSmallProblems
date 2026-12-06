@@ -9,3 +9,7 @@
 | **Author** | Alexey Kravatsky |
 
 [PDF note](note.pdf) · [TeX source](note.tex) · [Complete Markdown proof](solution.md) · [References](refs.bib)
+
+**Acknowledgment:** OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
+
+Build the typeset note with `latexmk -pdf note.tex`; the numbered references are included in the TeX source.

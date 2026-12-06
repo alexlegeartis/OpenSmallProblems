@@ -11,3 +11,7 @@
 [PDF note](note.pdf) · [TeX source](note.tex) · [Complete Markdown proof](solution.md) · [Certificate checker](verify.py)
 
 From this directory, run `python3 verify.py` (standard library only). The checker verifies the explicit finite certificate directly using the original Ulam recursion; the proof explains why this finite certificate controls every length n ≥ 95.
+
+**Acknowledgment:** OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
+
+Build the typeset note with `latexmk -pdf note.tex`; the numbered references are included in the TeX source.

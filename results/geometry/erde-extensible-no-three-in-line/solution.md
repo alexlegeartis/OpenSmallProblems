@@ -99,6 +99,10 @@ The truncated sum is a supermartingale in the conditional law of the next visit,
 
 To generate $[n]^2$, at most $n^2$ visits past the seed need be processed, at most $O(\log(n+n_0+2))$ shells at a visit, with each inspected $N\le(n+n_0+2)^{O(1)}$. All collinear tuple sums and envelope polynomials can be enumerated directly over those grids: each term has at most 13 site roles after fixing a finite pattern. Individual $\Phi_j$ values and their exact conditional changes can be computed by enumerating the same finite grids and three next outcomes. The retrospective sums can be recomputed over the recorded history if needed. Input rational numbers, probabilities and factors have polynomial bit length; a polynomial number of sums and products here has polynomial bit complexity, even using a product of the individual denominators as a common denominator. No eventual target radius is used in choosing an outcome. This proves the theorem.
 
+## Acknowledgments
+
+OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
+
 ## References
 
 1. J. Erde, “No three points on a line,” Section 5 in D. Ellis and R. Johnson (eds.), [*A collection of open problems in celebration of Imre Leader's 60th birthday*](https://arxiv.org/html/2310.18163v1#S5), arXiv:2310.18163 (2023), Conjecture 5.1 and the following paragraph.

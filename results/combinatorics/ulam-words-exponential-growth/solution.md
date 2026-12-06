@@ -8,7 +8,7 @@ Let \(u(n)\) be the number of binary Ulam words of length \(n\). We prove \(u(n)
 
 ## 1. Definition and statement
 
-The letters \(0,1\) are Ulam words. A longer binary word is Ulam if exactly one cut splits it into two **distinct** nonempty Ulam words. The order of the two factors in the word is respected. Bade, Cui, Labelle and Li introduced binary Ulam words in 2020 [1]. Adutwum et al. asked on page 2 of their 2025 paper whether \(u(n)\) grows exponentially and proved a subsequential exponential lower bound [2, Theorem 2]. We establish an eventual lower bound with no restriction on length.
+The letters \(0,1\) are Ulam words. A longer binary word is Ulam if exactly one cut splits it into two **distinct** nonempty Ulam words. The order of the two factors in the word is respected. Bade, Cui, Labelle and Li introduced binary Ulam words in 2020 [1]. Adutwum et al. asked on page 2 of their 2025 paper whether \(u(n)\) grows exponentially and reported a subsequential exponential lower bound [2, Theorem 2]. We establish an eventual lower bound with no restriction on length.
 
 **Theorem.** Let \(\rho>1\) satisfy \(\rho^{-4}+\rho^{-12}=1\). Then \(u(n)\ge\rho^{n-103}\) for all \(n\ge95\). In particular, \(\liminf_{n\to\infty}u(n)^{1/n}\ge\rho>1\).
 
@@ -63,6 +63,10 @@ From a path's last state use its specified 53-letter return. This restores the s
       \ \ge\ \rho^{\,n-103}.
 \]
 This does not determine an exact exponential growth rate or settle the density conjecture \(u(n)/2^n=\Theta(n^{-3/10})\) [2, Conjecture 1].
+
+## Acknowledgments
+
+OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
 
 ## References
 

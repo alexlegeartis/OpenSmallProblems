@@ -139,8 +139,13 @@ For the d=5 exact root, numerical readout (only for orientation): $a/b\approx 0.
 
 For any dimension there is also a direct certified approximation strategy without finding all scalar stationary roots. In fixed-volume variable $t=a^d$, all optimizers satisfy $t\le [F(f_B)/(2-\kappa_d^2)]^{d/2}$ by coercivity, an explicit finite number, and the scalar integrals have computable uniform moduli of continuity there. Minimize over finer grids with rigorous continuity errors. The finite root formula itself is the exact characterization; uniqueness of the minimizer within this finite list is proved here in dimension five; no uniqueness assertion is made in every dimension.
 
+## Acknowledgments
+
+OpenAI’s Dot assisted with mathematical exploration, drafting, and verification.
+
 ## References
 
-1. Stefan Steinerberger, *Some Open Problems*, §28, p. 30, [revision of March 31, 2026](https://faculty.washington.edu/steinerb/openproblems.pdf#page=30). The variance and convexity questions are posed here; the author’s June 2024 version already posed them.
-2. Göran Björck, *Distributions of positive mass, which maximize a certain generalized energy integral*, Arkiv för Matematik 3 (1956), 255–269. [Journal article](https://doi.org/10.1007/BF02589412).
-3. Gilles Bonnet, Anna Gusakova, Christoph Thäle and Dmitry Zaporozhets, *Sharp inequalities for the mean distance of random points in convex bodies*, Advances in Mathematics 386 (2021), 107813. [Preprint](https://arxiv.org/abs/2010.03351). This concerns the mean, not the variance.
+1. Stefan Steinerberger, *Some Open Problems*, June 10, 2024 revision, §29, p. 32, [archived copy](https://pdfcoffee.com/open-problems-pdf-free.html).
+2. Stefan Steinerberger, *Some Open Problems*, §28, p. 30, [revision of March 31, 2026](https://faculty.washington.edu/steinerb/openproblems.pdf#page=30). The variance and convexity questions are posed here; the author’s June 2024 version already posed them.
+3. Göran Björck, *Distributions of positive mass, which maximize a certain generalized energy integral*, Arkiv för Matematik 3 (1956), 255–269. [Journal article](https://doi.org/10.1007/BF02589412).
+4. Gilles Bonnet, Anna Gusakova, Christoph Thäle and Dmitry Zaporozhets, *Sharp inequalities for the mean distance of random points in convex bodies*, Advances in Mathematics 386 (2021), 107813. [Preprint](https://arxiv.org/abs/2010.03351). This concerns the mean, not the variance.

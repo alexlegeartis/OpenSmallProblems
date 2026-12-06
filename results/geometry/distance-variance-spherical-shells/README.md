@@ -1,6 +1,8 @@
 # Minimizing the Variance of Distances: Balls and Spherical Shells
 
-**Author:** Alexey Kravatsky (2026)
+**Author:** Alexey Kravatsky · Proof completed December 6, 2026.
+
+**Acknowledgment:** OpenAI’s Dot assisted with mathematical exploration, drafting, and verification.
 
 **Area:** Convex geometry and probability
 
@@ -10,4 +12,4 @@
 - [Proof in Markdown](proof.md)
 - [LaTeX source](note.tex)
 
-Build with `latexmk -pdf note.tex`. References are included in the source. No Lean verification is claimed.
+Build with `latexmk -pdf note.tex`. The PDF and TeX give numbered references to the original formulations and prior work. No Lean verification is claimed.

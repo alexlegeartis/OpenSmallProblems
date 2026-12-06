@@ -1,91 +1,67 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
-%
-\documentclass[
-  11pt,
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
-\usepackage[margin=1in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={Optimal Distance Sums at Every Prefix on the Sphere},
-  pdfauthor={Alexey Kravatsky},
-  colorlinks=true,
-  linkcolor={Maroon},
-  filecolor={Maroon},
-  citecolor={Blue},
-  urlcolor={Blue},
-  pdfcreator={LaTeX via pandoc}}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.87in,bottom=.84in,left=.98in,right=.98in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[final]{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\fboxsep}{9pt}
+\setlength{\fboxrule}{.45pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
 
-\title{Optimal Distance Sums at Every Prefix on the Sphere}
-\author{Alexey Kravatsky}
-\date{December 6, 2026}
-
+\newsavebox{\theorembox}
+\newenvironment{mainresult}{\par\smallskip\begin{lrbox}{\theorembox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{5pt}\noindent\textbf{Theorem 1.}\enspace\ignorespaces}{\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\theorembox}}\par\smallskip}
+\hypersetup{pdftitle={Optimal Distance Sums at Every Prefix on the Sphere},pdfauthor={Alexey Kravatsky},pdfsubject={Discrete geometry and spherical cap discrepancy}}
 \begin{document}
-\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt minus 1pt}
+\begin{center}
+{\large\textsc{Research Note}}\par\vspace{7pt}
+{\fontsize{23}{27}\selectfont\bfseries Optimal Distance Sums\\at Every Prefix on the Sphere\par}
+\vspace{8pt}{\large Alexey Kravatsky\par}
+\vspace{2pt}{December 6, 2026\par}
+\vspace{3pt}{\small\itshape The author acknowledges research assistance from OpenAI's Dot.\par}
+\end{center}
+\vspace{3pt}
 \begin{abstract}
-We construct an explicit deterministic sequence on the two-dimensional
-sphere whose first \(N\) points have distance-sum deficit \(O(N^{1/2})\)
-for every \(N\). This is the optimal order and answers the sequence
-question in Section 15 of Steinerberger's open-problem list. The
-construction uses digitally ordered, reflected pairs on six equal-area
-coordinate patches. It does not use greedy insertion.
+We construct an explicit sequence of distinct points on the unit sphere
+whose first \(N\) points have distance-sum deficit \(O(\sqrt N)\) for
+every \(N\). Beck's lower bound makes this the optimal order. The
+construction uses reflected digital pairs on six equal-area patches and
+answers Steinerberger's question about a single sequence with good prefixes,
+without using greedy insertion.
 \end{abstract}
 
-\subsection{Theorem}\label{theorem}
+\section{Problem and result}
+Steinerberger asks for a single sequence with optimal-order distance sums at
+every prefix. This is question (2) of Section~15 in his list, present in the
+June 10, 2024 version and retained in the March 31, 2026 revision
+\cite{steiner-current,steiner-archive}. The separate question of whether
+greedy insertion has this property is not settled here. Throughout,
+\(|x-y|\) is Euclidean chord distance and the sum counts ordered pairs.
 
+\begin{mainresult}
 There is an explicit deterministic sequence of pairwise distinct points
-\(x_1,x_2,\ldots\in S^2\) and an absolute constant \(C\) such that for
-\textbf{every} integer \(N\ge1\), \[
-0\le \frac43 N^2-\sum_{i,j=1}^N |x_i-x_j|\le C\sqrt N .
-\] Equivalently, its normalized \(L^2\) spherical cap discrepancy is
-\(O(N^{-3/4})\) for every prefix; Beck's general lower bound shows this
-order cannot be improved. We do not prove that a greedy sequence has
-this property.
+\(x_1,x_2,\ldots\) on the unit sphere \(S^2\) and an absolute constant
+\(C\) such that every integer \(N\ge 1\) satisfies
+\[
+0\le \frac43 N^2-\sum_{i,j=1}^N |x_i-x_j| \le C\sqrt N.
+\]
+In normalized \(L^2\) spherical cap discrepancy the resulting rate is
+\(O(N^{-3/4})\), which is optimal by Beck \cite{beck}.
+\end{mainresult}
 
-\subsection{The construction}\label{the-construction}
+Beltr\'an, Marzo and Ortega-Cerd\`a \cite{beltran} construct optimal-order
+sets at fixed sizes. The nested QMC designs of Wu and Zhuang \cite{wu}
+are guaranteed at selected refinement sizes. The distinction here is the
+bound at \emph{every} prefix of one explicit sequence.
+
+\section{The construction}
 
 Split the sphere into its six cubed-sphere patches defined by which
 signed coordinate is largest in magnitude. For the +first patch, the map
@@ -129,8 +105,7 @@ reflected point in each at the opposite relative offset. The two nodes
 in each square have mean exactly its center and integrate affine
 functions exactly.
 
-\subsection{Uniform bound on one aligned
-block}\label{uniform-bound-on-one-aligned-block}
+\section{Energy of one aligned block}
 
 A block of \(4^k\) index groups has \(m=12\cdot4^k\) points. Denote its
 empirical probability measure by \(\nu\), and signed error by
@@ -169,8 +144,7 @@ bound is \(O(h^5 2^{-j})\) per shell. Thus the sum over \(R\) for each
 \(Q\) is \(O(h^5)\), and the number of \(Q\)'s is \(6h^{-2}\). This
 proves \(O(h^3)\).
 
-\subsection{Every prefix, not just selected
-sizes}\label{every-prefix-not-just-selected-sizes}
+\section{From aligned blocks to every prefix}
 
 For any finite signed measure \(\mu\) of zero mass on the sphere, write
 \(C(u,t)=\{x:u\cdot x>t\}\) and \[
@@ -181,8 +155,7 @@ for \(a,b\in[-1,1]\) the integral of
 \(|a-b|\). Integrating these two identities and using \(\mu(S^2)=0\)
 gives \[
 \|\mu\|_*^2=4\int_{S^2}\int_{-1}^1 |\mu(C(u,t))|^2\,dt\,d\sigma(u),
-\] so the triangle inequality follows directly. This is the Stolarsky
-identity in signed-measure form. For empirical \(\nu_N\) of a prefix,
+\] so the triangle inequality follows directly. This is the signed-measure form of Stolarsky's invariance principle \cite{stolarsky}. For empirical \(\nu_N\) of a prefix,
 \(\|\nu_N-\sigma\|_*^2=4/3-N^{-2}\sum_{i,j}|x_i-x_j|\), since
 \(x\mapsto\int|x-y|\,d\sigma(y)=4/3\) by rotation and integrating polar
 coordinate \(x\cdot y\) uniform on \([-1,1]\).
@@ -198,36 +171,27 @@ total unnormalized error has seminorm bounded independently of \(N\)
 (each \(\delta_x-\sigma\) has seminorm \(\sqrt{4/3}\)). By the triangle
 inequality and the geometric series of \(4^{k/4}\), \[
 \|N(\nu_N-\sigma)\|_*\le C''(1+J^{1/4})=O(N^{1/4}).
-\] Squaring proves the theorem. The known matching lower order is the
-\(S^2\) case of \href{https://doi.org/10.1112/S0025579300010639}{Beck,
-Sums of distances between points on a sphere, Mathematika 31 (1984)}.
+\] Squaring proves the theorem.
 
-\subsection{References and scope}\label{references-and-scope}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Stefan Steinerberger, \emph{Some Open Problems}, §15(2), p.~18,
-  \href{https://faculty.washington.edu/steinerb/openproblems.pdf\#page=18}{revision
-  of March 31, 2026}.
-\item
-  József Beck, \emph{Sums of distances between points on a sphere: an
-  application of the theory of irregularities of distribution to
-  discrete geometry}, Mathematika 31 (1984), 33--41.
-  \href{https://doi.org/10.1112/S0025579300010639}{Journal article}.
-\item
-  Carlos Beltrán, Jordi Marzo and Joaquim Ortega-Cerdà, \emph{A set of
-  points with optimal \(L^2\) spherical cap discrepancy} (2026),
-  \href{https://arxiv.org/abs/2609.27708}{arXiv:2609.27708}. Explicit
-  sets at a fixed size.
-\item
-  Hao-Ning Wu and Xiaosheng Zhuang, \emph{Nested QMC designs on spheres}
-  (2026), \href{https://arxiv.org/abs/2609.15767}{arXiv:2609.15767}.
-  Nested designs at selected sizes.
-\end{enumerate}
-
-The order statement concerns a deterministic explicit sequence, not
-estimates of the leading coefficient or the greedy sequence.
-
+\begin{thebibliography}{9}
+\bibitem{steiner-current} S. Steinerberger, \emph{Some Open Problems},
+revision of March 31, 2026, \S15(2), p.~18.
+\href{https://faculty.washington.edu/steinerb/openproblems.pdf\#page=18}{Author's current problem list}.
+\setlength{\itemsep}{1pt}
+\bibitem{steiner-archive} S. Steinerberger, \emph{Some Open Problems},
+revision of June 10, 2024, \S15(2), p.~19.
+\href{https://pdfcoffee.com/open-problems-pdf-free.html}{Archived copy of the author's earlier text}.
+\bibitem{beck} J. Beck, \emph{Sums of distances between points on a sphere:
+an application of the theory of irregularities of distribution to discrete geometry},
+Mathematika \textbf{31} (1984), 33--41.
+\href{https://doi.org/10.1112/S0025579300010639}{Journal article}.
+\bibitem{beltran} C. Beltr\'an, J. Marzo and J. Ortega-Cerd\`a,
+\emph{A set of points with optimal \(L^2\) spherical cap discrepancy},
+2026. \href{https://arxiv.org/abs/2609.27708}{arXiv:2609.27708}.
+\bibitem{wu} H.-N. Wu and X. Zhuang, \emph{Nested QMC designs on spheres},
+2026. \href{https://arxiv.org/abs/2609.15767}{arXiv:2609.15767}.
+\bibitem{stolarsky} K. B. Stolarsky, \emph{Sums of distances between
+points on a sphere. II}, Proc. Amer. Math. Soc. \textbf{41} (1973), 575--582.
+\href{https://www.ams.org/journals/proc/1973-041-02/S0002-9939-1973-0333995-9/}{Journal article}.
+\end{thebibliography}
 \end{document}

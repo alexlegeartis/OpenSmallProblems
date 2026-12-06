@@ -50,6 +50,10 @@ Apply the projective lemma to the completed disk, assigning the prescribed areas
 
 Let $K=K_0(a_1,\ldots,a_n)$. For a fixed completed type the equations in the affine chart have coefficients in $K$. The affine coordinate algebra is finite-dimensional over $K$: after extending scalars to $\mathbb C$, its affine variety is finite, so the finitely generated $\mathbb C$-algebra is zero-dimensional and finite-dimensional, and scalar extension preserves the dimension of a vector space. Each coordinate therefore satisfies the monic characteristic polynomial of multiplication by that coordinate in the original $K$-algebra. This proves algebraicity and completes the proof.
 
+## Acknowledgments
+
+OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
+
 ## References
 
 1. E. A. Kasimatis and S. K. Stein, [*Equidissections of polygons*](https://doi.org/10.1016/0012-365X(90)90384-T), Discrete Mathematics 85 (1990), 281–294, Question 5 on p. 293. [Readable reproduction of the original paper](https://www.academia.edu/71550413/Equidissections_of_polygons).
