@@ -9,7 +9,7 @@ Alexey Kravatskiy · 6 December 2026
 
 [PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
 
-## Lean formalization
+## Replaying Proposition 2
 
 [Lean source for Proposition 2](HajebiCore.lean). The finite projection gives an oriented graph of directed girth exactly \(r\), with no induced acyclic set of size \(m\), from the explicit finite lexicographic amplification hypothesis. It includes a concrete directed 4-cycle example.
 
