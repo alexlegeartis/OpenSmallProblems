@@ -899,3 +899,175 @@ theorem acyclic_forbidden_polynomial_of_topological {n k a : Nat}
 end OSP.HajebiCore
 #print axioms OSP.HajebiCore.acyclic_forbidden_polynomial_of_topological
 #print axioms OSP.HajebiCore.ramsey_input_proved
+
+namespace OSP.HajebiCore
+
+private theorem length_le_of_nodup_covered {V : Type u} [BEq V] [LawfulBEq V]
+    (xs ys : List V) (nd : xs.Nodup) (cover : ∀ x, x ∈ xs → x ∈ ys) :
+    xs.length ≤ ys.length := by
+  induction xs generalizing ys with
+  | nil => simp
+  | cons x xs ih =>
+    have hnd := List.nodup_cons.mp nd
+    have hx : x ∈ ys := cover x (by simp)
+    have hpos : 0 < ys.length := List.length_pos_of_mem hx
+    have hcov (y : V) (hy : y ∈ xs) : y ∈ ys.erase x :=
+      (List.mem_erase_of_ne (fun he : y = x => hnd.1 (he ▸ hy))).mpr (cover y (by simp [hy]))
+    have hh := ih (ys.erase x) hnd.2 hcov
+    rw [List.length_erase_of_mem hx] at hh
+    simp only [List.length_cons]
+    omega
+
+private theorem repeat_in_finite_list {V : Type u} (xs : List V) (f : Nat → V)
+    (hm : ∀ i, f i ∈ xs) : ∃ i j : Nat, i < j ∧ f i = f j := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  have hne (i j : Nat) (hij : i < j) : f i ≠ f j := fun he => no ⟨i,j,hij,he⟩
+  let ys := List.ofFn (fun i : Fin (xs.length+1) => f i.val)
+  have hlen : ys.length = xs.length+1 := by simp [ys]
+  have hnd : ys.Nodup := by
+    change List.Pairwise (fun a b => a ≠ b) ys
+    apply List.pairwise_iff_getElem.mpr
+    intro i j hi hj hij
+    have hget (j : Nat) (hj : j < ys.length) : ys[j] = f j := List.getElem_ofFn hj
+    rw [hget i hi, hget j hj]
+    exact hne i j hij
+  have cov (x : V) (h : x ∈ ys) : x ∈ xs := by
+    obtain ⟨i,hi⟩ := List.mem_ofFn.mp h
+    rw [← hi]
+    exact hm i.val
+  have h := length_le_of_nodup_covered ys xs hnd cov
+  omega
+
+private theorem simple_cycle_from_repeat {V : Type u} {D : Digraph V} {S : V → Prop}
+    (f : Nat → V) (edge : ∀ i, D (f i) (f (i+1))) (mem : ∀ i, S (f i))
+    (d st : Nat) (hd : 0 < d) (hc : f (st+d) = f st) :
+    ∃ k : Nat, 0 < k ∧ CycleIn D S k := by
+  induction d using Nat.strongRecOn generalizing st with
+  | ind d ih =>
+    by_cases h : Function.Injective (fun i : Fin d => f (st+i.val))
+    · exact ⟨d,hd,fun i => f (st+i), by simpa using hc,
+        fun i => by simpa [Nat.add_assoc] using edge (st+i.val), h, fun i => mem (st+i.val)⟩
+    · have hrep : ∃ i j : Fin d, f (st+i.val) = f (st+j.val) ∧ i ≠ j := by
+        apply Classical.byContradiction
+        intro hn
+        apply h
+        intro i j he
+        apply Classical.byContradiction
+        intro hne
+        exact hn ⟨i,j,he,hne⟩
+      obtain ⟨i,j,he,hne⟩ := hrep
+      have recur (i j : Fin d) (hlt : i.val < j.val) (eq : f (st+i.val) = f (st+j.val)) :
+          ∃ k : Nat, 0 < k ∧ CycleIn D S k := by
+        have hj := j.isLt
+        have hx : st+i.val+(j.val-i.val) = st+j.val := by omega
+        exact ih (j.val-i.val) (by omega) (st+i.val) (by omega) (by rw [hx]; exact eq.symm)
+      rcases Nat.lt_trichotomy i.val j.val with hlt | heq | hgt
+      · exact recur i j hlt he
+      · exact False.elim (hne (Fin.ext heq))
+      · exact recur j i hgt he.symm
+
+/-- A nonempty finite induced acyclic digraph contains a sink. -/
+theorem finite_acyclic_sink {V : Type u} {D : Digraph V} (xs : List V)
+    (hne : ∃ x, x ∈ xs) (ha : AcyclicOn D (fun v => v ∈ xs)) :
+    ∃ x, x ∈ xs ∧ ∀ y, y ∈ xs → ¬ D x y := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  have step (x : {v : V // v ∈ xs}) : ∃ y : {v : V // v ∈ xs}, D x.val y.val := by
+    apply Classical.byContradiction
+    intro hn
+    apply no
+    refine ⟨x.val,x.property,?_⟩
+    intro y hy he
+    exact hn ⟨⟨y,hy⟩,he⟩
+  obtain ⟨x,hx⟩ := hne
+  let next (x : {v : V // v ∈ xs}) := Classical.choose (step x)
+  let seq : Nat → {v : V // v ∈ xs} := Nat.rec ⟨x,hx⟩ (fun _ z => next z)
+  let f (i : Nat) := (seq i).val
+  have edges (i : Nat) : D (f i) (f (i+1)) := Classical.choose_spec (step (seq i))
+  have hm (i : Nat) : f i ∈ xs := (seq i).property
+  obtain ⟨i,j,hij,he⟩ := repeat_in_finite_list xs f hm
+  have hsum : i+(j-i) = j := by omega
+  obtain ⟨k,hk,hcycle⟩ := simple_cycle_from_repeat f edges hm (j-i) i (by omega) (by rw [hsum]; exact he.symm)
+  exact ha k hk hcycle
+
+private theorem rank_acyclic_list {V : Type u} {D : Digraph V}
+    (xs : List V) (nd : xs.Nodup) (ha : AcyclicOn D (fun v => v ∈ xs)) :
+    ∃ r : V → Nat, (∀ x, x ∈ xs → r x < xs.length) ∧
+      (∀ x y, x ∈ xs → y ∈ xs → r x = r y → x = y) ∧
+      (∀ x y, x ∈ xs → y ∈ xs → D x y → r x < r y) := by
+  classical
+  generalize he : xs.length = m
+  induction m using Nat.strongRecOn generalizing xs with
+  | ind m ih =>
+    cases xs with
+    | nil => exact ⟨fun _ => 0, fun _ h => by simp at h, fun _ _ h => by simp at h, fun _ _ h => by simp at h⟩
+    | cons z zs =>
+      let xs := z::zs
+      obtain ⟨s,hs,hsink⟩ := finite_acyclic_sink xs ⟨z,by simp [xs]⟩ ha
+      let rem := xs.erase s
+      have hm : rem.length = m-1 := (List.length_erase_of_mem hs).trans (congrArg (fun t : Nat => t-1) he)
+      have hpos : 0 < m := by rw [← he]; exact List.length_pos_of_mem hs
+      have from_rem (x : V) (hx : x ∈ rem) : x ∈ xs := (List.Nodup.mem_erase_iff nd |>.mp hx).2
+      have to_rem (x : V) (hx : x ∈ xs) (hne : x ≠ s) : x ∈ rem := (List.Nodup.mem_erase_iff nd).mpr ⟨hne,hx⟩
+      have har : AcyclicOn D (fun v => v ∈ rem) := by
+        intro k hk cyc
+        obtain ⟨f,hclose,hedge,hinj,hmem⟩ := cyc
+        exact ha k hk ⟨f,hclose,hedge,hinj,fun i => from_rem _ (hmem i)⟩
+      obtain ⟨r, hr, hinj, hedges⟩ := ih rem.length (by omega) rem (List.Nodup.erase s nd) har rfl
+      let f (x : V) := if x = s then m-1 else r x
+      refine ⟨f, ?_, ?_, ?_⟩
+      · intro x hx
+        by_cases h : x = s
+        · simpa only [f,if_pos h,he] using (show m-1 < m by omega)
+        · have hh := hr x (to_rem x hx h)
+          simpa only [f,if_neg h,he,hm] using (show r x < m by omega)
+      · intro x y hx hy heq
+        by_cases hsx : x = s <;> by_cases hsy : y = s
+        · exact hsx.trans hsy.symm
+        · have hh := hr y (to_rem y hy hsy)
+          simp only [f,if_pos hsx,if_neg hsy] at heq
+          omega
+        · have hh := hr x (to_rem x hx hsx)
+          simp only [f,if_neg hsx,if_pos hsy] at heq
+          omega
+        · exact hinj _ _ (to_rem x hx hsx) (to_rem y hy hsy) (by simpa only [f,if_neg hsx,if_neg hsy] using heq)
+      · intro x y hx hy hed
+        by_cases hsx : x = s
+        · subst x
+          exact False.elim (hsink y hy hed)
+        · by_cases hsy : y = s
+          · have hh := hr x (to_rem x hx hsx)
+            simpa only [f,if_neg hsx,if_pos hsy,hm] using hh
+          · simpa only [f,if_neg hsx,if_neg hsy] using hedges x y (to_rem x hx hsx) (to_rem y hy hsy) hed
+
+/-- Every acyclic finite digraph admits an injective topological numbering. -/
+theorem topological_of_acyclic {k : Nat} {H : Digraph (Fin k)}
+    (ha : AcyclicOn H (fun _ => True)) : SubdigraphCopy H (Forward k) := by
+  let xs := List.finRange k
+  have ha' : AcyclicOn H (fun v => v ∈ xs) := by
+    intro j hj cyc
+    obtain ⟨f,hclose,hedge,hinj,_⟩ := cyc
+    exact ha j hj ⟨f,hclose,hedge,hinj,fun _ => trivial⟩
+  obtain ⟨r,hr,hinj,hedges⟩ := rank_acyclic_list xs (List.nodup_finRange k) ha'
+  have hm (x : Fin k) : x ∈ xs := List.mem_finRange x
+  let f (x : Fin k) : Fin k := ⟨r x, by simpa [xs] using hr x (hm x)⟩
+  exact ⟨f, fun x y h => hinj x y (hm x) (hm y) (congrArg (fun v : Fin k => v.val) h),
+    fun x y => hedges x y (hm x) (hm y)⟩
+
+/-- The positive polynomial bound with no external theorem arguments. -/
+theorem acyclic_forbidden_polynomial {n k a : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)}
+    (ha : AcyclicOn H (fun _ => True))
+    (hor : Oriented D) (free : ¬ SubdigraphCopy H D)
+    (amax : ∀ t, IndependentOfSize D t → t ≤ a) :
+    ∃ q : Nat, q ≤ (2^(k-1) + 2)^(2^(k-1)) * (max 1 a)^(2^(k-1)) ∧
+      ∃ col : Fin n → Fin q, AcyclicColoring D col :=
+  acyclic_forbidden_polynomial_of_topological (topological_of_acyclic ha) hor free amax
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.acyclic_forbidden_polynomial
+#print axioms OSP.HajebiCore.topological_of_acyclic
+#print axioms OSP.HajebiCore.finite_acyclic_sink
