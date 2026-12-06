@@ -10,7 +10,7 @@ For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be th
 
 A set of square indices is unchanged as a realizability problem under translation, reflection, and division of all index differences by their common divisor. In each normalization the associated progression remains a nonconstant rational progression, and the values at the retained positions remain rational squares.
 
-The original supplement gives a list of five-point patterns that are ruled out. The table $\mathrm{TB}_5$ consists of the five-point patterns not ruled out there. Recursively, each $\mathrm{TB}_k$ consists of patterns whose one-point deletions all survive the preceding table. These are necessary supersets, not lists of patterns known to occur. The package independently regenerates this recursion and checks that it agrees with the source tables.
+The [supplementary Magma files](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CCC59F8F8B8FB126A3ED6C8ADF6E8393/S1461157013000259sup001.zip) published with the 2014 paper give a list of five-point patterns that are ruled out. The table $\mathrm{TB}_5$ consists of the five-point patterns not ruled out there. Recursively, each $\mathrm{TB}_k$ consists of patterns whose one-point deletions all survive the preceding table. These are necessary supersets, not lists of patterns known to occur. The package independently regenerates this recursion and checks that it agrees with the source tables.
 
 To exclude $m$ squares in an $N$-term progression, choose exactly $m$ of their positions and split the positions into the first 52 and the remaining $N-52$. In the first block there are at most 12 chosen positions. The tail length is at most 25 in the endpoint computations below, so its maximum is also known from the published theorem. Enumerate every possible pair of patterns by reversing the normalization (trying both orientations, all feasible dilations, and translations). Reject a pattern whenever any 52-position window contains more than 12 chosen positions or its normalized pattern is missing from the appropriate table. This exhausts all possible index sets, irrespective of the initial term or common difference.
 
@@ -92,9 +92,9 @@ $$
 $$
 reference square positions. This restricts **overlap**, not the total number of squares in the second progression. It does not establish the strong conjecture for all large $N$.
 
-## Reference
+## References
 
-E. González-Jiménez and X. Xarles, [*On a conjecture of Rudin on squares in arithmetic progressions*](https://doi.org/10.1112/S1461157013000259), LMS Journal of Computation and Mathematics **17** (2014), 58–76. The proof uses its [official supplementary data](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CCC59F8F8B8FB126A3ED6C8ADF6E8393/S1461157013000259sup001.zip).
+1. E. González-Jiménez and X. Xarles, [*On a conjecture of Rudin on squares in arithmetic progressions*](https://doi.org/10.1112/S1461157013000259), LMS Journal of Computation and Mathematics **17** (2014), 58–76.
 
 ## AI Usage
 
