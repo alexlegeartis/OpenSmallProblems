@@ -23,5 +23,6 @@
   "alexander-square-endpoint-perimeter": "Restricted proof",
   "square-grid-dense-forests": "Proof",
   "explicit-k-grid-dense-forests": "Restricted proof",
-  "green25-monochromatic-sums": "Restricted proof"
+  "green25-monochromatic-sums": "Restricted proof",
+  "cubic-uniformly-discrete-three-grid-forest": "Restricted proof"
 }

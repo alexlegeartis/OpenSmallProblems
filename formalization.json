@@ -94,5 +94,9 @@
   "green25-monochromatic-sums": {
     "inputs": "[Hoeffding’s inequality (1963), Theorem 2](https://doi.org/10.1080/01621459.1963.10500830) for independent bounded variables.",
     "work": "Check the mixed-radix encoding, the midpoint at the highest differing bit, and the coloring and concentration bounds. The package does not contain a Lean proof."
+  },
+  "cubic-uniformly-discrete-three-grid-forest": {
+    "inputs": "[Xiao (2024), Theorem 2.1 and Lemma 2.11](https://arxiv.org/html/2110.01751v3): the Subspace Theorem and finiteness of nondegenerate almost-unit equations.",
+    "work": "Check the primitive dual vectors, the integer plane, and the conjugate ratios; then carry the two external Diophantine inputs through the upper bound. The lower bound uses a cubic unit."
   }
 }
