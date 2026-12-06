@@ -1436,3 +1436,127 @@ theorem acyclic_forbidden_sublinear_coloring {n k : Nat}
 
 end OSP.HajebiCore
 #print axioms OSP.HajebiCore.acyclic_forbidden_sublinear_coloring
+
+namespace OSP.HajebiCore
+
+private theorem pair_index_coloring {n : Nat} {D : Digraph (Fin n)} (hor : Oriented D) :
+    ∃ col : Fin n → Fin ((n+1)/2), AcyclicColoring D col := by
+  let col (x : Fin n) : Fin ((n+1)/2) := ⟨x.val/2, by have h := x.isLt; omega⟩
+  refine ⟨col,?_⟩
+  intro j k hk hc
+  obtain ⟨x,hclose,hedge,hinj,hm⟩ := hc
+  let g (i : Fin k) : Fin 2 := ⟨(x i.val).val % 2, Nat.mod_lt _ (by decide)⟩
+  have gi : Function.Injective g := by
+    intro a b he
+    apply hinj
+    change x a.val = x b.val
+    apply Fin.ext
+    have hrem : (x a.val).val % 2 = (x b.val).val % 2 := congrArg (fun z : Fin 2 => z.val) he
+    have ha : (x a.val).val/2 = j.val := congrArg (fun z : Fin ((n+1)/2) => z.val) (hm a)
+    have hb : (x b.val).val/2 = j.val := congrArg (fun z : Fin ((n+1)/2) => z.val) (hm b)
+    omega
+  have hk2 := fin_inj_le g gi
+  have hc : k = 1 ∨ k = 2 := by omega
+  rcases hc with he | he <;> subst k
+  · have h : D (x 0) (x 1) := hedge ⟨0, by decide⟩
+    rw [hclose] at h
+    exact hor.1 _ h
+  · have h01 : D (x 0) (x 1) := hedge ⟨0, by decide⟩
+    have h12 : D (x 1) (x 2) := hedge ⟨1, by decide⟩
+    rw [hclose] at h12
+    exact hor.2 _ _ h01 h12
+
+private theorem drop_constant_large {m n q : Nat} (hm : 0 < m) (hn : 0 < n)
+    (hbig : 4^(2*m) ≤ n) (hq : q^m ≤ 4^m*n^(m-1)) :
+    q^(8*m) ≤ n^(8*m-1) := by
+  have h7 : 4^(m*8) ≤ n^7 := by
+    have h4 := Nat.pow_le_pow_left hbig 4
+    rw [← Nat.pow_mul, show (2*m)*4 = m*8 by omega] at h4
+    exact Nat.le_trans h4 (Nat.pow_le_pow_right hn (by decide : 4 ≤ 7))
+  have he := Nat.pow_le_pow_left hq 8
+  rw [← Nat.pow_mul, Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul] at he
+  calc
+    q^(8*m) = q^(m*8) := by rw [Nat.mul_comm 8 m]
+    _ ≤ 4^(m*8)*n^((m-1)*8) := he
+    _ ≤ n^7*n^((m-1)*8) := Nat.mul_le_mul_right _ h7
+    _ = n^(8*m-1) := by rw [← Nat.pow_add]; congr 1; omega
+
+private theorem drop_constant_small {m n : Nat} (hm : 0 < m) (hn : 2 ≤ n)
+    (hsmall : n < 4^(2*m)) : ((n+1)/2)^(8*m) ≤ n^(8*m-1) := by
+  let p := 8*m
+  let q := (n+1)/2
+  have ht : 3*q ≤ 2*n := by omega
+  have hc : n*2^p ≤ 3^p := by
+    have h16 : n ≤ 16^m := by
+      have he : 4^(2*m) = 16^m := by rw [Nat.pow_mul]
+      rw [he] at hsmall
+      omega
+    calc
+      n*2^p ≤ 16^m*2^p := Nat.mul_le_mul_right _ h16
+      _ = (16*(2^8))^m := by rw [Nat.mul_pow, ← Nat.pow_mul]
+      _ ≤ (3^8)^m := Nat.pow_le_pow_left (by decide : 16*2^8 ≤ 3^8) m
+      _ = 3^p := (Nat.pow_mul 3 8 m).symm
+  apply Nat.le_of_mul_le_mul_right (c := n) _ (by omega)
+  have he : n^(p-1)*n = n^p := by
+    rw [← Nat.pow_succ, Nat.succ_eq_add_one]
+    congr 1
+    have h : 0 < p := by omega
+    omega
+  rw [he]
+  apply Nat.le_of_mul_le_mul_right (c := 2^p) _ (Nat.pow_pos (by decide))
+  calc
+    (q^p*n)*2^p = q^p*(n*2^p) := Nat.mul_assoc _ _ _
+    _ ≤ q^p*3^p := Nat.mul_le_mul_left _ hc
+    _ = (3*q)^p := by rw [← Nat.mul_pow, Nat.mul_comm q 3]
+    _ ≤ (2*n)^p := Nat.pow_le_pow_left ht p
+    _ = n^p*2^p := by rw [Nat.mul_pow, Nat.mul_comm]
+
+/-- The uniform unit-constant power bound: exact integer form of
+q ≤ n^(1−1/p), with p determined by the order of the forbidden DAG. -/
+theorem acyclic_forbidden_coloring_unit_power {n k : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)}
+    (ha : AcyclicOn H (fun _ => True)) (hor : Oriented D) (free : ¬ SubdigraphCopy H D) :
+    ∃ q : Nat, q^(8*(exponentFor k+1)) ≤ n^(8*(exponentFor k+1)-1) ∧
+      ∃ col : Fin n → Fin q, AcyclicColoring D col := by
+  let m := exponentFor k+1
+  have hm : 0 < m := Nat.succ_pos _
+  by_cases hn : 2 ≤ n
+  · by_cases hbig : 4^(2*m) ≤ n
+    · obtain ⟨q,hq,col,hcol⟩ := acyclic_forbidden_sublinear_coloring ha hor free
+      have he : m-1 = exponentFor k := by simp [m]
+      exact ⟨q,drop_constant_large (m := m) hm (by omega) hbig (by rw [he]; exact hq),col,hcol⟩
+    · obtain ⟨col,hcol⟩ := pair_index_coloring hor
+      exact ⟨(n+1)/2,drop_constant_small (m := m) hm hn (Nat.lt_of_not_ge hbig),col,hcol⟩
+  · refine ⟨n,?_,id,singleton_coloring hor⟩
+    have hs : n=0 ∨ n=1 := by omega
+    rcases hs with he | he <;> subst n
+    · rw [Nat.zero_pow_of_pos (8*m) (by omega)]
+      exact Nat.zero_le _
+    · simp
+
+/-- Both unit-constant bounds of the positive direction, with one common exponent. -/
+theorem acyclic_forbidden_common_unit_power {n k : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)}
+    (ha : AcyclicOn H (fun _ => True)) (hor : Oriented D) (free : ¬ SubdigraphCopy H D) :
+    ∃ a q : Nat, AcyclicSetOfSize D a ∧
+      n ≤ a^(8*(exponentFor k+1)) ∧ q^(8*(exponentFor k+1)) ≤ n^(8*(exponentFor k+1)-1) ∧
+      ∃ col : Fin n → Fin q, AcyclicColoring D col := by
+  obtain ⟨a,hs,hpow⟩ := acyclic_forbidden_large_set ha hor free
+  obtain ⟨q,hq,col,hcol⟩ := acyclic_forbidden_coloring_unit_power ha hor free
+  refine ⟨a,q,hs,?_,hq,col,hcol⟩
+  change n ≤ a^(exponentFor k) at hpow
+  by_cases hn : n=0
+  · omega
+  · have he : 0 < exponentFor k := by
+      have hp : (0 : Nat) < 2^(k-1) := Nat.pow_pos (by decide)
+      exact Nat.mul_pos hp (by omega)
+    have hap : 0 < a := by
+      by_cases haz : a=0
+      · rw [haz,Nat.zero_pow_of_pos _ he] at hpow
+        omega
+      · omega
+    exact Nat.le_trans hpow (Nat.pow_le_pow_right hap (by omega))
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.acyclic_forbidden_common_unit_power
+#print axioms OSP.HajebiCore.acyclic_forbidden_coloring_unit_power
