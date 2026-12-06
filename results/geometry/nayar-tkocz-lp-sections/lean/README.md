@@ -1,0 +1,7 @@
+# Lean verification: equal basis sums imply diagonal invariance
+
+[NayarTkoczDilation.lean](NayarTkoczDilation.lean) verifies the finite algebra in the last paragraph of “Equality for finite p” in [The Nayar–Tkocz Section Conjecture from Log–Brunn–Minkowski](../proof.md). In a coordinate-basis chart B, assume that replacing a basis index b by i yields another basis whenever the coefficient A(i,b) is nonzero. If all coordinate bases have equal scores, cancellation of the common basis terms forces d(i)=d(b) on every nonzero coefficient. The checked theorem then proves the chart commutes with coordinate scaling. Its second theorem proves setwise preservation of the entire chart image when the scalings have reciprocals, applying to exp(d) and exp(-d).
+
+The ordinary basis-exchange fact and algebraic laws are typed inputs. This is one implication in the equality analysis; it does not certify the converse via determinants, the change-of-variables argument, log-concavity via Prékopa, or the proof of the upstream [symmetric log–Brunn–Minkowski theorem (OpenAI, 2026)](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/091.md). Original conjecture: [Nayar–Tkocz (2018/2020), §1](https://arxiv.org/html/1810.02038v2#S1).
+
+Replay with a compatible toolchain: `lean NayarTkoczDilation.lean`. Checked under local Lean WASM 4.33.0-pre, Problems 0; both printed declarations depend only on [propext, Classical.choice, Quot.sound]. SHA-256: `9b16df86ce7a90f740343ef7c4cbe3a903fb1ffd7761c17bc832741cbea28fca`.

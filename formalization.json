@@ -22,8 +22,8 @@
     "work": "Prove that an arbitrary polygon dissection can be completed in the form the projective argument needs, including the zero-area faces, and transfer algebraicity back to the original vertices."
   },
   "nayar-tkocz-lp-sections": {
-    "inputs": "[Symmetric logarithmic Brunn–Minkowski, OpenAI 2026, Theorem 1.1](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf). This is an external theorem used in the proof, not an open premise of the result.",
-    "work": "A standalone reduction could take the required section-of-boxes inequality as an explicit input and check the integral transfer and its equality statement. The package does not supply a Lean proof of that input."
+    "inputs": "[Symmetric logarithmic Brunn–Minkowski, OpenAI 2026, Theorem 1.1](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf). This is an external theorem used in the proof, not an open premise of the result. In the Lean fragment, the coordinate-basis exchange rule and inverse diagonal scalings are explicit hypotheses.",
+    "work": "[Lean checks](lean/NayarTkoczDilation.lean) the finite implication from equal coordinate-basis sums to setwise diagonal invariance of the section. The converse, the integral transfer and the log-concavity proof are outside this replay."
   },
   "sphere-prefix-optimal-distance": {
     "inputs": "[Beck's lower bound on the sphere](https://doi.org/10.1112/S0025579300010639) is used for optimality of the order, not to construct the sequence.",

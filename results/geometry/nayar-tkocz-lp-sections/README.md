@@ -15,3 +15,5 @@
 Build with `latexmk -pdf note.tex`. The source references are also included in the LaTeX document, so BibTeX is not required to build it. There is no computational verification step.
 
 To cite, use Alexey Kravatskiy (2026), *The Nayar–Tkocz Section Conjecture from Log–Brunn–Minkowski*, OpenSmallProblems, with a commit-pinned link to this package. Please also cite the original conjecture and OpenAI theorem when using the result.
+
+[Lean verification](lean/README.md): equal coordinate-basis scores imply setwise diagonal invariance of the section under the explicit exchange hypothesis.
