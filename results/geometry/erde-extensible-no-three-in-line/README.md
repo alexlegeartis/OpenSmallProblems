@@ -10,6 +10,8 @@
 
 [PDF note](note.pdf) · [TeX source](note.tex) · [Complete Markdown proof](solution.md) · [References](refs.bib)
 
-**Acknowledgment:** OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
-
 Build the typeset note with `latexmk -pdf note.tex`; the numbered references are included in the TeX source.
+
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.

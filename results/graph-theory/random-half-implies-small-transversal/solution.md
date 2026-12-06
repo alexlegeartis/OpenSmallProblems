@@ -39,6 +39,10 @@ The same bound is immediate when $h(G)\le2^{-r}n$. The logarithm is nonnegative 
 
 The proof only needs a uniform positive chance that half-sampling reduces the independence number at densities in $[c/r,1/r]$. Neither conjecture is proved unconditionally here, and no reverse implication is claimed.
 
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+
 ## References
 
 [1] N. Alon, E. Friedgut, G. Kalai, and G. Kindler, [*The success probability in Levine's hat problem, and independent sets in graphs*](https://arxiv.org/abs/2208.06858), SIAM Journal on Discrete Mathematics **37** (2023), 2717–2729, Conjectures 2.9 and 4.1.

@@ -41,10 +41,10 @@ For (2), up to similarity write $q=\langle1,-a,-b,abd\rangle$, where $d$ represe
 
 Theorem 1 answers Cassady's whole rank-four case, not the analogous statements with fewer valuations or with the excluded constant fields. The Brauer lemma is related to the dimension-four-and-higher result of Krashen–Lieblich–Shin [Krashen–Lieblich–Shin, Theorem 1.9](https://arxiv.org/abs/2305.06464); it does not assert their full Question 3.11 over general perfect constants. No publication-priority claim is made.
 
-## Acknowledgment.
 
-OpenAI's Dot assisted with mathematical exploration and drafting.
+## AI Usage
 
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

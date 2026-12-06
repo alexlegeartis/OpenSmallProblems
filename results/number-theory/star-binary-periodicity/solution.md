@@ -47,3 +47,7 @@ The result answers the periodicity question on p. 391 of [1]. It does not determ
 ## Reference
 
 [1] P. B. Borwein and T. A. Loring, [*Some questions of Erdős and Graham on numbers of the form $\sum g_n/2^{g_n}$*](https://www.cecm.sfu.ca/~pborwein/PAPERS/P46.pdf), Mathematics of Computation **54** (1990), 377–394, especially p. 391.
+
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.

@@ -47,4 +47,8 @@ Conversely, under the equal-sums condition, choose one basis $B$. If $a_i$ has a
 
 ## Scope and attribution
 
-As $p\to\infty$, the inclusions $n^{-1/p}Q(t)\subseteq D_tB_p^n\subseteq Q(t)$ give convergence to the box profile. Its all-dimensional equivalence to symmetric log–Brunn–Minkowski is the known cube formulation of [Saroglou (2013 preprint, 2015 publication)](https://arxiv.org/abs/1311.4954). The finite-$p$ transfer above uses the [logarithmic inequality proposed by Böröczky–Lutwak–Yang–Zhang (2012), (1.4)](https://www.renyi.hu/~carlos/log-brunn-minkowski-planar-pub.pdf) and proved by OpenAI in 2026. The upstream theorem has a [Lean formalization](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/091.md); this note's transfer is not formalized. No priority claim is made. OpenAI's Dot assisted with mathematical exploration and drafting.
+As $p\to\infty$, the inclusions $n^{-1/p}Q(t)\subseteq D_tB_p^n\subseteq Q(t)$ give convergence to the box profile. Its all-dimensional equivalence to symmetric log–Brunn–Minkowski is the known cube formulation of [Saroglou (2013 preprint, 2015 publication)](https://arxiv.org/abs/1311.4954). The finite-$p$ transfer above uses the [logarithmic inequality proposed by Böröczky–Lutwak–Yang–Zhang (2012), (1.4)](https://www.renyi.hu/~carlos/log-brunn-minkowski-planar-pub.pdf) and proved by OpenAI in 2026. The upstream theorem has a [Lean formalization](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/091.md); this note's transfer is not formalized. No priority claim is made.
+
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.

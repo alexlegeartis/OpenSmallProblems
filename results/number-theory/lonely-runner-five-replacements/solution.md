@@ -35,6 +35,10 @@ The certificate contains all 97,024 incidence bits and the recorded output for a
 
 This is a restricted result for the ordinary common-start problem. It places no bound on arbitrary sixteen-runner speed sets and does not apply to shifted starting positions. The public literature is stronger in number of complete cases: Allikvere's 2026 preprint treats fourteen and fifteen total runners [1], and a later public archive claims an unrestricted computational proof for sixteen [2]. We do not independently verify that full claim here. This note records an independently replayable finite result, not a priority or record claim.
 
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+
 ## References
 
 [1] J. Allikvere, [*Fourteen and fifteen lonely runners*](https://arxiv.org/abs/2609.02604v2), arXiv:2609.02604v2 (2026).

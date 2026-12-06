@@ -49,13 +49,11 @@ If \(H\) contains a directed cycle, take \(r\) larger than the length of one suc
 
 The case \(r=4\) of Proposition 2 is the projection in [2, Theorem 2.10]. Its extension to arbitrary \(r\), followed by the Ramsey argument for a DAG, gives the non-induced classification. It does not settle the classical two-color Erdős–Hajnal conjecture or give a bound on the undirected girth.
 
-## Acknowledgment
 
-OpenAI's Dot assisted with developing and checking the argument and preparing the exposition.
 
 ## AI Usage
 
-The author used OpenAI’s Dot to help develop and check the proof and edit the exposition.
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

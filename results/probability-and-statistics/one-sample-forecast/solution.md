@@ -50,6 +50,10 @@ There is also an exact way to combine the **laws** of the two posteriors. If one
 
 The identity is a finite-model result about Bayes forecasts. It does not give a scaling law for a particular learning system without a model connecting its data and predictions to the latent states.
 
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+
 ## References
 
 - [David Blackwell (1953), *Equivalent Comparisons of Experiments*](https://doi.org/10.1214/aoms/1177729032)

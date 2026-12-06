@@ -39,6 +39,10 @@ The two rhombus edge normals are separated by projective angle $2\theta$. They c
 
 The $60^\circ$ covering theorem is classical. The statement here concerns the precise threshold for diagonal optimality, not the full shortest-path problem below $60^\circ$, not arbitrary parallelograms, and not Bellman's problem for general convex regions.
 
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+
 ## References
 
 [1] E. Poole and J. Gerriets, [*Minimum covers for arcs of constant length*](https://doi.org/10.1090/S0002-9904-1973-13215-X), Bulletin of the American Mathematical Society **79** (1973), 462–463.

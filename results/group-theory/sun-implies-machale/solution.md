@@ -34,7 +34,11 @@ The same factorization applies to composite $t$ whenever $N=(t^2+3)/4$ misses th
 
 ## Scope and credit.
 
-The semidirect-product class count is standard. The implication uses the independent prime–pronic conjecture to force both factors of $p-1$ to be nontrivial in the prescribed sum. It does not assert priority or prove the arithmetic hypothesis. OpenAI's Dot assisted with mathematical exploration and drafting.
+The semidirect-product class count is standard. The implication uses the independent prime–pronic conjecture to force both factors of $p-1$ to be nontrivial in the prescribed sum. It does not assert priority or prove the arithmetic hypothesis.
+
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

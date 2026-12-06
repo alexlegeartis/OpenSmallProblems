@@ -68,9 +68,10 @@ $$
 $$
 Squaring proves the theorem. The known matching lower order is the $S^2$ case of [Beck, Sums of distances between points on a sphere, Mathematika 31 (1984)](https://doi.org/10.1112/S0025579300010639).
 
-## Acknowledgments
 
-OpenAI’s Dot assisted with mathematical exploration, drafting, and verification.
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References and scope
 

@@ -50,9 +50,10 @@ Apply the projective lemma to the completed disk, assigning the prescribed areas
 
 Let $K=K_0(a_1,\ldots,a_n)$. For a fixed completed type the equations in the affine chart have coefficients in $K$. The affine coordinate algebra is finite-dimensional over $K$: after extending scalars to $\mathbb C$, its affine variety is finite, so the finitely generated $\mathbb C$-algebra is zero-dimensional and finite-dimensional, and scalar extension preserves the dimension of a vector space. Each coordinate therefore satisfies the monic characteristic polynomial of multiplication by that coordinate in the original $K$-algebra. This proves algebraicity and completes the proof.
 
-## Acknowledgments
 
-OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

@@ -11,4 +11,4 @@ Alexey Kravatskiy · 6 December 2026
 
 ## AI Usage
 
-The author used OpenAI’s Dot to help develop and check the proof and edit the exposition.
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.

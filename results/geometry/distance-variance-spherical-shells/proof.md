@@ -139,9 +139,10 @@ For the d=5 exact root, numerical readout (only for orientation): $a/b\approx 0.
 
 For any dimension there is also a direct certified approximation strategy without finding all scalar stationary roots. In fixed-volume variable $t=a^d$, all optimizers satisfy $t\le [F(f_B)/(2-\kappa_d^2)]^{d/2}$ by coercivity, an explicit finite number, and the scalar integrals have computable uniform moduli of continuity there. Minimize over finer grids with rigorous continuity errors. The finite root formula itself is the exact characterization; uniqueness of the minimizer within this finite list is proved here in dimension five; no uniqueness assertion is made in every dimension.
 
-## Acknowledgments
 
-OpenAI’s Dot assisted with mathematical exploration, drafting, and verification.
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

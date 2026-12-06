@@ -64,9 +64,10 @@ From a path's last state use its specified 53-letter return. This restores the s
 \]
 This does not determine an exact exponential growth rate or settle the density conjecture \(u(n)/2^n=\Theta(n^{-3/10})\) [2, Conjecture 1].
 
-## Acknowledgments
 
-OpenAI's Dot assisted with mathematical exploration, drafting, and verification.
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
 
 ## References
 

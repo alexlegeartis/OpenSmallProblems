@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,top=.87in,bottom=.84in,left=.98in,right=.98in]{geometry}
+\usepackage[letterpaper,top=.83in,bottom=.79in,left=.92in,right=.92in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb}
 \usepackage[final]{microtype}
@@ -15,19 +15,15 @@
 \newsavebox{\theorembox}
 \newenvironment{mainresult}{\par\smallskip\begin{lrbox}{\theorembox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{5pt}\noindent\textbf{Theorem 1.}\enspace\ignorespaces}{\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\theorembox}}\par\smallskip}
 \hypersetup{pdftitle={Optimal Distance Sums at Every Prefix on the Sphere},pdfauthor={Alexey Kravatskiy},pdfsubject={Discrete geometry and spherical cap discrepancy}}
+\title{Optimal Distance Sums at Every Prefix on the Sphere}
+\author{Alexey Kravatskiy}
+\date{6 December 2026}
 \begin{document}
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
 \setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}
 \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 1pt}
-\begin{center}
-{\large\textsc{Research Note}}\par\vspace{7pt}
-{\fontsize{23}{27}\selectfont\bfseries Optimal Distance Sums\\at Every Prefix on the Sphere\par}
-\vspace{8pt}{\large Alexey Kravatskiy\par}
-\vspace{2pt}{December 6, 2026\par}
-\vspace{3pt}{\small\itshape The author acknowledges research assistance from OpenAI's Dot.\par}
-\end{center}
-\vspace{3pt}
+\maketitle
 \begin{abstract}
 We construct an explicit sequence of distinct points on the unit sphere
 whose first \(N\) points have distance-sum deficit \(O(\sqrt N)\) for
@@ -173,7 +169,15 @@ inequality and the geometric series of \(4^{k/4}\), \[
 \|N(\nu_N-\sigma)\|_*\le C''(1+J^{1/4})=O(N^{1/4}).
 \] Squaring proves the theorem.
 
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begingroup\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{steiner-current} S. Steinerberger, \emph{Some Open Problems},
 revision of March 31, 2026, \S15(2), p.~18.
 \href{https://faculty.washington.edu/steinerb/openproblems.pdf\#page=18}{Author's current problem list}.
@@ -194,4 +198,5 @@ Mathematika \textbf{31} (1984), 33--41.
 points on a sphere. II}, Proc. Amer. Math. Soc. \textbf{41} (1973), 575--582.
 \href{https://www.ams.org/journals/proc/1973-041-02/S0002-9939-1973-0333995-9/}{Journal article}.
 \end{thebibliography}
+\endgroup
 \end{document}

@@ -15,19 +15,15 @@
 \newsavebox{\theorembox}
 \newenvironment{mainresult}{\par\smallskip\begin{lrbox}{\theorembox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{5pt}\noindent\textbf{Theorem 1.}\enspace\ignorespaces}{\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\theorembox}}\par\smallskip}
 \hypersetup{pdftitle={Minimizing the Variance of Distances: Balls and Spherical Shells},pdfauthor={Alexey Kravatskiy},pdfsubject={Geometric probability and variational inequalities}}
+\title{Minimizing the Variance of Distances: Balls and Spherical Shells}
+\author{Alexey Kravatskiy}
+\date{6 December 2026}
 \begin{document}
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
 \setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}
 \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 1pt}
-\begin{center}
-{\large\textsc{Research Note}}\par\vspace{7pt}
-{\fontsize{23}{27}\selectfont\bfseries Minimizing the Variance of Distances:\\Balls and Spherical Shells\par}
-\vspace{8pt}{\large Alexey Kravatskiy\par}
-\vspace{2pt}{December 6, 2026\par}
-\vspace{3pt}{\small\itshape The author acknowledges research assistance from OpenAI's Dot.\par}
-\end{center}
-\vspace{3pt}
+\maketitle
 \begin{abstract}
 We minimize the variance of the distance between two independent uniform
 points in a measurable set of prescribed volume. The ball is the unique
@@ -333,6 +329,12 @@ continuity there. Minimize over finer grids with rigorous continuity
 errors. The finite root formula itself is the exact characterization;
 uniqueness of the minimizer within this finite list is proved here in
 dimension five; no uniqueness assertion is made in every dimension.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
 
 \begin{thebibliography}{9}
 \bibitem{steiner-current} S. Steinerberger, \emph{Some Open Problems},

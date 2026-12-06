@@ -106,3 +106,7 @@ $$
 ## Relation to previous work
 
 [Will Sawin (2022)](https://mathoverflow.net/questions/413332/distinct-exponents-in-the-factorization-of-the-factorial-a-problem-of-erd%C5%91s/413344) and [Terence Tao (2025)](https://www.erdosproblems.com/forum/thread/912) obtained the same constant as a Cramér-model prediction. The MathOverflow discussion identifies the problem with tuple crossings at reciprocal-bin boundaries. [Gabdullin and Iudelevich (2026), Theorem 1.2](https://arxiv.org/abs/2609.25341) prove the Cramér-model asymptotic with lower-order terms. Here the primes are genuine; the additional step is to obtain the required phase equidistribution from untwisted prime-tuple counts via van der Corput. No claim about unconditional prime-tuple estimates or a second term is made.
+
+## AI Usage
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
