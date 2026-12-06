@@ -9,11 +9,13 @@ Alexey Kravatskiy · 6 December 2026
 
 [PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
 
-## Replaying Proposition 2
+## Lean replay
 
 [Lean source for Proposition 2](HajebiCore.lean). The finite projection gives an oriented graph of directed girth exactly \(r\), with no induced acyclic set of size \(m\), from the explicit finite lexicographic amplification hypothesis. It includes a concrete directed 4-cycle example.
 
-The file was checked with Lean 4.33.0-pre on 6 December 2026. Run `lean HajebiCore.lean` from this directory. The five included `#print axioms` checks report only `propext`, `Classical.choice`, and `Quot.sound`. Hajebi's existence theorem is an explicit input, not a Lean axiom. This file checks the finite projection, not the full dichotomy.
+The file was checked with Lean 4.33.0-pre on 6 December 2026. Run `lean HajebiCore.lean` from this directory. The five included `#print axioms` checks report only `propext`, `Classical.choice`, and `Quot.sound`. Hajebi's existence theorem is an explicit input, not a Lean axiom. This file checks the finite projection.
+
+[Lean source for the cyclic direction](HajebiCyclic.lean). This standalone file includes the unchanged finite core and was checked together with it. Run `lean HajebiCyclic.lean`. Given Hajebi's eventual amplification hypothesis and a fixed forbidden digraph containing a directed cycle, `cyclic_counterexamples` constructs arbitrarily large avoiding graphs with the required integer-power bounds. The theorem `cyclic_no_polynomial` rules out any fixed natural-coefficient monomial bound on their dichromatic number in terms of independence number. The positive Ramsey direction, the extension to finite families of forbidden patterns, and the conversion to arbitrary real exponents stay in the prose proof.
 
 ## AI Usage
 
