@@ -3,7 +3,7 @@ title: "Improved Borsuk Upper Bounds in Low Dimensions"
 author: Alexey Kravatskiy
 date: 6 December 2026
 abstract: |-
-  We prove that the Borsuk number is at most 30 in dimension six and at most 79, 145, 275, 533, 1047, 2073, and 4123 in dimensions eight through fourteen. The constructions split Lassak’s lens into bands that reuse horizontal labels. In six dimensions, four extra labels handle the directions not covered by the same-label estimates.
+  We prove that the Borsuk number is at most 30 in dimension six and at most 79, 145, 275, 533, 1047, 2073, and 4123 in dimensions eight through fourteen. For dimensions fifteen through twenty, the bounds are 6085, 11233, 20737, 39457, 75077, and 145769. A single acute angular construction gives the bounds from dimension eight onward and improves Tolmachev's general formula for every dimension at least twenty. The constructions split Lassak’s lens into bands that reuse horizontal labels. In six dimensions, four extra labels handle the directions not covered by the same-label estimates.
 documentclass: article
 fontsize: 11pt
 geometry: margin=0.85in
@@ -229,6 +229,46 @@ since the corresponding expression decreases with both positive heights. For odd
 
 
 The accompanying [dimension-six verifier](verify-six.py) checks the strict parameter inequalities by rational arithmetic with outward square-root enclosures.
+
+
+# Acute angular blocks and dimensions fifteen and higher
+
+**Theorem 4.** For every integer $m\ge7$, the unit sphere in $\mathbb R^m$ has a closed cover of $2m+2^{m-1}$ sets in each of which all inner products are nonnegative. In particular,
+$$
+\begin{array}{c|rrrrrr}
+ n&15&16&17&18&19&20\\ \hline
+ b(n)\text{ at most}&6085&11233&20737&39457&75077&145769 .
+\end{array}
+$$
+This construction also improves Tolmachev's general bound in every dimension $n\ge20$.
+
+**Proof.** Start with the normal cones of the signed axes $\pm2e_j$ and the even sign words, as in [2, Proposition 5.2]. The cone of an axis $\sigma 2e_j$ is contained in the circular cone
+$$
+ \sigma x_j\ge\|(x_k)_{k\ne j}\|_2 .
+$$
+Indeed, the normalized axis coordinate in the proof of that proposition is at least $1/\sqrt{2}$ when $a=2$. This circular cone has nonnegative pairwise dot products by Cauchy–Schwarz.
+
+In the signed frame of a corner, the normal cone obeys $x_i+x_k\ge0$ for $i\ne k$. Thus it has at most one negative coordinate, and all other coordinates are at least the magnitude of that negative coordinate. Set $B=(m-2)/2$. For a negative coordinate at $i$, rescale to $x_i=-1$. Write $b=x_j$ for $j\ne i$ and $P=\sum_{k\ne i,j}(x_k-1)$. If $b-P\ge B$ for some $j$, transfer the direction to the axis $j$, with the sign of that corner at $j$. This transfer stays in the corresponding circular cone: the transferred tail has squared length at most
+$$
+ (m-1)+2P+P^2\le(B+P)^2\le b^2 .
+$$
+Here $m-1\le B^2$ for $m\ge7$ and $B\ge1$. Consequently enlarged axis cells still have nonnegative dot products.
+
+Retain the nonnegative directions in each corner and all directions satisfying $b-P\le B$ for every $j$ after the rescaling. If two retained directions have negatives in different coordinates, scale both to negative coordinate $-1$ and denote their opposite positive coordinates by $b,c$. On the other $m-2$ coordinates write the two vectors as $1+p_k,1+p'_k$. Their dot product is bounded below by
+$$
+ (m-2)-(b-\textstyle\sum_k p_k)-(c-\textstyle\sum_k p'_k)\ge(m-2)-2B=0.
+$$
+If the negatives have the same location the products are nonnegative coordinate by coordinate. If just one vector, say $x$, has a negative coordinate, the original corner inequality $2\max_j|y_j|\le\sum_j y_j$ for the nonnegative $y$ gives $x\cdot y\ge0$.
+
+For closedness, express each transferred portion by $x_i\le0$ and
+$$
+ x_j-\sum_{k\ne i,j}x_k\ge [B-(m-2)](-x_i)
+$$
+inside the original corner. At $x_i=0$ the remaining coordinates are nonnegative and this inequality gives $x_j\ge\sum_{k\ne i,j}x_k$, so the extra seam is in the same circular cone. Retained portions use the reverse weak inequalities for all $j\ne i$, together with the original all-nonnegative portion. There are finitely many closed portions and they cover the sphere. This proves the angular assertion.
+
+For an angular block of dimension one use the two rays. Products of the acute blocks are acute by adding dot products across orthogonal factors. Tolmachev's reduction [2, Proposition 3.3] now gives one cap in addition to the product count. For $n=15,16,17,18,19,20$, the block dimensions are respectively $7+7$, $7+8$, $8+8$, $8+9$, $9+9$, and $9+10$. Single blocks also recover all seven bounds of Theorems 1 and 2. Thus the original band constructions remain independent proofs of those bounds.
+
+For every $n\ge20$, compare to any factorization in [2, Theorem 3]. Replace its factors $88$ and $156$ by $78$ and $144$, respectively, using the same dimensions. When neither factor occurs, replace seven of the one-dimensional blocks by one seven-dimensional block; $78<2^7$. Thus the minimum of our product counts is strictly smaller than even the optimized bound in [2, Eq. (1.3)]. The [integer check](verify-acute.py) reproduces the tabulated product counts. The $20$-dimensional bound also improves the explicit Schramm bound quoted in [2, Eq. (1.2)]. The asymptotic comparison here is with Tolmachev's formula, not with Schramm's. $\square$
 
 
 # AI Usage {-}

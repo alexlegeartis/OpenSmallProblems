@@ -23,7 +23,7 @@
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
 \IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[expansion=false]{microtype}
+  \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
 \makeatletter
@@ -63,17 +63,21 @@
 \begin{abstract}
 We prove that the Borsuk number is at most 30 in dimension six and at
 most 79, 145, 275, 533, 1047, 2073, and 4123 in dimensions eight through
-fourteen. The constructions split Lassak's lens into bands that reuse
-horizontal labels. In six dimensions, four extra labels handle the
-directions not covered by the same-label estimates.
+fourteen. For dimensions fifteen through twenty, the bounds are 6085,
+11233, 20737, 39457, 75077, and 145769. A single acute angular
+construction gives the bounds from dimension eight onward and improves
+Tolmachev's general formula for every dimension at least twenty. The
+constructions split Lassak's lens into bands that reuse horizontal
+labels. In six dimensions, four extra labels handle the directions not
+covered by the same-label estimates.
 \end{abstract}
 
 \section{Statement and setup}\label{statement-and-setup}
 
 For a bounded set \(A\subset\mathbb R^n\) of positive diameter, let
 \(b(A)\) be the least number of sets of strictly smaller diameter that
-cover it, and let \(b(n)=\sup_A b(A)\). Borsuk's question \cite{borsuk} asks
-whether \(b(n)=n+1\). Tolmachev \cite[Theorem 2]{tolmachev} gives \(b(8)\le89\).
+cover it, and let \(b(n)=\sup_A b(A)\). Borsuk's question {[}1{]} asks
+whether \(b(n)=n+1\). Tolmachev {[}2, Theorem 2{]} gives \(b(8)\le89\).
 
 \textbf{Theorem 1.} \(b(8)\le79\).
 
@@ -83,7 +87,7 @@ Translate and rotate so its center is zero and one contact point is
 \(re_8\). The ball of radius \(R\) centered at \((r-R)e_8\) contains the
 first ball and shares that contact point. Translating its center to zero
 puts \(A\) in Lassak's lens \(L=B(0,R)\cap B(Re_8,1)\), with closed
-balls, as in \cite[Proposition 3.3]{tolmachev}.
+balls, as in {[}2, Proposition 3.3{]}.
 
 We use the heights \(t=41/100\) and \(s=9/20\). Below \(t\) we use 78
 spherical cells. Between \(t\) and \(s\) we use a new assignment to the
@@ -96,7 +100,7 @@ Put \(a=2359/1000\). Use the normal cells of
 \(\{\pm a e_i:1\le i\le7\}\cup\{h\in\{-1,1\}^7:\prod h_i=1\}\) on
 \(S^6\), with the label of a cell given by its generating vector. Each
 normal cell comprises directions maximizing the dot product with its
-label. By \cite[Proposition 5.2]{tolmachev}, within a cell the dot products are
+label. By {[}2, Proposition 5.2{]}, within a cell the dot products are
 at least \(-61/1000\): for \(m=7\) its two bounds are \(128881/2128881\)
 and \(1637595/27081286\), both less than \(61/1000\).
 
@@ -109,7 +113,7 @@ smallest absolute value if not. Zeros may be given either sign.
 \textbf{Cross-band estimate.} If \(x\) is in the original normal cell of
 the label assigned to \(y\), then \(x\cdot y\ge-1/20\). For an axis
 label, rotate signs and coordinates so it is \(ae_1\). The axis-cell
-bound in the proof of \cite[Proposition 5.2]{tolmachev} gives
+bound in the proof of {[}2, Proposition 5.2{]} gives
 \(x_1\ge(2+(a-2)^2)^{-1/2}>68/100\). Since \(y_1\ge7/10\), we get \[
  x\cdot y\ge x_1y_1-\sqrt{1-x_1^2}\sqrt{1-y_1^2}>
  \frac{68}{100}\frac7{10}-\frac{734}{1000}\frac{715}{1000}>-\frac1{20}.
@@ -117,7 +121,7 @@ bound in the proof of \cite[Proposition 5.2]{tolmachev} gives
 
 For a half-cube label, change signs by that even sign vector, so the
 label is all ones. Write \(S_x=\sum_jx_j\). Its cone is described by
-\(x_i+x_j\ge0\) for \(i\ne j\) and \(a|x_i|\le S_x\), by \cite[(5.2)]{tolmachev}.
+\(x_i+x_j\ge0\) for \(i\ne j\) and \(a|x_i|\le S_x\), by {[}2, (5.2){]}.
 In particular \(x\) has at most one negative coordinate. In the new
 coordinates \(y\) either has all coordinates nonnegative or has one
 negative coordinate \(y_i=-\delta\), with all others at least
@@ -210,7 +214,7 @@ fourteen}\label{dimensions-nine-through-fourteen}
 of positive diameter: \[
 \begin{array}{c|rrrrrr}
  n&9&10&11&12&13&14\\ \hline
- \text{Tolmachev \cite{tolmachev}}&157&289&625&1245&2313&4977\\
+ \text{Tolmachev [2]}&157&289&625&1245&2313&4977\\
  \text{Upper bound here}&145&275&533&1047&2073&4123
 \end{array}
 \]
@@ -218,10 +222,10 @@ of positive diameter: \[
 Work in the diameter-one Lassak lens from Section 1 in dimension \(n\):
 \[
  L=B(0,R)\cap B(Re_n,1),\qquad R^2=\frac{n}{2(n+1)},
-\] with closed balls, as in \cite[Proposition 3.3]{tolmachev}. Put \(m=n-1\) and
+\] with closed balls, as in {[}2, Proposition 3.3{]}. Put \(m=n-1\) and
 \(h=707/1000\). Use the normal cells of the half cube
 \(\{\varepsilon\in\{\pm1\}^m:\prod_i\varepsilon_i=1\}\) together with
-the \(2m\) weighted axes \(\pm a e_i\) from \cite[Proposition 5.2]{tolmachev}. At
+the \(2m\) weighted axes \(\pm a e_i\) from {[}2, Proposition 5.2{]}. At
 heights at most zero use these cells as labels for horizontal
 directions. At heights between zero and \(s\) use the same labels, but
 assign directions with \(\max_i|y_i|\ge h\) to a signed axis attaining
@@ -277,7 +281,7 @@ therefore take any \[
 \subsection{Other angular estimates}\label{other-angular-estimates}
 
 Write \(\ell=(m-3)/(a-1)\) and \(x_0=(2+(a-2)^2)^{-1/2}\). The
-lower-band cells obey \cite[Proposition 5.2]{tolmachev}, so it suffices to take
+lower-band cells obey {[}2, Proposition 5.2{]}, so it suffices to take
 \[
  A\ge\max\left(0,\frac{(a-2)^2}{2+(a-2)^2},\frac{2\ell-m+2}{\ell^2+m-1}\right).
 \] For a cross-band axis pair, the lower direction has coordinate at
@@ -287,7 +291,7 @@ bounded by \(\sqrt{1-x_0^2}\sqrt{1-h^2}-x_0h\).
 
 For a cross-band half-cube pair, change signs by the common label. The
 lower cone satisfies \(x_i+x_j\ge0\) for distinct indices and
-\(\sum x_i\ge a|x_j|\) for each \(j\) \cite[(5.2)]{tolmachev}. The middle vector
+\(\sum x_i\ge a|x_j|\) for each \(j\) {[}2, (5.2){]}. The middle vector
 either has no negative coordinate or has just one, of smallest modulus.
 As in Section 2, the dot product is nonnegative unless their negatives
 occur at distinct positions: if just the lower vector has a negative,
@@ -352,10 +356,10 @@ set and remove overlaps in any fixed order to obtain the partition.
 
 \section{Dimension six}\label{dimension-six}
 
-\textbf{Theorem 3.} \(b(6)\le30\), improving 31 in \cite[Theorem 2]{tolmachev}.
+\textbf{Theorem 3.} \(b(6)\le30\), improving 31 in {[}2, Theorem 2{]}.
 
 Normalize the diameter to one and take the closure. By Jung's theorem
-and Lassak's standard argument (\cite[Proposition 3.3]{tolmachev}), after rigid
+and Lassak's standard argument ({[}2, Proposition 3.3{]}), after rigid
 motions it is contained in the compact lens \(L=B(0,R)\cap B(Re_6,1)\),
 \(R^2=3/7\). Indeed, a smallest enclosing ball of radius \(r\le R\) may
 be extended internally tangent at one contact point to a ball of radius
@@ -410,7 +414,7 @@ symmetric. With two negative positions, scale the respective negatives
 to \(-1\), writing the vectors as \((-1,b,1+p_1,1+p_2,1+p_3)\) and
 \((c,-1,1+p'_1,1+p'_2,1+p'_3)\), where all increments are nonnegative
 and \(b,c\ge1\). The axis comparison gives \(\sum p_i\ge q(b-\ell)_+\)
-and similarly for \(c\). Apply \cite[Lemma 3.9]{tolmachev} (valid here for
+and similarly for \(c\). Apply {[}2, Lemma 3.9{]} (valid here for
 \(k=3\), \(q\ge1\), \(1\le\ell<3\)); the normalized product is at least
 \(-(2\ell-3)/(\ell^2+4)>-A\). Alternatively truncate \(b,c\) at
 \(\ell\), use \(x\cdot x'\ge 3-\min(b,\ell)-\min(c,\ell)\), and if
@@ -551,6 +555,81 @@ The accompanying \href{verify-six.py}{dimension-six verifier} checks the
 strict parameter inequalities by rational arithmetic with outward
 square-root enclosures.
 
+\section{Acute angular blocks and dimensions fifteen and
+higher}\label{acute-angular-blocks-and-dimensions-fifteen-and-higher}
+
+\textbf{Theorem 4.} For every integer \(m\ge7\), the unit sphere in
+\(\mathbb R^m\) has a closed cover of \(2m+2^{m-1}\) sets in each of
+which all inner products are nonnegative. In particular, \[
+\begin{array}{c|rrrrrr}
+ n&15&16&17&18&19&20\\ \hline
+ b(n)\text{ at most}&6085&11233&20737&39457&75077&145769 .
+\end{array}
+\] This construction also improves Tolmachev's general bound in every
+dimension \(n\ge20\).
+
+\textbf{Proof.} Start with the normal cones of the signed axes
+\(\pm2e_j\) and the even sign words, as in {[}2, Proposition 5.2{]}. The
+cone of an axis \(\sigma 2e_j\) is contained in the circular cone \[
+ \sigma x_j\ge\|(x_k)_{k\ne j}\|_2 .
+\] Indeed, the normalized axis coordinate in the proof of that
+proposition is at least \(1/\sqrt{2}\) when \(a=2\). This circular cone
+has nonnegative pairwise dot products by Cauchy--Schwarz.
+
+In the signed frame of a corner, the normal cone obeys \(x_i+x_k\ge0\)
+for \(i\ne k\). Thus it has at most one negative coordinate, and all
+other coordinates are at least the magnitude of that negative
+coordinate. Set \(B=(m-2)/2\). For a negative coordinate at \(i\),
+rescale to \(x_i=-1\). Write \(b=x_j\) for \(j\ne i\) and
+\(P=\sum_{k\ne i,j}(x_k-1)\). If \(b-P\ge B\) for some \(j\), transfer
+the direction to the axis \(j\), with the sign of that corner at \(j\).
+This transfer stays in the corresponding circular cone: the transferred
+tail has squared length at most \[
+ (m-1)+2P+P^2\le(B+P)^2\le b^2 .
+\] Here \(m-1\le B^2\) for \(m\ge7\) and \(B\ge1\). Consequently
+enlarged axis cells still have nonnegative dot products.
+
+Retain the nonnegative directions in each corner and all directions
+satisfying \(b-P\le B\) for every \(j\) after the rescaling. If two
+retained directions have negatives in different coordinates, scale both
+to negative coordinate \(-1\) and denote their opposite positive
+coordinates by \(b,c\). On the other \(m-2\) coordinates write the two
+vectors as \(1+p_k,1+p'_k\). Their dot product is bounded below by \[
+ (m-2)-(b-\textstyle\sum_k p_k)-(c-\textstyle\sum_k p'_k)\ge(m-2)-2B=0.
+\] If the negatives have the same location the products are nonnegative
+coordinate by coordinate. If just one vector, say \(x\), has a negative
+coordinate, the original corner inequality \(2\max_j|y_j|\le\sum_j y_j\)
+for the nonnegative \(y\) gives \(x\cdot y\ge0\).
+
+For closedness, express each transferred portion by \(x_i\le0\) and \[
+ x_j-\sum_{k\ne i,j}x_k\ge [B-(m-2)](-x_i)
+\] inside the original corner. At \(x_i=0\) the remaining coordinates
+are nonnegative and this inequality gives \(x_j\ge\sum_{k\ne i,j}x_k\),
+so the extra seam is in the same circular cone. Retained portions use
+the reverse weak inequalities for all \(j\ne i\), together with the
+original all-nonnegative portion. There are finitely many closed
+portions and they cover the sphere. This proves the angular assertion.
+
+For an angular block of dimension one use the two rays. Products of the
+acute blocks are acute by adding dot products across orthogonal factors.
+Tolmachev's reduction {[}2, Proposition 3.3{]} now gives one cap in
+addition to the product count. For \(n=15,16,17,18,19,20\), the block
+dimensions are respectively \(7+7\), \(7+8\), \(8+8\), \(8+9\), \(9+9\),
+and \(9+10\). Single blocks also recover all seven bounds of Theorems 1
+and 2. Thus the original band constructions remain independent proofs of
+those bounds.
+
+For every \(n\ge20\), compare to any factorization in {[}2, Theorem
+3{]}. Replace its factors \(88\) and \(156\) by \(78\) and \(144\),
+respectively, using the same dimensions. When neither factor occurs,
+replace seven of the one-dimensional blocks by one seven-dimensional
+block; \(78<2^7\). Thus the minimum of our product counts is strictly
+smaller than even the optimized bound in {[}2, Eq. (1.3){]}. The
+\href{verify-acute.py}{integer check} reproduces the tabulated product
+counts. The \(20\)-dimensional bound also improves the explicit Schramm
+bound quoted in {[}2, Eq. (1.2){]}. The asymptotic comparison here is
+with Tolmachev's formula, not with Schramm's. \(\square\)
+
 \section*{AI Usage}\label{ai-usage}
 \addcontentsline{toc}{section}{AI Usage}
 
@@ -558,7 +637,6 @@ OpenSmallProblems is a project in automated mathematical research.
 OpenAI's Dot identifies open problems in the literature, develops proofs
 and reductions, checks the arguments, and drafts the notes. Alexey
 Kravatskiy directs the project and curates the results.
-
 
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}
