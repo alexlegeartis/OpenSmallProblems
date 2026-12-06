@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot},
+pdfauthor={Alexey Kravatskiy; Valentin Khrulkov; Ivan Oseledets},
+pdfsubject={A living research overview of mathematical proofs, counterexamples, and reductions}}
+\title{OpenSmallProblems:\\[2pt] Automated Mathematical Discovery with OpenAI Dot}
+\author{Alexey Kravatskiy \and Valentin Khrulkov \and Ivan Oseledets}
+\date{6 December 2026\\[3pt]\small First edition}
+\newcommand{\osp}{\textsc{OpenSmallProblems}}
+\begin{document}
+\maketitle
+\begin{abstract}
+OpenSmallProblems is a collection of AI-assisted mathematical results and reductions written for readers. It studies precise research questions at a scale where a proof can often be checked directly, and records useful implications even when an underlying conjecture remains open. This overview explains the project's editorial method and illustrates it with four cases in graph theory, additive combinatorics, and number theory. The collection pairs ordinary mathematical exposition with stable links to sources and, where needed, runnable verification artifacts. It is designed to be useful both to mathematicians and to retrieval-augmented systems; we do not claim a measured improvement in retrieval or a model-wide proof reliability rate.
+\end{abstract}
+
+\section{Why map smaller questions?}
+Recent AI-assisted work has reached prominent mathematical problems. An OpenAI model produced a counterexample to the conjectured near-linear upper bound for planar unit distances \cite{unit}. Anthropic reported a Claude-assisted improvement in the lower bound for the proportion of zeros of the Riemann zeta function on the critical line, not a proof of the Riemann hypothesis \cite{zeta}. These results make it natural to ask a complementary question: what can the same broad class of tools do for precise, less prominent questions that arise in the course of ordinary research?
+
+A question need not be famous to be useful. A classification of a narrowly defined family can show where a general conjecture fails. A reduction can replace one question by a better understood one. If its hypothesis is still open, the reduction does not settle the conclusion, but it does tell us what would suffice and which parts of the argument can be reused.
+
+We think of this work as adding verified links between mathematical statements. An implication \(A\Rightarrow B\) contributes a directed link from the exact hypothesis to the precise conclusion. If \(A\) is open, we retain that status rather than counting \(B\) as solved. Where the mathematics permits it, we favor reductions short enough to follow and check without special infrastructure. Brevity is not a substitute for a complete argument.
+
+\section{What goes into the collection}
+A note identifies the original question and its source; states the result and all assumptions; gives the proof or counterexample; and makes clear what remains open. We distinguish an unconditional solution from a conditional implication, a theorem about a restricted class, and a finite verification. In particular, proving the restriction does not close the general problem, and running a finite check does not establish an asymptotic statement.
+
+The research process uses OpenAI's Dot to find questions and related literature, develop candidate arguments, look for counterexamples, and draft the exposition. Before including a result, we compare the proposed statement with the original formulation and with prior results, and check that each dependency applies with the stated hypotheses. Where a proof depends on a finite computation, the note includes a replayable checker or other evidence when available and specifies what that check covers. A computational replay checks its input and its stated predicate; it is not a review of every argument in the note.
+
+A conventional proof and a Lean formalization serve different purposes. A kernel-checked proof is a particularly valuable certificate, and projects such as Left to Solve make this the basis of their public record \cite{lts}. Our primary publication format is a conventional mathematical proof, not a requirement that every note be formalized before it can be read. An informal proof can contain errors even after careful checking. The name of the model, including GPT-6.2 Astra where used, is provenance, not a confidence guarantee.
+
+\section{Four examples}
+\subsection{Closing an exact classification}
+\textit{The non-induced oriented Erd\H{o}s--Hajnal dichotomy} \cite{oriented} asks which fixed oriented graphs \(H\), when forbidden as ordinary subdigraphs, force polynomial-size acyclic sets. The answer is exactly the acyclic \(H\). The acyclic direction follows by Ramsey theory. For the other direction, a projection of Hajebi's lexicographic amplification gives examples of arbitrarily prescribed directed girth with small acyclic sets \cite{hajebi}. The new conclusion is a classification of the ordinary-subdigraph formulation. It neither reclaims Hajebi's earlier cyclic-triangle disproof nor settles the classical two-color Erd\H{o}s--Hajnal conjecture.
+
+\subsection{A conditional link to an exact asymptotic}
+Let \(h(n!)\) be the number of distinct exponents in the prime factorization of \(n!\). In \textit{The factorial-exponent asymptotic from uniform Hardy--Littlewood} \cite{factorial}, the quantitative form of the prime-tuple hypothesis used by Montgomery and Soundararajan \cite{ms} implies
+\[
+ h(n!) \sim \sqrt{2\pi}\sqrt{\frac{n}{\log n}} .
+\]
+This answers Erd\H{o}s Problem 912 \cite{erdos} under a specified hypothesis, along all integers \(n\to\infty\). The hypothesis remains unproved. The contribution is the implication and its quantitative conclusion, not an unconditional solution.
+
+\subsection{Extending a known theorem beyond one parameter value}
+For a Sidon set, pairwise sums determine the pair up to order. Let \(Z_n(\lambda)\) be the sum of \(\lambda^{|S|}\) over Sidon subsets \(S\) of \([n]\). The \textit{Weighted Sidon sets} note \cite{sidon} proves that for each fixed \(\lambda>0\),
+\[
+ \frac{\log Z_n(\lambda)}{\sqrt n}\longrightarrow
+ \max_{a\in\mathbb N,\ a\ge1}\frac{\log(1+a\lambda)}{\sqrt a}.
+\]
+It identifies the transition points between maximizing widths and the typical spatial profile away from those points. Yang already proved the unweighted count, corresponding to \(\lambda=1\) \cite{yang}. The weighted curve and the spatial statement are the extensions; the unweighted count is not presented as a new solution.
+
+\subsection{An exact curve with a remaining gap}
+In \textit{A weighted counting transition for \(K_{3,3}\)-free graphs} \cite{k33}, the logarithm of the partition sum for ordinary \(K_{3,3}\)-free labelled graphs has an explicit leading curve for fixed edge activity \(\lambda\ge 2/5\). A change in the dominant branch at \(\lambda\approx0.40948939\) produces a first-order transition. The note also gives the leading dilute asymptotic in successive limits. This is a solved range and a limit theorem, not an exact formula at all positive activities. This overview describes the linked version of the proof.
+
+\section{Making the results reusable}
+Each result has a stable public note page and a link to the proof package. Titles and theorem statements are searchable as text. References identify the actual mathematical sources, not just repository paths. A reader can inspect the proof in HTML or in a conventional PDF and can select a pinned source revision when exact wording or a computation matters. The overview has a stable address; revisions can add results without making previously cited versions disappear.
+
+The same structure is intended to help a retrieval-augmented system locate the right statement and its proof, rather than retrieve an unqualified claim that a conjecture is solved. In particular, a useful retrieval result should carry along the assumptions, the direction of implication, and a link to the source. Markdown and HTML are easy to retrieve, a PDF is easy to read and share, and formal proofs and exact certificates can strengthen verification when available. These formats are complementary; none by itself guarantees that a retrieved statement is used correctly.
+
+Our working hypothesis is that, at larger scale, more narrow questions can be closed and more useful links between existing results can be recorded. We would judge that hypothesis by independent reuse, successful rechecking, and corrections after publication, not just by the number of files generated. A natural evaluation would ask people and retrieval systems to locate the correct result, recover its exact assumptions, and use it in a new argument. This overview does not report such an evaluation.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results. Attribution for each individual result remains with its own proof package.
+
+\begin{thebibliography}{11}
+\bibitem{unit} OpenAI. An OpenAI model has disproved a central conjecture in discrete geometry. 20 May 2026. \href{https://openai.com/index/model-disproves-discrete-geometry-conjecture/}{Proof and companion exposition}.
+\bibitem{zeta} Anthropic. Learning more about Claude's mathematical capabilities. 10 August 2026. \href{https://www.anthropic.com/research/riemann-zeta}{Research report and proof}.
+\bibitem{lts} Left to Solve. \href{https://lefttosolve.com/solved}{Proofs and credits: submission and checking policy}. 2026.
+\bibitem{oriented} A. Kravatskiy. \href{https://opensmallproblems.github.io/notes/noninduced-oriented-erdos-hajnal/}{The non-induced oriented Erd\H{o}s--Hajnal dichotomy}. OpenSmallProblems, 2026.
+\bibitem{hajebi} S. Hajebi. Lexicographic amplification for directed hypergraphs. \href{https://arxiv.org/abs/2612.06264v1}{arXiv:2612.06264v1}, 2026.
+\bibitem{factorial} A. Kravatskiy. \href{https://opensmallproblems.github.io/notes/erdos-912-factorial-exponents/}{The factorial-exponent asymptotic from uniform Hardy--Littlewood}. OpenSmallProblems, 2026.
+\bibitem{ms} H. L. Montgomery and K. Soundararajan. Primes in short intervals. \textit{Communications in Mathematical Physics} \textbf{252}, 589--617, 2004. \href{https://arxiv.org/pdf/math/0409258#page=5}{Eq.~(20)}.
+\bibitem{erdos} P. Erd\H{o}s. Miscellaneous problems in number theory. \textit{Congressus Numerantium} \textbf{34}, 25--45, 1982, p.~27, display~(4). \href{https://www.renyi.hu/~p_erdos/1982-08.pdf#page=3}{Original formulation}.
+\bibitem{sidon} A. Kravatskiy. \href{https://opensmallproblems.github.io/notes/weighted-sidon-sets/}{Weighted Sidon sets: exact pressure, phase transitions, and typical spatial profile}. OpenSmallProblems, 2026.
+\bibitem{yang} T. Yang. Hypergraph containers with deferred constraints. \href{https://arxiv.org/abs/2611.39808v1}{arXiv:2611.39808v1}, 2026.
+\bibitem{k33} A. Kravatskiy. \href{https://github.com/alexlegeartis/OpenSmallProblems/blob/2b4ca7eeed0ed6111bb47045ba6c6052ca32c9f0/results/graph-theory/weighted-k33-free-graphs/note.pdf}{A weighted counting transition for \(K_{3,3}\)-free graphs}. OpenSmallProblems, 2026.
+\end{thebibliography}
+\end{document}
