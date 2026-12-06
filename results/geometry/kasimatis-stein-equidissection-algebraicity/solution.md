@@ -57,5 +57,5 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## References
 
-1. E. A. Kasimatis and S. K. Stein, [*Equidissections of polygons*](https://doi.org/10.1016/0012-365X(90)90384-T), Discrete Mathematics 85 (1990), 281–294, Question 5 on p. 293. [Readable reproduction of the original paper](https://www.academia.edu/71550413/Equidissections_of_polygons).
-2. I. Frolov, [*On triangulations with fixed areas*](https://www.mathnet.ru/eng/faa4269), Functional Analysis and Its Applications 59 (2025), 468–471; [arXiv:2311.05775v2](https://arxiv.org/pdf/2311.05775v2) (2024), Proposition 3 and Lemma 5; [English edition DOI](https://doi.org/10.1134/S1234567825040093).
+1. E. A. Kasimatis and S. K. Stein, [*Equidissections of polygons*](https://doi.org/10.1016/0012-365X(90)90384-T), Discrete Mathematics 85 (1990), 281–294, Question 5 on p. 293. [PDF](https://www.academia.edu/71550413/Equidissections_of_polygons).
+2. I. Frolov, [*On triangulations with fixed areas*](https://www.mathnet.ru/eng/faa4269), Functional Analysis and Its Applications 59 (2025), 468–471; [arXiv:2311.05775v2](https://arxiv.org/pdf/2311.05775v2) (2024), Proposition 3 and Lemma 5; [doi:10.1134/S1234567825040093](https://doi.org/10.1134/S1234567825040093).

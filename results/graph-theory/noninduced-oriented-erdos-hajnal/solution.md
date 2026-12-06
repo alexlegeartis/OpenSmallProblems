@@ -57,6 +57,6 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## References
 
-1. P. Aboulker, F. Havet, F. Pirot, and J. Schabanel, *Minimum acyclic number and maximum dichromatic number of oriented triangle-free graphs of a given order*, Electron. J. Combin. 32 (2025), no. 4, P4.27. [Conjecture 3, p. 4](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p27/pdf#page=4) · [DOI](https://doi.org/10.37236/12862).
+1. P. Aboulker, F. Havet, F. Pirot, and J. Schabanel, *Minimum acyclic number and maximum dichromatic number of oriented triangle-free graphs of a given order*, Electron. J. Combin. 32 (2025), no. 4, P4.27. [Conjecture 3, p. 4](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p27/pdf#page=4) · [doi:10.37236/12862](https://doi.org/10.37236/12862).
 2. S. Hajebi, *Lexicographic amplification for directed hypergraphs*, [arXiv:2612.06264v1](https://arxiv.org/abs/2612.06264v1), 3 December 2026. [Theorem 1.1 and §2.3](https://arxiv.org/html/2612.06264v1).
-3. A. Harutyunyan, C. McDiarmid, and G. Puig i Surroca, *Acyclic sets and colorings in digraphs under restrictions on degrees and cycle lengths*, J. Graph Theory (2026). [Conjecture 3.1](https://arxiv.org/html/2603.02947v1#S3) · [DOI](https://doi.org/10.1002/jgt.70130).
+3. A. Harutyunyan, C. McDiarmid, and G. Puig i Surroca, *Acyclic sets and colorings in digraphs under restrictions on degrees and cycle lengths*, J. Graph Theory (2026). [Conjecture 3.1](https://arxiv.org/html/2603.02947v1#S3) · [doi:10.1002/jgt.70130](https://doi.org/10.1002/jgt.70130).

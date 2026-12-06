@@ -75,9 +75,9 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## References and scope
 
-1. Stefan Steinerberger, *Some Open Problems*, June 10, 2024 revision, §15(2), p. 19, [archived copy](https://pdfcoffee.com/open-problems-pdf-free.html).
-2. Stefan Steinerberger, *Some Open Problems*, §15(2), p. 18, [revision of March 31, 2026](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18).
-3. József Beck, *Sums of distances between points on a sphere: an application of the theory of irregularities of distribution to discrete geometry*, Mathematika 31 (1984), 33–41. [Journal article](https://doi.org/10.1112/S0025579300010639).
+1. S. Steinerberger, [*Some Open Problems*](https://pdfcoffee.com/open-problems-pdf-free.html), revision of 10 June 2024, §15(2), p. 19.
+2. S. Steinerberger, [*Some Open Problems*](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18), revision of 31 March 2026, §15(2), p. 18.
+3. József Beck, *Sums of distances between points on a sphere: an application of the theory of irregularities of distribution to discrete geometry*, Mathematika 31 (1984), 33–41. [doi:10.1112/S0025579300010639](https://doi.org/10.1112/S0025579300010639).
 4. Carlos Beltrán, Jordi Marzo and Joaquim Ortega-Cerdà, *A set of points with optimal $L^2$ spherical cap discrepancy* (2026), [arXiv:2609.27708](https://arxiv.org/abs/2609.27708). Explicit sets at a fixed size.
 5. Hao-Ning Wu and Xiaosheng Zhuang, *Nested QMC designs on spheres* (2026), [arXiv:2609.15767](https://arxiv.org/abs/2609.15767). Nested designs at selected sizes.
 

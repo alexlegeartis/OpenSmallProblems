@@ -146,7 +146,7 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## References
 
-1. Stefan Steinerberger, *Some Open Problems*, June 10, 2024 revision, §29, p. 32, [archived copy](https://pdfcoffee.com/open-problems-pdf-free.html).
-2. Stefan Steinerberger, *Some Open Problems*, §28, p. 30, [revision of March 31, 2026](https://faculty.washington.edu/steinerb/openproblems.pdf#page=30). The variance and convexity questions are posed here; the author’s June 2024 version already posed them.
-3. Göran Björck, *Distributions of positive mass, which maximize a certain generalized energy integral*, Arkiv för Matematik 3 (1956), 255–269. [Journal article](https://doi.org/10.1007/BF02589412).
-4. Gilles Bonnet, Anna Gusakova, Christoph Thäle and Dmitry Zaporozhets, *Sharp inequalities for the mean distance of random points in convex bodies*, Advances in Mathematics 386 (2021), 107813. [Preprint](https://arxiv.org/abs/2010.03351). This concerns the mean, not the variance.
+1. S. Steinerberger, [*Some Open Problems*](https://faculty.washington.edu/steinerb/openproblems.pdf#page=30), revision of 31 March 2026, §28, p. 30.
+2. S. Steinerberger, [*Some Open Problems*](https://pdfcoffee.com/open-problems-pdf-free.html), revision of 10 June 2024, §29, p. 32.
+3. G. Bonnet, A. Gusakova, C. Thäle and D. Zaporozhets, *Sharp inequalities for the mean distance of random points in convex bodies*, Adv. Math. **386** (2021), 107813. [arXiv:2010.03351](https://arxiv.org/abs/2010.03351).
+4. G. Björck, *Distributions of positive mass, which maximize a certain generalized energy integral*, Ark. Mat. **3** (1956), 255–269. [doi:10.1007/BF02589412](https://doi.org/10.1007/BF02589412).

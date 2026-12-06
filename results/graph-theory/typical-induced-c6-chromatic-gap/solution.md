@@ -90,9 +90,9 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 ## References
 
 1. B. Reed and Y. Yuditsky, *The asymptotic $\chi$-boundedness of hereditary families*, [arXiv:2506.01070v1][ry], 2025.
-2. R. Morris and D. Saxton, *The number of $C_{2\ell}$-free graphs*, **Adv. Math.** 298 (2016), 534–580. [DOI][ms].
+2. R. Morris and D. Saxton, *The number of $C_{2\ell}$-free graphs*, **Adv. Math.** 298 (2016), 534–580. [doi:10.1016/j.aim.2016.05.001][ms].
 3. T. Yang, *The number of $C_4$-free graphs*, [arXiv:2610.39595v1][yang], 2026.
-4. W. G. Brown, *On graphs that do not contain a Thomsen graph*, **Canad. Math. Bull.** 9 (1966), 281–285. [DOI][brown].
+4. W. G. Brown, *On graphs that do not contain a Thomsen graph*, **Canad. Math. Bull.** 9 (1966), 281–285. [doi:10.4153/CMB-1966-036-2][brown].
 5. B. Reed, *The global structure of a typical graph without $H$ as an induced subgraph when $H$ is a cycle*, [arXiv:2506.03544v1][reed], 2025.
 
 [ry]: https://arxiv.org/html/2506.01070v1
