@@ -31,7 +31,7 @@
   },
   "noninduced-oriented-erdos-hajnal": {
     "inputs": "[Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1), for the cyclic case; finite Ramsey theory for the acyclic case.",
-    "work": "Lean checks the finite projection in [HajebiCore.lean](HajebiCore.lean) and the cyclic single-pattern counterexamples (integer-power and polynomial-envelope forms) in [HajebiCyclic.lean](HajebiCyclic.lean). Hajebi's amplification theorem remains an explicit input. The positive Ramsey direction and the extension to finite families are not formalized."
+    "work": "Lean checks the finite projection in [HajebiCore.lean](HajebiCore.lean) and the negative cyclic direction in integer-power and polynomial-envelope forms, both [for a single forbidden digraph](HajebiCyclic.lean) and [for finite families](HajebiFamily.lean). Hajebi's amplification theorem remains an explicit input. The positive Ramsey direction is not formalized."
   },
   "random-half-implies-small-transversal": {
     "hypothesis": "[The random-half conjecture, Alon–Friedgut–Kalai–Kindler, Conjecture 2.9](https://arxiv.org/abs/2208.06858), in the uniform positive-probability form stated in the proof.",
