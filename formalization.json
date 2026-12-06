@@ -1,0 +1,83 @@
+{
+  "erdos-frankl-rodl-12-13": {
+    "inputs": "[Kong–Shangguan–Wang, §2 and Appendix A](https://arxiv.org/html/2611.05261v2): the triangular construction, first-varying-coordinate lemma, and exclusions through 11 edges.",
+    "work": "Prove that the finite lists cover the 12- and 13-edge cases, then check the exact linear and cubic certificates. The package supplies executable verifiers outside Lean."
+  },
+  "ulam-words-exponential-growth": {
+    "inputs": "The unique-splitting definition of binary Ulam words from [Bade–Cui–Labelle–Li, §3](https://math.colgate.edu/~integers/u102/u102.pdf).",
+    "work": "Verify the bounded-memory transition and return certificate, then prove the recurrence that gives exponential growth. The density conjecture is not a premise."
+  },
+  "bellman-rhombus-diagonal": {
+    "inputs": "[Gerriets and Poole's 60-degree rhombus covering theorem](https://doi.org/10.2307/2318909): that rhombus contains an isometric copy of every unit-length planar arc.",
+    "work": "Formalize containment and escape for rectifiable curves, the inclusion after stretching the rhombus, and the explicit three-segment witness below the threshold."
+  },
+  "distance-variance-spherical-shells": {
+    "work": "The main work is measure theory and analysis: strict radialization, existence and shell shape of a minimizer, and the low-dimensional inequalities for the sharp classification. The dimension-five polynomial sign check is a separate finite step."
+  },
+  "erde-extensible-no-three-in-line": {
+    "inputs": "[Korsky's two-color construction, §§2–3](https://hexagonmath.org/2611.00977v1), whose random process the note derandomizes.",
+    "work": "Formalize the drift and variance estimates, the finite conditional-expectation step, and the global shell invariant. Polynomial running time is a separate part of the proof."
+  },
+  "kasimatis-stein-equidissection-algebraicity": {
+    "inputs": "[Frolov's projective method, including the direction-propagation step in Lemma 5](https://arxiv.org/pdf/2311.05775v2).",
+    "work": "Prove that an arbitrary polygon dissection can be completed in the form the projective argument needs, including the zero-area faces, and transfer algebraicity back to the original vertices."
+  },
+  "nayar-tkocz-lp-sections": {
+    "inputs": "[Symmetric logarithmic Brunn–Minkowski, OpenAI 2026, Theorem 1.1](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf). This is an external theorem used in the proof, not an open premise of the result.",
+    "work": "A standalone reduction could take the required section-of-boxes inequality as an explicit input and check the integral transfer and its equality statement. The package does not supply a Lean proof of that input."
+  },
+  "sphere-prefix-optimal-distance": {
+    "inputs": "[Beck's lower bound on the sphere](https://doi.org/10.1112/S0025579300010639) is used for optimality of the order, not to construct the sequence.",
+    "work": "Formalize the cap-discrepancy identity, the reflected block construction, and the discrepancy bound for every prefix. The identity is derived in the note."
+  },
+  "noninduced-oriented-erdos-hajnal": {
+    "inputs": "[Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1), for the cyclic case; finite Ramsey theory for the acyclic case.",
+    "work": "First check the projection to a digraph of prescribed directed girth from the exact lexicographic input. A complete formal proof would then discharge that input. This package supplies the prose reduction, not a Lean proof of Hajebi's theorem."
+  },
+  "random-half-implies-small-transversal": {
+    "hypothesis": "[The random-half conjecture, Alon–Friedgut–Kalai–Kindler, Conjecture 2.9](https://arxiv.org/abs/2208.06858), in the uniform positive-probability form stated in the proof.",
+    "inputs": "[Hoeffding's inequality](https://doi.org/10.1080/01621459.1963.10500830) for independent sampling.",
+    "work": "Verify the finite probability bound and its limit as an implication from the open conjecture."
+  },
+  "typical-induced-c6-chromatic-gap": {
+    "inputs": "[Reed's typical partition theorem, Theorem 2 and §8](https://arxiv.org/html/2506.03544v1#S8) and the [sparse container and matching encoding used by Yang](https://arxiv.org/html/2610.39595v1).",
+    "work": "Formalize the support-sensitive refinement of the counting bound and the transfer from girth-at-least-five graphs to typical induced-cycle-free graphs."
+  },
+  "typical-k2t-free-graphs": {
+    "inputs": "[Füredi's sharp extremal asymptotic](https://doi.org/10.1006/jcta.1996.0067) and [Yang's deferred-constraint encoding, §§2–3](https://arxiv.org/html/2611.39808v1#S3), together with [the local matching inequalities](https://arxiv.org/html/2610.39595v1#S5).",
+    "work": "Check that the encoding preserves the marks on original vertex pairs, then formalize the weighted bound and simultaneous concentration over cuts."
+  },
+  "weighted-k33-free-graphs": {
+    "inputs": "[Yang's two-ended encoding, including Claims 3.16–3.17](https://arxiv.org/html/2611.39808v1#S3).",
+    "work": "Separate the analytic pressure argument from the finite matching inequalities. The package supplies an exact Python certificate for the finite cases; it is not a Lean proof."
+  },
+  "sun-implies-machale": {
+    "hypothesis": "[Sun's prime–pronic Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11), with the two explicit finite exception lists used in the note.",
+    "work": "Check the conjugacy-class count in the constructed semidirect products, and the arithmetic that covers all odd targets. The conclusion is conditional on Sun's conjecture."
+  },
+  "erdos-912-factorial-exponents": {
+    "hypothesis": "[Montgomery–Soundararajan's quantitative uniform Hardy–Littlewood input, Eq. (20)](https://arxiv.org/pdf/math/0409258#page=5), in the range of polylogarithmic shifts specified in the note.",
+    "work": "State that uniform error bound explicitly. The formal work is the reciprocal-bin moment argument and its pointwise limit over all integers, conditional on that bound."
+  },
+  "lonely-runner-five-replacements": {
+    "work": "Formalize the finite reduction to a set-cover test and verify the integer incidence relation and exhaustive branches. The package supplies an external replay for 4,944 deletion masks."
+  },
+  "rank-four-hasse-threefolds": {
+    "inputs": "[Ji's Noether–Lefschetz specialization, Theorem 4.11 and Proposition 4.13](https://arxiv.org/pdf/2107.12962v2), prime-to-characteristic Brauer purity and residues, geometric Bertini, and resolution for threefolds in the stated characteristics.",
+    "work": "The dependency-heavy step is detecting the quaternion class on a divisor and transporting that detection to completions at the specified places."
+  },
+  "star-binary-periodicity": {
+    "work": "Prove the rational identity for an eventually periodic tail and check the odd-prime valuation argument. The exact denominator refinement also uses the odd-prime lifting-the-exponent formula."
+  },
+  "strong-rudin-finite-extension": {
+    "inputs": "[González-Jiménez–Xarles's five-square classifications and supplementary data, plus the symmetric-quartet criterion](https://arxiv.org/abs/1301.5122). Their rational-point proofs are external inputs, not rerun by the package.",
+    "work": "Verify the completeness of the finite search against those inputs and the rank-zero filters. This is separate from the [Lean proof of classical Rudin from abc](https://github.com/alexlegeartis/RudinConjecture/blob/3fd777450db94362b38a173a2b0652daca43a6e7/lean/RudinABC/PinnedDeepMind.lean#L19), which has a different conclusion."
+  },
+  "weighted-sidon-sets": {
+    "inputs": "[Yang's deferred-constraint container estimates, §4](https://arxiv.org/html/2611.39808v1#S4) and the Ruzsa–Saxton–Thomason modular construction used for the lower bound.",
+    "work": "Formalize the weighted container estimate and the lower construction with activities before taking limits and proving spatial concentration."
+  },
+  "one-sample-forecast": {
+    "work": "A suitable starter formalization: encode the two finite experiments, verify their joint probability tables and posterior decision values, then prove the finite-model formula. The cited decision theory gives context; the counterexample is an explicit calculation."
+  }
+}
