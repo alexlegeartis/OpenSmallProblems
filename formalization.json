@@ -51,8 +51,8 @@
     "work": "Separate the analytic pressure argument from the finite matching inequalities. The package supplies an exact Python certificate for the finite cases; it is not a Lean proof."
   },
   "sun-implies-machale": {
-    "hypothesis": "[Sun's prime–pronic Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11), with the two explicit finite exception lists used in the note.",
-    "work": "Check the conjugacy-class count in the constructed semidirect products, and the arithmetic that covers all odd targets. The conclusion is conditional on Sun's conjecture."
+    "inputs": "[Sun’s Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11) and the standard conjugacy-class count for the specified semidirect product; group construction is not formalized.",
+    "work": "[Lean checks the arithmetic reduction](SunMacHale.lean), including the exact exception list and the witness for 21, and derives the spectrum condition from the explicit group-theoretic premise."
   },
   "erdos-912-factorial-exponents": {
     "hypothesis": "[Montgomery–Soundararajan's quantitative uniform Hardy–Littlewood input, Eq. (20)](https://arxiv.org/pdf/math/0409258#page=5), in the range of polylogarithmic shifts specified in the note.",

@@ -10,3 +10,7 @@ A conditional proof of the entire [Kourovka Notebook Problem 20.51](https://arxi
 - [References (BibTeX)](references.bib)
 
 To rebuild the PDF, run `latexmk -pdf note.tex` in this directory.
+
+## Lean replay
+
+[SunMacHale.lean](SunMacHale.lean) checks the arithmetic reduction for every odd target above three, including the finite exception and the witness for 21. The result `sun_implies_spectrum` then applies an explicit semidirect-product class-count premise. The arithmetic statement of [Sun's Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11) and the standard group-theoretic realization step are inputs; this module does not construct the groups in Lean. Run `lean SunMacHale.lean`. Both exported results have no user-defined axioms or `sorry`.
