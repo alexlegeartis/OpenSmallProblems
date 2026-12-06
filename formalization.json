@@ -100,6 +100,7 @@
     "work": "Check the primitive dual vectors, the integer plane, and the conjugate ratios; then carry the two external Diophantine inputs through the upper bound. The lower bound uses a cubic unit."
   },
   "borsuk-projector-orthogonal-compressions": {
-    "work": "Check the projected diameter identities and the nine compact covers, including boundary transfers in all eigenvalue cases. The extension to some oblique images uses semialgebraic incidence dimension."
+    "inputs": "Hartshorne (1977), Chapter II, Exercise 7.9, the projective-bundle Picard formula; standard dimension bounds for semialgebraic incidence sets.",
+    "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   }
 }

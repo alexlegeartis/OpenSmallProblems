@@ -1,12 +1,74 @@
-# Orthogonal Compressions of the Nine-Dimensional Borsuk Counterexample
+# Linear Images of the Nine-Dimensional Borsuk Counterexample
 
 Alexey Kravatskiy · 6 December 2026
 
 ## Abstract
 
-OpenAI's nine-dimensional Borsuk counterexample is the space of real rank-one orthogonal projectors in four variables. We show that its orthogonal projection along any line into eight dimensions admits a cover by nine sets of strictly smaller diameter. We construct compact covers using the eigenspaces of the removed direction, with a different spherical cover in the triple-eigenvalue case. This rules out direct orthogonal compression of that example as a route to an eight-dimensional counterexample.
+The nine-dimensional Borsuk counterexample of OpenAI is the space of real rank-one orthogonal projectors in four variables. We prove that every nonconstant linear image of this set in eight dimensions admits nine pieces of strictly smaller diameter. For maps of rank eight, a diameter-pair locus of dimension at least four forces a scaled orthogonal projection followed by an isometry. We obtain this rigidity from a square factorization on a complex flag variety, and handle lower-dimensional loci by a rotation argument. We also give explicit covers of every orthogonal projection. The general eight-dimensional Borsuk problem remains open.
 
-## Theorem
+## The linear-compression theorem
+
+**Theorem.** Work in $V=\operatorname{Sym}_0(\mathbb R^4)$ with the Frobenius inner product, and identify $X$ with the translated projector set $\{uu^\top-I/4:\|u\|=1\}$. Every nonzero real linear map $A:V\to\mathbb R^8$ sends $X$ to a set that can be partitioned into at most nine pieces of strictly smaller diameter. The same holds for nonconstant affine maps.
+
+Let $D=\operatorname{diam} A(X)$ and $Q=A^*A$. Define the quadratic form
+$$
+ F(M)=\frac{D^2}{2}\|M\|_F^2-\langle M,QM\rangle.
+$$
+Every nonzero projector secant is a positive scalar multiple of an orthogonal projector secant, as in the final section. Its scalar is at most one, with equality only if its original lines are orthogonal. Thus the original lines of a diameter pair are orthogonal. Taking their bisectors parametrizes orthogonal secants by $M=ab^\top+ba^\top$ with $a,b$ orthonormal. Here $F(M)\ge0$, with equality at diameter pairs.
+
+**Quadratic determination.** A quadratic form on $V$ that vanishes on the orthogonal secants is identically zero. Restrict it to the traceless diagonal matrices in any orthonormal frame. The three vectors $e_i-e_4$, $i=1,2,3$, and their three pairwise differences give six secant values that determine the quadratic form on this three-dimensional diagonal subspace by polarization. Every real symmetric matrix is diagonal in some such frame.
+
+If the ordered diameter-pair locus has semialgebraic dimension at most three, the criterion in the final section proves the theorem. Otherwise, the diameter defect is the square of a bilinear form. We treat its symmetric and skew-symmetric alternatives separately.
+
+### A large zero set forces a square
+
+Consider the complex projective incidence variety
+$$
+ Y=\{([a],[b])\in\mathbb P^3\times\mathbb P^3:a^\top b=0\}.
+$$
+Each projection is a projective-plane bundle. In particular $Y$ is smooth and irreducible of complex dimension five; its Picard group is generated freely by $\mathcal O_Y(1,0)$ and $\mathcal O_Y(0,1)$, by the projective-bundle formula [3]. Every effective divisor class $(i,j)$ has $i,j\ge0$, by restricting to a general fibre of each projection. A nonzero effective divisor cannot have class $(0,0)$ because a regular function on a connected projective variety is constant.
+
+The polynomial $f(a,b)=F(ab^\top+ba^\top)$ defines a real section of $\mathcal O_Y(2,2)$, invariant under swapping the factors. It is nonnegative on real flags (normalize $a,b$, then use bihomogeneity). It is nonzero by quadratic determination, since $Q$ is not scalar. Its real zero set has the same dimension as the diameter-pair locus: the bisector correspondence between real flags and orthogonal projective pairs is finite in both directions.
+
+A real zero set of dimension at least four forces an irreducible divisor $Z$ of $f$ with four-dimensional real locus. A divisor not fixed by complex conjugation has real points only in its intersection with its distinct conjugate, of dimension at most three. The singular and pairwise intersection sets likewise have dimension at most three. At a smooth real point of $Z$ off the other components, a real transverse coordinate changes sign across $Z$. Since $f$ is real nonnegative, the multiplicity of $Z$ is even.
+
+The class $(i,j)$ of this divisor is therefore one of $(1,1)$, $(1,0)$, $(0,1)$. In the first case twice $Z$ exhausts the divisor class $(2,2)$. In the other two cases swapping factors gives a distinct divisor of the opposite class and the same multiplicity; twice each exhausts it. Thus the divisor of $f$ is twice a real effective divisor of class $(1,1)$. Choose a defining section $s$ of $\mathcal O_Y(1,1)$. Conjugation changes $s$ only by a unit-modulus scalar, which can be absorbed to make $s$ real. Then $f/s^2$ is a constant, positive by evaluation at a real flag off its zero set. Absorb its square root into $s$.
+
+Every section of $\mathcal O_Y(1,1)$ is represented by a bilinear form, uniquely modulo $a^\top b$; this follows from the restriction sequence for the incidence divisor and the vanishing of $H^1(\mathbb P^3\times\mathbb P^3,\mathcal O)$. Swapping factors sends $s$ to $\pm s$, since it preserves $s^2$ and $Y$ is irreducible. Averaging the real bilinear representative with its transpose, with the corresponding sign, gives either a symmetric matrix or a skew-symmetric one.
+
+### Apply the rank condition
+
+For a symmetric representative $C$, the section is $a^\top Cb=\langle C,ab^\top+ba^\top\rangle/2$. By quadratic determination, $F=L^2$ on $V$ for a real linear functional $L$. Consequently $Q=(D^2/2)I-L^*L$. Positive semidefiniteness and rank eight force the kernel to be the Riesz direction of $L$, with all eight other eigenvalues equal to $D^2/2$. This gives the desired scaled orthogonal projection.
+
+For a real skew-symmetric representative $J$, direct multiplication gives
+$$
+ \operatorname{tr}(MJMJ)=2(a^\top Jb)^2 \quad\text{for }M=ab^\top+ba^\top.
+$$
+Quadratic determination now gives $Q=(D^2/2)I-T/2$, where $T(M)=P_0(JMJ)$ and $P_0$ is the orthogonal projection of symmetric matrices onto $V$. Put $\alpha=\|J\|_{\mathrm{op}}>0$. Then $\|T\|_{\mathrm{op}}\le\alpha^2$ in the Frobenius metric. On a real skew block of $J$ with singular value $\alpha$, every traceless symmetric matrix confined to the block satisfies $JMJ=\alpha^2 M$. This gives a two-dimensional eigenspace at the largest eigenvalue of $T$. Since $Q$ is positive semidefinite with a nonzero kernel, it must have $D^2=\alpha^2$ and nullity at least two, a contradiction.
+
+
+
+The diameter graph in the remaining skew case has a simple nine-cover. For orthogonal unit representatives $u,v$ and the bisectors $a=(u+v)/\sqrt2$, $b=(u-v)/\sqrt2$, skew-symmetry gives $a^\top Jb=-u^\top Jv$. Thus diameter pairs satisfy both $u\cdot v=0$ and $u^\top Jv=0$. Choose orthonormal coordinates in which $J=\operatorname{diag}(\alpha J_2,\beta J_2)$, where $J_2$ is the standard planar skew matrix and $\alpha\ge\beta\ge0$. Use complex coordinates on each real two-plane and write
+$$
+ u=(\sqrt t\,e^{ia},\sqrt{1-t}\,e^{ib}),\qquad
+ v=(\sqrt {t'}\,e^{ia'},\sqrt{1-t'}\,e^{ib'}).
+$$
+Set $r=\sqrt{tt'}$, $s=\sqrt{(1-t)(1-t')}$ and $k=\beta/\alpha$. With $\Delta a=a-a'$ and $\Delta b=b-b'$, the two conditions say
+$$
+ r\cos\Delta a=-s\cos\Delta b,\qquad
+ r\sin\Delta a=-ks\sin\Delta b.
+$$
+Where both weights are positive, this implies $r\le s$ and
+$$
+ \cos(\Delta a-\Delta b)
+ =-\frac{s}{r}\bigl(\cos^2\Delta b+k\sin^2\Delta b\bigr)\le0.
+$$
+Cover the middle band $1/4\le t\le3/4$ by five closed arcs of length $2\pi/5$ in the relative phase $a-b$. This phase is well-defined projectively and any two points in one arc have positive cosine of the phase difference. The upper band $t\ge3/4$ takes one colour, since $r>s$ there (including the pure upper plane, where the two equations with $s=0$ are impossible). In the lower band $t\le1/4$, use three closed arcs of length $\pi/3$ for the projective phase $b\bmod\pi$. In one arc $|\cos\Delta b|\ge1/2$, whereas $r/s\le1/3$, so the cosine equation is impossible, including at the pure lower plane. All nine sets are compact and cover $X$. This finishes the skew case without a rank-eight assumption.
+
+This proves the linear-compression theorem once the orthogonal covers below and the low-dimensional criterion have been established. It does not settle Borsuk’s assertion for arbitrary eight-dimensional sets or for arbitrary subsets of the projector set with their own diameters.
+
+
+## Orthogonal projections
 
 Let $X=\{uu^\top:u\in\mathbb R^4,\ \|u\|=1\}$, with the Frobenius metric in the nine-dimensional affine space of symmetric trace-one matrices. This is the projector model of $\mathbb{RP}^3$ used in the counterexample of OpenAI [1]. Let $H$ be a traceless symmetric matrix of Frobenius norm one, and let $\pi_H$ project orthogonally along $H$. Then $\pi_H X$ admits a cover by nine sets of diameter strictly less than its diameter. In particular it admits a partition into at most nine such sets.
 
@@ -15,9 +77,9 @@ $$
  \|\pi_H(uu^\top-vv^\top)\|_F^2
    =2-2(u\cdot v)^2-(q(u)-q(v))^2.
 $$
-It equals two exactly when $u\perp v$ and $q(u)=q(v)$; these conditions hold for the two bisectors of any orthogonal pair of eigenvectors, so the projected diameter is $\sqrt2$. It suffices to cover $X$ by nine compact sets with no such pair in one set. Overlaps can then be removed in order. The proof does not concern general linear maps into eight dimensions or the unrestricted eight-dimensional Borsuk problem (see [2] for the current low-dimensional context).
+It equals two exactly when $u\perp v$ and $q(u)=q(v)$; these conditions hold for the two bisectors of any orthogonal pair of eigenvectors, so the projected diameter is $\sqrt2$. It suffices to cover $X$ by nine compact sets with no such pair in one set. Overlaps can then be removed in order. The construction in these sections is for orthogonal projection; see [2] for the general eight-dimensional problem.
 
-Diagonalize $H$, order its eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$, and write $a=\lambda_1-\lambda_2$, $b=\lambda_3-\lambda_4$, $m=\lambda_2-\lambda_3$, $P=\lambda_1+\lambda_2$. Sections 2–6 treat $m>0$ and $m=0$ with $a,b>0$. Section 7 covers the remaining case.
+Diagonalize $H$, order its eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$, and write $a=\lambda_1-\lambda_2$, $b=\lambda_3-\lambda_4$, $m=\lambda_2-\lambda_3$, $P=\lambda_1+\lambda_2$. The next five sections treat $m>0$ and $m=0$ with $a,b>0$. The triple-eigenvalue case is treated separately.
 
 ## Nine baseline colours
 
@@ -81,3 +143,4 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 1. OpenAI, *A nine-dimensional counterexample to Borsuk’s covering assertion* (23 September 2026). [Preprint](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf).
 2. A. Tolmachev, *Novel upper bounds for Borsuk numbers from contact points and spherical partitions*, arXiv:2611.16775 (November 2026). [Preprint](https://arxiv.org/abs/2611.16775).
+3. R. Hartshorne, *Algebraic Geometry*, Springer, 1977, Chapter II, Exercise 7.9 (Picard group of a projective bundle).
