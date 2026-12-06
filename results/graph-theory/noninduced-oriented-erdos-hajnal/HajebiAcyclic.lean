@@ -1071,3 +1071,131 @@ end OSP.HajebiCore
 #print axioms OSP.HajebiCore.acyclic_forbidden_polynomial
 #print axioms OSP.HajebiCore.topological_of_acyclic
 #print axioms OSP.HajebiCore.finite_acyclic_sink
+
+namespace OSP.HajebiCore
+
+def AcyclicSetOfSize {V : Type u} (D : Digraph V) (a : Nat) : Prop :=
+  ∃ f : Fin a → V, Function.Injective f ∧ AcyclicOn D (fun v => ∃ j, v = f j)
+
+private theorem fin_inj_le {a b : Nat} (f : Fin a → Fin b) (hi : Function.Injective f) : a ≤ b := by
+  let xs := List.ofFn f
+  let ys := List.finRange b
+  have nd : xs.Nodup := by
+    change List.Pairwise (fun i j => i ≠ j) xs
+    apply List.pairwise_iff_getElem.mpr
+    intro i j hix hjx hij he
+    have hget (j : Nat) (hj : j < xs.length) : xs[j] = f ⟨j, by simpa [xs] using hj⟩ := List.getElem_ofFn hj
+    rw [hget i hix, hget j hjx] at he
+    have hh := congrArg (fun z : Fin a => z.val) (hi he)
+    exact Nat.ne_of_lt hij hh
+  have cov (x : Fin b) (_ : x ∈ xs) : x ∈ ys := List.mem_finRange x
+  have h := length_le_of_nodup_covered xs ys nd cov
+  simpa [xs,ys] using h
+
+private theorem pair_acyclic {n : Nat} {D : Digraph (Fin n)} (hor : Oriented D) (hn : 2 ≤ n) :
+    AcyclicSetOfSize D 2 := by
+  let f (i : Fin 2) : Fin n := ⟨i.val, Nat.lt_of_lt_of_le i.isLt hn⟩
+  refine ⟨f, fun i j h => Fin.ext (congrArg (fun z : Fin n => z.val) h), ?_⟩
+  intro k hk cyc
+  obtain ⟨x,hclose,hedge,hinj,hmem⟩ := cyc
+  let g (i : Fin k) : Fin 2 := ⟨(x i.val).val, by
+    obtain ⟨j,hj⟩ := hmem i
+    rw [hj]
+    exact j.isLt⟩
+  have gi : Function.Injective g := fun i j h => hinj (Fin.ext (congrArg (fun z : Fin 2 => z.val) h))
+  have hk2 := fin_inj_le g gi
+  have hc : k = 1 ∨ k = 2 := by omega
+  cases hc with
+  | inl he =>
+    subst k
+    have h : D (x 0) (x 1) := hedge ⟨0, by decide⟩
+    rw [hclose] at h
+    exact hor.1 _ h
+  | inr he =>
+    subst k
+    have h01 : D (x 0) (x 1) := hedge ⟨0, by decide⟩
+    have h12 : D (x 1) (x 2) := hedge ⟨1, by decide⟩
+    rw [hclose] at h12
+    exact hor.2 _ _ h01 h12
+
+private theorem finite_max (P : Nat → Prop) (n : Nat) (h0 : P 0) :
+    ∃ a : Nat, a ≤ n ∧ P a ∧ ∀ t, t ≤ n → P t → t ≤ a := by
+  classical
+  induction n with
+  | zero => exact ⟨0,Nat.le_refl _,h0,fun _ h _ => h⟩
+  | succ n ih =>
+    by_cases h : P (n+1)
+    · exact ⟨n+1,Nat.le_refl _,h,fun _ ht _ => ht⟩
+    · obtain ⟨a,ha,haP,hmax⟩ := ih
+      refine ⟨a,by omega,haP,?_⟩
+      intro t ht hP
+      have hne : t ≠ n+1 := fun he => h (he ▸ hP)
+      exact hmax t (by omega) hP
+
+private theorem two_pow_ge_add_one (k : Nat) : k+1 ≤ 2^k := by
+  induction k with
+  | zero => decide
+  | succ k ih => rw [Nat.pow_succ,Nat.mul_two]; omega
+
+/-- The positive acyclic-set exponent in exact integer form. -/
+theorem acyclic_forbidden_large_set {n k : Nat}
+    {H : Digraph (Fin k)} {D : Digraph (Fin n)}
+    (ha : AcyclicOn H (fun _ => True)) (hor : Oriented D) (free : ¬ SubdigraphCopy H D) :
+    ∃ a : Nat, AcyclicSetOfSize D a ∧ n ≤ a^(2^(k-1)*(2^(k-1)+2)) := by
+  let K := 2^(k-1)
+  have hK : 0 < K := Nat.pow_pos (by decide)
+  by_cases hn : 2 ≤ n
+  · have hzero : AcyclicSetOfSize D 0 := by
+      refine ⟨Fin.elim0,fun i => Fin.elim0 i,?_⟩
+      intro j hj cyc
+      obtain ⟨_,_,_,_,hmem⟩ := cyc
+      obtain ⟨i,_⟩ := hmem ⟨0,hj⟩
+      exact Fin.elim0 i
+    obtain ⟨a,_,hA,hmax⟩ := finite_max (AcyclicSetOfSize D) n hzero
+    have ha2 := hmax 2 hn (pair_acyclic hor hn)
+    have htop := topological_of_acyclic ha
+    have hn' : n ≤ (K+(a+1))^K := by
+      apply Nat.le_of_not_gt
+      intro hlarge
+      rcases ramsey_input_proved K n (a+1) hK (Nat.succ_pos a) hlarge (Adjacent D)
+        (fun _ _ h => h.symm) (fun x h => h.elim (hor.1 x) (hor.1 x)) with h | h
+      · exact no_large_underlying_clique htop (tournament_input_proved k) hor free h
+      · obtain ⟨f,hf,hi⟩ := h
+        have hI : IndependentOn D (fun v => ∃ j, v = f j) := by
+          intro x y hx hy he
+          exact hi x y hx hy (Or.inl he)
+        have hbad := hmax _ (fin_inj_le f hf) ⟨f,hf,independent_is_acyclic hI⟩
+        omega
+    have hB : K+2 ≤ a^(K+1) := Nat.le_trans (two_pow_ge_add_one (K+1)) (Nat.pow_le_pow_left ha2 _)
+    have hbase : K+(a+1) ≤ a^(K+2) := by
+      have hm := Nat.mul_le_mul_right a hB
+      have hpow : a^(K+1)*a = a^(K+2) := (Nat.pow_succ a (K+1)).symm
+      rw [hpow] at hm
+      have h1 : K+1 ≤ (K+1)*a := by
+        simpa only [Nat.mul_one] using Nat.mul_le_mul_left (K+1) (show 1 ≤ a by omega)
+      have h2 : (K+2)*a = (K+1)*a+a := by
+        change ((K+1)+1)*a = _
+        rw [Nat.add_mul,Nat.one_mul]
+      rw [h2] at hm
+      omega
+    refine ⟨a,hA,Nat.le_trans hn' ?_⟩
+    apply Nat.le_trans (Nat.pow_le_pow_left hbase K)
+    rw [← Nat.pow_mul, Nat.mul_comm (K+2) K]
+    exact Nat.le_refl _
+  · have hs : n ≤ 1 := by omega
+    refine ⟨n,⟨id,fun _ _ h => h,independent_is_acyclic ?_⟩,?_⟩
+    · intro x y _ _
+      have he : x = y := by
+        apply Fin.ext
+        have h₁ := x.isLt
+        have h₂ := y.isLt
+        omega
+      subst y
+      exact hor.1 x
+    · by_cases hz : n = 0
+      · rw [hz]; exact Nat.zero_le _
+      have hp : 0 < K*(K+2) := Nat.mul_pos hK (by omega)
+      simpa only [Nat.pow_one] using (Nat.pow_le_pow_right (n := n) (show 0 < n by omega) (show 1 ≤ K*(K+2) by omega))
+
+end OSP.HajebiCore
+#print axioms OSP.HajebiCore.acyclic_forbidden_large_set
