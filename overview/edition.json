@@ -5,7 +5,7 @@
     "Valentin Khrulkov",
     "Ivan Oseledets"
   ],
-  "abstract": "OpenSmallProblems is a collection of AI-assisted mathematical results and reductions written for readers. It studies precise research questions at a scale where a proof can often be checked directly, and records useful implications even when an underlying conjecture remains open. This overview explains the project's editorial method and illustrates it with four cases in graph theory, additive combinatorics, and number theory. The collection pairs ordinary mathematical exposition with stable links to sources and, where needed, runnable verification artifacts. It is designed to be useful both to mathematicians and to retrieval-augmented systems.",
+  "abstract": "OpenSmallProblems collects proofs, counterexamples, and reductions developed with OpenAI Dot. A reduction does useful work even before its hypothesis is proved: a single advance on a large conjecture can settle several questions already linked to it. Four examples from graph theory, additive combinatorics, and number theory illustrate the approach. Each note pairs a readable proof with links to the original question and, when needed, a reproducible computation.",
   "first_published": "2026-12-06",
   "current_version": "2026-12-06",
   "notes": [
