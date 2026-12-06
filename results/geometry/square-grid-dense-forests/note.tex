@@ -63,11 +63,12 @@
 \begin{abstract}
 Three square grids rotated by \(0^\circ\), \(60^\circ\), and
 \(120^\circ\), with arbitrary translations, form a planar dense forest.
-Every segment of length \(125\varepsilon^{-2}\) passes within
-\(\varepsilon\) of their union for \(0<\varepsilon\le1\). For the first
-two grids the visibility length has exact order \(\varepsilon^{-3}\).
-The three-grid bound follows from an integer formed by summing three
-weighted quadratic norms: their linear angular errors cancel.
+The visibility length of their union has exact order
+\(\varepsilon^{-2}\); for the first two grids alone it has exact order
+\(\varepsilon^{-3}\). For the three-grid upper bound, leading angular
+errors cancel in a weighted sum of three quadratic norms. For the
+matching lower bound, a Pell sequence gives three nearly parallel dual
+directions and hence long corridors avoiding all three grids.
 \end{abstract}
 
 \section{Setting and result}\label{setting-and-result}
@@ -87,8 +88,10 @@ Let \(R\) be rotation by \(\pi/3\). For arbitrary translations
  F_k=\bigcup_{i=0}^{k-1} (R^i\mathbb Z^2+t_i), \qquad k\in\{2,3\}.
 \] \textbf{Theorem.} For \(0<\varepsilon\le1/32\), \[
  \frac{9}{524288}\varepsilon^{-3}<V_{F_2}(\varepsilon)\le432\varepsilon^{-3}.
-\] For \(0<\varepsilon\le1\), we have
-\(V_{F_3}(\varepsilon)\le125\varepsilon^{-2}\).
+\] For \(0<\varepsilon\le1/128\), \[
+ 2^{-22}\varepsilon^{-2}<V_{F_3}(\varepsilon)
+ \le125\varepsilon^{-2}.
+\] The three-grid upper bound holds throughout \(0<\varepsilon\le1\).
 
 \section{A short normal to a missed
 segment}\label{a-short-normal-to-a-missed-segment}
@@ -187,16 +190,56 @@ has magnitude less than \(S\). Applying (2) to each term now gives \[
 \] Consequently \(L<125\varepsilon^{-2}\). The case \(L<8/\varepsilon\)
 already obeys this bound.
 
+\section{Three grids: a matching Pell
+construction}\label{three-grids-a-matching-pell-construction}
+
+Again let \(T=p+\sqrt3q=(2+\sqrt3)^m\), \(m\ge1\), and put
+\(t=T^{-1}=p-\sqrt3q\). Define \(A=3q-p\), \(B=3(p-q)\) and take the
+dual vectors \[
+ z_0=(4A,2),\qquad z_+=R(A,2-B),\qquad z_-=R^{-1}(A,2+B).
+\] The last vector belongs to the third grid's dual lattice because
+\(R^{-1}\mathbb Z^2=R^2\mathbb Z^2\). The new ingredient is that both
+determinants with \(z_0\) have cancellation of their leading terms.
+Direct multiplication by the rotation matrices gives \[
+ \det(z_0,z_\pm)
+ =(3A-\sqrt3B)\ \pm\ (2\sqrt3 A^2-2AB+2\sqrt3)
+ =-3(1+\sqrt3)t\ \pm\ (6+4\sqrt3)t^2.
+\] For the last equality use \(A=((\sqrt3-1)T-(\sqrt3+1)t)/2\) and
+\(\sqrt3A-B=-(3+\sqrt3)t\). All three normals are nonzero. Indeed
+\(q\le A<3q/2\), \(0<B\le3q\), and the displayed vectors have norms
+smaller than \(9q\), with \(\|z_0\|\ge4q\). Since \(T>3q\) and
+\(t<1/3\), the determinant identity gives \(|\det(z_0,z_\pm)|<5/q\).
+Thus for a unit vector \(e\) perpendicular to \(z_0\) we have
+\(|z_\pm\cdot e|<5/(4q^2)\).
+
+For arbitrary translations, choose a point \(x\) for which each of \[
+ z_0\cdot(x-t_0),\qquad z_+\cdot(x-t_1),\qquad z_-\cdot(x-t_2)
+\] is at distance at least \(1/8\) from the integers. To see that such
+an \(x\) exists, average over a long interval on any line to which none
+of the normals is perpendicular. Each phase is affine with nonzero
+slope, so the limiting fraction of that interval at distance less than
+\(1/8\) from an integer is \(1/4\). The union of the three bad sets has
+limiting upper fraction at most \(3/4\).
+
+On the segment \(x+se\) with \(|s|\le q^2/32\), each phase drifts by
+less than \(5/128\). The closed \(\varepsilon\)-tube adds a change less
+than \(9/128\) if \(\varepsilon\le1/(128q)\). Their sum is smaller than
+the initial margin \(1/8\), so the tube avoids all three grids. For
+given \(0<\varepsilon\le1/128\), choose the largest Pell denominator
+\(q\le1/(128\varepsilon)\). The next denominator is at most \(4q\), so
+\(q>1/(512\varepsilon)\). The missed segment has length
+\(q^2/16>2^{-22}\varepsilon^{-2}\).
+
 \section{Scope}\label{scope}
 
-The exponent two is an upper bound for this triple, not a sharpness
-result. The grids have finite density, but their union is not uniformly
-discrete. Indeed \(\mathbb Z^2+R\mathbb Z^2\) contains
-\((\mathbb Z+\sqrt3\mathbb Z)^2\), by taking differences of twice the
-rotated coordinate vectors and the original vectors. This group is dense
-and gives arbitrarily close distinct points for any translations. The
-exponent one relevant to the planar Danzer problem {[}3, 4{]} is not
-obtained here.
+The orders are sharp for these two configurations, not necessarily
+optimal over arbitrary pairs or triples of lattices. The grids have
+finite density, but their union is not uniformly discrete. Indeed
+\(\mathbb Z^2+R\mathbb Z^2\) contains \((\mathbb Z+\sqrt3\mathbb Z)^2\),
+by taking differences of twice the rotated coordinate vectors and the
+original vectors. This group is dense and gives arbitrarily close
+distinct points for any translations. The exponent one relevant to the
+planar Danzer problem {[}3, 4{]} is not obtained here.
 
 For comparison, Adiceam, Solomon and Weiss {[}2, §7.1{]} obtain
 \(O(\varepsilon^{-3})\) for the explicit three-grid Peres example. Their

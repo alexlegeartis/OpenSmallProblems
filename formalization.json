@@ -85,6 +85,6 @@
   },
   "square-grid-dense-forests": {
     "inputs": "Dirichlet's pigeonhole approximation and elementary identities for Pell solutions and planar rotations; the argument does not assume the generic visibility theorem.",
-    "work": "Formalize the segment-to-dual-vector lemma, quadratic field norm estimates and Pell lower-bound construction. No Lean file is included."
+    "work": "Formalize the segment-to-dual-vector lemma, quadratic field norm estimates, and the two Pell corridor constructions. No Lean file is included."
   }
 }
