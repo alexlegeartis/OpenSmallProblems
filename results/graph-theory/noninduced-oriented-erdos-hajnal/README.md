@@ -5,6 +5,10 @@
 **Result:** All oriented graphs that avoid an ordinary copy of \(H\) have polynomial-size acyclic sets and a sublinear-power dichromatic bound **if and only if \(H\) is acyclic**. A cyclic \(H\) is excluded by counterexamples of any prescribed sufficiently large directed girth.  
 **Status:** Complete classification for ordinary, not necessarily induced, subdigraph exclusion. A direct consequence of [Hajebi's amplification theorem (3 December 2026)](https://arxiv.org/abs/2612.06264v1); his cyclic-triangle disproof and classification of the induced version are prior. This does not settle classical two-color Erdős–Hajnal.
 
-Alexey Kravatsky · Proof completed 6 December 2026 (UTC) · OpenAI's Dot assisted with proof development, checking, and exposition.
+Alexey Kravatsky · 6 December 2026
 
 [PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
+
+## AI Usage
+
+The author used OpenAI’s Dot to help develop and check the proof and edit the exposition.
