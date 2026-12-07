@@ -3,5 +3,6 @@
   "star-binary-periodicity": "mathlib",
   "ulam-words-exponential-growth": "mathlib",
   "bellman-rhombus-diagonal": "external",
-  "erdos-pomerance-distinct-divisor-monotonicity": "external"
+  "erdos-pomerance-distinct-divisor-monotonicity": "external",
+  "noninduced-oriented-erdos-hajnal": "external"
 }

@@ -31,8 +31,8 @@
     "work": "Formalize the cap-discrepancy identity, the reflected block construction, and the discrepancy bound for every prefix. The identity is derived in the note."
   },
   "noninduced-oriented-erdos-hajnal": {
-    "inputs": "For the cyclic case, [Hajebi's lexicographic amplification, Theorem 1.1](https://arxiv.org/abs/2612.06264v1). The acyclic polynomial bound has no external theorem inputs. For the negative conclusion it suffices to have amplification at arbitrarily large orders.",
-    "work": "Lean checks the finite projection in [HajebiCore.lean](lean/HajebiCore.lean), the negative cyclic direction in integer-power and polynomial-envelope forms [for a single forbidden digraph](lean/HajebiCyclic.lean) and [for finite families](lean/HajebiFamily.lean) directly from non-acyclicity, and the [positive polynomial bound](lean/HajebiAcyclic.lean) with topological ordering, transitive tournaments and the Ramsey alternative proved in the same file. The file also checks the large acyclic-set power bound. It also checks the threshold-greedy coloring inequality. It also proves both positive bounds of Theorem 1(2) simultaneously in integer powers, with the same explicit exponent and unit constants. A separate [Lean module](lean/HajebiLexPower.lean) checks closure of finite-coordinate local embeddings under lexicographic powers, a step in Hajebi’s amplification argument."
+    "inputs": "[Hajebi’s amplification theorem (2026), Theorem 1.1](https://arxiv.org/html/2612.06264v1#S1.SS1) is the only external theorem, passed as an explicit hypothesis. The acyclic direction needs no external theorem.",
+    "work": "[Lean checks the entire classification and construction](lean/README.md): single graphs and finite families, arbitrary real exponents and real polynomials, and exact directed girth at every sufficiently large order in Proposition 2."
   },
   "random-half-implies-small-transversal": {
     "hypothesis": "[The random-half conjecture, Alon–Friedgut–Kalai–Kindler, Conjecture 2.9](https://arxiv.org/abs/2208.06858), in the uniform positive-probability form stated in the proof.",
