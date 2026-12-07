@@ -48,8 +48,8 @@
     "work": "Check that the encoding preserves the marks on original vertex pairs, then formalize the weighted bound and simultaneous concentration over cuts."
   },
   "weighted-k33-free-graphs": {
-    "inputs": "[Yang's two-ended encoding, including Claims 3.16–3.17](https://arxiv.org/html/2611.39808v1#S3).",
-    "work": "Separate the analytic pressure argument from the finite matching inequalities. The package supplies an exact Python certificate for the finite cases; it is not a Lean proof."
+    "inputs": "Real log and exponential bounds connecting the recurrence to the reciprocal Taylor estimates are outside Lean. The large-degree argument and the transfer from weighted matchings to graph pressure are not checked.",
+    "work": "[Lean checks](lean/WeightedK33FiniteBranch.lean) all 25 finite degree/pair inequalities for 3≤d≤7, the transfer from rational Taylor bounds to a strict branch coefficient, and integer comparisons used at the appendix endpoints."
   },
   "sun-implies-machale": {
     "inputs": "[Sun’s Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11) and the standard conjugacy-class count for the specified semidirect product; group construction is not formalized.",

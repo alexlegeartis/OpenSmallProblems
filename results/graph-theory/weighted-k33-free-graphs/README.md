@@ -22,3 +22,4 @@ The ordinary unweighted count was already determined by [Yang, 29 November 2026]
 - [Article (PDF)](note.pdf) · [LaTeX source](note.tex)
 - [Written proof](solution.md) · [Bibliography](refs.bib)
 - [Finite-case certificate](verify.py): run `python3 verify.py`. It uses only Python's standard library and integer arithmetic.
+- [Lean check: finite matching branch](lean/README.md)

@@ -1,0 +1,7 @@
+# Weighted K3,3-free graphs: finite matching-branch certificate
+
+Companion to [Lemma 2, Eq. (2), and the Appendix](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/graph-theory/weighted-k33-free-graphs/solution.md). The file proves the integer cube-root enclosures, checks the complete 25 pairs 3≤d≤7 and 1≤j≤d with the five claimed strict row bounds, and proves the finite branch conclusion: for arbitrary fractions u=uN/uD and v=vN/vD bounded above by the reciprocal Taylor enclosures, u+(2/5)v is strictly below the row bound and therefore below one. The truncated Taylor calculation uses the division-free recurrence S_(n+1)=b(n+1)S_n+a^(n+1) for the b^n n! normalization, not a supplied table of values. It additionally checks the exact integer comparisons used in the d≥8 endpoint and at the pressure crossing.
+
+The link from the real logarithm/exponential and real charge lower bounds to the stated enclosures is not a Lean real-analysis theorem here. The all-degree analytic monotonicity and d≥8 argument, path/cycle bound, matching-to-graph pressure transfer, and asymptotic limits are not formalized. This is a checked finite branch of the matching inequality, not the global pressure theorem.
+
+Replay with `lean WeightedK33FiniteBranch.lean`. Lean 4.33.0-pre local WASM finished with Problems 0. The finite row theorem uses propext and Quot.sound; the composed branch theorem uses them and Classical.choice; the appendix endpoint comparisons use no axioms. No custom axioms, sorry.
