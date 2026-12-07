@@ -9,6 +9,7 @@
 
 - [Proof](solution.md)
 - [Typeset note](note.pdf) and [LaTeX source](note.tex)
+- [Lean verification](lean/README.md)
 
 The proof uses the high-girth common-predecessor construction in [Anbalagan et al. (2015), Theorem 11](https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78). The new argument is a density-preserving combination with an arbitrary short-cycle-free seed. It is a mathematical construction, not a numerical or computer-assisted certificate.
 

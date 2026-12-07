@@ -117,5 +117,9 @@
   "erdos-pomerance-distinct-divisor-monotonicity": {
     "inputs": "[Edmonds–Fulkerson (1965)](https://doi.org/10.6028/jres.069B.016) finite transversal exchange and [Erdős–Pomerance (1983)](https://math.dartmouth.edu/~carlp/PDF/38.pdf), Theorems 5.1 and 5.2(ii)–(iii), as explicit hypotheses for the actual matching rank.",
     "work": "[Lean checks the whole reduction](lean/README.md): concavity, strict decrease of the normalized proportion, and convergence of the largest feasible length divided by n to the unique inverse-proportion root."
+  },
+  "caccetta-haggkvist-robust-domination": {
+    "inputs": "[Anbalagan et al. (2015), Theorem 11](https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78): finite high-girth graphs with a common predecessor for every small set. This is the sole explicit external theorem.",
+    "work": "[Lean verifies the complete reduction](lean/README.md): equality of supremum thresholds, arbitrarily large robust outregular graphs, and equivalence of the finite conjecture to the robust restriction."
   }
 }

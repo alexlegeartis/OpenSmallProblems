@@ -4,5 +4,6 @@
   "ulam-words-exponential-growth": "mathlib",
   "bellman-rhombus-diagonal": "external",
   "erdos-pomerance-distinct-divisor-monotonicity": "external",
-  "noninduced-oriented-erdos-hajnal": "external"
+  "noninduced-oriented-erdos-hajnal": "external",
+  "caccetta-haggkvist-robust-domination": "external"
 }
