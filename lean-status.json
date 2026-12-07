@@ -9,5 +9,6 @@
   "ordowski-implies-pomerance": "mathlib",
   "sun-implies-machale": "mathlib",
   "one-sample-forecast": "mathlib",
-  "alweiss-cyclic-recurrence-counterexample": "external"
+  "alweiss-cyclic-recurrence-counterexample": "external",
+  "random-half-implies-small-transversal": "external"
 }

@@ -35,9 +35,8 @@
     "work": "[Lean checks the entire classification and construction](lean/README.md): single graphs and finite families, arbitrary real exponents and real polynomials, and exact directed girth at every sufficiently large order in Proposition 2."
   },
   "random-half-implies-small-transversal": {
-    "hypothesis": "[The random-half conjecture, Alon–Friedgut–Kalai–Kindler, Conjecture 2.9](https://arxiv.org/abs/2208.06858), in the uniform positive-probability form stated in the proof.",
-    "inputs": "[Hoeffding's inequality](https://doi.org/10.1080/01621459.1963.10500830) for independent sampling.",
-    "work": "Verify the finite probability bound and its limit as an implication from the open conjecture."
+    "inputs": "[Alon–Friedgut–Kalai–Kindler (2023), Conjecture 2.9](https://arxiv.org/pdf/2208.06858v2#page=7), as the open premise of the implication, and the finite-product case of [Hoeffding (1963), Theorem 2](https://doi.org/10.1080/01621459.1963.10500830), as a named published input.",
+    "work": "[Lean checks the full implication](lean/README.md): the clique blow-up, the exact independent deletion law, the finite transversal bound, and the uniform vanishing proportion for transversal size."
   },
   "typical-induced-c6-chromatic-gap": {
     "inputs": "[Reed's typical partition theorem, Theorem 2 and §8](https://arxiv.org/html/2506.03544v1#S8) and the [sparse container and matching encoding used by Yang](https://arxiv.org/html/2610.39595v1).",

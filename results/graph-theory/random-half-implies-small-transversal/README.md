@@ -7,5 +7,6 @@
 - [PDF note](note.pdf)
 - [Markdown proof](solution.md)
 - [LaTeX source](note.tex) and [bibliographic records](references.bib)
+- [Lean verification](lean/README.md): the complete implication with one open premise and one published inequality.
 
 The verification is the clique-lift identity and a binomial tail bound, both included in the note. Reproduce the PDF with `latexmk -pdf note.tex`.
