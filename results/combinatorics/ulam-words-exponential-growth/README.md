@@ -14,7 +14,7 @@ From this directory, run `python3 verify.py` (standard library only). The checke
 
 Build the typeset note with `latexmk -pdf note.tex`; the numbered references are included in the TeX source.
 
-[Lean verification](lean/README.md) proves growth with rational base 1.1 from the explicit local certificate inputs.
+[Lean verification](lean/README.md) checks the whole theorem from the recursive definition of binary Ulam words, with the exact real base and no external mathematical hypotheses.
 
 ## AI Usage
 

@@ -1,7 +1,21 @@
-# Lean verification: binary Ulam words, certificate to growth
+# Lean verification: exponential growth of binary Ulam words
 
-[UlamPathGrowth.lean](UlamPathGrowth.lean) checks the path-counting and length-completion argument in §4 of [Exponential growth of binary Ulam words at every sufficiently large length](../solution.md). The question is from [Adutwum et al. (2025), p. 2](https://math.colgate.edu/~integers/z102/z102.pdf#page=2).
+[UlamMainShort.lean](exact/UlamMainShort.lean) proves the main theorem of the [note](../solution.md) for the original, recursively defined binary Ulam words. A one-letter word is Ulam; a longer word is Ulam exactly when it has one split into two distinct shorter Ulam words. The count `u n` is over all binary words of length `n`.
 
-The main theorem, `OSP.UlamPathGrowth.eventual_words_of_local_certificate`, takes a 28-bit seed in its start state, local closure under the 4- and 12-bit branches with different first bits, and an accepting return plus ending of length 53+k for k in {0,1,14,11}. Those are typed inputs furnished by the bounded-memory proof and the six-state checker in §§2–3. Lean checks that the hypotheses give a duplicate-free list of accepted n-bit words for every n≥95. For its length N, it proves 11^(n−103) ≤ N·10^n. This is a rational-base lower bound of 1.1, slightly weaker than the note's exact real base. The automaton's specific Ulam memberships and the bounded-memory proof connecting the local rules to the recursive Ulam definition are not checked in this file.
+The endpoint `OSP.UlamExact.erdosBinaryUlamExponential` proves that there is a real number `ρ > 1` with `(ρ⁻¹)^4 + (ρ⁻¹)^12 = 1` and that `ρ^((n : ℤ) - 103) ≤ u n` for every `n ≥ 95`.
 
-Replay with a compatible toolchain: `lean UlamPathGrowth.lean`. Verified in local Lean 4.33.0-pre WASM, Problems 0. All six printed declarations use [propext, Quot.sound] only. SHA-256: `1109a456e718a8f5a486d640bb922d21c8543ac5f082d849303a67573bab29d9`.
+- [UlamCore.lean](exact/UlamCore.lean) derives the bounded-memory rule from the recursive definition and proves the counting bound.
+- [UlamTable.lean](exact/UlamTable.lean) proves that the finite table checks certify Ulam membership and equality of memory states. The certificate modules check concrete tables for the seed, branches, returns and endings.
+- [UlamMainShort.lean](exact/UlamMainShort.lean) combines the certificates, including the long returns built from shorter verified loops, and supplies the exact real root.
+
+No external mathematical hypothesis is needed. The endpoint's axiom report contains only `propext`, `Classical.choice`, and `Quot.sound`. The concrete tables are checked by the kernel, not by native compilation. The older [path-counting replay](UlamPathGrowth.lean) is retained separately.
+
+## Replay
+
+Use Lean 4.33.1 with Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. From that Mathlib checkout, with its dependencies built or fetched, run:
+
+```sh
+lake env bash /path/to/lean/exact/replay.sh
+```
+
+The script builds each certificate separately in a temporary directory. The last module reports the axioms of both growth theorems.

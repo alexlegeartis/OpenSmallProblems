@@ -4,8 +4,8 @@
     "work": "[Lean checks](lean/EFRCenteredCubic.lean) that these hypotheses imply the centered cubic stress identity for every shift. Enumeration, factor branches and the asymptotic count are outside this replay."
   },
   "ulam-words-exponential-growth": {
-    "inputs": "The 28-bit seed, closure under the two local extension rules, and the four accepting endings are explicit hypotheses supplied by §§2–3 of the note. The translation from recursive Ulam membership is outside the Lean check.",
-    "work": "[Lean checks](lean/UlamPathGrowth.lean) that the local certificate gives distinct accepted words at every length n≥95 and proves a rational-base lower bound of 1.1. The sharper real root is not formalized here."
+    "inputs": "No external mathematical hypotheses. The kernel checks the concrete finite tables from the recursive definition; the endpoint uses only `propext`, `Classical.choice`, and `Quot.sound`.",
+    "work": "[Lean checks the full theorem](lean/README.md): for the exact real root ρ>1 of ρ⁻⁴+ρ⁻¹²=1, the number of binary Ulam words of length n is at least ρⁿ⁻¹⁰³ for every n≥95."
   },
   "bellman-rhombus-diagonal": {
     "inputs": "[Poole and Gerriets, 60-degree rhombus cover (1973)](https://doi.org/10.1090/S0002-9904-1973-13215-X), stated as the explicit `GerrietsPoole60` hypothesis for arcs of length at most one.",
