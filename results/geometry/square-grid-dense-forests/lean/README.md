@@ -1,4 +1,9 @@
-# Three square-grid Pell corridor: checked arithmetic and transfer
+# Lean replays for three rotated square grids
+
+- **Upper bound:** [short-normal determinant estimates to the constant 125](UPPER.md).
+- **Lower bound:** Pell arithmetic and phase transfer, below.
+
+## Three square-grid Pell corridor
 
 Companion to [Three grids: a matching Pell construction](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/square-grid-dense-forests/solution.md). This file proves the positive Pell recurrence preserves its equation and that each denominator is strictly larger than the preceding one, by at most a factor of four, with a no-gap bracket at every integer reciprocal width H ≥128. It also checks separately the signed determinant cancellation as integer coefficient equalities in the formal radical with square 3. The exported theorem combines the bracket and exact phase budgets: from an integral-dual-phase grid interface and a supplied corridor with initial phase margin 1/8, drift at most 5/128 and width error at most 9/128 in an exact common rational unit, the whole supplied tube is disjoint from each grid and the selected Pell index obeys H² < 262144 q². A geometric realization with length q²/16 and width 1/H consequently gives the manuscript's 2^-22 H² comparison.
 

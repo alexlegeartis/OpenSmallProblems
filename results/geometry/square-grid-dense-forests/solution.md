@@ -105,6 +105,10 @@ The orders are sharp for these two configurations, not necessarily optimal over 
 
 For comparison, Adiceam, Solomon and Weiss [2, §7.1] obtain $O(\varepsilon^{-3})$ for the explicit three-grid Peres example. Their different construction in [2, Theorem 1.3(ii)] requires the additional property of uniform discreteness. The estimate above uses neither random rotations nor numerical search.
 
+## Lean replay
+
+[Upper and lower bound replays](lean/README.md). The upper replay checks the rotation identities, quadratic-integer argument and passage from the short-normal determinant estimates to the constant 125. The lower replay checks the Pell recurrence and exact phase budget. The Euclidean derivation of the short normals and the realization of the Pell corridor remain in the mathematical proof above.
+
 ## AI Usage
 
 OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
