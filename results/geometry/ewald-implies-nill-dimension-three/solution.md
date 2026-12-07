@@ -9,6 +9,8 @@ Ewald's original [1988 paper, Conjecture 2](https://doi.org/10.1007/BF02187895) 
 
 **Theorem:** Assuming classical Ewald in arbitrary dimension, \(E(P)\) generates \(M\) as an abelian group for every smooth lattice \(P\) with \(0\in\operatorname{int}P\). Consequently all such \(P\) in dimension at most three have a unimodular basis in \(E(P)\), proving the entire dimension-three case of Nill's generalized conjecture conditionally.
 
+**Lean scope.** The coordinate-model check proves the symmetric lattice projection and the basis-extraction argument in ranks one through three. The quotient and determinant model, convex closure and the existence of an outside representative are explicit inputs; the real-polytope bridge and classical Ewald remain in the mathematical statement.
+
 ## Part I: smooth reflexive lift, exact projection of symmetric lattice points
 
 The lift below is the polytope form of Voskresenskii and Klyachko’s iterated elementary suspension (1984/1985, [Proposition 9](https://www.mathnet.ru/links/9f08e605f2538e06615e6a5fe8011317/im1445_eng.pdf#page=23)).
@@ -49,6 +51,10 @@ Since \(K\cap L\) generates \(L\), pick \(u\in(K\cap L)\setminus U\). Flip signs
 because the two coordinates other than a maximum sum to at least one. This also covers \(\theta=1\) when all are \(1/2\). Thus \(w\in K\cap L\). Replacing any \(v_i\) by \(w\) gives index \(D/2=1\). This proves the lemma.
 
 Apply the lemma with \(K=P\cap(-P)\) and Part I. This is a complete implication to the full \(n=3\) case, not just the origin-next-to-edge subcase. The assumption is Ewald for the generally higher-dimensional smooth reflexive \(Q\); dimension-three Ewald alone does not suffice.
+
+## Lean replay
+
+[Lean source and replay instructions](lean/README.md). The code uses a direct finite argument in place of the averaging proof: a short difference with a zero coordinate forces each quotient projection to be injective. A coset with first numerator one then rules out index greater than two, and the signed convex combination rules out index two. The replay also checks the integer lifting in every private facet block.
 
 ## AI Usage
 

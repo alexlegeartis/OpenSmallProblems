@@ -10,5 +10,7 @@
 
 Yes, if the classical Ewald conjecture holds for smooth reflexive polytopes in arbitrary dimensions. The proof first obtains integral generation by projecting a smooth reflexive polytope. In rank three a convexity argument converts generation into a basis. Integral generation follows in all dimensions under the same assumption.
 
+**Lean scope.** The coordinate proof checks basis extraction and symmetric lattice projection; see [the explicit geometric inputs and replay](lean/README.md).
+
 - [Proof](solution.md)
 - [PDF](note.pdf) · [LaTeX](note.tex) · [Bibliography](refs.bib)
