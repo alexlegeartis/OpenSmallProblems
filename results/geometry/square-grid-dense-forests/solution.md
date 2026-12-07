@@ -107,7 +107,7 @@ For comparison, Adiceam, Solomon and Weiss [2, §7.1] obtain $O(\varepsilon^{-3}
 
 ## Lean replay
 
-[Upper and lower bound replays](lean/README.md). The upper replay checks the rotation identities, quadratic-integer argument and passage from the short-normal determinant estimates to the constant 125. The lower replay checks the Pell recurrence and exact phase budget. The Euclidean derivation of the short normals and the realization of the Pell corridor remain in the mathematical proof above.
+[Upper and lower bound replays](lean/README.md). The [short-normal replay](lean/SHORT_NORMALS.md) derives the coordinate projection estimates from a missed segment, taking standard reduced Dirichlet approximation as an explicit input. The separate [upper-bound replay](lean/UPPER.md) checks the rotation identities, quadratic-integer argument and passage from those estimates to the constant 125. The files are not yet composed into a single real visibility theorem. The lower replay checks the Pell recurrence and exact phase budget from the supplied geometric realization.
 
 ## AI Usage
 

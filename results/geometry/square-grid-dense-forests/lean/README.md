@@ -1,6 +1,7 @@
 # Lean replays for three rotated square grids
 
-- **Upper bound:** [short-normal determinant estimates to the constant 125](UPPER.md).
+- **Upper bound, part 1:** [missed segments to short normals and pair estimates](SHORT_NORMALS.md).
+- **Upper bound, part 2:** [pair estimates to the constant 125](UPPER.md).
 - **Lower bound:** Pell arithmetic and phase transfer, below.
 
 ## Three square-grid Pell corridor
