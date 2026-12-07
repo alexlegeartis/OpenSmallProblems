@@ -12,3 +12,5 @@
 - [Exact verification package](verify/)
 
 Rebuild the PDF with `latexmk -pdf note.tex`. To verify the incidence and replay the search, follow [the verification instructions](verify/README.md). No Lean formalization is claimed.
+
+[Lean verification](lean/README.md): finite cover search and the implication from the explicit rational-time certificate to the simultaneous integer tests.

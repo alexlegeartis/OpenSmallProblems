@@ -60,7 +60,8 @@
     "work": "State that uniform error bound explicitly. The formal work is the reciprocal-bin moment argument and its pointwise limit over all integers, conditional on that bound."
   },
   "lonely-runner-five-replacements": {
-    "work": "Formalize the finite reduction to a set-cover test and verify the integer incidence relation and exhaustive branches. The package supplies an external replay for 4,944 deletion masks."
+    "inputs": "The 379 rational test times and the negative finite cover outcomes for the 4,944 deletion masks are explicit certificate inputs. Their separate numerical replay remains outside Lean.",
+    "work": "[Lean checks](lean/LonelyRunnerCover.lean) correctness of budgeted covering search and the finite implication to simultaneous integer 1/16 tests for the five-replacement family. This does not formalize unrestricted Lonely Runner or the real-distance interpretation."
   },
   "rank-four-hasse-threefolds": {
     "inputs": "[Ji's Noether–Lefschetz specialization, Theorem 4.11 and Proposition 4.13](https://arxiv.org/pdf/2107.12962v2), prime-to-characteristic Brauer purity and residues, geometric Bertini, and resolution for threefolds in the stated characteristics.",
