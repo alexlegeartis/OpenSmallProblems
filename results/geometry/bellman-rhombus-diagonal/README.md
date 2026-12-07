@@ -9,4 +9,4 @@
 - [LaTeX source](note.tex)
 - [Bibliographic records](references.bib)
 
-The proof gives explicit coordinates and verifies escape by projecting against the two edge normals in every orientation. The known 60-degree cover is credited to Gerriets and Poole. To reproduce the PDF, run `latexmk -pdf note.tex` here.
+The proof gives explicit coordinates and verifies escape by projecting against the two edge normals in every orientation. The known 60-degree cover is credited to Gerriets and Poole. To reproduce the PDF, run `latexmk -xelatex note.tex` here.

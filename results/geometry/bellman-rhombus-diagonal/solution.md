@@ -37,6 +37,8 @@ The two rhombus edge normals are separated by projective angle $2\theta$. They c
 
 ## Scope
 
+Deng [3, §3.2] previously reported numerical evidence for the transition near $60^\circ$. The argument above gives a uniform analytic proof of the threshold and an explicit upper bound below it.
+
 The $60^\circ$ covering theorem is classical. The statement here concerns the precise threshold for diagonal optimality, not the full shortest-path problem below $60^\circ$, not arbitrary parallelograms, and not Bellman's problem for general convex regions.
 
 ## AI Usage
@@ -45,6 +47,8 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 ## References
 
-[1] E. Poole and J. Gerriets, [*Minimum covers for arcs of constant length*](https://doi.org/10.1090/S0002-9904-1973-13215-X), Bulletin of the American Mathematical Society **79** (1973), 462–463.
+[1] G. D. Poole and J. Gerriets, [*Minimum covers for arcs of constant length*](https://doi.org/10.1090/S0002-9904-1973-13215-X), Bulletin of the American Mathematical Society **79** (1973), 462–463.
 
-[2] J. Gerriets and E. Poole, [*Convex regions which cover arcs of constant length*](https://doi.org/10.2307/2318909), American Mathematical Monthly **81** (1974), 36–41.
+[2] J. Gerriets and G. D. Poole, [*Convex regions which cover arcs of constant length*](https://doi.org/10.2307/2318909), American Mathematical Monthly **81** (1974), 36–41.
+
+[3] Z. Deng, [*Numerical investigation of shortest escape path of quadrilaterals in Bellman's lost-in-a-forest problem*](https://arxiv.org/html/2611.36757v1#S3.SS2), arXiv:2611.36757, 2026.

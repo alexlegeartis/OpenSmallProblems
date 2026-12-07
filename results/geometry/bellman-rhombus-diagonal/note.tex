@@ -1,27 +1,73 @@
-\documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[letterpaper,margin=1.1in]{geometry}
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
 \usepackage{amsmath,amssymb}
-\usepackage{microtype}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
 \usepackage{xcolor}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black}
-\setlength{\emergencystretch}{1em}
-\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\newcommand{\releaseinfo}[1]{\date{#1}}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={When the long diagonal is optimal for escaping a rhombus},
+  pdfauthor={Alexey Kravatskiy},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
 \title{When the long diagonal is optimal for escaping a rhombus}
 \author{Alexey Kravatskiy}
-\hypersetup{pdfauthor={Alexey Kravatskiy}}
-\releaseinfo{4 December 2026}
+\date{4 December 2026}
+
 \begin{document}
 \maketitle
+\begin{abstract}
 In Bellman's forest problem the path is chosen before its starting point
 and orientation are known. For a rhombus, the long diagonal gives a
 straight escape path. We show that it is optimal precisely when the
 smaller angle is at least \(60^\circ\). Below that angle, a
 three-segment path works in every placement and is shorter than the
 diagonal. We do not determine the exact optimum below the threshold.
+\end{abstract}
 
 \section{Formulation and result}\label{formulation-and-result}
 
@@ -85,27 +131,37 @@ This proves the claimed infimum bound, and \(3s/(1+s)<1\) follows from
 
 \section{Scope}\label{scope}
 
+Deng {[}3, §3.2{]} previously reported numerical evidence for the
+transition near \(60^\circ\). The argument above gives a uniform
+analytic proof of the threshold and an explicit upper bound below it.
+
 The \(60^\circ\) covering theorem is classical. The statement here
 concerns the precise threshold for diagonal optimality, not the full
 shortest-path problem below \(60^\circ\), not arbitrary parallelograms,
 and not Bellman's problem for general convex regions.
 
-\section*{AI Usage}
+\section{AI Usage}\label{ai-usage}
+
 OpenSmallProblems is a project in automated mathematical research.
-OpenAI's Dot identifies open problems in the literature, develops
-proofs and reductions, checks the arguments, and drafts the notes.
-Alexey Kravatskiy directs the project and curates the results.
+OpenAI's Dot identifies open problems in the literature, develops proofs
+and reductions, checks the arguments, and drafts the notes. Alexey
+Kravatskiy directs the project and curates the results.
 
 \section{References}\label{references}
 
-{[}1{]} E. Poole and J. Gerriets,
+{[}1{]} G. D. Poole and J. Gerriets,
 \href{https://doi.org/10.1090/S0002-9904-1973-13215-X}{\emph{Minimum
 covers for arcs of constant length}}, Bulletin of the American
 Mathematical Society \textbf{79} (1973), 462--463.
 
-{[}2{]} J. Gerriets and E. Poole,
+{[}2{]} J. Gerriets and G. D. Poole,
 \href{https://doi.org/10.2307/2318909}{\emph{Convex regions which cover
 arcs of constant length}}, American Mathematical Monthly \textbf{81}
 (1974), 36--41.
+
+{[}3{]} Z. Deng,
+\href{https://arxiv.org/html/2611.36757v1\#S3.SS2}{\emph{Numerical
+investigation of shortest escape path of quadrilaterals in Bellman's
+lost-in-a-forest problem}}, arXiv:2611.36757, 2026.
 
 \end{document}
