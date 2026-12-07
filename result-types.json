@@ -28,5 +28,8 @@
   "borsuk-projector-orthogonal-compressions": "Restricted proof",
   "borsuk-unitary-invariant-eight": "Restricted proof",
   "borsuk-upper-bounds": "Proof",
-  "ewald-implies-nill": "Reduction"
+  "ewald-implies-nill": "Reduction",
+  "smooth-fourfold-nonintegral-adjoint": "Refutation",
+  "sylvester-six-vertices": "Restricted proof",
+  "erdos-982-convex-octagons": "Restricted proof"
 }
