@@ -1,0 +1,174 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The classical Ewald conjecture implies Nill's conjecture in dimension three},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\title{The classical Ewald conjecture implies\\Nill's conjecture in dimension three}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming Ewald's conjecture for smooth reflexive polytopes in arbitrary
+dimension, the symmetric lattice points of every smooth lattice polytope
+with an interior origin generate its lattice. In dimension three this
+generation property implies the existence of a unimodular basis among
+the symmetric points. This gives the complete three-dimensional case
+of Nill's generalized Ewald conjecture under the classical conjecture.
+\end{abstract}
+
+For a lattice polytope \(P\subset\R^n\) with the origin in its interior,
+let \(\E(P)=P\cap(-P)\cap\Z^n\). Ewald's conjecture
+\cite[Conjecture 2]{Ewald} asserts that the dual of any smooth reflexive
+polytope can be sent into \([-1,1]^n\) by a lattice automorphism.
+Equivalently, \(\E(P)\) contains a basis of \(\Z^n\) for every smooth
+reflexive \(P\) \cite[Conjecture 1.2 and its footnote]{CPS}.
+Nill proposed the same basis assertion for arbitrary smooth lattice
+polytopes in 2009 \cite[Conjecture 1.5]{CPS}. Crespo, Pelayo, and
+Santos prove this generalized conjecture in dimension two, and in
+dimension three when the origin is at lattice distance one from
+both facets of an edge \cite[Corollary 7.3 and Proposition 7.7]{CPS}.
+They also note that the classical conjecture implies real spanning
+for every smooth \(P\). We use integral generation instead.
+
+\begin{theorem}
+Assume the classical Ewald conjecture in arbitrary dimensions.
+For every smooth lattice polytope \(P\) with \(0\in\operatorname{int}P\),
+the set \(\E(P)\) generates \(\Z^n\) as an abelian group. If \(n\le3\),
+it contains a basis of \(\Z^n\).
+\end{theorem}
+
+\begin{proof}[Proof of lattice generation]
+The lift below is the polytope form of Voskresenskii and Klyachko's
+iterated elementary suspension~\cite[Proposition 9]{VK}.
+Write the primitive outward facet inequalities of \(P\) as
+\(\langle a_i,x\rangle\le c_i\), where \(c_i\ge1\) are integers.
+Set \(r_i=c_i-1\) and \(R=\sum_i r_i\). Introduce \(r_i\)
+private coordinates \(y_{ij}\) for each facet. In the standard
+lattice of \(\R^{n+R}\) put
+\[
+ Q=\Bigl\{(x,y): y_{ij}\ge-1,\quad
+ \langle a_i,x\rangle+\sum_{j=1}^{r_i}y_{ij}\le1
+ \text{ for every }i\Bigr\}.
+\]
+On setting \(t_{ij}=1+y_{ij}\), the projection onto \(x\) is exactly
+\(P\), and its fiber at \(x\) is
+\(\prod_i(c_i-\langle a_i,x\rangle)\Delta_{r_i}\),
+where \(\Delta_r=\operatorname{conv}(0,e_1,\ldots,e_r)\).
+A block of dimension zero contributes no extra coordinate.
+In particular \(Q\) is bounded and has the origin in its interior.
+
+A vertex of \(Q\) projects to a vertex \(v\) of \(P\).
+Indeed, if \(x\) lies in the relative interior of a positive-dimensional
+face, write it as the midpoint of two distinct nearby points
+of that face. Holding the barycentric coordinates in each
+fiber simplex fixed expresses the proposed vertex as the midpoint
+of two distinct lifts, because the simplex scale factors are
+affine in \(x\). Above \(v\), every vertex is a product of
+vertices of its fiber simplices.
+
+For a block whose base inequality is not tight at \(v\),
+the \(r_i\) active rows restrict to a unimodular basis in its
+fiber coordinates: all are coordinate rows, or one is replaced by
+the sum row. For a tight block all its coordinate rows and
+the sum row are active. An integral row operation using the
+coordinate rows isolates the base row \(a_i\).
+The \(n\) tight base rows form a lattice basis by smoothness of \(P\).
+It follows that the full active matrix has determinant of
+absolute value one, so \(Q\) is a smooth lattice polytope.
+Every facet comes from a displayed inequality, with primitive
+normal and support number one relative to the origin.
+Thus \(Q\) is reflexive.
+
+Write \(\pi(x,y)=x\) for the standard lattice projection.
+We have
+\[
+ \pi(\E(Q))=\E(P).
+\]
+One containment follows by projection and negation.
+Conversely, if \(x\in\E(P)\), then
+\(|\langle a_i,x\rangle|\le r_i+1\) for every \(i\).
+Choose the integers \(y_{ij}\in\{-1,0,1\}\) in each block so
+that the sum brings \(\langle a_i,x\rangle\) into \([-1,1]\).
+This is possible because the block sum can be any integer
+from \(-r_i\) to \(r_i\). Then \((x,y)\) and its negative belong
+to \(Q\). The projection of a lattice basis in \(\E(Q)\) therefore
+generates \(\Z^n\). The assumed classical conjecture applies to
+\(Q\), whose dimension \(n+R\) can exceed \(n\).
+\end{proof}
+
+\begin{lemma}
+Let \(K=-K\) be convex in a real vector space with lattice \(L\)
+of rank at most three. If \(K\cap L\) generates \(L\), then it
+contains a basis of \(L\).
+\end{lemma}
+\begin{proof}
+Choose independent vectors of \(K\cap L\) with minimal positive
+index \(D\) for their sublattice \(U\), and use them as coordinates.
+The centered unit crosspolytope in these coordinates is contained
+in \(K\). If a nonzero coset of \(L/U\) has a representative with
+coordinates in \([-1/2,1/2]\) of total absolute value at most one,
+that representative lies in \(K\). Replacing a column where it
+has a nonzero coordinate would strictly decrease the positive index.
+This already proves the lemma in ranks one and two.
+
+In rank three let \(H=L/U\), viewed in \((\R/\Z)^3\).
+The sum of the three distances to the nearest integer is
+greater than one on every nonzero element of \(H\), by the
+previous argument. The average contribution of each coordinate
+is at most \(1/4\): its marginal is uniform on a cyclic subgroup
+of order \(m\), and the mean distance is \(1/4\) if \(m\) is
+even and \((m^2-1)/(4m^2)\) if \(m\) is odd.
+The average sum is therefore at most \(3/4\), ruling out \(D\ge4\).
+If \(D=3\), every coordinate contributes at most \(1/3\),
+also impossible. The only possible nontrivial case is \(D=2\),
+where the nonzero coset must be \((1/2,1/2,1/2)\) modulo
+\(\Z^3\); otherwise its sum is at most one.
+
+Since \(K\cap L\) generates \(L\), there is a point of \(K\cap L\)
+outside \(U\). By changing signs of the chosen coordinate vectors,
+write that point as \(a=(a_1,a_2,a_3)\) with positive half-integers
+\(a_i\ge1/2\). Put \(A=\max_i a_i\) and \(\theta=1/(2A)\).
+The coordinates of \((1/2,1/2,1/2)-\theta a\) are nonnegative,
+with sum at most \(1-\theta\), since the two coordinates of \(a\)
+other than a largest one sum to at least one. Thus
+\((1/2,1/2,1/2)\) belongs to the convex hull of \(a\) and
+the centered unit crosspolytope, hence to \(K\cap L\).
+Replacing a column by it gives index \(D/2=1\).
+\end{proof}
+
+The lemma applied to \(K=P\cap(-P)\) completes the theorem.
+Projecting an ambient basis by itself only gives lattice generation;
+the rank-three lemma is what yields a basis in the target lattice.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identified and checked the implication, developed its
+geometric argument, and drafted this note.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{Ewald}
+G.~Ewald,
+\href{https://doi.org/10.1007/BF02187895}{On the classification of toric Fano varieties},
+\emph{Discrete \& Computational Geometry} \textbf{3} (1988), 49--54.
+
+\bibitem{CPS}
+L.~Crespo, \'A.~Pelayo, and F.~Santos,
+\href{https://doi.org/10.1112/plms.70144}{Ewald's Conjecture and integer points in algebraic and symplectic toric geometry},
+\emph{Proceedings of the London Mathematical Society} \textbf{132} (2026), e70144.
+\href{https://arxiv.org/abs/2310.10366}{arXiv:2310.10366} (2023).
+\bibitem{VK}
+V.~E.~Voskresenskii and A.~A.~Klyachko,
+\href{https://doi.org/10.1070/IM1985v024n02ABEH001229}{Toroidal Fano varieties and root systems},
+\emph{Math. USSR-Izvestiya} \textbf{24} (1985), 221--244.
+\href{https://www.mathnet.ru/links/9f08e605f2538e06615e6a5fe8011317/im1445_eng.pdf#page=23}{Proposition 9}.
+
+\end{thebibliography}
+\end{document}

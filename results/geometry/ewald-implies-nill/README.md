@@ -15,4 +15,5 @@ Yes, if the classical Ewald conjecture holds for smooth reflexive polytopes in a
 **Lean scope (ranks up to three).** The coordinate proof checks basis extraction and symmetric lattice projection; see [the explicit geometric inputs and replay](lean/README.md).
 
 - [Proof](solution.md)
-- [Dimension-three PDF](note.pdf) · [LaTeX](note.tex) · [Bibliography](refs.bib)
+- [PDF: dimensions three and four](note.pdf) · [LaTeX](note.tex) · [Combined source](note-combined.md)
+- [Original 3D PDF](note-three.pdf) · [Original 3D LaTeX](note-three.tex) · [Bibliography](refs.bib)
