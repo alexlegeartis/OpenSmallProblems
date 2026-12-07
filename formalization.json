@@ -80,7 +80,8 @@
     "work": "[Lean checks](lean/WeightedSidonContainers.lean) the finite weighted counting step for nonnegative integer weights. The real-activity pressure, phase transitions, lower construction and spatial concentration are outside this replay."
   },
   "one-sample-forecast": {
-    "work": "A suitable starter formalization: encode the two finite experiments, verify their joint probability tables and posterior decision values, then prove the finite-model formula. The cited decision theory gives context; the counterexample is an explicit calculation."
+    "inputs": "The real logarithm interpretation and passage from rational to real-valued forecasts remain outside Lean; the finite measure tables and all rational forecast optima are derived, not assumed.",
+    "work": "[Lean checks](lean/OneSampleForecast.lean) the two four-state Bernoulli laws, their identical first joint law, all four optima over arbitrary rational forecasts, and the exact distinct optimized likelihood ratios. The same first law cannot identify positive gain."
   },
   "alexander-square-endpoint-perimeter": {
     "inputs": "[Bezdek–Connelly–Csikós (2006), Corollary 1 and Proposition 3](https://pi.math.cornell.edu/~connelly/Bezdek-Connelly-Csikos.pdf#page=3): ball-hull perimeter duality and the case with all source points on the ball-hull boundary.",
