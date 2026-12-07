@@ -11,6 +11,12 @@ Ewald's original [1988 paper, Conjecture 2](https://doi.org/10.1007/BF02187895) 
 
 **Lean scope.** The coordinate-model check proves the symmetric lattice projection and the basis-extraction argument in ranks one through three. The quotient and determinant model, convex closure and the existence of an outside representative are explicit inputs; the real-polytope bridge and classical Ewald remain in the mathematical statement.
 
+## Four-dimensional extension
+
+**Conditional result.** Classical Ewald in arbitrary dimension implies Nill's generalized conjecture in dimension four as well. The same suspension supplies *integral generation*; the new step is an unconditional theorem: if the lattice points of an origin-symmetric convex set generate a rank-four lattice, then they contain a basis. Its proof combines a five-case quotient classification with exact finite certificates. The rank-four argument is computer-assisted; the Lean replay below covers ranks through three.
+
+[Full rank-four proof](rank-four.md) · [Exact verifier](verify-rank-four.js) · [Short index-five replay](index-five-cutoff.md)
+
 ## Part I: smooth reflexive lift, exact projection of symmetric lattice points
 
 The lift below is the polytope form of Voskresenskii and Klyachko’s iterated elementary suspension (1984/1985, [Proposition 9](https://www.mathnet.ru/links/9f08e605f2538e06615e6a5fe8011317/im1445_eng.pdf#page=23)).
