@@ -7,5 +7,6 @@
 - [Solution](solution.md)
 - [PDF](note.pdf)
 - [LaTeX source](note.tex)
+- [Lean verification](lean/README.md)
 
 The divisor assigned to \(m\) may be any nontrivial proper divisor \(1<d<m\). This is distinct from Grimm's conjecture, which requires the divisors to be prime. The 1995 theorem of [Balasubramanian and Soundararajan](https://doi.org/10.37236/1216) answers a different question, about the absolute deficit \(c/2-\delta(c)\).

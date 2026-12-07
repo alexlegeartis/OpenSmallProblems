@@ -113,5 +113,9 @@
   "smooth-fourfold-nonintegral-adjoint": {
     "inputs": "No external theorem hypotheses are used for the explicit rational-coordinate counterexample. The general denominator theorem and the bridge to a real-polytope API are outside this replay.",
     "work": "[Lean checks](lean/SmoothFourfoldAdjoint.lean) all eight lattice vertices and six primitive facets for m=5, the unit determinant at each vertex, and the nonintegral midpoint-extreme point after the six unit inward shifts."
+  },
+  "erdos-pomerance-distinct-divisor-monotonicity": {
+    "inputs": "[Edmonds–Fulkerson (1965)](https://doi.org/10.6028/jres.069B.016) finite transversal exchange and [Erdős–Pomerance (1983)](https://math.dartmouth.edu/~carlp/PDF/38.pdf), Theorems 5.1 and 5.2(ii)–(iii), as explicit hypotheses for the actual matching rank.",
+    "work": "[Lean checks the whole reduction](lean/README.md): concavity, strict decrease of the normalized proportion, and convergence of the largest feasible length divided by n to the unique inverse-proportion root."
   }
 }
