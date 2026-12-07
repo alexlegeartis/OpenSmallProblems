@@ -35,11 +35,13 @@ On $[\theta,90^\circ]$ this nonnegative function is concave. Its values at both 
 
 The two rhombus edge normals are separated by projective angle $2\theta$. They cannot both have projective angle strictly less than $\theta$ from the vertical path axis. At least one therefore has path width at least $s$. The rhombus itself has width exactly $s$ in each of those directions, by projection of its four displayed vertices. Multiplying the path by any factor just greater than 1 makes its width strictly too large in one normal in every orientation, so no copy fits. This proves the claimed infimum bound, and $3s/(1+s)<1$ follows from $s<1/2$.
 
-## Scope
+## Result and scope
 
 Deng [3, §3.2] previously reported numerical evidence for the transition near $60^\circ$. The argument above gives a uniform analytic proof of the threshold and an explicit upper bound below it.
 
 The $60^\circ$ covering theorem is classical. The statement here concerns the precise threshold for diagonal optimality, not the full shortest-path problem below $60^\circ$, not arbitrary parallelograms, and not Bellman's problem for general convex regions.
+
+Lean checks both conclusions over the reals for arbitrary continuous rectifiable curves, with the Gerriets–Poole 60° cover for curves of length at most one as an explicit hypothesis. See the [formal statement and replay instructions](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/geometry/bellman-rhombus-diagonal/lean).
 
 ## AI Usage
 

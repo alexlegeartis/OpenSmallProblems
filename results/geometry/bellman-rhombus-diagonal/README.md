@@ -7,6 +7,7 @@
 - [PDF note](note.pdf)
 - [Markdown proof](solution.md)
 - [LaTeX source](note.tex)
+- [Lean formalization](lean/README.md)
 - [Bibliographic records](references.bib)
 
 The proof gives explicit coordinates and verifies escape by projecting against the two edge normals in every orientation. The known 60-degree cover is credited to Gerriets and Poole. To reproduce the PDF, run `latexmk -xelatex note.tex` here.
