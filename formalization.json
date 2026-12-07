@@ -107,7 +107,7 @@
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
   "borsuk-upper-bounds": {
-    "inputs": "[Tolmachev, 2026, Lemma 3.9 and Propositions 3.3 and 5.2](https://arxiv.org/html/2611.16775v1): Jung–Lassak lens containment and angular estimates for the half-cube-plus-axes configuration. Dimension six uses the sign-cone lemma and a separate axis-cell computation.",
-    "work": "Formalize the directed reassignment in each band and the lens diameter inequalities, including the four additional pieces for dimension six. The supplied rational parameter checks run outside Lean. Dimension seven uses the complete 43-label construction and seven-/eight-contact casework; all supplied rational certificates run outside Lean."
+    "inputs": "Actual acute covers from Theorem 4, their orthogonal product, and the lens transfer with one cap from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1) are explicit hypotheses. The geometric construction and the separate bounds in dimensions six and seven are outside this replay.",
+    "work": "[Lean checks](lean/BorsukAcuteBlocks.lean) the assembly of all thirteen bounds from dimensions 8–20 and strict improvement for every old admissible block factorization in horizontal dimension at least seven."
   }
 }
