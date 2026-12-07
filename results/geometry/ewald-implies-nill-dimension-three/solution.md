@@ -11,6 +11,8 @@ Ewald's original [1988 paper, Conjecture 2](https://doi.org/10.1007/BF02187895) 
 
 ## Part I: smooth reflexive lift, exact projection of symmetric lattice points
 
+The lift below is the polytope form of Voskresenskii and Klyachko’s iterated elementary suspension (1984/1985, [Proposition 9](https://www.mathnet.ru/links/9f08e605f2538e06615e6a5fe8011317/im1445_eng.pdf#page=23)).
+
 Let \(M=\mathbb Z^n\) and write the irredundant facet system in primitive outward coordinates as
 \[
  P=\{x:\langle a_i,x\rangle\le c_i,\ i=1,\ldots,m\},\quad
@@ -56,3 +58,5 @@ OpenSmallProblems is a project in automated mathematical research. OpenAI’s Do
 
 1. G. Ewald, *On the classification of toric Fano varieties*, Discrete & Computational Geometry 3 (1988), 49–54. [DOI](https://doi.org/10.1007/BF02187895), Conjecture 2.
 2. L. Crespo, Á. Pelayo, and F. Santos, *Ewald's Conjecture and integer points in algebraic and symplectic toric geometry*, Proceedings of the London Mathematical Society 132 (2026), e70144. [DOI](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/plms.70144); [arXiv:2310.10366](https://arxiv.org/abs/2310.10366) (2023).
+
+3. V. E. Voskresenskii and A. A. Klyachko, *Toroidal Fano varieties and root systems*, Math. USSR-Izvestiya 24 (1985), 221–244. [DOI](https://doi.org/10.1070/IM1985v024n02ABEH001229). [Proposition 9](https://www.mathnet.ru/links/9f08e605f2538e06615e6a5fe8011317/im1445_eng.pdf#page=23).
