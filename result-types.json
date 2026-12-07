@@ -33,5 +33,6 @@
   "sylvester-six-vertices": "Restricted proof",
   "erdos-982-convex-octagons": "Restricted proof",
   "caccetta-haggkvist-robust-domination": "Reduction",
-  "erdos-pomerance-distinct-divisor-monotonicity": "Proof"
+  "erdos-pomerance-distinct-divisor-monotonicity": "Proof",
+  "projective-norm-graph-counts": "Proof"
 }
