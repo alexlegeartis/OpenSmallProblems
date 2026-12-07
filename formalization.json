@@ -125,5 +125,9 @@
   "ordowski-implies-pomerance": {
     "inputs": "[Ordowski’s conjecture (2016)](https://oeis.org/A034694/internal) is the explicit premise of the implication. No published theorem is taken as an extra hypothesis: the LCM estimate, cutoff bounds and all finite cases are proved in Lean.",
     "work": "[Lean checks the full implication](lean/README.md) to [Pomerance’s prime-predecessor divisibility conjecture (1974), p. 298](https://math.dartmouth.edu/~carlp/PDF/carmichaelconjecture.pdf#page=2) for every prime, with only the standard Lean axioms."
+  },
+  "alweiss-cyclic-recurrence-counterexample": {
+    "inputs": "[Alweiss (2026), Theorem 1.14 and Definitions 1.8, 1.11–1.12](https://arxiv.org/pdf/2511.21680v4#page=5), in its ordinary-monomial recurrence and progression-coloring form. This is the only named external theorem input.",
+    "work": "[Lean checks the full refutation](lean/README.md): compactness of the coefficient torus, the cyclic coloring and distinct vertices, coefficient lifting, and one increasing prime sequence defeating every proposed uniform quadratic cover."
   }
 }
