@@ -121,5 +121,9 @@
   "caccetta-haggkvist-robust-domination": {
     "inputs": "[Anbalagan et al. (2015), Theorem 11](https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78): finite high-girth graphs with a common predecessor for every small set. This is the sole explicit external theorem.",
     "work": "[Lean verifies the complete reduction](lean/README.md): equality of supremum thresholds, arbitrarily large robust outregular graphs, and equivalence of the finite conjecture to the robust restriction."
+  },
+  "ordowski-implies-pomerance": {
+    "inputs": "[Ordowski’s conjecture (2016)](https://oeis.org/A034694/internal) is the explicit premise of the implication. No published theorem is taken as an extra hypothesis: the LCM estimate, cutoff bounds and all finite cases are proved in Lean.",
+    "work": "[Lean checks the full implication](lean/README.md) to [Pomerance’s prime-predecessor divisibility conjecture (1974), p. 298](https://math.dartmouth.edu/~carlp/PDF/carmichaelconjecture.pdf#page=2) for every prime, with only the standard Lean axioms."
   }
 }

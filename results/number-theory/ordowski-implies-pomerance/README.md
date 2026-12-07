@@ -9,3 +9,5 @@
 [PDF](note.pdf) · [Proof](solution.md) · [LaTeX](note.tex) · [Checker](verify.py)
 
 Run `python3 verify.py` to verify all 50 residual cases and the integer cutoff comparisons.
+
+[Lean verification](lean/README.md) checks the complete implication with Ordowski’s conjecture as its only mathematical premise.
