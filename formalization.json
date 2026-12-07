@@ -110,5 +110,9 @@
   "borsuk-upper-bounds": {
     "inputs": "Actual acute covers from Theorem 4, their orthogonal product, and the lens transfer with one cap from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1) are explicit hypotheses. The geometric construction and the separate bounds in dimensions six and seven are outside this replay.",
     "work": "[Lean checks](lean/BorsukAcuteBlocks.lean) the assembly of all thirteen bounds from dimensions 8–20 and strict improvement for every old admissible block factorization in horizontal dimension at least seven."
+  },
+  "smooth-fourfold-nonintegral-adjoint": {
+    "inputs": "No external theorem hypotheses are used for the explicit rational-coordinate counterexample. The general denominator theorem and the bridge to a real-polytope API are outside this replay.",
+    "work": "[Lean checks](lean/SmoothFourfoldAdjoint.lean) all eight lattice vertices and six primitive facets for m=5, the unit determinant at each vertex, and the nonintegral midpoint-extreme point after the six unit inward shifts."
   }
 }

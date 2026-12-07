@@ -14,3 +14,4 @@ The original family has the integer decomposition property. The denominator theo
 
 - [Proof](solution.md)
 - [PDF](note.pdf) · [LaTeX](note.tex) · [Bibliography](refs.bib)
+- [Lean verification](lean/README.md) of the sharp example at $m=5$.
