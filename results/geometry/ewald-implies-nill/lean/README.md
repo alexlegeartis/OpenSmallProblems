@@ -11,3 +11,15 @@ Explicit inputs/semantic bridge. QuotientTable D takes the actual finite quotien
 Verification: local Lean WebAssembly 4.33.0-pre reported Problems 0 (3791 ms). Thirteen print-axioms lines, only standard propext, Classical.choice and Quot.sound, no sorry or custom axioms. Native CLI not run. From the proof-package root, run `lean lean/EwaldNillLee.lean` with a compatible Lean version.
 
 Exact source: 18976 bytes; SHA-256 6477fca1340f6444ab2ee0ce1a5645c07ab53b3c997f1d72761780e6f006404e; Git blob 118aa262f6a920b91d86c727807e2afe4af9a691.
+
+## Rank-four arithmetic: quotient index four
+
+[`EwaldNillIndexFour.lean`](EwaldNillIndexFour.lean) checks the normalized generator with numerator pattern \((1,1,1,2)\), scaled by four. For odd tail numerators \(x,y,z\) and an odd positive anchor numerator \(B\ge3\) (anchor coordinate \(B/2\)), `index_four_hull_cost` constructs integers \(j,k,\ell\) and a single coset number \(m\in\{1,3\}\) such that
+
+\[
+4+|x-B(m+4j)|+|y-B(m+4k)|+|z-B(m+4\ell)|\le4B.
+\]
+
+The Lean statement allows any \(B\ge3\); only odd \(B\) is needed geometrically. Dividing by \(4B\) gives the hull-cost inequality at time \(1/B\). The proof checks the exceptional case \(B=3\) using parity. The chosen coset is common to all three coordinates. The geometric normalization, convex-hull interpretation and other indices in rank four are not formalized in this file.
+
+Replay from the proof-package root: `lean lean/EwaldNillIndexFour.lean`. Lean WebAssembly reported no problems. Both printed axiom lists contain only `propext`, `Classical.choice`, and `Quot.sound`.

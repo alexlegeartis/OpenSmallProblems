@@ -12,7 +12,7 @@ Yes, if the classical Ewald conjecture holds for smooth reflexive polytopes in a
 
 **Dimension four.** The same implication now holds in rank four, by a new exact, computer-assisted convex-basis theorem. The complete argument is in [the unified proof](solution.md), with a [standalone Node verifier](verify-rank-four.js) and a [shorter index-five certificate](index-five-cutoff.md).
 
-**Lean scope (ranks up to three).** The coordinate proof checks basis extraction and symmetric lattice projection; see [the explicit geometric inputs and replay](lean/README.md).
+**Lean scope.** The coordinate proof checks basis extraction through rank three and symmetric lattice projection. A separate file checks the integer cost bound for the index-four branch in rank four. See [the explicit inputs and replay](lean/README.md).
 
 - [Proof](solution.md)
 - [PDF: dimensions three and four](note.pdf) · [LaTeX](note.tex) · [Combined source](note-combined.md)

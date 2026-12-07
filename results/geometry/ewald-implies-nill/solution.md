@@ -166,7 +166,7 @@ node verify-rank-four.js --audit replay.jsonl
 
 The complete run checks 348 finite cases and two rational cutoff bounds. The first command checks the witnesses; the second confirms that the output covers every required case. The [alternative index-five certificate](index-five-cutoff.md) gives a shorter replay for that branch.
 
-The [Lean files and replay instructions](lean/README.md) cover the integral projection and basis extraction through rank three, with their geometric inputs explicit. The rank-four result in this note uses the mathematical proof and exact verifier above.
+The [Lean files and replay instructions](lean/README.md) cover the integral projection and basis extraction through rank three, with their geometric inputs explicit. The [index-four arithmetic check](lean/EwaldNillIndexFour.lean) separately verifies the integer cost bound for that branch of the rank-four proof, including the exceptional anchor at \(3/2\). The geometric interpretation and the other rank-four cases use the proof and verifier above.
 
 ## AI Usage
 
