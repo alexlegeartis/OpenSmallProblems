@@ -11,57 +11,39 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the largest area of a planar Firey difference body at each value of a marked inscribed-parallelogram area ratio. Extremizers are explicit hexagons in one range and parallelograms in the other. The exact profile gives a sharp linear deficit bound and a containment estimate. The proof extends the quadratic support-energy method to all finite $p>1$.
+The classical planar Firey Rogers--Shephard inequality gives a single sharp area ratio. We instead fix the relative area of the largest inscribed parallelogram whose diagonal joins the origin to its reflection through the body’s center. At every value of this parameter we find the exact maximum for the Firey area ratio and all the shapes that attain it.
 \end{abstract}
-\section{Statement}\label{statement}
+Let \(K\) be a centrally symmetric planar convex body containing the
+origin, with center \(z\). Write \(D=K\oplus_p(-K)\) for its Firey
+difference body: \(h_D=(h_K^p+h_{-K}^p)^{1/p}\). Fix the marked area
+ratio \(r=|K|/A\), where \(A\) is the largest area of an inscribed
+parallelogram with diagonal \([0,2z]\). Set \(r=\infty\) if \(z=0\).
 
-Write \(K=z+C\subset\mathbb R^2\), where \(C=-C\) is a convex body and
-\(0\in K\); thus \(\pm z\in C\). Fix \(1<p<\infty\), set \(1/p+1/q=1\),
-and let \(D=K\oplus_p(-K)\), whose support function is
-\((h_K^p+h_{-K}^p)^{1/p}\). Let \(|\cdot|\) be area. For \(z\ne0\),
-define \[
- A=2\max_{v\in C}|\det(z,v)|,\qquad r=\frac{|C|}{A}\in[1,\infty).
-\] Here \(A\) is the area of the largest inscribed parallelogram
-\(P=\operatorname{conv}\{\pm z,\pm v\}\) of \(C\) with that prescribed
-diagonal, equivalently the area of the largest one in \(K\) whose
-diagonal is \([0,2z]\). Define \[
- \beta=2^{1/p},\quad f(s)=((s+1)^p+(s-1)^p)^{1/p},\quad
- \psi_p(s)=\beta^2-f'(s)^2\quad(s\ge1),\qquad
- M_p(a)=\int_a^\infty\psi_p(s)\,ds.
-\] The \textbf{exact upper envelope at each fixed \(r\)} is \[
- \boxed{\quad \frac{|D|}{|K|}\ \le\ \beta^2+\frac{M_p(\max\{1,r/2\})}{r}.\quad} \tag{1}
-\] All equality cases for finite \(r\), up to nonsingular linear maps
-fixing the origin, are \(K=e_1+C\) with \[
- C=
- \begin{cases}
- \operatorname{conv}\big(\{(\pm1,0)\}\cup\{(\pm(r-1),\pm1)\}\big),&1\le r\le2,\\[1mm]
- [-r/2,r/2]\times[-1,1],&2\le r<\infty .
- \end{cases} \tag{2}
-\] The signs in the second set are independent. At \(r=1\) this is a
-parallelogram with the marked origin a vertex; for \(1<r<2\) it is a
-hexagon; at \(r=2\) both branches are the same square with the marked
-origin a side midpoint. For \(r>2\) the marked origin is in the
-interior. If \(z=0\), define \(r=\infty\); the right side of (1) is
-\(\beta^2\), attained by every such \(K\) because \(D=\beta K\).
+\textbf{Theorem.} For every finite \(p>1\) and each prescribed
+\(r\in[1,\infty]\), the largest possible ratio is \[
+\boxed{\quad \max \frac{|D|}{|K|}
+=2^{2/p}+\frac{M_p(\max\{1,r/2\})}{r},\quad} \tag{1}
+\] where \(M_p(a)=\int_a^\infty [\,2^{2/p}-f_p'(s)^2\,]\,ds\) and
+\(f_p(s)=((s+1)^p+(s-1)^p)^{1/p}\). The second term is zero for
+\(r=\infty\). At \(1<r<2\) the extremizers are hexagons; for finite
+\(r\ge 2\) they are parallelograms. At \(r=1\) the maximum is the known
+sharp bound, attained by a parallelogram with a vertex at the origin.
 
-In particular, put \(J_p=M_p(1)\) and \(\kappa_p=\beta^2+J_p\). Then for
-\(z\ne0\), \[
-\kappa_p-\frac{|D|}{|K|}\ \ge\ J_p\left(1-\frac{A}{|K|}\right). \tag{3}
-\] The coefficient is optimal, and the complete equality locus of (3)
-comprises the first branch of (2), including both endpoints. The
-centered case attains (3) with the degenerate convention \(A=0\). For
-\(z\ne0\) and \(r>2\), (1) is strictly stronger than (3). The sharp
-constant of
-\href{https://arxiv.org/html/2607.03582v1\#S4}{Fradelizi--Manui--Meyer--Ndiaye
-2026, Corollary 29} is \(\kappa_p=2+2\Gamma(1+1/q)^2/\Gamma(1+2/q)\).
+\textbf{What changes from the known inequality?} The usual bound is
+uniform over all shapes and allowed choices of origin. Equation (1)
+gives the optimal value after \(r\) is fixed. For example, at \(p=2\)
+and \(r=3/2\), the maximum is \(2+\pi/3\) and is attained by a hexagon;
+the unrestricted bound is \(2+\pi/2\).
 
 \section{Proof}\label{proof}
 
-Both the ratio and \(r\) are invariant under nonsingular linear changes;
-the Firey operation commutes with these changes by the support formula.
-For \(z\ne0\), normalize \(z=e_1\) and write \(H(t)=h_C(1,t)\),
-\(b=h_C(0,1)>0\), \(m=\min H\). Then \(H\ge1\), \(H\) is convex,
-coercive and \(b\)-Lipschitz, and \(A=2b\). These follow from
+Write \(K=z+C\) with \(C=-C\), set \(\beta=2^{1/p}\) and use \(f=f_p\),
+\(\psi_p=\beta^2-f'^2\). If \(z=0\), then \(D=\beta K\) and the result
+is immediate. Both the ratio and \(r\) are invariant under nonsingular
+linear changes; the Firey operation commutes with these changes by the
+support formula. For \(z\ne0\), normalize \(z=e_1\) and write
+\(H(t)=h_C(1,t)\), \(b=h_C(0,1)>0\), \(m=\min H\). Then \(H\ge1\), \(H\)
+is convex, coercive and \(b\)-Lipschitz, and \(A=2b\). These follow from
 \(\pm e_1\in C\), and from writing \(H(t)\) as the supremum of \(x+ty\)
 over \((x,y)\in C\) with \(|y|\le b\) and with both extreme \(y\)-values
 attained. The slope-chart support of \(D\) is \(F(t)=f(H(t))\).
@@ -115,24 +97,47 @@ for some \(a,d\) with \(a+d\le2\). Also \(a+d\ge0\), since for any
 \(y\mapsto y/b\), preserve \(e_1\) and give the support
 \(\max(1,u+|t|)\) with \(u=(a+d)/2\in[0,1]\). The support on this chart
 determines the centrally symmetric body by homogeneity, continuity and
-reflection; it is the first shape in (2) with \(u\) in place of \(r-1\).
-Its area is \(2(1+u)\), and \(A=2\), so \(u=r-1\). Conversely its
-support verifies both equality requirements. If \(r\ge2\), then
-\(m=r/2\) and the containing parallelogram above has area exactly
-\(|C|\). Equal area and containment of convex bodies force equality of
-the bodies. Shear by \((x,y)\mapsto(x+t_0y,y)\) and scale vertically to
-obtain the second shape. Its \(H=r/2+|t|\) attains (4) and (1). At
-\(r=2\) these independent descriptions agree.
+reflection; it is the convex hull of \((\pm1,0)\) and \((\pm u,\pm1)\)
+(independent signs). Its area is \(2(1+u)\), and \(A=2\), so \(u=r-1\).
+Conversely its support verifies both equality requirements. If
+\(r\ge2\), then \(m=r/2\) and the containing parallelogram above has
+area exactly \(|C|\). Equal area and containment of convex bodies force
+equality of the bodies. Shear by \((x,y)\mapsto(x+t_0y,y)\) and scale
+vertically to obtain the rectangle \([-r/2,r/2]\times[-1,1]\). Its
+\(H=r/2+|t|\) attains (4) and (1). At \(r=2\) these independent
+descriptions agree.
 
-The square \([0,1]^2\) is a nonsingular linear image of the \(r=1\)
-extremizer. Its Firey difference body has the two same-sign unit-square
-quadrants and two mixed quadrants equal to positive \(\ell_q^2\)-ball
-quadrants up to reflection, by Hölder duality applied to its support and
-the bounds \(|x_i|\le1\). This gives the stated beta-integral value of
-\(\kappa_p\) directly. At \(p=2\), \(\psi_2(s)=2/(1+s^2)\); thus (1)
-reads \[
+For \(1/p+1/q=1\), the square \([0,1]^2\) is a nonsingular linear image
+of the \(r=1\) extremizer. Its Firey difference body has the two
+same-sign unit-square quadrants and two mixed quadrants equal to
+positive \(\ell_q^2\)-ball quadrants up to reflection, by Hölder duality
+applied to its support and the bounds \(|x_i|\le1\). The beta integral
+gives \(\kappa_p=2+2\Gamma(1+1/q)^2/\Gamma(1+2/q)\), the unrestricted
+maximum. At \(p=2\), \(\psi_2(s)=2/(1+s^2)\); thus (1) reads \[
  \frac{|D|}{|K|}\le 2+\frac{\pi-2\arctan(\max\{1,r/2\})}{r}.
 \]
+
+\section{The maximizing shapes and the
+deficit}\label{the-maximizing-shapes-and-the-deficit}
+
+For finite \(r\), the proof gives the full equality classification. Up
+to a nonsingular linear map fixing the origin, \(K=e_1+C\), with \[
+ C=
+ \begin{cases}
+ \operatorname{conv}\big(\{(\pm1,0)\}\cup\{(\pm(r-1),\pm1)\}\big),&1\le r\le2,\\[1mm]
+ [-r/2,r/2]\times[-1,1],&2\le r<\infty .
+ \end{cases} \tag{2}
+\] The signs in the first branch are independent. At \(r=2\) the two
+descriptions agree, and the origin is a side midpoint. At \(r=\infty\)
+every centered body is an extremizer.
+
+Put \(J_p=M_p(1)\), so the unrestricted maximum is
+\(\kappa_p=2^{2/p}+J_p\). Since \(M_p\) decreases, (1) gives the sharp
+linear deficit \[
+\kappa_p-\frac{|D|}{|K|}\ge J_p\left(1-\frac{A}{|K|}\right). \tag{3}
+\] It is attained at every \(r\in[1,2]\) by the first family in (2), and
+by every centered body when \(A=0\). For finite \(r>2\), (1) is strictly
+stronger than (3).
 
 \section{Relation to previous work}\label{relation-to-previous-work}
 
@@ -161,11 +166,13 @@ phenomenon.
 
 \section{Containment bound}\label{containment-bound}
 
-The marked statistic implies an actual containment estimate. Normalize
-\(P\) to \(\operatorname{conv}\{\pm e_1,\pm e_2\}\). A point \(x\in C\)
-with \(s=\|x\|_1>1\) creates, together with the corresponding side of
-\(P\), an exterior triangle of area \((s-1)/2\). Its reflected triangle
-is disjoint in interior and is also in \(C\); thus
+The marked statistic also controls containment. Let \(P\) be a
+maximizing inscribed parallelogram in centered coordinates, with
+diagonal \([-z,z]\). Normalize \(P\) to
+\(\operatorname{conv}\{\pm e_1,\pm e_2\}\). A point \(x\in C\) with
+\(s=\|x\|_1>1\) creates, together with the corresponding side of \(P\),
+an exterior triangle of area \((s-1)/2\). Its reflected triangle is
+disjoint in interior and is also in \(C\); thus
 \(s-1\le |C|-|P|=2(r-1)\). Consequently \(P\subset C\subset(2r-1)P\). In
 particular if the relative Firey deficit is
 \(\eta=(\kappa_p-|D|/|K|)/J_p<1\), (3) yields

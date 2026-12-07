@@ -12,4 +12,6 @@
 
 ## Result and scope
 
-How large can a planar Firey difference body be if the largest inscribed parallelogram with diagonal from the origin to its reflection has a prescribed area relative to the body? For $r$ equal to area of the body divided by the marked parallelogram area, the exact profile is $2^{2/p}+M_p(\max\{1,r/2\})/r$, with $M_p$ an explicit one-variable tail integral. The note also gives the optimal linear bound and a dilation estimate.
+The known inequality maximizes $|K\oplus_p(-K)|/|K|$ over all centrally symmetric planar bodies containing the origin. We fix one more quantity: $r=|K|/A$, where $A$ is the largest area of an inscribed parallelogram whose diagonal joins the origin to its reflection through the center. We give the **exact maximum at each fixed $r$** and classify all bodies that attain it.
+
+For example, at $p=2$ and $r=3/2$, a hexagon attains $2+\pi/3$, rather than the unrestricted maximum $2+\pi/2$. The full formula works for every finite $p>1$.
