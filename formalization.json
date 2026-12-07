@@ -76,8 +76,8 @@
     "work": "Verify the completeness of the finite search against those inputs and the rank-zero filters. This is separate from the [Lean proof of classical Rudin from abc](https://github.com/alexlegeartis/RudinConjecture/blob/3fd777450db94362b38a173a2b0652daca43a6e7/lean/RudinABC/PinnedDeepMind.lean#L19), which has a different conclusion."
   },
   "weighted-sidon-sets": {
-    "inputs": "[Yang, §4](https://arxiv.org/html/2611.39808v1#S4): the injective container/deletion encoding and asymptotic budgets; the Lean theorem takes the encoding and finite record bounds as hypotheses.",
-    "work": "[Lean checks](lean/WeightedSidonContainers.lean) the finite weighted counting step for nonnegative integer weights. The real-activity pressure, phase transitions, lower construction and spatial concentration are outside this replay."
+    "inputs": "The upper bound takes [Yang's container encoding](https://arxiv.org/html/2611.39808v1#S4) and finite record budgets as hypotheses. The lower bound takes the modular seed data (CRT and primitive-root laws) from [Ruzsa, §4](https://doi.org/10.4064/aa-65-3-259-282). The seed existence, real-activity limits and asymptotics are outside Lean.",
+    "work": "Lean checks the [finite weighted-container upper bound](lean/WeightedSidonContainers.lean) and the [finite modular lower construction](lean/WeightedSidonLifts.lean), with distinct Sidon sets and exact integer-activity weight."
   },
   "one-sample-forecast": {
     "inputs": "The real logarithm interpretation and passage from rational to real-valued forecasts remain outside Lean; the finite measure tables and all rational forecast optima are derived, not assumed.",

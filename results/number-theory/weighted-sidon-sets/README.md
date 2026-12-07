@@ -14,4 +14,4 @@ The unweighted enumeration in Erdős Problem #861 was already proved by Tianchi 
 
 - [Article (PDF)](note.pdf) · [LaTeX source](note.tex)
 - [Written proof](solution.md) · [Bibliography](refs.bib)
-- [Lean verification](lean/README.md): the finite weighted-container bound, with its hypotheses and scope.
+- [Lean verification](lean/README.md): the finite weighted-container upper bound and modular lower construction, with their hypotheses and scope.
