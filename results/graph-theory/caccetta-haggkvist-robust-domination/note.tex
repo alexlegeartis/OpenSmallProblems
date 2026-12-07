@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Robust domination and the Caccetta--H\"aggkvist threshold},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Robust domination and the Caccetta--H\"aggkvist threshold}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $\ell\ge 3$ and every fixed $s\ge 1$, the supremum of the minimum outdegree divided by the order of an oriented graph of directed girth greater than $\ell$ is unchanged by passing to a robust outregular subclass. More precisely, every density strictly below that supremum is exceeded at unbounded orders by outregular graphs that remain strongly connected after removal of a positive linear fraction of their vertices and in which each set of at most $s$ vertices has a positive linear number of common predecessors. Both fractions can be chosen independently of the order. It follows that the Caccetta--H\"aggkvist conjecture for each cycle length is equivalent to its restriction to this subclass; the value of the unrestricted threshold is not determined here.
+\end{abstract}
+
+\section{Statement}
+All graphs below are finite and nonempty. An oriented graph has no loops, no multiple arcs, and no opposite pairs of arcs. Write $g(D)$ for its directed girth, taking $g(D)=\infty$ if $D$ is acyclic, and write $\delta^+(D)$ for minimum outdegree. For $\ell\ge 3$ let
+\[
+c_\ell=\sup_{g(D)>\ell}\frac{\delta^+(D)}{|V(D)|}.
+\]
+A common predecessor of a nonempty vertex set has an arc to every vertex in the set. Say that an $N$-vertex graph is \emph{$(\beta,s)$-robust} if it remains strongly connected after deletion of any set of fewer than $\beta N$ vertices, and every nonempty set of at most $s$ vertices has at least $\beta N$ common predecessors.
+
+\begin{theorem}\label{thm:main}
+Fix integers $\ell\ge 3$ and $s\ge 1$. For every real $0\le\alpha<c_\ell$, there is a $\beta>0$ and an unbounded sequence of orders $N$ for which an oriented graph $D$ exists with $g(D)>\ell$, all outdegrees equal to an integer $d>\alpha N$, and $(\beta,s)$-robustness. The value of $\beta$ may depend on $\ell,s,\alpha$.
+\end{theorem}
+
+\begin{corollary}\label{cor:ch}
+For every fixed $\ell\ge3$ and $s\ge1$, the finite Caccetta--H\"aggkvist assertion at length $\ell$ is equivalent to its restriction to outregular $(\beta,s)$-robust graphs, quantified over all $\beta>0$. If the conjecture fails at $\ell$, then for some single $\beta>0$ it has arbitrarily large counterexamples in that subclass.
+\end{corollary}
+
+Caccetta and H\"aggkvist's assertion \cite{CH} at length $\ell$ is that $\delta^+(D)\ge |V(D)|/\ell$ forces a directed cycle of length at most $\ell$. If a loopless simple digraph is not oriented, an opposite pair already gives such a cycle. Ordinary outregularization in this problem consists of deleting excess arcs, as in \cite[Observation 3.1 and Section 4]{HKN}. Here we additionally obtain connectivity and common-predecessor bounds linear in the order. For the latter, our input is \cite[Theorem 11]{AHLNVW}, which supplies high-girth digraphs in which every small vertex set has a common predecessor, without imposing the density bound required here.
+
+\section{Proof of Theorem \ref{thm:main}}
+\paragraph{The seed and the auxiliary graph.}
+Choose an oriented graph with girth greater than $\ell$ and minimum outdegree divided by order greater than $\alpha$. Delete excess outgoing arcs to make it outregular, then pass to a sink strongly connected component. No outgoing edge of a vertex in that component is lost. The resulting graph $F$ has order $n_0$, positive outdegree $d_0$, and $d_0/n_0>\alpha$. Fix a vertex $x$ of $F$.
+
+By \cite[Theorem 11]{AHLNVW}, choose an oriented graph of girth at least $\ell+1$ in which every nonempty set of at most $s$ vertices has a common predecessor. Pass to a source strongly connected component $H$. Every predecessor of a set contained in that component is still in the component, so the property is preserved. Write $h=|V(H)|$, $\Delta=\max_t d_H^+(t)$, and fix a type $E\in V(H)$. Singleton sets have predecessors, so $H$ is not a singleton and $\Delta>0$.
+
+\paragraph{Parameters and vertex sets.}
+Set $b=\lfloor s n_0/d_0\rfloor+1$, $L=\binom b s$, $A=L\Delta$, and $C=hL$. In particular $b>s$ and $d_0>s n_0/b$. For definiteness put
+\[
+\varepsilon=\tfrac12\min\left\{
+\tfrac13,\ \frac{d_0-s n_0/b}{A},\
+\frac{d_0}{A+1},\
+\frac{d_0-\alpha n_0}{\max\{1,\alpha C\}}\right\},
+\quad D_0=d_0-A\varepsilon,\quad \sigma=D_0-s n_0/b .
+\]
+Then $\varepsilon,\sigma>0$, $D_0>\varepsilon$, and $d_0>\alpha(n_0+C\varepsilon)$. Take any integer
+\[
+m\ge\max\{3,\ \lceil 2/\varepsilon\rceil,\ \lfloor s/\sigma\rfloor+1\},
+\qquad K=\lfloor\varepsilon m\rfloor,\qquad d=md_0 .
+\]
+In particular $K\ge1$, $m\ge 2K+1$, and $m\sigma>s$.
+
+The old part is the balanced independent $m$-fold blowup of $F$: replace a vertex by $m$ independent copies and an arc by all corresponding arcs between copies. Split these $mn_0$ vertices into $b$ groups of sizes at most $\lceil mn_0/b\rceil$. The auxiliary part is the independent $LK$-fold blowup of $H$. For every type $t$, label its copies by the $s$-subsets of the old groups, with $K$ copies per label. A copy of type $t$ has $LKd_H^+(t)$ outgoing arcs within the auxiliary part.
+
+\paragraph{Arcs between the two parts.}
+Take $K$ distinct old copies $x_1,\ldots,x_K$ of $x$ and $K$ distinct auxiliary copies $e_1,\ldots,e_K$ of $E$. Add the $K$ arcs $x_i\to e_i$ and delete exactly one old outgoing arc at each $x_i$. These are the only arcs from old to auxiliary vertices, and all old outdegrees remain $d$.
+
+For an auxiliary type $t$ let $a(t)$ be the directed distance from $E$ to $t$ in $H$, with $a(E)=0$. An old vertex $y$ is forbidden as an outgoing target of type $t$ if $a(t)\le\ell-2$ and, in the original old blowup, $y$ can reach some $x_i$ in at most $\ell-2-a(t)$ steps. A path of length zero is allowed. Every copy of an outneighbor of $x$ in $F$ is always eligible: a forbidden path would project to a walk back to $x$ which, preceded by the arc from $x$ to that outneighbor, forms a nonempty closed walk of length at most $\ell-1$ in $F$. Thus there are at least $d$ eligible old targets for every type.
+
+Send each auxiliary vertex of type $t$ to exactly $d-LKd_H^+(t)$ distinct eligible old targets, including all eligible vertices in its labelled groups. This is possible, since the labelled groups contain at most $s\lceil mn_0/b\rceil$ vertices and
+\[
+d-LK d_H^+(t)\ \ge\ mD_0\ >\ s mn_0/b+s\ \ge\ s\lceil mn_0/b\rceil .
+\]
+There are enough eligible targets because the number required is at most $d$. Now every vertex has outdegree $d$.
+
+\paragraph{Girth.}
+A cycle contained in either part would project to a nonempty closed walk of no greater length in the corresponding base graph. In a mixed cycle, begin with an arc from the old part to the auxiliary part. Follow $a$ auxiliary arcs to a vertex of type $t$, then a single arc back to an old vertex $y$, then $j$ old arcs to the tail $x_i$ of the next crossing (which may be the original tail). If the cycle has length at most $\ell$, then $a+j+2\le\ell$ and $a(t)\le a$. This makes $y$ a forbidden target for type $t$. Hence there is no such cycle, including a digon.
+
+\paragraph{Common predecessors.}
+For a set consisting only of auxiliary vertices, choose a common predecessor type in $H$ of all the represented types. Its $LK$ copies all work. If a set has an old vertex, add $E$ to the set of its represented auxiliary types. This produces a set of at most $s$ types. Choose one of its common predecessor types $t$ in $H$. The arc $t\to E$ forces $a(t)>\ell-2$, as otherwise it closes a short walk from $E$ back to itself. Hence every old target is eligible from type $t$. An $s$-group label containing every group met by the old vertices now gives $K$ common predecessors.
+
+\paragraph{Connectivity and density.}
+Delete at most $K-1$ vertices. Each old type still has at least two surviving unmodified copies: at most $K$ copies were modified and at most $K-1$ deleted. The unmodified survivors form a strongly connected blowup of $F$. Each surviving modified copy reaches an unmodified copy, since it lost only one original arc, and it is reached from a copy of any predecessor type of $x$ in $F$. The surviving auxiliary part is strongly connected because every type has at least one surviving copy. One of the $K$ vertex-disjoint crossing arcs from old to auxiliary survives. At least one arc in the other direction survives, since each auxiliary vertex had at least $mD_0>K-1$ old targets. Therefore the whole survivor graph is strongly connected.
+
+Finally $N=mn_0+CK\le m(n_0+C\varepsilon)$, so $d/N>\alpha$. Also $K\ge\varepsilon m/2\ge\beta N$ with
+\[
+\beta=\frac{\varepsilon}{2(n_0+C\varepsilon)}.
+\]
+This gives the claimed robustness and completes the proof. \qed
+
+\section{Proof of Corollary \ref{cor:ch}}
+The cyclic orientation on $\mathbb Z/( \ell d+1)\mathbb Z$ with steps $1,\ldots,d$ has girth greater than $\ell$, so $c_\ell\ge1/\ell$. The classical lexicographic-product construction \cite{Bondy,Grzesik} also gives the strict finite-to-asymptotic implication. Indeed, if a counterexample $F$ has order $n>1$ and minimum outdegree $d\ge n/\ell$, its $j$-fold lexicographic power remains of girth greater than $\ell$. A cycle in more than one top-level copy projects to a nonempty closed walk in the base after deleting the steps internal to copies. The power has order $n^j$ and minimum outdegree $d(1+n+\cdots+n^{j-1})$, whose ratio to the order tends to $d/(n-1)>1/\ell$. Thus $c_\ell>1/\ell$ in the event of any finite violation. Apply Theorem \ref{thm:main} with $\alpha=1/\ell$ to obtain the claimed family; the converse is immediate. \qed
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research. For this note, OpenAI's Dot identified the auxiliary domination theorem, developed and checked the construction, and drafted the proof. Alexey Kravatskiy directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{CH} L. Caccetta and R. H\"aggkvist, \emph{On minimal digraphs with given girth}, Congressus Numerantium \textbf{21} (1978), 181--187.
+\bibitem{HKN} J. Hladk\'y, D. Kr\'al', and S. Norin, \emph{Counting flags in triangle-free digraphs}, Combinatorica \textbf{37} (2017), 49--76. \href{https://doi.org/10.1007/s00493-015-2662-5}{doi:10.1007/s00493-015-2662-5}.
+\bibitem{AHLNVW} Y. Anbalagan, H. Huang, S. Lovett, S. Norin, A. Vetta, and H. Wu, \emph{Large supports are required for well-supported Nash equilibria}, APPROX/RANDOM 2015, LIPIcs \textbf{40} (2015), 78--84. \href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78}{doi:10.4230/LIPIcs.APPROX-RANDOM.2015.78}. Theorem 11 in the proceedings is Theorem 4.4 in \href{https://arxiv.org/abs/1504.03602}{arXiv:1504.03602}.
+\bibitem{Bondy} J. A. Bondy, \emph{Counting subgraphs: a new approach to the Caccetta--H\"aggkvist conjecture}, Discrete Math. \textbf{165--166} (1997), 71--80. \href{https://doi.org/10.1016/S0012-365X(96)00162-8}{doi:10.1016/S0012-365X(96)00162-8}.
+\bibitem{Grzesik} A. Grzesik, \emph{On the Caccetta--H\"aggkvist conjecture with a forbidden transitive tournament}, Electron. J. Combin. \textbf{24} (2017), no. 2, P2.19. \href{https://doi.org/10.37236/5954}{doi:10.37236/5954}.
+\end{thebibliography}
+\end{document}

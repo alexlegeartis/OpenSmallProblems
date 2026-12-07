@@ -31,5 +31,6 @@
   "ewald-implies-nill": "Reduction",
   "smooth-fourfold-nonintegral-adjoint": "Refutation",
   "sylvester-six-vertices": "Restricted proof",
-  "erdos-982-convex-octagons": "Restricted proof"
+  "erdos-982-convex-octagons": "Restricted proof",
+  "caccetta-haggkvist-robust-domination": "Reduction"
 }

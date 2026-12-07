@@ -1,5 +1,6 @@
 {
   "smooth-fourfold-nonintegral-adjoint": "Dimension four",
   "sylvester-six-vertices": "At most six vertices in 3D",
-  "erdos-982-convex-octagons": "n = 8 only"
+  "erdos-982-convex-octagons": "n = 8 only",
+  "caccetta-haggkvist-robust-domination": "Threshold equivalence"
 }
