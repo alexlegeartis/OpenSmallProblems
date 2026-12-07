@@ -4,5 +4,6 @@
   "erdos-982-convex-octagons": "n = 8 only",
   "caccetta-haggkvist-robust-domination": "Threshold equivalence",
   "erdos-pomerance-distinct-divisor-monotonicity": "Proper divisors",
-  "projective-norm-graph-counts": "All prime powers"
+  "projective-norm-graph-counts": "All prime powers",
+  "lee-noel-disjoint-edge-threshold": "Convergence and bounded remainder"
 }

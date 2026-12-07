@@ -18,6 +18,10 @@
 
 Run `node verify.cjs` with Node.js 14 or later. There are exactly two surviving profiles after assigning distance classes to four vertices. The same three strict quadrilateral inequalities rule out both. No input data or floating-point geometry is used.
 
+## Lean replay
+
+[Sources and replay instructions](lean/README.md) give the exact Euclidean statement, the list of modules, and the native certificate trust boundary.
+
 ## How to cite
 
 Alexey Kravatskiy, [*OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*](https://opensmallproblems.github.io/overview/) (2026), section “Erdős’s Pinned-Distance Conjecture for Convex Octagons.”
