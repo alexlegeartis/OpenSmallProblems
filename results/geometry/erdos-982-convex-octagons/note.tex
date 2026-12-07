@@ -1,0 +1,264 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\pdfmapfile{+lm.map}\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Erdős's Pinned-Distance Conjecture for Convex Octagons},
+  pdfauthor={Alexey Kravatskiy},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Erdős's Pinned-Distance Conjecture for Convex Octagons}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Every strictly convex octagon has a vertex from which at least four
+distinct distances occur, and a regular octagon attains this bound. This
+settles the first order not covered by earlier general bounds for
+Erdős's pinned-distance conjecture. A smallest enclosing circle forces
+three caps of lengths 3, 3 and 2. An exact finite check reduces the
+possibilities to two equality profiles on four of the vertices; three
+quadrilateral inequalities rule out both.
+\end{abstract}
+
+\subsection{Introduction}\label{introduction}
+
+Erdős {[}1{]} asked whether a convex \(n\)-gon has a vertex from which
+at least \(\lfloor n/2\rfloor\) distinct distances occur. Erdős and
+Fishburn {[}2, p.~116{]} give \(\lfloor(n+3)/3\rfloor\), which leaves
+\(n=8\) as the first unresolved order not covered by the general bounds
+in {[}2, 3{]}. We prove the required bound for arbitrary real
+coordinates. The rational-coordinate result of Wu and Peng {[}4{]} does
+not impose a restriction on the argument below, which uses only
+convexity and comparisons of distances.
+
+\textbf{Theorem.} Every set of eight points in strictly convex position
+in the plane contains a point at four or more distinct distances from
+the other points. The bound is sharp, as a regular octagon has exactly
+four at every vertex.
+
+\subsection{Geometric compression to three
+caps}\label{geometric-compression-to-three-caps}
+
+Give all vertices cyclic indices and write \(d_{ij}=|p_i-p_j|\). Suppose
+every pin sees at most three distances. Let \(C\) be a smallest
+enclosing circle. Its center lies in the convex hull of the contact
+vertices, since otherwise a sufficiently small shift toward all contacts
+reduces the maximum distance. By planar Carathéodory it has a support of
+either two antipodal contacts or three contacts whose consecutive arcs
+are at most semicircles.
+
+With consecutive support contacts as endpoints, the intervening chain of
+polygon vertices lies in the cap on their side of the chord, inside the
+smaller circular segment (a semicircle is allowed). Indeed the endpoints
+lie on \(C\), the other support contacts lie on the opposite circular
+arc for the three-contact case, and strict convexity puts the two
+boundary chains on opposite sides of their common chord. For a cap with
+endpoints \(a,b\), every intermediate \(x\) satisfies
+\(\angle axb\ge\pi/2\) by the inscribed-angle criterion for the circular
+segment of size at most a semicircle. For any three members \(u,x,v\)
+occurring in that order in the same chain, the angle \(uxv\) contains
+the angle \(axb\): from an extreme point the rays to other vertices
+follow the convex cyclic order inside its supporting wedge. Thus
+\(d_{uv}>d_{ux}\) and \(d_{uv}>d_{xv}\). This also proves the familiar
+strictly increasing distances from an end of a cap; see Moser's cap
+argument as restated by Nivasch, Pach, Pinchasi and Zerbib {[}3{]},
+Definition 3 and §2.
+
+Every cap therefore has at most three edges. Two caps cannot cover the
+eight cyclic edges. Three caps must have edge counts \(3,3,2\), so after
+choosing the start, order and orientation they are \[
+(0,1,2,3),\qquad(3,4,5,6),\qquad(6,7,0).
+\] At pin 3, the two ordered lists \((d_{32},d_{31},d_{30})\) and
+\((d_{34},d_{35},d_{36})\) both exhaust its three distinct distances in
+increasing order. They agree term by term. Pins 0 and 6 also each have
+an ordered reference triple of increasing distances, respectively
+\((d_{01},d_{02},d_{03})\), \((d_{65},d_{64},d_{63})\).
+
+\subsection{Two necessary local rules}\label{two-necessary-local-rules}
+
+\textbf{Witness multiplicity.} For an unordered base \(\{j,k\}\), assign
+each witness \(i\) with \(d_{ij}=d_{ik}\) to the cyclic arc from j to k
+that contains i. Each of the two open arcs admits at most one witness.
+The arcs lie on the two different sides of the baseline. In either open
+half-plane, two witnesses would be on the same perpendicular-bisector
+ray from the midpoint of \(p_jp_k\); the nearer would lie strictly
+between the farther and the midpoint, and hence would not be an extreme
+vertex. This proof includes boundary edges of the original polygon.
+
+\textbf{Four-point rule.} For \(i<j<k<l\), both pair-sums of opposite
+sides are strictly below the sum of diagonals: \[
+d_{ik}+d_{jl}>d_{ij}+d_{kl},\qquad
+d_{ik}+d_{jl}>d_{il}+d_{jk}.
+\] Intersect the two diagonals and apply the strict triangle inequality
+on the two sides in either comparison. In any equality profile these
+produce a strict comparison between individual distances when a term
+cancels. A profile also fails if the two diagonal terms can be matched
+to individual opposite-side terms that are respectively at least as
+large.
+
+\subsection{Exact finite exhaustion, only on four of the eight
+pins}\label{exact-finite-exhaustion-only-on-four-of-the-eight-pins}
+
+Only assign the equality classes at pins \(3,0,6,7\), in that order. At
+pin 3, the matching reference triples force the classes of vertices
+\(0,1,2,4,5,6\) and there are three options for the target 7. A pin 0 or
+6 assigns its four targets outside its ordered reference triple to the
+three available labels, giving at most \(3^4=81\) choices each. Pin 7
+can have any partition of seven targets into at most three nonempty
+classes, generated by inserting each successive target in any old class
+or a singleton new class if the budget permits. There are
+\(1+63+301=365\) such partitions. Thus every hypothetical octagon yields
+one full sequence in this finite list. There is no assignment of actual
+numerical lengths.
+
+Reject a partial sequence only if any of the following necessary
+conditions fails:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The one-witness-per-base-side rule.
+\item
+  Equality closure identifies two edges assigned to distinct classes at
+  a row.
+\item
+  The transitive closure of strict comparisons has a cycle. Comparisons
+  come only from cap triples, the chosen order at the three contacts,
+  and cancellation in a four-point inequality.
+\item
+  A four-point inequality fails by a matching comparison as above, using
+  the strict closure plus equality.
+\end{enumerate}
+
+\clearpage
+
+The exact sequential counts, including the initial empty profile, are
+\(1,3,51,194,2\). Explicitly, the rows in target order \(0,1,\ldots,7\)
+are below; the self entry is ``--'', and \(c=0\) or 1 is the only
+difference between the two surviving profiles. The labels are local to a
+row.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+pin & target labels \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 2, 1, 0, --, 0, 1, 2, \(c\) \\
+0 & --, 0, 1, 2, 2, 1, 2, 0 \\
+6 & 2, 1, 2, 2, 1, 0, --, 0 \\
+7 & 0, 0, 1, 2, 1, 0, 0, -- \\
+\end{longtable}
+
+In both final profiles all of \[
+d_{03}=d_{04}=d_{06}=d_{26}=d_{36}
+\] are forced equal. These five equalities can be checked directly from
+the surviving profiles (the standalone checker verifies them using
+equivalence-class identifiers). Three four-point comparisons now finish
+the proof \textbf{without searching rows 1, 2, 4 or 5}: \[
+\begin{aligned}
+ d_{13}+d_{26} &>d_{12}+d_{36},\\
+ d_{03}+d_{14} &>d_{04}+d_{13},\\
+ d_{04}+d_{16} &>d_{06}+d_{14}.
+\end{aligned}
+\] Cancel the common distances to obtain
+\(d_{12}<d_{13}<d_{14}<d_{16}\), contrary to the assumed three-distance
+bound at pin 1.
+
+\subsection{Verification}\label{verification}
+
+Run \texttt{node\ verify.cjs} with Node.js 14 or later. The program
+enumerates only equality classes, uses exact Boolean transitive closure
+and a BigInt witness mask, and verifies the two final strict chains. It
+requires no input, geometric solver, or numerical coordinates.
+
+\subsection{AI Usage}\label{ai-usage}
+
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identified the problem, developed the geometric reduction
+and the finite check, checked the argument, and drafted this note.
+Alexey Kravatskiy directs the project and curates the results.
+
+\subsection{References}\label{references}
+
+{[}1{]} P. Erdős. ``On sets of distances of \(n\) points.''
+\emph{American Mathematical Monthly} 53 (1946), 248--250.
+\href{https://doi.org/10.1080/00029890.1946.11991674}{DOI}.
+
+{[}2{]} P. Erdős and P. Fishburn. ``A postscript on distances in convex
+\(n\)-gons.'' \emph{Discrete \& Computational Geometry} 11 (1994),
+111--117. \href{https://doi.org/10.1007/BF02573998}{DOI}.
+
+{[}3{]} G. Nivasch, J. Pach, R. Pinchasi and S. Zerbib. ``The number of
+distinct distances from a vertex of a convex polygon.'' \emph{Journal of
+Computational Geometry} 4 (2013), 1--12.
+\href{https://doi.org/10.20382/jocg.v4i1a1}{DOI}.
+
+{[}4{]} P. Wu and Q. Peng. ``Average pinned distances in the rational
+plane.'' Preprint (2026).
+\href{https://hexagonmath.org/2612.00264v1}{Hexagon:2612.00264}.
+
+\end{document}
