@@ -11,5 +11,6 @@
   "one-sample-forecast": "mathlib",
   "alweiss-cyclic-recurrence-counterexample": "external",
   "random-half-implies-small-transversal": "external",
-  "square-grid-dense-forests": "mathlib"
+  "square-grid-dense-forests": "mathlib",
+  "tuza-fano-minor-equivalence": "external"
 }

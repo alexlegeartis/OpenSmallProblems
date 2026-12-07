@@ -128,5 +128,9 @@
   "alweiss-cyclic-recurrence-counterexample": {
     "inputs": "[Alweiss (2026), Theorem 1.14 and Definitions 1.8, 1.11–1.12](https://arxiv.org/pdf/2511.21680v4#page=5), in its ordinary-monomial recurrence and progression-coloring form. This is the only named external theorem input.",
     "work": "[Lean checks the full refutation](lean/README.md): compactness of the coefficient torus, the cyclic coloring and distinct vertices, coefficient lifting, and one increasing prime sequence defeating every proposed uniform quadratic cover."
+  },
+  "tuza-fano-minor-equivalence": {
+    "inputs": "Two standard graphic/regular inclusions from Tutte, [Seymour’s Fano-minor classification (1981), (6.5)](https://doi.org/10.1016/S0195-6698(81)80033-9), [Seymour’s regular-matroid decomposition (1980), (14.3)](https://web.math.princeton.edu/~pds/papers/regular/paper.pdf), and the [cographic bound of Nomoto–van der Pol (2024), Theorem 1.4](https://doi.org/10.1137/22M1511229) are explicit premises.",
+    "work": "[Lean checks the full note](lean/README.md): equality of admissible constants for graphs, regular matroids and binary matroids without a Fano minor; extraction of a graphic restriction at ratio above 2; and the separate reduction for Fano-restriction-free matroids to internally 4-connected instances."
   }
 }
