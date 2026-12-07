@@ -40,5 +40,6 @@
   "nonseparable-homothetic-triangle-chains": "Proof",
   "ordowski-implies-pomerance": "Reduction",
   "alweiss-cyclic-recurrence-counterexample": "Refutation",
-  "goel-cap-cover-equality": "Proof"
+  "goel-cap-cover-equality": "Proof",
+  "tuza-fano-minor-equivalence": "Reduction"
 }

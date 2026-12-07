@@ -1,0 +1,199 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Tuza's inequality for binary matroids without a Fano minor},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Tuza's inequality for binary matroids without a Fano minor}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every real \(C\ge2\), the triangle packing--covering inequality
+\(\tau\le C\nu\) holds for all finite simple graphs if and only if it holds
+for all simple binary matroids with no Fano minor. Thus the graph and
+no-Fano-minor versions of Tuza's conjecture are equivalent and have the
+same optimal constant. The same gluing argument reduces the broader
+Fano-restriction-free conjecture to internally \(4\)-connected instances.
+\end{abstract}
+
+Let \(\nu\) be the maximum number of disjoint triangles and \(\tau\)
+the minimum size of a set that meets every triangle. In a graph we
+treat a triangle as a set of three edges; in a matroid it is a
+three-element circuit. Tuza conjectured \(\tau\le2\nu\) for all finite
+simple graphs \cite{tuza,tuza1990}. Nomoto and van der Pol conjectured
+the same for all simple binary matroids with no restriction isomorphic
+to the Fano matroid \(F_7\) \cite[Conjecture 1.2]{np}. Excluding a Fano
+minor is stronger than excluding a Fano restriction.
+
+\begin{theorem}
+For every real \(C\ge2\), the following assertions are equivalent:
+\begin{enumerate}
+\item All finite simple graphs satisfy \(\tau\le C\nu\).
+\item All simple regular matroids satisfy \(\tau\le C\nu\).
+\item All simple binary matroids with no \(F_7\)-minor satisfy
+\(\tau\le C\nu\).
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}
+Let \(H_1,H_2\) be finite hypergraphs sharing the vertex set
+\(S=V(H_1)\cap V(H_2)\), where \(|S|\le3\). If \(|S|=3\), assume
+\(S\) is an edge of both hypergraphs. If \(\tau\le C\nu\), for \(C\ge2\),
+holds in every induced restriction of each \(H_i\), it holds in
+\(H=H_1\cup H_2\).
+\end{lemma}
+\begin{proof}
+For \(A\subseteq S\), let \(f_i(A)\) be the packing number in
+\(H_i[(V(H_i)\setminus S)\cup A]\). Write \(k_i=f_i(\varnothing)\) and
+\(g=\nu(H)-k_1-k_2\). Combining side packings for disjoint \(A,B\subseteq S\)
+gives
+\[
+f_1(A)+f_2(B)\le k_1+k_2+g.
+\]
+In particular \(g\) is a nonnegative integer. If \(g=0\), then
+\(f_i(S)=k_i\), so the union of full side covers suffices. If \(g\ge2\),
+or if \(g=1\) and \(|S|\le2\), take \(S\) and covers off \(S\), at
+a cost of at most \(C(k_1+k_2)+|S|\le C\nu(H)\).
+
+Suppose now \(|S|=3\) and \(g=1\). If some \(s\in S\) has
+\(f_i(\{s\})=k_i\) for both \(i\), take \(S\setminus\{s\}\) and the
+two covers after deleting those two vertices. This costs at most
+\(2+C(k_1+k_2)\). Otherwise every singleton increases at least one
+side's packing number. An increase on opposite sides at two
+distinct points would give \(g\ge2\). Thus, after interchanging
+the sides if necessary, \(f_1(\{s\})=k_1+1\) for every \(s\in S\).
+For any proper \(A\subsetneq S\), combine the side-2 packing on \(A\)
+with a side-1 packing on a singleton in \(S\setminus A\); this gives
+\(f_2(A)=k_2\). Cover all of \(H_1\) using at most \(C(k_1+1)\)
+vertices. That cover contains some \(s\in S\), because \(S\) is
+an edge of \(H_1\). A cover of \(H_2-s\) needs at most \(Ck_2\)
+vertices, and the chosen \(s\) hits every other edge of \(H_2\).
+Together they use at most \(C\nu(H)\) vertices.
+\end{proof}
+
+\begin{lemma}
+In any restriction-closed class of simple binary matroids, every
+smallest counterexample to \(\tau\le C\nu\), for \(C\ge2\), is internally
+\(4\)-connected.
+\end{lemma}
+\begin{proof}
+Represent the ground set \(E\) by distinct nonzero vectors over
+\(\mathbb F_2\). For a partition \(E=X_1\sqcup X_2\), put
+\(U_i=\operatorname{span}(X_i)\), \(W=U_1\cap U_2\), \(S=E\cap W\),
+and \(E_i=(X_i\setminus W)\cup S\). If \(\dim W\le2\), then
+\(|S|\le3\); if equality holds, the three points of \(S\) sum to zero
+and form a triangle in both restrictions.
+
+Every triangle lies in one of \(E_1,E_2\).
+Otherwise it meets \(X_i\setminus W\) in exactly one point for at
+least one \(i\), and the other two points are in \(U_{3-i}\).
+Their sum would place that point in \(U_{3-i}\), hence in \(W\),
+a contradiction. Thus the triangle hypergraphs of the two actual
+restrictions to \(E_i\) have union equal to the triangle hypergraph
+of \(M\). If both \(|X_i|>2^{\dim W}-1\), both restrictions are
+proper. Minimality and the preceding lemma then rule out this
+partition in a smallest counterexample.
+
+The separation value \(r(X_1)+r(X_2)-r(E)\) is \(\dim W\).
+The argument excludes \(1\)- and \(2\)-separations (both sides of
+size at least \(1\) and \(2\), respectively) and all \(3\)-separations
+with both sides of size at least \(4\). This is internal
+\(4\)-connectivity. Matroids on at most three points satisfy the
+inequality directly.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+It suffices to prove \(1\Rightarrow3\), since simple graphic
+matroids are regular, regular matroids have no Fano minor, and graph
+triangles coincide with triangles of the cycle matroid.
+
+Assume 1 and take a smallest counterexample to 3. It is internally
+\(4\)-connected by the second lemma. By Seymour
+\cite[(6.5)]{seymourflow}, every binary matroid without an \(F_7\)-minor
+is built by proper \(1\)- and \(2\)-sums from regular matroids and
+copies of \(F_7^*\). Thus this counterexample is regular or \(F_7^*\).
+By Seymour's regular-matroid decomposition \cite[(14.3)]{seymour},
+an internally \(4\)-connected regular matroid is graphic, cographic,
+or isomorphic to \(R_{10}\). Indeed, in Seymour's conventions a
+last \(1\)-, \(2\)-, or \(3\)-sum gives an exact separation of value
+\(0,1,2\), respectively, with both parts of size at least \(1,2,4\),
+respectively \cite[(2.1), (2.6), (2.9)]{seymour}.
+
+The graphic case holds by 1, since a simple graphic matroid is the
+cycle matroid of a simple graph. The cographic case holds by
+Nomoto and van der Pol \cite[Theorem 1.4]{np}.
+The matroid \(F_7^*\) is triangle-free because the cocircuits of \(F_7\)
+are complements of the three-point lines and have size four.
+Seymour's binary representation of \(R_{10}\) has all ten columns
+of Hamming weight three in \(\mathbb F_2^5\) \cite[Section 7]{seymour};
+any sum of three has odd coordinate sum, so \(R_{10}\) is also
+triangle-free. These cases rule out the counterexample.
+\end{proof}
+
+\begin{corollary}
+The supremum of \(\tau/\nu\) over finite simple graphs with
+\(\nu>0\) equals that over simple regular matroids and that
+over simple binary matroids with no \(F_7\)-minor.
+The Fano-restriction-free conjecture of Nomoto and van der Pol
+is equivalent to its restriction to internally \(4\)-connected
+matroids. Moreover, if a simple binary matroid with no \(F_7\)-minor
+has ratio \(\tau/\nu>2\), it has a graphic restriction with at least
+that ratio.
+\end{corollary}
+\begin{proof}
+The ratio is already \(2\) on \(K_4\), so the theorem gives equality of
+the suprema. The class with no \(F_7\)-restriction is restriction-closed;
+apply the second lemma. For the pointwise assertion, choose a restriction
+with positive packing number of largest ratio, and among ties one with the fewest elements. Its ratio
+is greater than both~2 and the ratios of its proper restrictions. Apply
+the second lemma at the maximum of~2 and those proper-restriction ratios.
+This restriction is internally \(4\)-connected, so the same classification
+makes it graphic.
+\end{proof}
+
+The equivalence does not settle the graph conjecture or the broader
+Fano-restriction-free conjecture. The proof is unweighted.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identified the connection with graph Tuza, developed the
+separation argument, checked the reduction, and drafted this note.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{tuza}
+Z. Tuza,
+Conjecture.
+In \emph{Finite and Infinite Sets} (Eger, 1981),
+Colloquia Mathematica Societatis J\'anos Bolyai 37,
+North-Holland, 1984, p.~888.
+
+\bibitem{tuza1990}
+Z. Tuza,
+A conjecture on triangles of graphs.
+\emph{Graphs and Combinatorics} 6 (1990), 373--380.
+\href{https://doi.org/10.1007/BF01787705}{doi:10.1007/BF01787705}.
+
+\bibitem{np}
+K. Nomoto and J. van der Pol,
+Tuza's conjecture for binary geometries.
+\emph{SIAM Journal on Discrete Mathematics} 38 (2024), 1676--1685.
+\href{https://doi.org/10.1137/22M1511229}{doi:10.1137/22M1511229}.
+
+\bibitem{seymour}
+P. D. Seymour,
+Decomposition of regular matroids.
+\emph{Journal of Combinatorial Theory, Series B} 28 (1980), 305--359.
+\href{https://doi.org/10.1016/0095-8956(80)90075-1}{doi:10.1016/0095-8956(80)90075-1}.
+
+\bibitem{seymourflow}
+P. D. Seymour,
+Matroids and multicommodity flows.
+\emph{European Journal of Combinatorics} 2 (1981), 257--290.
+\href{https://doi.org/10.1016/S0195-6698(81)80033-9}{doi:10.1016/S0195-6698(81)80033-9}.
+\end{thebibliography}
+\end{document}

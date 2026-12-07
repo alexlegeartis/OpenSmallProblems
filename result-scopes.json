@@ -10,5 +10,6 @@
   "nonseparable-homothetic-triangle-chains": "Lower bound and finite approximation",
   "ordowski-implies-pomerance": "Least-prime conjecture",
   "alweiss-cyclic-recurrence-counterexample": "Cyclic groups; arbitrary fixed degree",
-  "goel-cap-cover-equality": "All equality cases on S² and S³"
+  "goel-cap-cover-equality": "All equality cases on S² and S³",
+  "tuza-fano-minor-equivalence": "Graphs ↔ Fano-minor-free binary matroids"
 }
