@@ -8,8 +8,8 @@
     "work": "[Lean checks](lean/UlamPathGrowth.lean) that the local certificate gives distinct accepted words at every length n≥95 and proves a rational-base lower bound of 1.1. The sharper real root is not formalized here."
   },
   "bellman-rhombus-diagonal": {
-    "inputs": "[Gerriets and Poole's 60-degree rhombus covering theorem](https://doi.org/10.2307/2318909): that rhombus contains an isometric copy of every unit-length planar arc.",
-    "work": "Formalize containment and escape for rectifiable curves, the inclusion after stretching the rhombus, and the explicit three-segment witness below the threshold."
+    "inputs": "[Poole and Gerriets, 60-degree rhombus cover (1973)](https://doi.org/10.1090/S0002-9904-1973-13215-X), stated as the explicit `GerrietsPoole60` hypothesis for arcs of length at most one.",
+    "work": "[Lean checks](lean/README.md) both angle cases for continuous rectifiable arcs and every positive long diagonal, including the explicit sub-threshold zigzag. The cover theorem itself is the only named external input."
   },
   "distance-variance-spherical-shells": {
     "work": "The main work is measure theory and analysis: strict radialization, existence and shell shape of a minimizer, and the low-dimensional inequalities for the sharp classification. The dimension-five polynomial sign check is a separate finite step."
@@ -68,8 +68,7 @@
     "work": "The dependency-heavy step is detecting the quaternion class on a divisor and transporting that detection to completions at the specified places."
   },
   "star-binary-periodicity": {
-    "inputs": "The cross-multiplied rational identity for a periodic tail, the Euclidean prime property and the prime factorizations/order inequality from the prose proof are explicit inputs.",
-    "work": "[Lean checks](lean/StarBinaryDenominator.lean) noncancellation of the denominator’s prime square and the contradiction for $1/3$ from the supplied period data. The periodic series and order inequality are not derived in Lean."
+    "work": "[Full Lean replay](lean/README.md) of the actual real series: representability on $[0,2]$, the general denominator obstruction, and the aperiodicity of every expansion of $1/3$. Only the standard axioms; the optional finer valuation formula is separate."
   },
   "strong-rudin-finite-extension": {
     "inputs": "[González-Jiménez–Xarles's five-square classifications and supplementary data, plus the symmetric-quartet criterion](https://arxiv.org/abs/1301.5122). Their rational-point proofs are external inputs, not rerun by the package.",

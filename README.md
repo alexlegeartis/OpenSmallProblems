@@ -74,7 +74,7 @@ Jump to [number theory](#number-theory), [combinatorics and graph theory](#combi
 
 ## Reading and verification
 
-Each package lives at `results/<area>/<result>/`. Start with its README for an exact statement of scope and links to the PDF, an indexable Markdown proof, the LaTeX source, and any bibliography or computational check. The package column records when the stated result was completed or first documented (UTC dates). When that day cannot be verified, it instead gives the day the package was posted, explicitly marked as such. These dates are separate from dates of original problem statements. The PDFs build with `latexmk -pdf note.tex` from their package directories. A computational check is supplementary unless the note says otherwise. No Lean verification is claimed for these packages.
+Each package lives at `results/<area>/<result>/`. Start with its README for an exact statement of scope and links to the PDF, an indexable Markdown proof, the LaTeX source, and any bibliography or computational check. The package column records when the stated result was completed or first documented (UTC dates). When that day cannot be verified, it instead gives the day the package was posted, explicitly marked as such. These dates are separate from dates of original problem statements. The PDFs build with `latexmk -pdf note.tex` from their package directories. A computational check is supplementary unless the note says otherwise. Where a package includes Lean files, its README states exactly which result or reduction is checked and which inputs remain external.
 
 ## Authorship and AI use
 
