@@ -10,5 +10,6 @@
   "sun-implies-machale": "mathlib",
   "one-sample-forecast": "mathlib",
   "alweiss-cyclic-recurrence-counterexample": "external",
-  "random-half-implies-small-transversal": "external"
+  "random-half-implies-small-transversal": "external",
+  "square-grid-dense-forests": "mathlib"
 }

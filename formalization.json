@@ -86,8 +86,8 @@
     "work": "Formalize the circular-cap geometry and perimeter comparison, including the rational interval checks. The JavaScript verifier checks numerical inequalities outside Lean."
   },
   "square-grid-dense-forests": {
-    "inputs": "For each admissible integer reciprocal width, a supplied rational-phase corridor with initial margin 1/8, drift and width errors bounded by 5/128 and 9/128, and an integral dual phase on the grids. Constructing that corridor in Euclidean geometry for arbitrary real translations is outside Lean.",
-    "work": "[Lean checks](lean/SquareGridPell.lean) the Pell recurrence and denominator selection, determinant coefficient cancellations, and the implication from the supplied phase bounds to exclusion from all three grids with the stated integer-scale constant. The two-grid case and three-grid upper bound are outside this replay."
+    "inputs": "No extra theorem is assumed. The reduced Dirichlet approximation used by the geometric argument is derived from Mathlib's real rational-approximation theorem and Bézout.",
+    "work": "[Lean checks the complete visibility theorem](lean/README.md) for the two- and three-grid configurations, with arbitrary independent translations and all real widths in the stated ranges. It constructs the empty corridors and verifies the matching bounds and exact constants."
   },
   "explicit-k-grid-dense-forests": {
     "inputs": "Standard residue-field and polynomial laws, the relevant nonzero norm hypothesis, and the determinant-to-polynomial-kernel bridge are typed inputs. The actual field instantiation and the analytic bounds on normals and visibility are not checked.",

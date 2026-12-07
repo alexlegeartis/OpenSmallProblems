@@ -9,4 +9,4 @@ Alexey Kravatskiy · 6 December 2026
 
 [PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Lean: upper and lower bound replays](lean/README.md)
 
-Lean checks the coordinate passage from a missed segment to short normals using reduced Dirichlet approximation as an explicit input, and checks the upper-bound arithmetic in a second file. The lower replay still takes the realized phase bounds as inputs.
+Lean checks both exact bounds from the real segment and grid coordinates, including the construction of empty corridors, the arbitrary translations, and the visibility infimum. Reduced Dirichlet approximation is proved from Mathlib, so there are no extra theorem hypotheses.

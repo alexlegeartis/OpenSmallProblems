@@ -105,10 +105,6 @@ The orders are sharp for these two configurations, not necessarily optimal over 
 
 For comparison, Adiceam, Solomon and Weiss [2, §7.1] obtain $O(\varepsilon^{-3})$ for the explicit three-grid Peres example. Their different construction in [2, Theorem 1.3(ii)] requires the additional property of uniform discreteness. The estimate above uses neither random rotations nor numerical search.
 
-## Lean replay
-
-[Upper and lower bound replays](lean/README.md). The [short-normal replay](lean/SHORT_NORMALS.md) derives the coordinate projection estimates from a missed segment, taking standard reduced Dirichlet approximation as an explicit input. The separate [upper-bound replay](lean/UPPER.md) checks the rotation identities, quadratic-integer argument and passage from those estimates to the constant 125. The files are not yet composed into a single real visibility theorem. The lower replay checks the Pell recurrence and exact phase budget from the supplied geometric realization.
-
 ## AI Usage
 
 OpenSmallProblems is a project in automated mathematical research. OpenAI’s Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
