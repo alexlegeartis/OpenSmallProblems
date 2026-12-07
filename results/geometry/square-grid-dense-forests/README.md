@@ -7,4 +7,6 @@
 
 Alexey Kravatskiy · 6 December 2026
 
-[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex)
+[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Lean: Pell arithmetic and phase transfer](lean/README.md)
+
+The Lean check treats the realized phase bounds as inputs. The geometric construction for arbitrary real translations remains in the proof above.

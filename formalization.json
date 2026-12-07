@@ -87,8 +87,8 @@
     "work": "Formalize the circular-cap geometry and perimeter comparison, including the rational interval checks. The JavaScript verifier checks numerical inequalities outside Lean."
   },
   "square-grid-dense-forests": {
-    "inputs": "Dirichlet's pigeonhole approximation and elementary identities for Pell solutions and planar rotations; the argument does not assume the generic visibility theorem.",
-    "work": "Formalize the segment-to-dual-vector lemma, quadratic field norm estimates, and the two Pell corridor constructions. No Lean file is included."
+    "inputs": "For each admissible integer reciprocal width, a supplied rational-phase corridor with initial margin 1/8, drift and width errors bounded by 5/128 and 9/128, and an integral dual phase on the grids. Constructing that corridor in Euclidean geometry for arbitrary real translations is outside Lean.",
+    "work": "[Lean checks](lean/SquareGridPell.lean) the Pell recurrence and denominator selection, determinant coefficient cancellations, and the implication from the supplied phase bounds to exclusion from all three grids with the stated integer-scale constant. The two-grid case and three-grid upper bound are outside this replay."
   },
   "explicit-k-grid-dense-forests": {
     "inputs": "Dirichlet's pigeonhole approximation, standard facts on finite fields and determinants. Shirandami's generic bound is a comparator, not an assumption.",
