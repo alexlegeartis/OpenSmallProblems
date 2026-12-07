@@ -27,5 +27,6 @@
   "cubic-uniformly-discrete-three-grid-forest": "Restricted proof",
   "borsuk-projector-orthogonal-compressions": "Restricted proof",
   "borsuk-unitary-invariant-eight": "Restricted proof",
-  "borsuk-upper-bounds": "Proof"
+  "borsuk-upper-bounds": "Proof",
+  "ewald-implies-nill": "Reduction"
 }
