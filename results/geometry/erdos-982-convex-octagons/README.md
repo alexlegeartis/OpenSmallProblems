@@ -6,6 +6,8 @@
 
 **Answer.** Yes. The bound is sharp by a regular octagon. This settles the eight-vertex case of [Erdős’s 1946 conjecture](https://doi.org/10.1080/00029890.1946.11991674), listed as [Problem 982](https://www.erdosproblems.com/982). It applies to arbitrary real coordinates. The conjecture for all polygon sizes remains open.
 
+**Lean verification.** The full eight-vertex theorem uses actual Euclidean distances and has no external mathematical hypotheses beyond strict cyclic convexity. Lean 4.33.1 checks the geometry in its kernel and checks one finite SAT certificate by native evaluation. See the [Lean replay and trust boundary](lean/README.md).
+
 7 December 2026
 
 - [Proof (PDF)](note.pdf)
