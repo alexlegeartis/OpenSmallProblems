@@ -32,5 +32,6 @@
   "smooth-fourfold-nonintegral-adjoint": "Refutation",
   "sylvester-six-vertices": "Restricted proof",
   "erdos-982-convex-octagons": "Restricted proof",
-  "caccetta-haggkvist-robust-domination": "Reduction"
+  "caccetta-haggkvist-robust-domination": "Reduction",
+  "erdos-pomerance-distinct-divisor-monotonicity": "Proof"
 }

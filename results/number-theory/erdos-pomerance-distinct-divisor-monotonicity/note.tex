@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Strict monotonicity for distinct-divisor matchings},
+ pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb{N}}
+\title{Strict monotonicity for distinct-divisor matchings}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 1983 Erd\H{o}s and Pomerance asked whether the limiting maximum
+proportion of integers in \([n,cn]\) that can be assigned distinct
+nontrivial proper divisors is strictly decreasing in \(c\).
+We prove that it is. In fact, the limiting matching count per unit of
+the lower endpoint is concave. The proof combines submodularity of
+transversal-matroid rank with scaling of the asymptotic count.
+We also obtain the asymptotic interval length for each target
+proportion between \(1/2\) and \(1\).
+\end{abstract}
+
+For a finite set \(S\) of positive integers, let \(r(S)\) be the
+maximum number of its members \(m\) that can be assigned distinct
+divisors \(d_m\) with \(1<d_m<m\). By Erd\H{o}s and Pomerance
+\cite[Theorem~5.1]{EP}, for each real \(c>1\) the limit
+\[
+ \delta(c)=\lim_{n\to\infty}\frac{r([n,cn]\cap\N)}{n}
+\]
+exists. Put \(\delta(1)=0\). Their \S6 asks whether
+\(\delta(c)/(c-1)\) is strictly monotone.
+
+\begin{theorem}
+The function \(\delta\) is concave on \([1,\infty)\), and
+\(\delta(c)/(c-1)\) is strictly decreasing on \((1,\infty)\).
+For \(1/2<\alpha<1\), let \(L(n;\alpha)\) be the largest nonnegative
+integer \(L\) for which \(r([n,n+L]\cap\N)\ge\alpha L\). Then
+\[
+ \frac{L(n;\alpha)}{n}\longrightarrow\gamma_\alpha,
+ \qquad \frac{\delta(1+\gamma_\alpha)}{\gamma_\alpha}=\alpha,
+\]
+where \(\gamma_\alpha>0\) is the unique solution of this equation.
+\end{theorem}
+
+\begin{proof}
+On any finite ground set of dividend integers, subsets admitting a
+matching to eligible divisors form a transversal matroid \cite{EF}.
+Indeed, for two such subsets of different sizes, the symmetric
+difference of their matchings contains an alternating path with one
+more edge from the larger matching. Switching it extends the smaller
+subset by one element of the larger subset.
+
+Consequently \(r\) is submodular:
+\[
+ r(S)+r(T)\ge r(S\cap T)+r(S\cup T).
+\]
+For completeness, extend a basis of \(S\cap T\) to a basis \(J\) of
+\(S\), then to a basis \(K\) of \(S\cup T\). The elements of
+\(K\setminus J\) lie in \(T\setminus S\), so those elements together
+with the initial basis form an independent subset of \(T\).
+
+For \(0<a\le b\), let
+\[
+ M(a,b)=\lim_{n\to\infty}\frac{r([an,bn]\cap\N)}{n}
+       =a\,\delta(b/a).
+\]
+For \(a<b\), the identity follows from Theorem~5.1 by using lower
+endpoint \(\lceil an\rceil\) and upper endpoint \((b/a)\lceil an\rceil\).
+The resulting change of only \(O_{a,b}(1)\) candidate integers
+changes the rank by at most \(O_{a,b}(1)\). For \(a=b\), both sides
+are zero. Applying submodularity to the overlapping intervals gives
+\[
+ M(a,c)+M(b,d)\ge M(b,c)+M(a,d)
+ \qquad (0<a\le b\le c\le d).
+\]
+For \(1<x<y\), put \((a,b,c,d)=(1,y/x,y,y+h)\), with \(h>0\).
+Substituting the formula for \(M\) gives
+\[
+ \frac{\delta(y+h)-\delta(y)}{h}
+ \le
+ \frac{\delta(x+hx/y)-\delta(x)}{hx/y}.
+\]
+Changing the right endpoint by \(hn\) adds at most \(hn+1\) candidates,
+so \(\delta\) is \(1\)-Lipschitz. Letting \(h\downarrow0\) shows
+\(\delta'(y)\le\delta'(x)\) whenever both derivatives exist. By
+absolute continuity, the secant slope on any interval is at least
+the secant slope on the next adjacent interval. This proves concavity
+on \([1,\infty)\).
+
+The slopes of chords from \((1,0)\) are thus nonincreasing. Equality
+of two such slopes at \(1<x<y\) forces \(\delta\) to be linear on
+\([1,y]\): a concave graph above a chord cannot meet it at an
+interior point without coinciding with the chord. This is impossible
+because \(\delta(c)/(c-1)<1\) for every \(c>1\), whereas its limit as
+\(c\downarrow1\) is \(1\) \cite[Theorem~5.2]{EP}. Its limit at infinity
+is \(1/2\) by the same theorem. Hence \(\gamma_\alpha\) exists and
+is unique.
+
+For the length assertion, every divisor used is at most
+\((n+L)/2\), so feasibility gives \(L/n\le 1/(2\alpha-1)\).
+If \(0<t<\gamma_\alpha\), then \(\delta(1+t)>\alpha t\), and
+\(L=\lfloor tn\rfloor\) is feasible for all sufficiently large \(n\).
+On the other hand, along a subsequence with \(L(n;\alpha)/n\to t\),
+replacing the variable endpoint by \(n+\lfloor tn\rfloor\) changes
+the rank by \(o(n)\). If \(t>\gamma_\alpha\), feasibility would give
+\(\delta(1+t)\ge\alpha t\), a contradiction. Thus the claimed
+limit holds without assuming that the finite proportion is monotone
+in \(L\).
+\end{proof}
+
+This addresses the normalized ratio in \cite[\S6, p.~62]{EP}.
+The separate question concerning the absolute deficit
+\(c/2-\delta(c)\) was answered by Balasubramanian and Soundararajan
+\cite{BS}, who determined its order of magnitude. Our statement
+allows all nontrivial proper divisors and is distinct from Grimm's
+conjecture, which requires prime divisors.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{EP}
+P. Erd\H{o}s and C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/PDF/38.pdf}{An analogue of
+Grimm's problem of finding distinct prime factors of consecutive
+integers},
+\emph{Utilitas Mathematica} \textbf{24} (1983), 45--65.
+
+\bibitem{EF}
+J. Edmonds and D. R. Fulkerson,
+\href{https://doi.org/10.6028/jres.069B.016}{Transversals and matroid
+partition},
+\emph{J. Res. Natl. Bur. Standards Sect. B} \textbf{69B} (1965),
+147--153.
+
+\bibitem{BS}
+R. Balasubramanian and K. Soundararajan,
+\href{https://doi.org/10.37236/1216}{Maximal sets of integers with
+distinct divisors},
+\emph{Electron. J. Combin.} \textbf{2}(1) (1995), \#R22.
+\end{thebibliography}
+\end{document}
