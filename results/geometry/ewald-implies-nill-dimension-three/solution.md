@@ -1,4 +1,4 @@
-# The classical Ewald conjecture implies Nill's conjecture in dimension three
+# The classical Ewald conjecture implies Nill’s conjecture in dimensions three and four
 
 Alexey Kravatskiy  
 7 December 2026

@@ -1,14 +1,14 @@
-# The classical Ewald conjecture implies Nill's conjecture in dimension three
+# The classical Ewald conjecture implies Nill’s conjecture in dimensions three and four
 
 **Alexey Kravatskiy · 7 December 2026**
 
 ## Question?
 
-[Nill's generalized Ewald conjecture (2009), dimension three](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/plms.70144): do the symmetric lattice points of every smooth lattice three-polytope with the origin in its interior contain a lattice basis?
+[Nill's generalized Ewald conjecture (2009), dimensions three and four](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/plms.70144): do the symmetric lattice points of every smooth lattice polytope of dimension three or four with the origin in its interior contain a lattice basis?
 
 ## Answer
 
-Yes, if the classical Ewald conjecture holds for smooth reflexive polytopes in arbitrary dimensions. The proof first obtains integral generation by projecting a smooth reflexive polytope. In rank three a convexity argument converts generation into a basis. Integral generation follows in all dimensions under the same assumption.
+Yes, if the classical Ewald conjecture holds for smooth reflexive polytopes in arbitrary dimensions. The proof first obtains integral generation by projecting a smooth reflexive polytope. In ranks three and four convexity converts integral generation into a basis. Integral generation follows in all dimensions under the same assumption.
 
 **Dimension four.** The same implication now holds in rank four, by a new exact, computer-assisted convex-basis theorem. See the [rank-four proof](rank-four.md), [standalone Node verifier](verify-rank-four.js), and [shorter index-five certificate](index-five-cutoff.md).
 
