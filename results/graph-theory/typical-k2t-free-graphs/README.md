@@ -10,7 +10,7 @@
 - [Proof (Markdown)](solution.md)
 - [PDF](note.pdf) and [LaTeX source](note.tex)
 - [Bibliography](refs.bib)
-- [Lean check: marked-pair encoding](lean/README.md)
+- [Lean checks: marked-pair encoding and simultaneous cuts](lean/README.md)
 
 For a uniform graph on \(n\) labelled vertices forbidding \(K_{2,t}\), let
 \(p_n=\sqrt{t-1}/(2\sqrt n)\). For all disjoint \(A,B\), simultaneously, the
