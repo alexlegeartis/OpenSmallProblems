@@ -1,0 +1,229 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\proj}{\operatorname{proj}}
+\title{Equality in the sharp spherical cap-covering bound}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Goel's Open Problem 6.2 (2026). For a cap of radius
+less than $\pi/2$ on $\Sph^2$ or $\Sph^3$, equality in Goel's
+inradius-sum bound occurs exactly for successive full slices in one
+meridional coordinate, after ignoring zero-inradius pieces. On
+$\Sph^3$ we also characterize equality in his individual volume-plus-rim
+bound. The proof uses the equality cases of the angular projection
+estimate and a common-normal argument for full slabs.
+\end{abstract}
+
+\section{Equality cases}
+Let $B=B(o,a)\subset\Sph^d$ be a closed spherical cap, where
+$0<a<\pi/2$. For a unit vector $u\perp o$, put
+\[
+t_u(X)=\arctan\frac{X\cdot u}{X\cdot o}\qquad (X\in B).
+\]
+A \emph{full slice} means $B\cap\{l\le t_u\le h\}$ with
+$-a\le l<h\le a$. In gnomonic coordinates this is the intersection of
+a Euclidean ball with a slab between parallel hyperplanes.
+
+\begin{theorem}
+For $d=2$ or $3$, suppose a finite family of closed spherically convex
+sets $K_i$ covers $B$. Then
+\[
+\sum_i r(K_i\cap B)=a
+\]
+if and only if, after discarding the zero-inradius clipped pieces and
+reordering, the clipped pieces are
+$B\cap\{t_{j-1}\le t_u\le t_j\}$ for a single common $u$ and
+$-a=t_0<t_1<\cdots<t_k=a$. Here $r$ denotes spherical inradius.
+The discarded pieces are redundant.
+
+On $\Sph^3$, for a closed spherically convex $K\subseteq B$ of
+positive volume, equality $r(K)=M(K)$ in Goel's individual bound
+holds if and only if $K$ is a full slice, where
+\[
+M(K)=\frac{2\Vol_3(K)+\cot(a)\Area_2(K\cap\partial B)}{4\pi}.
+\]
+For a full slice both values are $(h-l)/2$; a set with empty spherical
+interior has $r(K)=M(K)=0$.
+\end{theorem}
+
+The theorem answers both clauses of \cite[Open Problem 6.2, p.~19]{Goel}.
+We use the weighted projection inequality and the centered inball
+conclusion of \cite[Lemma~3.1 and Theorem~1.2]{Goel}.
+
+\section{Slice rigidity on $\Sph^3$}
+Suppose $r(K)=M=M(K)>0$. Write
+\[
+Q=3\int_K X\,dV+\cot a\int_{K\cap\partial B}X\,dA,\qquad q=Q/|Q|.
+\]
+The vector $Q$ has positive dot product with $o$. Goel's theorem gives
+$B(q,M)\subseteq K$. Among the unit inward normals $w$ of hemispheres
+containing $K$, choose one minimizing $q\cdot w$. The minimum is
+attained, since the unit polar of the closed convex cone over $K$ is
+compact. By the spherical clearance formula and cone bipolarity the
+minimum equals $\sin M$: a strict inequality would let the ball
+centered at $q$ grow. In particular $w\ne q$.
+
+Put $E=\operatorname{span}(q,w)$ and choose an orthonormal basis
+$e_1,e_2$ of $E$ with $e_2=w$ and
+$q=\cos\alpha\,e_1+\sin\alpha\,e_2$, where $\alpha=M<\pi/2$.
+Write $v(\theta)=\cos\theta\,e_1+\sin\theta\,e_2$ and
+$u(\theta)=-\sin\theta\,e_1+\cos\theta\,e_2$. For $s=|\proj_E X|>0$,
+let $\theta$ be the direction of $\proj_E X$. The angular pushforward of
+\[
+\frac{s}{4\pi}\left(3\,dV\big|_K+
+    \cot(a)\,dA\big|_{K\cap\partial B}\right)
+\]
+has a density $\rho$ supported on $[0,\pi]$; let $m$ be its mass.
+Goel's projection inequality gives $m\ge M$, and its vector moment is
+$Q/(4\pi)$.
+
+\paragraph{Equality in the density bound.}
+The slice at $\theta$ lies in the great $2$-sphere
+$S_\theta=\Sph^3\cap u(\theta)^\perp$. If nondegenerate,
+$D=B\cap S_\theta$ is a disk with center
+$p=\proj_{u(\theta)^\perp}o/|\proj_{u(\theta)^\perp}o|$ and radius
+$b$, with $\cos b=\cos a/|\proj_{u(\theta)^\perp}o|$.
+Write $F=D\cap K\cap\{X\cdot v(\theta)>0\}$.
+For almost every $\theta$, with $v=v(\theta)$, disintegration gives
+\[
+4\pi\rho(\theta)
+ =3\int_F(X\cdot v)^2\,dA_2+
+   \cot b\int_{\partial D\cap F}(X\cdot v)^2\,d\ell .
+\tag{1}
+\]
+Indeed $X=s v+\sqrt{1-s^2}\,z$, $z\in \Sph^1(E^\perp)$, has
+volume element $s\,ds\,dz\,d\theta$, while $ds\,dz$ is the slice area.
+For the rim term, coarea for $X\cdot o=\cos a$ has ambient gradient
+length $\sin a$ and slice gradient length
+$|\proj_{u(\theta)^\perp}o|\sin b$. The contribution $s=0$ has measure
+zero. Away from it, a rim-critical point would have
+$|u(\theta)\cdot o|=\sin a$, so only finitely many such angles occur,
+each with at most one critical point.
+
+On replacing $F$ by the full disk $D$, the right side of (1) is a
+quadratic form in $v$. Its eigenvalue in direction $p$ is $2\pi$;
+each transverse eigenvalue is $2\pi(1-\cos b)<2\pi$. In fact, with
+$c=\cos b$, the two values are
+\[
+3(2\pi)\int_c^1 t^2\,dt+2\pi c^3,\qquad
+3\pi\int_c^1(1-t^2)\,dt+\pi c(1-c^2).
+\]
+Thus $0\le\rho\le 1/2$. Equality at any regular angle forces $v=p$:
+the other axial choice $v=-p$ has no positive slice. This implies
+$o\in E$, since $\proj_{u(\theta)^\perp}o$ is parallel to $v\in E$.
+When $o\in E$, each nondegenerate cap fiber is the full disk
+centered at $v$. On such a fiber $\rho=1/2$ forces its full solid
+measure to belong to $K$, since the solid integrand is positive and
+no additional rim contribution is possible.
+
+\paragraph{Equality in angular rearrangement.}
+Put $\rho_0=\tfrac12\mathbf1_{[0,2m]}$. The bound on $\rho$ shows
+$2m\le\pi$. The masses agree, and the moment of $\rho_0$ in the
+direction perpendicular to $v(m)$ vanishes. Hence
+\[
+\frac{|Q|}{4\pi}\sin(\alpha-m)=
+\int_0^\pi\big(\sin(\theta-m)-\sin m\big)(\rho-\rho_0)\,d\theta
+\ge0.
+\tag{2}
+\]
+Both factors in the integrand are nonpositive on $(0,2m)$ and both
+are nonnegative on $(2m,\pi)$. Since $\alpha=M\le m$, (2) gives
+$m=\alpha=M<\pi/2$. The first factor is then strictly negative
+and strictly positive, respectively, on those open intervals.
+Consequently $\rho=\rho_0$ almost everywhere.
+
+Since $M>0$, (1) now gives $o\in E$. Almost every cap fiber over
+$[0,2M]$ is full in solid measure and almost every other fiber has
+zero solid measure in $K$. The projected angular interval of $B$
+has length $2a$ and contains this interval, with endpoints
+interpreted on the circle. Thus $K$ agrees almost everywhere with
+the corresponding full slice; the sets are equal since both are
+closed convex bodies that are closures of their interiors.
+
+Conversely, for a slice $[l,h]$ the midpoint of this angular interval
+on $E=\operatorname{span}(o,u)$ has clearance $(h-l)/2$ to its
+two walls and at least that much to the cap rim. No center has larger
+clearance to the nearer wall: projecting onto $E$ can only increase
+the sine of that clearance, and the nearer-wall angle in the interval
+is at most $(h-l)/2$. Thus $r=(h-l)/2$. For $M$, each fiber has
+density $1/2$ in angle: with
+$s_0=\cos a/(o\cdot v)$, the unprojected volume-plus-rim expression
+defining $M$ contributes
+\[
+\frac{2(2\pi)\int_{s_0}^1 s\,ds+2\pi s_0^2}{4\pi}=\frac12 .
+\]
+This proves the converse. A set with empty interior is in a
+proper linear subspace of $\R^4$. That subspace intersects the
+affine rim plane in dimension at most two, because the plane is
+not through the origin. Its intersection with the spherical rim
+has zero area, so both $r$ and $M$ are zero.
+
+\section{Common normal and the two-dimensional case}
+Clip all pieces to $B$. On $\Sph^3$, equality in
+$\sum_i r(K_i)\ge\sum_i M(K_i)\ge M(B)=a$
+forces individual equality and no overlapping interiors
+(the volume coefficient in $M$ is positive). The null pieces are
+redundant, since any nonempty relatively open uncovered patch of
+the closed cap has positive volume, while the union of the other
+finitely many positive-volume pieces is closed.
+
+To see that the full slices have a common direction, gnomonically
+project onto the Euclidean ball. Fix an interior point of one
+piece not on any affine wall and connect it to a generic interior
+point of another by a line segment in the open ball. The segment
+avoids all intersections of distinct walls: for each such
+codimension-at-least-two intersection the excluded endpoints lie
+in its proper affine span with the starting point. Between wall
+crossings the segment lies in a unique piece's interior. At every
+change, the crossed wall belongs to both pieces, since they are
+closed and have disjoint interiors. Their normal lines agree,
+and this propagates to the endpoint. The slice intervals for the
+common direction must therefore be consecutive. Conversely,
+consecutive intervals cover and their radii telescope.
+
+For $\Sph^2$, embed $\R^3$ in $\R^4$ and use Goel's cylinder lift.
+For clipped $K\subset\Sph^2$, let $C\subset\R^3$ be its cone and put
+$\widetilde K=(C\times\R)\cap B_{\Sph^3}(o,a)$. Its inradius
+equals $r(K)$. In one direction, a center of an inscribed ball
+in the lift projects and normalizes to a center with at least
+the same clearance to every polar hemisphere of $K$. Conversely,
+if $B_{\Sph^2}(p,r)\subseteq K$, then every point of
+$B_{\Sph^3}(p,r)$ normalizes after projection into
+$B_{\Sph^2}(p,r)$. Also $d(o,p)+r\le a$, so this lifted ball
+lies in the lifted cap. These arguments include radius zero by
+monotonicity. The lifted pieces cover the lifted cap, since
+normalized projection maps that cap into the original cap.
+
+Apply the $\Sph^3$ characterization to the equality cover.
+If it has more than one positive-radius piece, at least one
+common-axis cut wall meets the open cap. At any point of that
+wall on its slice in the open cap, the cylinder permits small
+positive and negative perturbations along the extra coordinate,
+then normalization. The wall's normal must therefore belong to
+the original $\R^3$. This normal and $o$ span the meridional
+plane, so its axis also lies in $\R^3$. Restricting to $\Sph^2$
+gives the stated classification. A single positive piece is
+the whole cap, by closedness and the null-piece argument.
+
+\section*{AI Usage}
+OpenAI Dot identified the equality question, developed the proof,
+and drafted the note within OpenSmallProblems. Alexey Kravatskiy
+directs and curates the project.
+
+\begin{thebibliography}{9}
+\bibitem{Goel}
+D. Goel, \emph{Bezdek's (2013) Spherical Cap Covering Inequality Holds on
+the 2- and 3-Sphere}, preprint, first version December 5, 2026.
+\href{https://hexagonmath.org/2612.00530v1}{Hexagon:2612.00530v1}.
+\href{https://hexagonmath.org/pdf/2612.00530v1#page=19}{Open Problem 6.2}.
+\end{thebibliography}
+\end{document}

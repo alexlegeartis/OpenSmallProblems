@@ -39,5 +39,6 @@
   "planar-firey-deficit-profile": "Proof",
   "nonseparable-homothetic-triangle-chains": "Proof",
   "ordowski-implies-pomerance": "Reduction",
-  "alweiss-cyclic-recurrence-counterexample": "Refutation"
+  "alweiss-cyclic-recurrence-counterexample": "Refutation",
+  "goel-cap-cover-equality": "Proof"
 }
