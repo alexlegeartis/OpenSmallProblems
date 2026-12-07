@@ -91,8 +91,8 @@
     "work": "[Lean checks](lean/SquareGridPell.lean) the Pell recurrence and denominator selection, determinant coefficient cancellations, and the implication from the supplied phase bounds to exclusion from all three grids with the stated integer-scale constant. The two-grid case and three-grid upper bound are outside this replay."
   },
   "explicit-k-grid-dense-forests": {
-    "inputs": "Dirichlet's pigeonhole approximation, standard facts on finite fields and determinants. Shirandami's generic bound is a comparator, not an assumption.",
-    "work": "Formalize short dual normals, the determinant rank deficiencies and the polynomial norm argument modulo p. The JavaScript replay checks small finite-field cases outside Lean."
+    "inputs": "Standard residue-field and polynomial laws, the relevant nonzero norm hypothesis, and the determinant-to-polynomial-kernel bridge are typed inputs. The actual field instantiation and the analytic bounds on normals and visibility are not checked.",
+    "work": "[Lean checks](lean/ExplicitKGridDeterminant.lean) the concrete reduction of the grid-normal rows and the all-k degree/root contradiction excluding a null vector, then transfers this to determinant nonvanishing under those inputs."
   },
   "green25-monochromatic-sums": {
     "inputs": "[Hoeffding’s inequality (1963), Theorem 2](https://doi.org/10.1080/01621459.1963.10500830) for independent bounded variables.",
