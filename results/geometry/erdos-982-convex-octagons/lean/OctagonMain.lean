@@ -57,7 +57,23 @@ def pointsSet (p : Fin 8 → P) (T : Finset (Fin 8)) : Set P := p '' (↑T : Set
 theorem sortedContactIndices :
     ∀ i j k : Fin 8, i≠j → i≠k → j≠k →
       ∃ a b c : Fin 8, a < b ∧ b < c ∧ ({i,j,k} : Finset (Fin 8)) = {a,b,c} := by
-  decide
+  intro i j k hij hik hjk
+  rcases lt_or_gt_of_ne hij with hij' | hji
+  · rcases lt_or_gt_of_ne hjk with hjk' | hkj
+    · exact ⟨i,j,k,hij',hjk',rfl⟩
+    · rcases lt_or_gt_of_ne hik with hik' | hki
+      · refine ⟨i,k,j,hik',hkj,?_⟩
+        ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+      · refine ⟨k,i,j,hki,hij',?_⟩
+        ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+  · rcases lt_or_gt_of_ne hik with hik' | hki
+    · refine ⟨j,i,k,hji,hik',?_⟩
+      ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    · rcases lt_or_gt_of_ne hjk with hjk' | hkj
+      · refine ⟨j,k,i,hjk',hki,?_⟩
+        ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+      · refine ⟨k,j,i,hkj,hji,?_⟩
+        ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
 theorem ccwRot :
     ∀ k i j l : Fin 8, ccw i j l ↔ ccw (k+i) (k+j) (k+l) := by

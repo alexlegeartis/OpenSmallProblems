@@ -1,19 +1,20 @@
 # Lean replay: Erdős #982 for strictly convex octagons
 
-**Input.** Eight Euclidean points in strict cyclic convex order: the points are distinct and the oriented determinant of every cyclically ordered triple is positive. This is the geometric hypothesis, not an imported theorem. Reversing the listing handles clockwise order.
+**Input.** Eight Euclidean points in strict cyclic convex order: the points are distinct and the oriented determinant of every cyclically ordered triple is positive. Reversing the listing handles clockwise order.
 
-**Output.** `OSP.Octagon.erdos982_euclidean_octagon`: there is a vertex and four other vertices whose four distances to it are pairwise distinct. This is the eight-vertex case only. The separate `OSP.Octagon.regularOctagonExact` checks sharpness using explicit planar coordinates.
+**Output.** `OSP.Octagon.erdos982_euclidean_octagon` gives a vertex and four other vertices whose distances from it are pairwise distinct. The separate `OSP.Octagon.regularOctagonExact` checks sharpness using explicit planar coordinates. This proves the eight-vertex case only.
 
-**What is checked.** The proof constructs a minimum enclosing disk with two or three supporting vertices, proves the cyclic cap and quadrilateral inequalities, and links those Euclidean consequences to the finite rank exclusion. No published mathematical theorem is taken as an extra hypothesis. `OctagonRanks.lean` proves the rank exclusion via Lean's `bv_decide`; Lean 4.33.1 evaluates its finite SAT certificate checker natively. Thus the final theorem depends on `propext`, `Classical.choice`, `Quot.sound`, and the generated native-evaluation axiom `noOctagonRanks._native.bv_decide.ax_1_5`. There is no `sorryAx`. This is an end-to-end Lean replay with a native computation step, not a kernel-only certificate replay. The SAT solver supplies a certificate, rather than being trusted to declare unsatisfiability.
+**What Lean checks.** The proof constructs a minimum enclosing disk supported by two or three vertices, proves the cyclic cap and quadrilateral inequalities, and derives a contradiction from the finite distance-order constraints. `OctagonOrders.lean` contains explicit proofs over an arbitrary linear order, derived from a trimmed propositional certificate. Each clause is proved in Lean; neither an external SAT solver nor native evaluation runs during replay. There are no unproved external mathematical inputs. The final theorem and the sharpness check depend only on `propext`, `Classical.choice`, and `Quot.sound`; neither depends on `sorryAx` or a native-computation axiom.
 
 ## Reproduce
 
-With Elan and the pinned toolchain:
+From this directory, with Elan:
 
 ```sh
 lake update
 lake exe cache get
+lake build Mathlib.Analysis.Convex.Caratheodory
 bash replay.sh
 ```
 
-The eight modules were checked in this order with Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The final modules print axiom sets for the Euclidean theorem and regular-octagon check.
+Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474` are pinned. The replay builds one module at a time; the tested process used a 4400 MB Lean memory cap. It prints the axiom sets of the order proof, the main Euclidean theorem and the regular-octagon check. To regenerate, rather than replay, the static order proof, run `python3 generate-order-proof.py /path/to/cadical lean`. The earlier [native-certificate version](https://github.com/alexlegeartis/OpenSmallProblems/tree/0fe9a3f4d97e343e719b857ba43b68ba826f8505/results/geometry/erdos-982-convex-octagons/lean) is retained in Git history.
