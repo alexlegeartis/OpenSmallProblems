@@ -1,0 +1,12 @@
+PASS exact midpoint upper 40231932500090284113011551/2413466441487891237437440000
+PASS angular 1 1/0/0/0
+PASS high 21 6/5/0/0
+PASS lowv 1 1/0/0/0
+PASS upper 119 30/30/0/0
+PASS origin 27 2/0/12/0/0
+PASS asymearly 13 0/1/6/0/0
+PASS asymlate 19 0/5/5/0/0
+PASS late-low 1 0/0/1/0/0
+PASS all prism boxes; combine with the independent weighted transverse and tilted cut checkers
+PASS exact weighted transverse atlas
+PASS seven deterministic lower integrals and fourteen strict reciprocal-volume comparisons

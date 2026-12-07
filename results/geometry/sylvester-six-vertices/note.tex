@@ -1,0 +1,710 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\pdfmapfile{+lm.map}\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The Three-Dimensional Sylvester Problem for Polytopes with at Most Six Vertices},
+  pdfauthor={Alexey Kravatskiy},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The Three-Dimensional Sylvester Problem for Polytopes with at
+Most Six Vertices}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a three-dimensional convex polytope, let four points be sampled
+independently and uniformly, and divide the mean volume of their convex
+hull by the volume of the polytope. We prove that among polytopes with
+at most six vertices this quantity is uniquely maximized, up to affine
+equivalence, by a tetrahedron. A strict chord-motion argument reduces
+the six-vertex case to combinatorial triangular prisms of arbitrary
+shape. For prisms we verify a strict inequality over a continuous
+three-parameter affine chart using analytic bounds and exact rational
+certificates. The verifier regenerates the certificates from the stated
+parameters.
+\end{abstract}
+
+\subsection{Introduction}\label{introduction}
+
+For a full-dimensional convex body \(K\subset\mathbb R^3\), write \[
+ F(K)=\frac{\mathbb E\operatorname{vol}(\operatorname{conv}(X_1,X_2,X_3,X_4))}
+ {\operatorname{vol}(K)},\qquad X_1,\ldots,X_4\stackrel{\mathrm{iid}}{\sim}\mathrm{Unif}(K).
+\] The classical three-dimensional Sylvester problem asks whether a
+tetrahedron maximizes \(F\) among all convex bodies {[}3{]}. The
+tetrahedral value \(J=13/720-\pi^2/15015\) is known exactly {[}2{]}, and
+polytopes with at most five vertices were covered by Campi, Colesanti
+and Gronchi {[}1, §3{]}. The ordinary product prism also has a known
+smaller value {[}4{]}. An arbitrary combinatorial triangular prism need
+not be a product prism after an affine change of coordinates.
+
+\textbf{Theorem.} If \(K\) has at most six vertices, then \(F(K)\le J\),
+with equality exactly for tetrahedra.
+
+The proof has two parts. A nonaffine chord motion excludes every
+possible six-vertex maximizer except a combinatorial triangular prism.
+An exact integral bound then excludes every nondegenerate shape in that
+remaining family. The theorem is unconditional within the stated class;
+the classical problem for arbitrary convex bodies is open.
+
+\subsection{Reducing six vertices to
+prisms}\label{reducing-six-vertices-to-prisms}
+
+The Rogers--Shephard chord motion translates each chord parallel to a
+fixed direction by a speed depending only on its transverse coordinate.
+The convexity theorem {[}1, Theorems 3.1 and 3.4{]} gives strict
+convexity of the mean random volume along a nonaffine two-sided motion.
+Volume is constant along the motion.
+
+\subsubsection{Local shear at a simple vertex with at most one
+nontriangular incident
+facet}\label{local-shear-at-a-simple-vertex-with-at-most-one-nontriangular-incident-facet}
+
+Let p be a degree-three vertex with neighbors a,b,c.~Put H=aff(a,b,c).
+The tangent cone of the polytope at p is generated by the three edge
+directions, so its slice at H is exactly triangle abc. The body is the
+union of the cap T=conv(p,a,b,c) and the remainder Q in the far closed
+halfspace. Every other vertex belongs to the far halfspace: any vertex
+on the near side lies in T by the tangent cone description, and if not
+one of p,a,b,c it could not be an extreme point of the entire polytope.
+At least one other vertex lies strictly beyond H, so Q is
+full-dimensional.
+
+Choose a nonzero v parallel to H. If there is one nontriangular facet
+through p, say the facet containing p,a,b, choose v parallel to the line
+ab (then it is also tangent to that facet). Move p to p+t v, leaving
+every other vertex fixed. The cap is sheared with H fixed, and Q is
+unchanged. For all sufficiently small positive or negative t the union
+is convex. One elementary check is by the cap's three side planes: at
+t=0 each side corresponding to a triangular original facet meets Q
+precisely in the slice edge, so all inequalities on the other finitely
+many Q vertices are strict and persist. The possible nontriangular plane
+is kept exactly fixed. Conversely every facet plane of Q other than H
+has p strictly on the containing side, except possibly an original
+nontriangular facet through p, whose plane is fixed. Thus all these
+support inequalities persist. A segment connecting a point of Q and a
+point of the moved cap crosses H within abc, by the three translated-cap
+side halfspaces whose cuts on H are the unchanged edges. The two halves
+of the segment are in the unchanged remainder and moved cap,
+respectively. The resulting union is the convex hull of the original
+vertices except p, and p+t v; no vertex count increase.
+
+Choose a linear-affine height L over H with \(L(p)>0\). The shear is
+exactly the chord displacement \(\beta=t\max(0,L)/L(p)\) in direction v
+(L is constant along the projection fibers since \(v\parallel H\)). Its
+speed is non-affine because both open halfspaces have interior points of
+the polytope, hence of the transverse projection. This is a two-sided,
+non-affine RS-movement.
+
+\subsubsection{Euler leaves only prisms and the all-degree-four
+octahedron}\label{euler-leaves-only-prisms-and-the-all-degree-four-octahedron}
+
+A three-polytope with six vertices has \(e\in\{9,10,11,12\}\), as the
+graph has minimum degree three and is planar. With \(f=e-4\) facets, the
+total excess of facet sizes over three is \(2e-3f=12-e\). - At e=11,
+there is one quadrilateral and at least two degree-three vertices
+(otherwise the total degree would exceed 22). Any of those vertices
+meets at most one nonsimplicial facet. - At e=10, at least four vertices
+have degree three. The nonsimplicial faces are either one pentagon or
+two quadrilaterals. In the latter case their intersection contains at
+most two vertices, so at least one simple vertex meets at most one of
+them. - At e=12 the polytope is simplicial. If there is a degree-three
+vertex use the cap shear. Otherwise all degrees are four, giving graph
+\(K_6\) minus a perfect matching, the combinatorial octahedron. - At e=9
+the graph is 3-regular. Its complement is 2-regular on six vertices,
+hence either a six-cycle or two disjoint triangles. The latter
+complement would give \(K_{3,3}\), which is nonplanar. The former gives
+the triangular prism.
+
+For the all-degree-four convex octahedron (no metric regularity),
+project along the direction v joining a pair of opposite (nonadjacent)
+vertices A,B. They project to a common point c strictly inside the
+projected polygon: a support line through c would lift to a supporting
+plane through both nonadjacent vertices, impossible when all facets are
+triangles. With v oriented from B to A, each facet meeting A is upper
+and each facet meeting B is lower (the opposite apex is present on the
+same interior fiber). No such facet is vertical because its projection
+contains c.~In the octahedron these are all facets, and they come in
+pairs with the same projected triangles, namely the fan from c over the
+projected four-cycle of remaining vertices. Move A and B by the same t
+v, leaving the other four vertices fixed. For small signed t all the
+original triangular facet inequalities remain strict on nonincident
+vertices, so the paired upper and lower projected fan remains valid; it
+is changed by the same piecewise-linear function, equal to t at c and 0
+on the outer cycle. This is a non-affine RS-movement with six vertices.
+
+A maximizer on the class of at most six vertices exists by affine
+normalization via John and Hausdorff compactness, as in Campi, Colesanti
+and Gronchi {[}1{]}. Strict convexity along each motion {[}1, Theorems
+3.1 and 3.4{]} excludes every six-vertex realization above except the
+combinatorial triangular prism. The result for at most five vertices
+{[}1, §3{]} leaves only tetrahedra at smaller size. The proof is
+independent of any combinatorial enumeration.
+
+\subsection{The remaining prism
+family}\label{the-remaining-prism-family}
+
+\textbf{Affine coordinates for the prism.} If the three lateral planes
+have independent normals, move their concurrency point to the origin and
+use their three positive intersection rays as coordinates. Both
+triangular caps intersect every ray at positive distances; each cap lies
+strictly to one side of the other one, so one cap can be called the
+outer cap on all three rays. Scale outer intercepts to 1 and let the
+inner intercepts be \(a_1\le a_2,a_3<1\). Choose
+\(A=e_1,\ B=a_1e_1,\ C=e_2,\ D=e_3\), then affinely send \(A,B,C,D\) to
+\(0,e_1,e_2,e_3\). The remaining inner vertices are \[
+ C'=u B+(1-ru)C,\quad D'=vB+(1-rv)D,\quad
+ r=1-a_1,\quad u=(1-a_2)/r,\quad v=(1-a_3)/r.
+\] In the displayed chart, \(0\le r,u,v\le1\). If the three lateral
+normals are dependent, their rank is two (three distinct lateral
+planes); the connector lines are parallel. The prism is between two
+affine height functions over its triangular projection. Make the first
+height zero and scale the largest positive vertical edge to 1. The
+result is the same chart with \(r=0\), and \(u,v\) the other two
+positive vertical heights. Boundaries are included by continuity. The
+chart has the order symmetry \(u\leftrightarrow v\); write
+\(h=\max(u,v)\) and from now on assume \(u=h\). The three tetrahedra
+\(T_1=(A,B,C,D), T_2=(B,C',C,D), T_3=(B,C',D',D)\) triangulate the
+prism: they are cones from B over the outer face \(ACD\) and the
+triangulated opposite lateral face \(CC'D'D\). In units of \(|T_1|\)
+their volumes are \[
+ W_1=1,\quad W_2=(1-r)u=\lambda,\quad
+ W_3=(1-r)(1-ru)v=\Delta,\qquad L=1+\lambda+\Delta .
+\] Degenerate zero-volume cells continue to denote their affine
+barycentric sampling law. The \(r=1\) face and \(u=v=0\) are tetrahedra,
+with correct equality. For all other chart points at least one cap has
+positive volume. A zero \(v\) with positive u is the five-vertex shore
+and is handled strictly below.
+
+\subsection{Upper bounds on the prism
+integral}\label{upper-bounds-on-the-prism-integral}
+
+At every geometry, the expectation of the unsigned determinant for each
+event specifying how many of the four iid point labels take each
+tetrahedron is evaluated or bounded separately. Label probabilities are
+\(p_j=W_j/L\). The all-core event is known exactly and contributes
+\(J/L^5\), including the change of volume unit. The other quartic
+coefficients and their raw degree-(10,5,5) tied Bernstein tensor are
+bounded by the procedure in Appendix A. All signs are compared using
+\(J_{\rm lo}=8699/500000<J<87/5000=J_{\rm up}\). The half-widths use
+exact de Casteljau arithmetic.
+
+\textbf{Shore credit.} Put \(L_0=1+\lambda\), \(K_0=T_1\cup T_2\).
+Holding \(\lambda\) fixed, replace \(C'\) by \(X_s=sB+(L_0-s)C\) for
+\(0\le s\le L_0\). The two components retain volumes \(1,\lambda\);
+their union is the convex hull and endpoints are tetrahedra. The
+randomly sampled signed determinant at fixed labels and barycentric
+variables is affine in \(s\), since all point displacements are parallel
+to \(B-C\). Its expected absolute value is convex in \(s\). Calibrate
+the midpoint \(s=L_0/2\) simultaneously for \(\lambda\in[0,2/5]\):
+interpolate geometry at \(\lambda=0,2/5\), retain actual label weights
+\(1,\lambda\), remove the exact \(J/L_0^5\) term, and compare the
+degree-five upper mixed numerator to \(L_0^5-1\) by Bernstein
+coefficients. Two differently scaled geometry rows suffice; the exact
+maximal ratio is \[
+ \frac{40231932500090284113011551}{2413466441487891237437440000}
+ < {8339}/{500000}=J_{\rm lo}-{9}/{12500}.
+\] The implementation uses core-anchor m11, n5 to sharpen just the
+exactly-one-cap coefficients; other coefficients use m7, n4. This proves
+\(J-F(K_{\rm midpoint})\ge \gamma(1-L_0^{-5})\) with \(\gamma=9/12500\),
+for the entire \(\lambda\) interval. Convexity between the midpoint and
+each tetrahedral endpoint now gives \[
+ [J-F(K_0)]L_0^5 \ge
+ \frac{2\gamma\min(u,L_0-u)}{L_0}(L_0^5-1)
+ \ge 10\gamma\min(u,1-ru)\lambda(1+\lambda+\lambda^2).
+\tag{1}
+\] For the last bound use
+\(L_0^5-1=5\lambda(1+\lambda)(1+\lambda+\lambda^2)+\lambda^5\).
+
+For the full prism, the aggregate contribution with no T3 labels is
+\(F(K_0)L_0^5/L^5\), replacing five separate approximate coefficients,
+eliminating their numerical slack entirely. Let \(P\) be the certified
+raw polynomial upper for the remaining terms (divide by \(L^5\) on
+restoring volume units). There is one optional exact subtraction from P
+at a geometry corner: when the four T3 sampling vertices are the three
+vertices of the core facet BCD with one repeated, three core plus one T3
+has coefficient \(5J/L_g\) in the corner labels. Indeed the
+repeated-vertex law on that facet is Dirichlet (2,1,1); its symmetric
+g-average equals the uniform facet average, \(5J/4\). The latter follows
+by shaving a parallel slab from a tetrahedron and differentiating its
+affine-invariant mean: the first-order loss in the volume-scaled
+expectation is \(5Jp\) and also \(4p\mathbb E g\). At physical points
+this substitution subtracts known \(JQ\) from the raw remaining term,
+where \(Q=5W_1^4 W_3\sum_g\lambda_g 1_{\mathrm{exact\ facet},g}\). Here
+\(\lambda_g\) are geometry-corner interpolation weights, not the volume
+\(\lambda=W_2\).
+
+Thus the sufficient sign polynomial is \[
+ J_{\rm lo}(L^5-L_0^5-Q)-P+
+ 10\gamma f\lambda(1+\lambda+\lambda^2)\ \ge0
+ \quad\text{for both } f=u,\ 1-ru.
+\tag{2}
+\] Check (2) on a box using only polynomial coefficient signs; then it
+also holds for the minimum of the two f's. The extra sign term has raw
+degree at most (4,4,0), converted exactly to the same Bernstein basis.
+The remaining denominator \(L^5-L_0^5-Q\) is nonnegative (since
+\(Q\le5W_1^4W_3\)) and is \textbf{strictly positive when \(W_3>0\)} from
+the terms with at least two powers of \(W_3\). Thus \(J_{\rm lo}<J\)
+proves strict comparison even if an endpoint Bernstein sign is zero.
+When \(W_3=0\), either a tetrahedron is correctly an equality, or (1)
+gives strict shore loss because \(0<u<L_0\) and \(\lambda>0\). The
+tested (2) boxes all obey \(\lambda\le2/5\). In the rows using the old
+all-core stripping rather than (2), strictness instead follows from
+\(L^5-W_1^5>0\) when a cap is present.
+
+\subsection{\texorpdfstring{Near the tetrahedral edge:
+\(h=7/50\)}{Near the tetrahedral edge: h=7/50}}\label{near-the-tetrahedral-edge-h750}
+
+Extend \(T_1\) to the containing tetrahedron \(S=(A,B,E,F)\) with
+\(E=(1-ru)C/(1-u)\), \(F=(1-rv)D/(1-v)\). In its barycentric
+coordinates, the prism is cut by the plane with signed coefficients
+\(1,a,-aB_0,-aC_0\), where \(a=1-r>0,\ B_0=u/(1-u),C_0=v/(1-v)\). Write
+a uniform tetrahedral point as \((sQ,s(1-Q),(1-s)t,(1-s)(1-t))\), with
+\(Q,t\) independent uniform {[}0,1{]} and
+\(s\sim\operatorname{Beta}(2,2)\), independent. Conditioned on \(Q,t\),
+the deleted wedge restricts \(s\) to \[
+ s<H=\frac{x}{1+x},\qquad x=\frac{a}{a+(1-a)Q}\,(B_0t+C_0(1-t)).
+\] Here \(H\le h\le h_*=7/50\). The deletion mass is at most
+\(p_*=3h_*^2-2h_*^3=833/15625\); its conditional mean of s given any
+\(t\) is at most the truncated beta mean
+\(q=h_*(8-6h_*)/[4(3-2h_*)]=1253/13600\). This uses only monotonicity of
+truncated means, followed by averaging Q. Work in volume units of S.
+
+For the one-anchor expectation \(G_1\), let \(g\) be the expected
+determinant with three other iid uniform points in S. It is symmetric
+convex in the barycentric anchor. Average over the swap of A,B, clip the
+true t to \(t'\in[q/(2(1-q)),1-q/(2(1-q))]\), and apply Jensen
+conditionally on t in s. At all \(s\le q\), EF coordinates are both
+larger than or equal to \(s/2\), and after sorting the partial sums of
+the k largest coordinates, \(k=1,2,3\), decrease as s increases.
+Majorization thus bounds \(G_1\) below by the mean of
+\(g(q/2,q/2,(1-q)t',(1-q)(1-t'))\). The deleted marginal t density is
+proportional to \(E_Q W_0(x)\), with \(W_j'(x)=6x/(1+x)^{4+j}\) for
+\(j=0,1\) and \(W_j(0)=0\). Thus this density is convex (here
+\(x\le7/43<1/5\)). Symmetrize it about t=1/2; it and the lower profile
+both increase with \(|t-1/2|\), so Chebyshev bounds the mean below by
+the \emph{uniform} integral of that profile. Eight equal intervals in
+its nonflat portion are replaced by midpoints (lower Jensen); two other
+uniform samples are replaced by centers in an equal \(7^3\)-tetrahedra
+partition; the final absolute affine form is integrated exactly.
+Certified rational lower bound: \[
+ G_1\ge 38326810323625/1696958758518784.
+\]
+
+\textbf{Weighted edge gap lemma.} For a density proportional to a
+nonnegative increasing convex \(C^3\) function \(f\) on {[}0,1{]} with
+\(f'''\le0\), iid \(T,T'\) satisfy \[
+ \mathbb E|T-T'|\le D_*=1/3+7/3840.
+\] Proof: write \(j(t)=t-F(t)\), \(q_0(t)=t-t^3\), and
+\(I=\int j(t)(2t-1)dt\). Then the expected gap is \(1/3+2I-2\|j\|_2^2\).
+We claim \(\langle j,q_0\rangle\ge(32/7)I\). This is linear in the
+unnormalized density \(f\) after multiplying by its mass. By the
+assumptions its generating cone has \(1,t,t^2,t^2-(t-b)_+^2\) for
+\(0\le b\le1\) (integrate the nonnegative measure \(-f'''(b)db\) twice,
+adding \(f''(1)t^2/2\)). The claim holds for 1, t by symmetry and for
+\(t^2\) with equality. For \((t-b)_+^2\), the unnormalized cdf defect is
+\(((1-b)^3t-(t-b)_+^3)/3\); its integral against \(q_0-(32/7)(2t-1)\) is
+\(- (1-b)^3 b[88-72(1-b)+6(1-b)^2-(1-b)^3]/420\le0\). Subtract from the
+\(t^2\) generator. The claim follows. Cauchy--Schwarz and completing the
+square give the stated excess since \(\|q_0\|_2^2=8/105\) and
+\(I\le(7/32)\langle j,q_0\rangle\).
+
+For the two-anchor expectation \(G_2\), split each anchor between its EF
+point with weight \(1-s\) and its AB point with weight s. All terms
+except EF-EF are at most \(1/12\), by separate convexity and the
+two-distinct-vertices value. The EF-EF term is \(|t-t'|/12\). After
+weighting by \(1-s\), the new t density is proportional to
+\(E_Q W_1(x)\). On \(x\le7/43\), \(W_1'\ge0,W_1''\ge0,W_1'''\le0\),
+exactly the lemma's hypotheses. Reflect t if the original slope is
+negative. Hence, with \(\bar s\le q\), \[
+ G_2\le[1-(1-\bar s)^2(1-D_*)]/12
+ \le 35671734647/946995200000.
+\] Bonferroni for the four rejected-anchor events gives
+\(J-(1-p)^5F(K)\ge4pG_1-6p^2G_2\). Consequently it suffices that
+\(G_1-5J_{\rm up}/4>p[3G_2/2-5J_{\rm up}(1-p)/2]\); in bounding the
+right, take the maximum at p=0 or p=p\_* of the convex quadratic with G2
+upper substituted. The exact positive margin is
+\(16518939609773361639781/880380215296000000000000000\). The cap p is
+positive whenever the prism is non-tetrahedral in this range. See the
+exact rational checker \texttt{verify-transverse.cjs}.
+
+\subsection{Full coverage of the prism
+parameters}\label{full-coverage-of-the-prism-parameters}
+
+Use the tilted-corner test proved in Appendix B. It applies when
+\(r(1+u+v)\ge171/100\): in the outer tetrahedron the three intercepts
+are \(a=1-r,1-ru,1-rv\), total at most \(129/100\). Its use of
+\(G_2\le\sum_i a_i/56\) has the following self-contained proof. The
+two-anchor determinant, with both anchors sampled in this removed corner
+tetrahedron, is affine in each a\_i separately (both displacements are
+parallel when a\_i is varied). Hence \(G_2\) is separately convex in
+each a\_i, so check only cube vertices since the desired majorant is
+affine. With no active intercept or all three active the bounds are
+immediate (respectively 0 or J). With exactly one active axis two anchor
+coordinates along that edge are Beta(1,3); their mean absolute
+difference is \(3/14\), and the two-endpoint determinant mean is
+\(1/12\), giving \(1/56\). With two active axes the anchor is
+Dirichlet(2,1,1) on a face. Expand the wedge of the two anchor
+barycentric vectors in two-vertex wedges and use triangle inequality
+with the fixed-vertex expectation \(1/12\). For a coordinate pair of
+parameters \(\alpha_i,\alpha_j\), grouping and splitting are
+independent, so its expected absolute wedge coefficient is
+\(((\alpha_i+\alpha_j)/4)^2\,\mathbb E|B-B'|\) with iid
+Beta(\(\alpha_i,\alpha_j\)). The two (2,1) pairs give \(3/20\) each and
+the (1,1) pair \(1/12\), hence \(G_2\le23/720<2/56\). This completes the
+elementary part of the guard. The seven finite lower integrals and 14
+rational comparisons are in its checker; no continuity extrapolation
+beyond those proved bins.
+
+All lower/upper endpoints of the following table are included, with
+tetrahedral equality treated separately. Each box is exact continuous,
+and every subdivision leaf was proved by a nonnegative Bernstein
+polynomial sign or tilted guard.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+u=max(u,v)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+exact proof
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+accepted leaf counts
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}0,1{]} & {[}0,.14{]} & {[}0,u{]} & weighted transverse & analytic (8
+profile midpoint intervals) \\
+{[}0,.6{]} & {[}.135,.4{]} & {[}0,.4{]} & Bernstein, shore bound & 2
+core + 12 shore \\
+{[}0,.6{]} & {[}.4,1{]} & {[}0,1{]} & Bernstein, core bound & 1 core \\
+{[}.6,1{]} & {[}.125,.4{]} & {[}0,.4{]} & Bernstein, shore bound & 1
+shore \\
+{[}.6,1{]} & {[}.4,.75{]} & {[}0,.15{]} & Bernstein, core bound & 1
+core \\
+{[}.6,1{]} & {[}.4,.75{]} & {[}.15,.65{]} & Bernstein and tilted test &
+6 core + 5 tilted \\
+{[}.6,.8{]} & {[}.75,1{]} & {[}0,.65{]} & Bernstein and tilted test & 6
+shore + 1 tilted \\
+{[}.8,1{]} & {[}.75,1{]} & {[}0,.65{]} & Bernstein and tilted test & 5
+shore + 5 tilted \\
+{[}.6,.75{]} & {[}.65,1{]} & {[}.65,1{]} & Bernstein and tilted test &
+30 core + 30 tilted \\
+{[}.75,1{]} & {[}.65,1{]} & {[}.65,1{]} & \(0.75(1+2\cdot0.65)\ge1.71\)
+& tilted \\
+\end{longtable}
+
+This is an elementary interval union, not a measure estimate. For
+\(r\le0.6\) the first three rows cover every h. For \(r\ge0.6\) the
+first and fourth cover \(h\le0.4\); for \(h\ge0.4\) either \(v\le0.65\)
+(the middle rectangles) or both angles at least 0.65 (the last two
+rows). All cover boundaries overlap. The exact replay
+\texttt{verify-prisms.cjs} can regenerate the entire geometry without
+adjacent certificates (\texttt{-\/-full}); the separately supplied
+weighted transverse and tilted cut checkers cover the two analytic
+gates. The prior checks for final analytic ``tilted'' leaves only
+require a pointwise lower endpoint product, all valid throughout each
+closed leaf; the prism equality r=1 is excluded before using the strict
+tilted step.
+
+\subsection{Appendix A. Exact integration and Bernstein
+certificates}\label{appendix-a.-exact-integration-and-bernstein-certificates}
+
+\textbf{Pure quartics.} Use a chamber grid of \(m^3\) equal tetrahedra
+on the reference tetrahedron (the six simplex subdivisions of each unit
+cube, keeping those in the ordered-coordinate chamber). Condition each
+of the first two anchors on its cell and replace it by the barycentric
+randomized vertex of that cell, giving an upper bound by separate
+convexity. Rounded grid vertices have probability equal to their
+incidence count divided by \(4m^3\). With their difference d not zero,
+project the remaining two points along d into two coordinates orthogonal
+to a chosen nonzero component \(d_s\) via
+\(x\mapsto(d_s x_y-d_y x_s,d_s x_z-d_z x_s)\); divide the resulting
+absolute planar determinant by \(|d_s|\). For the two remaining iid
+independent projected points \(Z,Z'\),
+\(\mathbb E|\det(Z,Z')|=\operatorname{area}(\mathbb E[-Z,Z])/2\), first
+for finite support by the zonotope area formula, then by continuity.
+With heterogeneous labels the mixed coefficients are the corresponding
+planar mixed areas, monotone under inclusion separately.
+
+For each of the 4n sampled normal directions up to sign, the support
+function is an exact absolute affine integral on a uniform tetrahedron,
+evaluated by the sign-split divided-difference formula (the
+implementation uses its continuous repeated-node version). The
+circumscribed polygon using those supports gives an outer zonoid bound.
+For adjacent normals x,y with \(c_0=|x|^2\), \(c_1=|y|^2\),
+\(\mathrm{dot}=x\cdot y\ge0\), \(D=\det(x,y)>0\), the contribution for
+half the area is
+\((2c_0c_1 h_xh_y-\mathrm{dot}\,c_1h_x^2-\mathrm{dot}\,c_0h_y^2)/(2c_0c_1 D)\)
+summed over the half fan; it is obtained by adding the contributions
+from two consecutive support-line intersections. These circumscribed
+polygons share a refined normal fan (zero edge lengths allowed), so
+polarization gives the upper bounds for each mixed coefficient. Round
+support values downward in negative products and upward in positive
+products, then round the final divisions upward. The algorithm uses
+exact BigInt integers only. The once-cap refinement exploits
+exchangeability to round both fixed anchors in the core only, leaving a
+core+cap mixed planar procedure for the third and fourth anchors, so no
+full fine-grid four-point computation is needed.
+
+\textbf{Multiaffine aggregation.} Before tying r, give \(C'\) the r1
+coordinate and \(D'\) the r2 coordinate. Each raw signed determinant is
+multiaffine in \((r_1,r_2,u,v)\) by Cauchy--Binet on the six augmented
+vertex columns, so each vertex appears at most once per minor. The three
+weights are \(1,(1-r_1)u,(1-r_2)(1-r_1u)v\), also multiaffine. The
+corner weights \(\lambda_g\) interpolate raw determinants, and after
+division by total volume the Jensen weights are
+\(\eta_g=\lambda_g L_g/L\). They also interpolate \(W_j/L\). Expanding 4
+factors for label probabilities and 1 for Jensen gives a degree-five sum
+over five geometry indices. Multiply by \(L^5\): all the L\_g
+denominators cancel each time. Tie r1=r2 and index terms by the three
+total high-flag counts; divide by \(\binom{10}{i}\binom5j\binom5k\) to
+get the 396 Bernstein controls. For constant exact components use the
+substitutions in §2; no independent geometry evaluations are introduced
+by splitting. Coefficientwise signs on a de Casteljau leaf control the
+whole closed subbox.
+
+\subsection{Appendix B. The tilted-corner
+inequality}\label{appendix-b.-the-tilted-corner-inequality}
+
+Let the intercepts satisfy \(0<a_i\le1\) with sum at most 129/100. Put
+\(p=\prod_i a_i\), \(J=F(T)<J_U=87/5000\), and
+\(g(x)=\mathbb E_{T^3}|\det(X_2-x,X_3-x,X_4-x)|\). The cut-anchor mean
+is \(G(\mathbf a)=\mathbb E[g(\operatorname{diag}(\mathbf a)U)]\) with
+\(U\) uniform in \(T\). This is convex on \([0,1]^3\) by separate
+convexity of the absolute determinant in the anchor and integration,
+applied jointly to the linear dependence on \(\mathbf a\); it is
+symmetric in the coordinates. Two cut anchors satisfy \(G_2\le A/56\) as
+proved in the coverage section. Bonferroni gives the sufficient
+condition \[
+R(A,p,G)=4G-\frac{3A}{28}p-J_U(5-10p+10p^2-5p^3+p^4)>0.
+\tag{B.1}
+\] The guarantee is at least \(pR/(1-p)^5\) in normalized functional
+gap.
+
+The minimum of \(G\) at fixed sum \(A\) is at equal intercepts by
+symmetry and convexity. A certified lower at \(\mathbf a=(q,q,q)\) with
+value \(>J\) applies at every smaller sum \(A\le3q\): use convexity on
+the line joining \((A/3,A/3,A/3)\) to \((1,1,1)\), whose last value is
+\(J\). Exactly the same continuation argument works for unequal shapes
+toward \((1,1,1)\).
+
+For a skew bin with \(A_{\rm lo}\le A\le A_{\rm hi}\) and
+\(p\le p_{\rm hi}\), let \(m=\min a_i\). The elementary inequality
+\(p\ge m^2(A-2m)\) follows by minimizing the product of the remaining
+two nonnegative intercepts of fixed sum, both \(\ge m\); the displayed
+lower function is nondecreasing for \(0\le m\le A/3\). If
+\(m_*^2(A_{\rm lo}-2m_*)>p_{\rm hi}\), then \(m<m_*\). Extend the shape
+toward \((1,1,1)\) to total \(A_{\rm hi}\). Its resulting minimum is at
+most \(m_*+\frac{A_{\rm hi}-A_{\rm lo}}{3-A_{\rm lo}}(1-m_*)\). Pick any
+upper bound \(M\) on this minimum in the range
+\(0\le M\le A_{\rm hi}/3\). The resulting vector majorizes the
+three-vector \((M,(A_{\rm hi}-M)/2,(A_{\rm hi}-M)/2)\), so \(G\) of the
+resulting vector is at least the same mean on this least-dispersive
+surrogate. If the surrogate mean lower bound is \(>J\), convex
+continuation toward the all-ones comparator gives this same lower bound
+for the original shape.
+
+\subsubsection{Exact finite check}\label{exact-finite-check}
+
+The input and the determinant quadrature use rational arithmetic only.
+Divide each parent tetrahedron \(T\) (for the three uncut samples) into
+\(7^3=343\) equal small simplices in the standard
+chamber-of-three-ordered-coordinates grid, and round each parent point
+down to its small cell centroid. Successive Jensen inequalities make the
+rounded expectation a lower bound. With those three points fixed the cut
+anchor signed determinant is affine, so integrate its absolute value on
+\(L\) exactly by the sign-split third divided difference formula in
+Appendix A. The numerator floors are all downward; coincident centroids
+in the three other samples give zero. The seven profiles and certified
+lower bounds, presented in decimals here only for readability, are:
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Intercepts & Rounded lower bound (display) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((.41,.41,.41)\) & .02184823217366 \\
+\((.42,.42,.42)\) & .02161047511533 \\
+\((.43,.43,.43)\) & .02137620784526 \\
+\((.19,.535,.535)\) & .02208013941894 \\
+\((.185,.5525,.5525)\) & .02190994372669 \\
+\((.25,.52,.52)\) & .02166576504748 \\
+\((.31,.49,.49)\) & .02150626580418 \\
+\end{longtable}
+
+All required bins are: - \(A\le1.23\): equal .41. Use all admissible
+\(p\le .41^3\). - \(1.23\le A\le1.26\): for \(p\ge.025\) use equal .42
+with \(p\le.42^3\); otherwise use \(m_*=.17,M=.19\) and the fourth
+profile. - \(1.26\le A\le1.29\): for \(p\le.025\) use
+\(m_*=.166,M=.185\); for \(p\in[.025,.044]\) use \(m_*=.2368,M=.25\);
+for \(p\in[.044,.058]\) use \(m_*=.296,M=.31\). For \(p\ge.058\) use
+equal .43 with \(p\le.43^3\).
+
+On each bin the right side of (B.1), at its supplied fixed lower bound
+for \(G\), is decreasing in \(A\) and concave in \(p\), because the
+polynomial in the last parentheses has positive second derivative
+\(20-30p+12p^2\) here. Use the top \(A\) and both endpoints of the
+stated product range. The exact minimum among the fourteen rational
+tests is \[
+7494635671374412360971/632744557760000000000000000
+>.00001184,
+\] attained at the last bin's \(p=.058\) endpoint. The floor concerns
+the sufficient difference in (1), not a uniform functional gap as
+\(p\to0\). The seven exact rational integrals and the fourteen
+comparisons are reproduced by the program \texttt{verify-tilted.cjs}.
+
+\subsection{Verification}\label{verification}
+
+The core verifier uses only exact integer arithmetic. Its full mode
+constructs all bounds from scratch, with no numerical receipt files
+required. Run the three programs with Node.js:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{node}\NormalTok{ verify{-}prisms.cjs }\AttributeTok{{-}{-}full}
+\ExtensionTok{node}\NormalTok{ verify{-}transverse.cjs}
+\ExtensionTok{node}\NormalTok{ verify{-}tilted.cjs}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{AI Usage}\label{ai-usage}
+
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identified the problem, developed the reduction and the
+exact verification procedure, checked the argument, and drafted this
+note. Alexey Kravatskiy directs the project and curates the results.
+
+\subsection{References}\label{references}
+
+{[}1{]} S. Campi, A. Colesanti and P. Gronchi. ``A note on Sylvester's
+problem for random polytopes in a convex body.'' \emph{Rendiconti
+dell'Istituto di Matematica dell'Università di Trieste} 31 (1999),
+79--94. \href{https://rendiconti.dmi.units.it/volumi/31/06.pdf}{Full
+text}.
+
+{[}2{]} C. Buchta and M. Reitzner. ``The convex hull of random points in
+a tetrahedron: solution of Blaschke's problem and more general
+results.'' \emph{Journal für die reine und angewandte Mathematik} 536
+(2001), 1--29. \href{https://doi.org/10.1515/crll.2001.050}{DOI}.
+
+{[}3{]} J.-F. Marckert and L. Morin. ``The Sylvester question in
+\(\mathbb R^d\): convex sets with a flat floor.'' \emph{Electronic
+Journal of Probability} (2026).
+\href{https://doi.org/10.1214/26-EJP1563}{DOI}.
+
+{[}4{]} D. Beck. ``On random simplex picking beyond the Blaschke
+problem.'' \emph{Methodology and Computing in Applied Probability}
+(2026). \href{https://doi.org/10.1007/s11009-026-10277-8}{DOI}.
+
+\end{document}
