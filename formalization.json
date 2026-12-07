@@ -79,8 +79,8 @@
     "work": "Lean checks the [finite weighted-container upper bound](lean/WeightedSidonContainers.lean) and the [finite modular lower construction](lean/WeightedSidonLifts.lean), with distinct Sidon sets and exact integer-activity weight."
   },
   "one-sample-forecast": {
-    "inputs": "The real logarithm interpretation and passage from rational to real-valued forecasts remain outside Lean; the finite measure tables and all rational forecast optima are derived, not assumed.",
-    "work": "[Lean checks](lean/OneSampleForecast.lean) the two four-state Bernoulli laws, their identical first joint law, all four optima over arbitrary rational forecasts, and the exact distinct optimized likelihood ratios. The same first law cannot identify positive gain."
+    "inputs": "No external mathematical hypotheses. Mathlib’s real logarithm is used; the examples start from a uniform four-state source and conditional Bernoulli draws.",
+    "work": "[Lean checks the full counterexample](lean/README.md): identical one-observation laws, Bayes optima over all real policies, exact gains 0 and (3/4) log(4/3), and the general finite posterior-composition identity."
   },
   "alexander-square-endpoint-perimeter": {
     "inputs": "[Bezdek–Connelly–Csikós (2006), Corollary 1 and Proposition 3](https://pi.math.cornell.edu/~connelly/Bezdek-Connelly-Csikos.pdf#page=3): ball-hull perimeter duality and the case with all source points on the ball-hull boundary.",

@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial obstructions and cyclic progression colorings},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\T}}
+\title{Polynomial obstructions and cyclic progression colorings}
+\author{Alexey Kravatskiy}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question~3.3 of Alweiss's \emph{New Obstacles to Multiple
+Recurrence} in the negative. For all sufficiently large moduli there are
+uniformly colorable cyclic three-term progression hypergraphs whose step sets
+meet every joint neighborhood of zero specified by any bounded family of
+bounded-degree polynomial phases with zero constant term. The proof
+uses Alweiss's theorem over the integers, a finite subcover in coefficient
+space, and a two-part subdivision that prevents wrapped progressions.
+\end{abstract}
+
+Let \(\T=\mathbb R/\mathbb Z\), and write \(\dist{u}\) for distance to zero in
+\(\T\). For \(E\subset\mathbb Z/N\mathbb Z\) with \(0\notin E\), the cyclic
+progression hypergraph with step set \(E\) has the triples
+\(\{x,x+s,x+2s\}\) for \(x\in\mathbb Z/N\mathbb Z\), \(s\in E\), whenever
+the three vertices are distinct.
+
+\begin{theorem}
+There is an integer \(C\) with the following property. For every pair of
+positive integers \(k,d\) and every \(\varepsilon>0\), there is a finite
+nonempty set \(F\subset\mathbb N\) such that, for all integers
+\(N>4\max F\), the cyclic progression hypergraph with step set
+\(\bar F\subset\mathbb Z/N\mathbb Z\) is \(C\)-colorable. Moreover, for each
+such \(N\) and any \(k\) polynomials \(P_1,\ldots,P_k\) over
+\(\mathbb Z/N\mathbb Z\) of degree at most \(d\) and with \(P_i(0)=0\),
+there is \(s\in F\) with
+\[
+ \max_{1\le i\le k}\dist{P_i(\bar s)/N}<\varepsilon .
+\]
+In the displayed expression any integer representative of \(P_i(\bar s)\)
+may be divided by \(N\).
+\end{theorem}
+
+\begin{proof}
+Use Alweiss \cite[Definitions 1.8, 1.10 and Theorem 1.14]{alweiss}.
+It gives \(S\subset\mathbb N\) and an \(r\)-coloring \(c\) of
+\(\mathbb N\) with no monochromatic three-term progression of positive
+difference in \(S\). For every finite family of ordinary real polynomials
+with zero constant term, there is \(s\in S\) at which all values
+are arbitrarily close to zero modulo one, simultaneously. This is the
+ordinary-polynomial special case of the stated nil-Bohr recurrence. Equivalently, apply recurrence to the individual monomials
+at tolerance \(\varepsilon/d\) and use the triangle inequality in \(\T\).
+
+Fix \(k,d,\varepsilon\). For each \(s\in S\) the set
+\[
+ U_s=\left\{(\alpha_{ij})\in\T^{kd}:
+       \max_{1\le i\le k}\dist{\sum_{j=1}^d s^j\alpha_{ij}}
+         <\varepsilon\right\}
+\]
+is open, since \(s^j\) is integral. These sets cover the compact coefficient
+torus. Choose \(F\subset S\) indexing a finite subcover, and put \(D=\max F\).
+
+\newpage
+For \(N>4D\) color the integer representatives \(0\le x<N\) by
+\[
+ \bigl(c(x+1),\ \mathbf 1_{\{2x\ge N\}}\bigr).
+\]
+This uses \(C=2r\) colors, independent of \(k,d,\varepsilon,N\).
+If \(x+2s<N\), the three representatives form the original integer
+progression; its \(c\)-colors are not all equal. If \(x+2s\ge N\), then
+\(x\ge N-2s>N/2\), while \(0\le x+2s-N<2s<N/2\).
+The first and last vertices therefore have different second colors.
+Also \(0<s\le D<N/4\), so the three vertices are distinct.
+
+Lift the nonconstant coefficients of \(P_i\) to integers \(b_{ij}\).
+For \(s\in F\), the class of \(P_i(\bar s)/N\) in \(\T\) is exactly
+\(\sum_{j=1}^d s^j(b_{ij}/N)\). Apply the finite-subcover property to
+\(\alpha_{ij}=b_{ij}/N\bmod1\).
+\end{proof}
+
+\paragraph{Question 3.3.}
+Use \(k=m\), \(d=\max(2,m)\) and \(\varepsilon=1/m\), then choose an
+increasing sequence of odd primes \(p_m>4\max F_m\). For any proposed
+uniform integer \(K\), take \(m\ge K\). Every list of \(K\) quadratics
+with zero constant term can be padded with zero polynomials. Some
+\(s\in F_m\) has all \(K\) normalized values of norm
+\(<1/m\le1/K\), so the \(K\) sets in that question do not cover the
+generating set. This proves the negative answer for the question's
+prime moduli. It makes no assertion about Question~3.4, where the
+characteristic is fixed and the dimension grows, or about the
+first-order Katznelson question.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identified the finite cyclic question, developed the
+transfer from the integer theorem, checked the quantifiers, and drafted
+this note. Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{1}
+\bibitem{alweiss}
+R.~Alweiss, \emph{New Obstacles to Multiple Recurrence},
+\href{https://arxiv.org/abs/2511.21680v4}{arXiv:2511.21680v4}, 8 November
+2026 (first posted 26 November 2025).
+See \href{https://arxiv.org/pdf/2511.21680v4\#page=5}{Theorem 1.14}
+and \href{https://arxiv.org/pdf/2511.21680v4\#page=17}{Question 3.3}.
+\end{thebibliography}
+\end{document}

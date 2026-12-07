@@ -1,5 +1,15 @@
-# One sample does not determine the gain of the second: Lean certificate
+# Lean verification: one sample does not determine the gain of another
 
-Companion to [the 4 December 2026 note](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/probability-and-statistics/one-sample-forecast/solution.md). The file starts from the uniform four-state source and exact conditional Bernoulli probabilities, not a supplied table. It derives the equal one-sample joint laws and unequal two-sample masses; proves all four global optima among arbitrary rational Bernoulli forecasts, with no denominator bound; and checks the exact ratios of optimized weighted likelihoods. For each history, weights are joint masses multiplied by sixteen. Taking 1/16 times the natural log of the after/before ratio recovers the gain for expected log loss. In experiment A the ratio is (4/3)^12, yielding (3/4)ln(4/3); in B it is 1. The formal final theorem excludes every Boolean rule of the full first joint law from correctly deciding positive gain in both experiments. The elementary log/product correspondence, real (rather than rational) forecast extension, and general posterior-law composition are outside the file.
+[OneSampleForecastFull.lean](OneSampleForecastFull.lean) verifies the [full counterexample](../solution.md) from the uniform four-state input and two conditional Bernoulli experiments. The observable joint laws of the target and first observation agree. The gains from a second observation are different: `(3/4) * Real.log (4/3)` in A and zero in B. The optima are proved over all real forecast policies, with extended log loss at the endpoints. The endpoint `no_log_gain_rule` rules out deciding positive gain from the first joint law alone.
 
-Replay `lean OneSampleForecast.lean`. Lean 4.33.0-pre local WASM finished with Problems 0. `finite_counterexample` uses Quot.sound; `all_four_optima` uses propext, Classical.choice, Quot.sound; `exact_gain_comparison` is axiom-free. No custom axioms, no sorry.
+The file also proves `combined_posterior_law` for conditionally independent finite observation blocks and a positive prior, including zero-probability observation branches. Neither the probability tables nor the fusion identity are assumptions. The kernel reports only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The earlier rational-only [certificate](OneSampleForecast.lean) is retained alongside the full version.
+
+## Replay
+
+From a Mathlib checkout at `0df444a360eaa60ab8c11dca51a86af692955474` with Lean 4.33.1:
+
+```sh
+lake env lean -j1 -M 3000 --stdin < /path/to/OneSampleForecastFull.lean
+```

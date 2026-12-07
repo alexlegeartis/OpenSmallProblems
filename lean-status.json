@@ -7,5 +7,6 @@
   "noninduced-oriented-erdos-hajnal": "external",
   "caccetta-haggkvist-robust-domination": "external",
   "ordowski-implies-pomerance": "mathlib",
-  "sun-implies-machale": "mathlib"
+  "sun-implies-machale": "mathlib",
+  "one-sample-forecast": "mathlib"
 }

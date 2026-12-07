@@ -38,5 +38,6 @@
   "lee-noel-disjoint-edge-threshold": "Proof",
   "planar-firey-deficit-profile": "Proof",
   "nonseparable-homothetic-triangle-chains": "Proof",
-  "ordowski-implies-pomerance": "Reduction"
+  "ordowski-implies-pomerance": "Reduction",
+  "alweiss-cyclic-recurrence-counterexample": "Refutation"
 }

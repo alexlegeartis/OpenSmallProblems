@@ -9,7 +9,7 @@
 - [PDF note](note.pdf)
 - [Markdown proof](solution.md)
 - [LaTeX source](note.tex) and [bibliography](references.bib)
-- [Lean check: identical first laws, different gains](lean/README.md)
+- [Lean verification: exact Bayes gains and posterior composition](lean/README.md)
 - [Exact finite-probability check](verify.py), runnable with `python3 verify.py`
 
 To reproduce the PDF, run `latexmk -pdf note.tex` in this directory.
