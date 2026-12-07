@@ -1,4 +1,4 @@
-# A smooth four-dimensional lattice polytope with nonintegral first adjoint
+# The sharp denominator of the first adjoint in dimension four
 
 **Alexey Kravatskiy · 7 December 2026**
 
@@ -8,7 +8,9 @@
 
 ## Answer
 
-No. An explicit smooth four-dimensional family has a full-dimensional first adjoint with vertex $(2,1,1,5/2)$. Its integer hull is also four-dimensional when $m\ge5$. The original family satisfies the integer decomposition property; the example rules out a direct extension of the three-dimensional lattice-adjoint argument, not the four-dimensional Oda conjecture.
+No. The sharp bound is denominator two: every vertex of a nonempty first adjoint belongs to half the original lattice, even if the adjoint is lower-dimensional. An explicit smooth family has a first adjoint with vertex $(2,1,1,5/2)$, and both the adjoint and its integer hull can be four-dimensional.
+
+The original family has the integer decomposition property. The denominator theorem does not settle Oda's conjecture on integer decomposition.
 
 - [Proof](solution.md)
 - [PDF](note.pdf) · [LaTeX](note.tex) · [Bibliography](refs.bib)

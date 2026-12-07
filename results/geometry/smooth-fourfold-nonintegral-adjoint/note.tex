@@ -1,51 +1,329 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A smooth four-dimensional lattice polytope with nonintegral first adjoint},pdfauthor={Alexey Kravatskiy}}
+\hypersetup{pdftitle={The sharp denominator of the first adjoint in dimension four},pdfauthor={Alexey Kravatskiy}}
 \newtheorem{theorem}{Theorem}
-\title{A smooth four-dimensional lattice polytope\\with nonintegral first adjoint}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\title{The sharp denominator of the first adjoint in dimension four}
 \author{Alexey Kravatskiy}
 \date{7 December 2026}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-We give an explicit negative answer to a question of Di Rocco, Haase, Nill, and Paffenholz: the first adjoint of a smooth four-dimensional lattice polytope with interior lattice points need not be a lattice polytope. Both the adjoint and its integer hull can be four-dimensional. The original polytopes have the integer decomposition property.
+The nonempty first adjoint of any smooth four-dimensional lattice polytope is
+half-integral. The bound is sharp, even when both the adjoint and its integer
+hull are four-dimensional and the original polytope has the integer
+decomposition property. The example gives a negative answer to a question of
+Di Rocco, Haase, Nill, and Paffenholz concerning integrality.
 \end{abstract}
 
-If \(P\subset\mathbb R^d\) is a full-dimensional lattice polytope, write
+Let \(M\) be a lattice, with dual \(N\). A full-dimensional lattice polytope
+\(P\subset M_{\mathbb R}\) is smooth if the primitive inward normals of the
+facets incident to each vertex form a basis of \(N\). With the irredundant
+primitive facet description \(P=\{x:\langle u_i,x\rangle\ge c_i\}\), put
 \[
- P=\{x:\langle u_i,x\rangle\ge b_i\text{ for every }i\},
+ P_s=\{x:\langle u_i,x\rangle\ge c_i+s\}.
 \]
-with one primitive integral inward normal \(u_i\) for each facet. Its first adjoint \(P^{(1)}\) is defined by replacing every \(b_i\) by \(b_i+1\). Its lattice points are exactly the interior lattice points of \(P\). Di Rocco, Haase, Nill, and Paffenholz~\cite[Remark~4.6]{DHNP} asked whether \(P^{(1)}\) must be a lattice polytope for smooth \(P\) of dimension four with interior lattice points, and anticipated a negative answer.
+The first adjoint is \(P_1\). Its lattice points are precisely the interior
+lattice points of \(P\), since \(c_i\) and the pairings at lattice points are
+integers. Di Rocco, Haase, Nill, and Paffenholz~\cite[Remark 4.6]{DHNP}
+asked whether \(P_1\) must be integral for smooth \(P\) of dimension four
+with interior lattice points, and anticipated a negative answer.
+Curtis and Liu~\cite[Lemma 4]{CL} use integrality of the first adjoint
+within their three-dimensional argument.
 
 \begin{theorem}
-For every integer \(m\ge4\), the lattice polytope
-\[
- P_m=\{(y,t)\in\mathbb R^3\times\mathbb R:
- y\ge (1,0,0),\quad 2t-y_1-y_2-y_3\ge0,\quad 1\le t\le m\}
-\]
-is smooth, has an interior lattice point, and has a full-dimensional first adjoint whose vertex \((2,1,1,5/2)\) is not integral. The polytope \(P_m\) itself has the integer decomposition property.
+\label{thm:half}
+Let \(P\) be a smooth four-dimensional lattice polytope in \(M_{\mathbb R}\).
+If \(P_1\) is nonempty, all its vertices belong to \(\tfrac12M\), including
+when \(P_1\) is not full-dimensional. The denominator bound is sharp.
 \end{theorem}
 
-\begin{proof}
-Write \(a=(1,0,0)\) and \(\Delta_3=\operatorname{conv}(0,e_1,e_2,e_3)\subset\mathbb R^3\). The section of \(P_m\) at height \(t\) is \(a+(2t-1)\Delta_3\). Hence \(P_m\) is the convex hull of its two integral tetrahedral sections at \(t=1,m\). All six inequalities define facets. At a vertex, the incident facet normals are one of \(\pm e_4\) and three of \(e_1,e_2,e_3,(-1,-1,-1,2)\), now in \(\mathbb Z^4\). These normals are primitive and form an integral basis: expansion along \(\pm e_4\) reduces the determinant to that of the identity in three dimensions, or the same matrix with one column replaced by \((-1,-1,-1)\). Thus \(P_m\) is smooth. The point \((2,1,1,3)\) satisfies every facet inequality strictly.
+\section{Wall relations}
 
-The primitive facet shifts give
+If \(P_1\ne\varnothing\), then \(P_s\) is full-dimensional for \(0\le s<1\):
+for \(x\in P_1\) and \(y\) in the interior of \(P\), the point
+\(sx+(1-s)y\) satisfies all inequalities of \(P_s\) strictly.
+An original inequality, once redundant, is strictly redundant thereafter.
+Indeed, the minimum of its left side over the polytope with that inequality
+omitted, minus its right side, is convex as a function of \(s\) by linear
+programming duality: it is a supremum of affine functions. If it is ever
+nonnegative, the dual has a feasible nonnegative conic representation of
+its normal, so the minimum is bounded below at every parameter in question.
+This convex function is negative at zero because the original inequality
+was a facet. A secant through zero and the first nonnegative value shows
+that it is strictly positive thereafter. Consequently active rays always
+retain their original integral constant terms \(c_i\).
+
+We use the standard toric description of a wall of a projective simplicial
+fan, including for a singular simplicial fan
+\cite[Section~6.4 and Sections~15.3--15.4]{CLS}.
+The support vector in a fixed fan describes a divisor increasing in the
+direction \(K=-\sum_\rho D_\rho\), since its coefficients are \(-c_i-s\).
+At a wall time \(s_0<1\) it is nef, and the contraction comes from its zero
+face in the cone of curves. Each extreme ray of this face is
+\(K\)-negative, because its divisor degree was positive before \(s_0\)
+and becomes zero at \(s_0\). By the extremal contraction description
+\cite[Proposition 15.4.1, Lemma 15.4.2, and Proposition 15.4.5]{CLS},
+an extreme ray has primitive circuit relation
 \[
- P_m^{(1)}=\{(y,t):y\ge (2,1,1),\quad 2t-y_1-y_2-y_3\ge1,\quad 2\le t\le m-1\}.
+ \sum_{a\in A}\lambda_a a=\sum_{b\in B}\lambda_b b,\qquad
+ \lambda_i\in\mathbb Z_{>0}.
+ \tag{1}
 \]
-The first two conditions force \(t\ge5/2\), and the section at \(t=5/2\) is the single point \((2,1,1,5/2)\). This is a vertex. Since \(m-1>5/2\) and the higher sections are nondegenerate tetrahedra, the adjoint is four-dimensional. Its integer hull is its intersection with \(t\ge3\): this cut is the convex hull of the integral sections at \(3,m-1\) and removes no lattice point. If \(m\ge5\), that hull is also four-dimensional.
+Here \(A=J_-\), \(B=J_+\) in \cite{CLS}: the invariant divisor
+intersections have the indicated signs, and the old maximal cones
+locally omit one ray of \(B\) at a time and keep a common complementary
+link. For the small case, see \cite[Theorem 15.3.13(d) and its Claim 2]{CLS};
+for the divisorial case this is the star subdivision description in the
+proof of \cite[Proposition 15.4.5(b)]{CLS}. We have \(|A|+|B|\le5\).
+The full-dimensionality of \(P_{s_0}\) excludes fiber-type contractions, so
+\(A\ne\varnothing\).
 
-To prove the integer decomposition property, let \((y,t)\in kP_m\cap\mathbb Z^4\), where \(k\ge1\). Split \(t\in[k,km]\) into integers \(t_j\in[1,m]\), \(1\le j\le k\). There are at most \(2t-k=\sum_j(2t_j-1)\) coordinate units in the nonnegative integer vector \(y-ka\). Distribute these units among \(k\) vectors \(r_j\) with respective total-coordinate capacities \(2t_j-1\), retaining the coordinate of each unit. Then \((a+r_j,t_j)\in P_m\cap\mathbb Z^4\) and \((y,t)=\sum_j(a+r_j,t_j)\).
-\end{proof}
+In an old cone omitting \(b\in B\), multiply the slack of the
+\(b\)-inequality by \(\lambda_b\) and use (1). It is
+\(\sum_A\lambda_a c_a-\sum_B\lambda_b c_b-s\Delta\), where
+\(\Delta=\sum_B\lambda_b-\sum_A\lambda_a\).
+It is positive before \(s_0\) and vanishes at \(s_0\). Thus
+\[
+ \Delta>0,\qquad s_0\Delta\in\mathbb Z. \tag{2}
+\]
+For a fixed complementary link the determinant of the old cone omitting
+\(b\) is \(\kappa\lambda_b\) for a positive integer \(\kappa\), by cofactors
+and primitivity of the circuit relation. For a divisorial circuit
+\(A=\{a\}\), the new determinant is \(\kappa\lambda_a\).
+The exceptional invariant divisor \(E_a\) has negative intersection with
+the contracted ray. Its image has dimension \(4-|B|\). The fiber fan is
+the fan of the proper subsets of \(B\), in the quotient of its saturated
+span by \(\mathbb Za\) \cite[Lemma 15.4.2 and Proposition 15.4.5(b)]{CLS}.
+In particular, if \(a=b_1+b_2+b_3\) in a smooth fan, \(b_1,b_2,b_3\)
+form a basis of their saturated span: replace \(a\) by the omitted
+\(b_i\) in an old unimodular basis. Modulo \(a\), their images are the
+two basis rays and their negative sum. The fibers over the image
+curve are therefore \(\mathbb P^2\).
 
-The example concerns the adjoint, not a failure of the integer decomposition property in dimension four. In particular, the lattice-adjoint step in the three-dimensional proof of Curtis and Liu~\cite[Lemma~4]{CL} does not have a direct four-dimensional analogue.
+\section{All candidate times before 1}
+
+We preserve the following invariant: every maximal cone has determinant
+\(1\), or determinant \(2\) with its unique nonzero relation modulo
+\(2N\) equal to the sum of all four generators. It holds initially by
+smoothness. With all old determinants one, the \(B\)-coefficients are
+all one, and (2), \(0<s_0<1\), and \(|A|+|B|\le5\) leave only
+\[
+\begin{array}{ccl}
+ s_0&(|A|,|B|)&\text{relation}\\
+ \toprule
+ 1/3,\ 2/3 &(1,4)& a=b_1+b_2+b_3+b_4\\
+ 1/2 &(1,3)& a=b_1+b_2+b_3\\
+ 1/2 &(1,4)& 2a=b_1+b_2+b_3+b_4 .
+\end{array}
+\tag{3}
+\]
+Only the last case creates determinant two. Its stated modulo-two
+relation follows from the circuit, and is unique by the determinant.
+
+Now consider \(1/2<s_0<1\) and old cones satisfying the invariant,
+so \(\Delta\ge3\). Work with one fixed maximal link. If all its
+old cone determinants are one, (3) applies, leaving \(s_0=2/3\).
+If the determinants are mixed, then \(\kappa=1\). Omitting a
+ray of coefficient two, the circuit modulo two gives a nonzero
+dependence in that cone. It must use all four remaining generators,
+so there is no complementary link and all the other coefficients
+are odd. In particular exactly one \(B\)-coefficient is two.
+If \(|A|\ge2\), then \(\sum_B\lambda_b\le4\) and
+\(\sum_A\lambda_a\ge2\), impossible. Thus the only case is
+\[
+ (|A|,|B|)=(1,4),\qquad a=2b_1+b_2+b_3+b_4,\qquad s_0=3/4, \tag{4}
+\]
+and the new determinant is one.
+
+If all old determinants for the link are two and \(\kappa=1\),
+the same modulo-two argument allows at most one \(B\)-coefficient
+of two, making \(\Delta\ge3\) impossible. If \(\kappa=2\), the
+only possible \(\Delta\ge3\) is the relation
+\(a=b_1+b_2+b_3+b_4\). Comparing it modulo two with the all-four
+relation in the old cone omitting \(b_i\) makes \(b_i=0\bmod 2N\),
+contradicting primitivity. This completes the list, provided
+simultaneous contractions preserve the asserted local replacements.
+
+\section{Simultaneous contractions}
+
+First consider a full-rank divisorial circuit
+\[
+ m_a a=\sum_{j=1}^4 m_j b_j,\qquad \Delta=\sum_jm_j-m_a,
+\]
+one of the \((1,4)\) cases in (3) or (4).
+Its four old cones \(K_i=\cone(a,b_j:j\ne i)\) exhaust the
+star of \(a\), and their vertices reach the same point \(x_0\)
+at \(s_0\). Suppose an exterior adjacent old cone
+\(\cone(z,b_j:j\ne i)\) also reaches \(x_0\), so that its old
+wall with \(K_i\) collapses. Write the primitive relation as
+\[
+ p a+q z=\sum_j A_j b_j,\qquad p,q>0,\quad A_i=0.
+\]
+The cofactor formula bounds \(p+q\) by the sum of the two old
+determinants. The positive slack of \(z\) on \(K_i\) before collapse
+gives \(D=p+q-\sum_j A_j>0\) and \(s_0D\in\mathbb Z\).
+In all listed full-rank cases the reduced denominator of \(s_0\)
+equals \(\Delta\), hence \(D=k\Delta\), \(k\ge1\).
+
+Let \(\ell_h\in M_{\mathbb R}\) take the value \(1\) on each
+generator of \(K_h\). Its old vertex is \(x_0-(s_0-s)\ell_h\).
+Because \(z\) is tight at \(x_0\) but not incident to this old
+simple vertex, \(\ell_h(z)<1\). Also
+\(\ell_h(b_h)=1-\Delta/m_h\). Pairing the exterior relation with
+\(\ell_h\) gives \(A_h\ge1-km_h\). At least one \(A_j\) is
+positive: otherwise the exterior relation is a nonzero
+nonnegative dependence among normals tight at \(x_0\), making
+\(P_s\) empty for \(s>s_0\), a contradiction.
+Using this positive coefficient and the lower bounds for the other
+two indices \(r,l\ne i\) yields
+\[
+ p+q-3\ \ge\ k(\Delta-m_r-m_l).
+ \tag{5}
+\]
+For the smooth \((1,4)\) replacement in (3), the right side is
+positive and \(p+q\le3\). For the creation of determinant two in
+(3), the right side is nonnegative and \(p+q\le2\) because the
+old fan is smooth. For (4), if \(K_i\) is smooth then
+\(p+q\le3\) and \(m_r+m_l\le3<\Delta\); if \(K_i\) is singular
+it omits the weight-two ray, so \(m_r+m_l=2\), and the right
+side is at least two whereas \(p+q\le4\). In every case (5) is
+impossible. Thus no exterior old wall of this cluster collapses.
+
+If another contraction with a distinct center meets that cluster
+in an old maximal cone containing both centers, its center is
+\(b_i\) for some \(i\). Its local cluster at this shared cone is
+connected through collapsing old walls and therefore must be
+inside the four-cone cluster just analyzed. Only three cones in
+it contain \(b_i\), ruling out another \((1,4)\) contraction.
+A \((1,3)\) contraction would take exactly those three cones;
+its link could only be \(a\), and its relation
+\(b_i=\sum_{j\ne i}b_j\) would contradict independence.
+Two distinct extreme rays cannot have the same divisor as the
+full-rank contraction: it sends that whole divisor to a point,
+so all curves in the divisor are in its one numerical ray.
+
+It remains to consider two \((1,3)\) contractions at \(s_0=1/2\).
+They also cannot have the same exceptional divisor and distinct
+numerical rays. The two maps from that divisor go to projective
+curves, with general fibers \(\mathbb P^2\). The second map is
+constant on a general fiber of the first, since any morphism
+from \(\mathbb P^2\) to a projective curve is constant: otherwise
+the pullback of an ample divisor would be nonzero and have
+self-intersection zero. A line in such a fiber would belong to
+both numerical rays.
+
+For distinct centers suppose a maximal old cone contains both.
+Write its basis as \(a,b,c,r\), and the first circuit as
+\(a=b+c+d\), with link \(r\). The second center is \(b,c,\) or
+\(r\); two of its outer rays are visible in this same cone.
+If its visible pair meets \(\{b,c\}\), the adjacent old cone
+across the wall omitting the common visible ray must be the
+same in both descriptions, forcing the missing ray of the
+second circuit to equal \(d=a-b-c\). Its coefficient \(+1\)
+at the second center contradicts the coefficient of \(d\)
+in the displayed basis. If the visible pairs are disjoint,
+the second center is, up to interchanging \(b,c\), \(b\);
+its visible pair is \(a,r\), and its missing ray is \(z=b-a-r\).
+The relation \(c+d+r+z=0\) is a positive dependence among
+normals tight at the common limit vertex. It would make
+\(P_s\) empty as soon as \(s>s_0\). This contradiction excludes
+shared old maximal cones.
+
+We have shown that the exceptional divisors of distinct numerical
+rays in the contraction face are disjoint. Indeed two invariant
+divisors meet only when their rays lie in a common old maximal
+cone. Each \(E_i\) is effective and \(\mathbb Q\)-Cartier because
+the old fan is simplicial. It pairs negatively with its own
+extreme ray \(R_i\) and trivially with every other \(R_j\).
+An invariant curve with nonzero class in the contraction face
+is a nonnegative combination of the \(R_i\). Its negative pairing
+with some \(E_i\) implies that the curve lies in \(E_i\).
+It is disjoint from the other \(E_j\), so all other coefficients
+vanish. Thus the collapsing walls are exactly those in the
+disjoint elementary contractions, with no further collapsed
+walls merging their replacements.
+
+\section{Taking the limit}
+
+The resulting normal fan at each \(s_0<1\) is simplicial.
+The new cones satisfy the stated determinant invariant by
+(3) and (4), and all other cones are unchanged. The remaining
+facet supports at \(s_0\) describe this fan and stay in its
+open ample chamber just afterward. The dropped center inequalities
+are redundant immediately afterward: in their circuits the sum
+of the surviving outer weights is greater than the center weight,
+and equality held at \(s_0\). These outer rays are not themselves
+removed because the exceptional divisors are disjoint.
+Previously redundant constraints remain so. This verifies the
+induction for the actual \(P_s\) with all original inequalities.
+
+For \(s<1\) sufficiently close to \(1\), each vertex thus comes
+from a fixed system of four original facet equalities of
+determinant one or two. Evaluating the same affine branch at \(1\)
+gives a point of \(\tfrac12 M\) by Cramer's rule, since the
+right sides \(c_i+1\) are integers. The nested compact sets
+\(P_s\) converge to \(P_1\). Every vertex of \(P_1\) is uniquely
+exposed by some functional and hence is a limit of maximizing
+vertices from the finitely many branches. This proves the
+upper bound even when faces collapse at \(1\).
+
+\pagebreak[3]
+\section{A sharp example}
+
+Work in the standard lattice of \((y,t)\in
+\mathbb R^3\times\mathbb R\). For an integer \(m\ge4\), take
+\[
+ P=\{(y,t):y\ge(1,0,0),\quad 2t-y_1-y_2-y_3\ge0,\quad 1\le t\le m\}.
+\]
+With \(a=(1,0,0)\) and the standard tetrahedron \(\Delta_3\),
+the section at \(t\) is \(a+(2t-1)\Delta_3\). The endpoint
+tetrahedra at \(1,m\) show that \(P\) is integral. At every vertex,
+the primitive facet normals are one horizontal normal
+\(\pm e_4\) and three of \(e_1,e_2,e_3,(-1,-1,-1,2)\);
+their determinant has absolute value one by expansion along
+the horizontal normal. Thus \(P\) is smooth, and
+\((2,1,1,3)\) is an interior lattice point.
+The unit inward shifts give
+\[
+ P_1=\{(y,t):y\ge(2,1,1),\quad 2t-y_1-y_2-y_3\ge1,\quad 2\le t\le m-1\}.
+\]
+The lowest section \(t=5/2\) is the nonintegral vertex
+\((2,1,1,5/2)\), and the adjoint is four-dimensional. Its
+integer hull is the cut \(t\ge3\), since this cut has integral
+endpoint sections at \(3,m-1\). For \(m\ge5\) the integer hull
+is four-dimensional as well.
+
+Finally this \(P\) has the integer decomposition property.
+If \((y,t)\in kP\cap\mathbb Z^4\), split \(t\) into integers
+\(t_j\in[1,m]\) for \(1\le j\le k\). The three coordinates of the
+nonnegative integer vector \(y-ka\) have total at most
+\(\sum_j(2t_j-1)\). Distribute these coordinate units among
+\(k\) vectors \(r_j\) with respective capacities \(2t_j-1\),
+retaining the coordinate of each unit.
+The lattice points \((a+r_j,t_j)\) are in \(P\) and sum to
+\((y,t)\). The denominator result does not assert the integer
+decomposition property for arbitrary smooth four-dimensional
+polytopes.
 
 \section*{AI Usage}
-OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identified the question in the literature, constructed the counterexample, checked the argument, and drafted this note. Alexey Kravatskiy directs the project and curates the results.
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identified the question in the literature, constructed the
+sharp example, developed and checked the proof, and drafted this note.
+Alexey Kravatskiy directs the project and curates the results.
 
 \begin{thebibliography}{9}
+\bibitem{CLS}
+D.~A.~Cox, J.~B.~Little, and H.~K.~Schenck,
+\href{https://pi.math.cornell.edu/~tsh/cornell-only/cox-little-schenck-toric.pdf#page=779}{\emph{Toric Varieties}},
+Graduate Studies in Mathematics \textbf{124}, American Mathematical Society, 2011,
+especially \href{https://pi.math.cornell.edu/~tsh/cornell-only/cox-little-schenck-toric.pdf#page=785}{Section~15.4}.
+
 \bibitem{DHNP}
 S.~Di Rocco, C.~Haase, B.~Nill, and A.~Paffenholz,
 \href{https://doi.org/10.2140/ant.2013.7.2417}{Polyhedral adjunction theory},
@@ -54,7 +332,7 @@ S.~Di Rocco, C.~Haase, B.~Nill, and A.~Paffenholz,
 
 \bibitem{CL}
 J.~Curtis and G.~Liu,
-\emph{Integer decomposition property of three-dimensional smooth polytopes: a shorter proof},
+\href{https://arxiv.org/abs/2610.17270}{Integer decomposition property of three-dimensional smooth polytopes: a shorter proof},
 \href{https://arxiv.org/abs/2610.17270}{arXiv:2610.17270} (2026).
 \end{thebibliography}
 \end{document}
