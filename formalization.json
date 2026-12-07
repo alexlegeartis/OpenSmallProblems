@@ -44,8 +44,8 @@
     "work": "Formalize the support-sensitive refinement of the counting bound and the transfer from girth-at-least-five graphs to typical induced-cycle-free graphs."
   },
   "typical-k2t-free-graphs": {
-    "inputs": "[Füredi's sharp extremal asymptotic](https://doi.org/10.1006/jcta.1996.0067) and [Yang's deferred-constraint encoding, §§2–3](https://arxiv.org/html/2611.39808v1#S3), together with [the local matching inequalities](https://arxiv.org/html/2610.39595v1#S5).",
-    "work": "Check that the encoding preserves the marks on original vertex pairs, then formalize the weighted bound and simultaneous concentration over cuts."
+    "inputs": "The input plan supplies the container selectors, per-port capacity, and deletion budget. Their existence, the real activity extension, and the asymptotic graph counting argument are not checked.",
+    "work": "[Lean checks](lean/TypicalK2tMarkedEncoding.lean) exact reconstruction and injectivity for the marked original pairs, the matching condition on split edges, and the finite weight transfer with a factor W^D for removed edges."
   },
   "weighted-k33-free-graphs": {
     "inputs": "Real log and exponential bounds connecting the recurrence to the reciprocal Taylor estimates are outside Lean. The large-degree argument and the transfer from weighted matchings to graph pressure are not checked.",
