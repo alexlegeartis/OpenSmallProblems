@@ -52,8 +52,8 @@
     "work": "[Lean checks](lean/WeightedK33FiniteBranch.lean) all 25 finite degree/pair inequalities for 3≤d≤7, the transfer from rational Taylor bounds to a strict branch coefficient, and integer comparisons used at the appendix endpoints."
   },
   "sun-implies-machale": {
-    "inputs": "[Sun’s Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11) and the standard conjugacy-class count for the specified semidirect product; group construction is not formalized.",
-    "work": "[Lean checks the arithmetic reduction](SunMacHale.lean), including the exact exception list and the witness for 21, and derives the spectrum condition from the explicit group-theoretic premise."
+    "inputs": "[Sun’s Conjecture 3.4(i)](https://arxiv.org/pdf/0803.3737v7#page=11) is the stated premise. The finite group construction and conjugacy-class count are proved in Lean; no separate published theorem is assumed.",
+    "work": "[Lean checks the full implication](lean/README.md): every odd integer greater than three occurs as the number of conjugacy classes of a nonabelian group of odd order, realized by a single affine group."
   },
   "erdos-912-factorial-exponents": {
     "hypothesis": "[Montgomery–Soundararajan's quantitative uniform Hardy–Littlewood input, Eq. (20)](https://arxiv.org/pdf/math/0409258#page=5), in the range of polylogarithmic shifts specified in the note.",

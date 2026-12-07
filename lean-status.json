@@ -6,5 +6,6 @@
   "erdos-pomerance-distinct-divisor-monotonicity": "external",
   "noninduced-oriented-erdos-hajnal": "external",
   "caccetta-haggkvist-robust-domination": "external",
-  "ordowski-implies-pomerance": "mathlib"
+  "ordowski-implies-pomerance": "mathlib",
+  "sun-implies-machale": "mathlib"
 }
