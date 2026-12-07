@@ -1,0 +1,7 @@
+{
+  "erdos-982-convex-octagons": "mathlib",
+  "star-binary-periodicity": "mathlib",
+  "ulam-words-exponential-growth": "mathlib",
+  "bellman-rhombus-diagonal": "external",
+  "erdos-pomerance-distinct-divisor-monotonicity": "external"
+}
