@@ -10,7 +10,7 @@
 
 Yes, if the classical Ewald conjecture holds for smooth reflexive polytopes in arbitrary dimensions. The proof first obtains integral generation by projecting a smooth reflexive polytope. In ranks three and four convexity converts integral generation into a basis. Integral generation follows in all dimensions under the same assumption.
 
-**Dimension four.** The same implication now holds in rank four, by a new exact, computer-assisted convex-basis theorem. See the [rank-four proof](rank-four.md), [standalone Node verifier](verify-rank-four.js), and [shorter index-five certificate](index-five-cutoff.md).
+**Dimension four.** The same implication now holds in rank four, by a new exact, computer-assisted convex-basis theorem. The complete argument is in [the unified proof](solution.md), with a [standalone Node verifier](verify-rank-four.js) and a [shorter index-five certificate](index-five-cutoff.md).
 
 **Lean scope (ranks up to three).** The coordinate proof checks basis extraction and symmetric lattice projection; see [the explicit geometric inputs and replay](lean/README.md).
 

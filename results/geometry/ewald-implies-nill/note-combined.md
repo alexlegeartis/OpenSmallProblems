@@ -3,25 +3,32 @@ title: "The classical Ewald conjecture implies Nill’s conjecture in dimensions
 author: Alexey Kravatskiy
 date: 7 December 2026
 abstract: >-
-  Assume that the classical Ewald conjecture holds for smooth reflexive polytopes in all dimensions. We prove that the symmetric lattice points of every smooth lattice polytope with the origin in its interior generate its lattice. In dimensions three and four they contain a lattice basis, proving the corresponding cases of Nill’s generalized conjecture conditionally. The new dimension-four step is a general convex-basis theorem, established by a quotient classification and exact computational certificates. The Lean material applies to the dimension-three argument.
+  For a smooth lattice polytope \(P\) with the origin in its interior, let \(E(P)\) be the lattice points that belong to both \(P\) and \(-P\). Nill asks whether \(E(P)\) contains a lattice basis; the classical Ewald conjecture asks the same for smooth reflexive polytopes. Assuming classical Ewald in all dimensions, an elementary suspension gives integral generation for every smooth lattice polytope. We prove an unconditional basis-extraction theorem for origin-symmetric convex sets in ranks at most four, and thereby establish the implication to Nill's conjecture in dimensions three and four. The rank-three argument is elementary. The rank-four argument classifies the possible minimum-index quotients and uses a finite exact certificate.
 geometry: margin=1in
 fontsize: 11pt
-colorlinks: true
+header-includes:
+  - '\widowpenalty=10000'
+  - '\clubpenalty=10000'
+  - '\emergencystretch=2em'
 ---
 
-# Dimension three and the integral-generation step
+# 1. Statements
 
-### Primary formulation and comparison
+Let \(M\) be a lattice, and let \(P\subset M_{\mathbb R}\) be a full-dimensional lattice polytope with \(0\in\operatorname{int}P\). Write
+\[
+E(P)=P\cap(-P)\cap M .
+\]
+Smoothness means that the primitive outward normals at each vertex form a basis of the dual lattice. For a smooth reflexive \(P\), the classical Ewald conjecture asserts that \(E(P)\) contains a basis of \(M\); this is equivalent to the dual formulation in Ewald [1, Conjecture 2]. Nill's generalized conjecture drops reflexivity [2, Conjecture 1.5].
 
-Ewald's original [1988 paper, Conjecture 2](https://doi.org/10.1007/BF02187895) is stated in dual coordinates: every dual of a smooth reflexive polytope can be carried by a unimodular map into the cube. Equivalently, the symmetric lattice points \(E(P)=M\cap P\cap(-P)\) contain an \(M\)-basis for every smooth reflexive \(P\), in arbitrary dimensions. See Crespo–Pelayo–Santos, [*Ewald's Conjecture and integer points in algebraic and symplectic toric geometry*, PLMS 132 (2026), e70144](https://doi.org/10.1112/plms.70144), Conjecture 1.2 and its dual-form footnote. Their Conjecture 1.5 records Nill's 2009 extension of the same **unimodular basis** claim to every smooth lattice polytope with the origin in its interior. They state that ordinary Ewald implies the real spanning property for general smooth P (not dimension by dimension); Section 7 proves dimension two and only partial results for higher dimension, Proposition 7.7 covering dimension three when the origin is at lattice height one from both facets of an edge.
+**Theorem 1 (conditional).** If the classical Ewald conjecture holds in all dimensions, then \(E(P)\) generates \(M\) for every smooth \(P\) with \(0\in\operatorname{int}P\), and contains a basis when \(\dim P\le4\).
 
-**Theorem:** Assuming classical Ewald in arbitrary dimension, \(E(P)\) generates \(M\) as an abelian group for every smooth lattice \(P\) with \(0\in\operatorname{int}P\). Consequently all such \(P\) in dimension at most three have a unimodular basis in \(E(P)\), proving the entire dimension-three case of Nill's generalized conjecture conditionally.
+**Theorem 2 (unconditional).** Let \(L\) have rank at most four, and let \(K=-K\) be convex in \(L_{\mathbb R}\). If \(K\cap L\) generates \(L\), it contains a basis of \(L\).
 
-**Lean scope.** The coordinate-model check proves the symmetric lattice projection and the basis-extraction argument in ranks one through three. The quotient and determinant model, convex closure and the existence of an outside representative are explicit inputs; the real-polytope bridge and classical Ewald remain in the mathematical statement.
+The proof has two steps: a suspension gives generation, and Theorem 2 extracts a basis from the generating set. In the first step the reflexive polytope can have higher dimension than \(P\); Ewald restricted to dimensions three and four is therefore not the hypothesis of Theorem 1.
 
-### Part I: smooth reflexive lift, exact projection of symmetric lattice points
+# 2. The smooth reflexive suspension
 
-The lift below is the polytope form of Voskresenskii and Klyachko’s iterated elementary suspension (1984/1985, [Proposition 9](https://www.mathnet.ru/links/9f08e605f2538e06615e6a5fe8011317/im1445_eng.pdf#page=23)).
+We use the iterated elementary suspension of Voskresenskii and Klyachko [3, Proposition 9] and record explicitly what it does to symmetric lattice points.
 
 Let \(M=\mathbb Z^n\) and write the irredundant facet system in primitive outward coordinates as
 \[
@@ -34,19 +41,17 @@ Set \(r_i=c_i-1\), \(R=\sum_i r_i\). Add \(r_i\) private variables \(y_{ij}\) fo
   \langle a_i,x\rangle+\sum_{j=1}^{r_i}y_{ij}\le1\quad(1\le i\le m)\}
  \subset\mathbb R^{n+R}.
 \]
-Put \(t_{ij}=1+y_{ij}\). The projection onto \(x\) is exactly \(P\), and the fiber is \(\prod_i(c_i-\langle a_i,x\rangle)\Delta_{r_i}\), with \(\Delta_r=\operatorname{conv}(0,e_1,\ldots,e_r)\) and trivial zero-dimensional blocks allowed. Fibers bounded, \(Q\) bounded, and the origin meets every displayed inequality strictly in \((x,y)\)-coordinates.
+Put \(t_{ij}=1+y_{ij}\). The projection onto \(x\) is exactly \(P\), and the fiber is \(\prod_i(c_i-\langle a_i,x\rangle)\Delta_{r_i}\), with \(\Delta_r=\operatorname{conv}(0,e_1,\ldots,e_r)\) and trivial zero-dimensional blocks allowed. The fibers are bounded, so \(Q\) is bounded; and the origin meets every displayed inequality strictly in \((x,y)\)-coordinates.
 
-A vertex of \(Q\) projects to a vertex \(v\) of \(P\): if \(x\) is in the relative interior of a positive-dimensional face, take distinct nearby \(x_\pm\) in that same face with midpoint \(x\) and preserve the barycentric coordinate weights of each \(t\)-simplex fiber; the fiber radii vary affinely in \(x\), so the proposed point is the midpoint of distinct lifts. A vertex above \(v\) is a product of fiber vertices. For each non-tight block at \(v\) its \(r_i\) active coordinate or sum rows form an integral basis of that fiber coordinate lattice (either the signed identity, or one coordinate row is replaced by the all-ones row). For each tight block, all \(r_i\) coordinate inequalities and the sum inequality are tight, the fiber is zero, and an integer row operation on the sum row leaves its primitive base normal \(a_i\). The \(n\) tight base normals form a unimodular basis by smoothness of \(P\). This gives exactly \(n+R\) tight rows with determinant \(\pm1\) at every vertex (including \(r_i=0\)), and all right sides are integral, hence \(Q\) is a smooth lattice polytope. Each actual facet comes from the displayed system and its normal is primitive, either a coordinate vector or a row containing \(+1\) fiber coefficients or the original primitive \(a_i\) for \(r_i=0\). Thus all facet distances from the origin equal one, so \(Q\) is reflexive (in particular no extra interior lattice point). No fan-refinement or genericity hypothesis on the \(c_i\) is required.
+A vertex of \(Q\) projects to a vertex \(v\) of \(P\): if \(x\) is in the relative interior of a positive-dimensional face, take distinct nearby \(x_\pm\) in that same face with midpoint \(x\) and preserve the barycentric coordinate weights of each \(t\)-simplex fiber; the fiber radii vary affinely in \(x\), so the proposed point is the midpoint of distinct lifts. A vertex above \(v\) is a product of fiber vertices. For each non-tight block at \(v\) its \(r_i\) active coordinate or sum rows form an integral basis of that fiber coordinate lattice (either the signed identity, or one coordinate row is replaced by the all-ones row). For each tight block, all \(r_i\) coordinate inequalities and the sum inequality are tight, the fiber is zero, and an integer row operation on the sum row leaves its primitive base normal \(a_i\). The \(n\) tight base normals form a unimodular basis by smoothness of \(P\). This gives exactly \(n+R\) tight rows with determinant \(\pm1\) at every vertex (including \(r_i=0\)), and all right sides are integral, hence \(Q\) is a smooth lattice polytope. Each actual facet comes from the displayed system and its normal is primitive, either a coordinate vector or a row containing \(+1\) fiber coefficients or the original primitive \(a_i\) for \(r_i=0\). Thus all facet distances from the origin equal one, so \(Q\) is reflexive (in particular no extra interior lattice point).
 
 The projection \(\pi:\mathbb Z^{n+R}\to\mathbb Z^n\) is a surjection of lattices. Moreover
 \[
  \pi(E(Q))=E(P).
 \]
-The forward containment follows from \(Q\) projecting to \(P\) and commutation with negation. Conversely if \(x\in E(P)\), then \(|a_i\cdot x|\le c_i=r_i+1\). The sum over a block of \(r_i\) integers each in \(\{-1,0,1\}\) can be any integer in \([-r_i,r_i]\). Choose it to bring \(|a_i\cdot x+\sum_j y_{ij}|\) down to at most one. Independently in each block this gives \((x,y)\in E(Q)\). (For lattice-generation implication only the forward containment was needed.) A classical Ewald basis of \(E(Q)\) projects to a set generating all of \(M\) over \(\mathbb Z\). In general it need not project to a subcollection of size \(n\) with determinant \(1\); lattice generation only certifies gcd of maximal minors equal to one.
+The forward containment follows from \(Q\) projecting to \(P\) and commutation with negation. Conversely if \(x\in E(P)\), then \(|a_i\cdot x|\le c_i=r_i+1\). The sum over a block of \(r_i\) integers each in \(\{-1,0,1\}\) can be any integer in \([-r_i,r_i]\). Choose it to bring \(|a_i\cdot x+\sum_j y_{ij}|\) down to at most one. Independently in each block this gives \((x,y)\in E(Q)\). A classical Ewald basis of \(E(Q)\) projects to a set generating all of \(M\) over \(\mathbb Z\). The projected set generates the lattice, but need not itself furnish a basis. The remaining step is an extraction theorem.
 
-### Part II: elementary rank-three convex basis lemma
-
-**Lemma.** Let \(K=-K\) be a convex subset of a real vector space with lattice \(L\) of rank at most three, and suppose \(K\cap L\) generates \(L\). Then \(K\cap L\) contains a basis of \(L\).
+# 3. Basis extraction in ranks one through three
 
 Ranks one and two: choose independent vectors in \(K\cap L\) of minimal positive index \(D\) and let \(U\) be their sublattice. If there is a nonidentity coset in \(L/U\), choose a representative with coordinates in \([-1/2,1/2]\) in the chosen basis. The \(\ell_1\) sum in ranks at most two is at most one, so this representative lies in the centered crosspolytope on the chosen vectors, a subset of \(K\). It has a nonzero coordinate of absolute value at most \(1/2\), hence replacing that basis column yields a positive determinant strictly smaller than \(D\), contradiction.
 
@@ -58,27 +63,9 @@ Since \(K\cap L\) generates \(L\), pick \(u\in(K\cap L)\setminus U\). Flip signs
 \]
 because the two coordinates other than a maximum sum to at least one. This also covers \(\theta=1\) when all are \(1/2\). Thus \(w\in K\cap L\). Replacing any \(v_i\) by \(w\) gives index \(D/2=1\). This proves the lemma.
 
-Apply the lemma with \(K=P\cap(-P)\) and Part I. This is a complete implication to the full \(n=3\) case, not just the origin-next-to-edge subcase. The assumption is Ewald for the generally higher-dimensional smooth reflexive \(Q\); dimension-three Ewald alone does not suffice.
+# 4. Basis extraction in rank four
 
-### Lean replay
-
-[Lean source and replay instructions](lean/README.md). The code uses a direct finite argument in place of the averaging proof: a short difference with a zero coordinate forces each quotient projection to be injective. A coset with first numerator one then rules out index greater than two, and the signed convex combination rules out index two. The replay also checks the integer lifting in every private facet block.
-
-### References
-
-1. G. Ewald, *On the classification of toric Fano varieties*, Discrete & Computational Geometry 3 (1988), 49–54. [DOI](https://doi.org/10.1007/BF02187895), Conjecture 2.
-2. L. Crespo, Á. Pelayo, and F. Santos, *Ewald's Conjecture and integer points in algebraic and symplectic toric geometry*, Proceedings of the London Mathematical Society 132 (2026), e70144. [DOI](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/plms.70144); [arXiv:2310.10366](https://arxiv.org/abs/2310.10366) (2023).
-
-3. V. E. Voskresenskii and A. A. Klyachko, *Toroidal Fano varieties and root systems*, Math. USSR-Izvestiya 24 (1985), 221–244. [DOI](https://doi.org/10.1070/IM1985v024n02ABEH001229). [Proposition 9](https://www.mathnet.ru/links/9f08e605f2538e06615e6a5fe8011317/im1445_eng.pdf#page=23).
-
-
-# Dimension four
-
-**Theorem 1 (unconditional).** Let \(L\) be a full lattice in a four-dimensional real vector space, and \(K=-K\) be convex. If \(K\cap L\) generates \(L\) as an abelian group, it contains a lattice basis.
-
-**Theorem 2 (conditional).** Assume the classical Ewald conjecture for smooth reflexive polytopes in arbitrary dimension. Then for every smooth four-dimensional lattice polytope \(P\) with \(0\in\operatorname{int}P\), the set \(E(P)=P\cap(-P)\cap\mathbb Z^4\) contains a unimodular basis. In fact, only lattice generation of \(E(Q)\) for the single smooth reflexive suspension \(Q\) constructed below is needed. This is the full dimension-four case of Nill's generalized conjecture under the stated hypothesis; it does not prove the classical Ewald conjecture, and its hypothesis is not classical Ewald restricted to dimension four.
-
-### 1. Minimum-index basis and quotient classification
+## The minimum-index quotient
 
 Choose an independent four-tuple in \(K\cap L\) of least positive lattice index \(D\), and change real coordinates so that this tuple is the standard basis. Now \(L\supseteq\mathbb Z^4\), \(H=L/\mathbb Z^4\subset(\mathbb R/\mathbb Z)^4\) has order \(D\), and \(K\) contains \(C=\{x:\|x\|_1\le1\}\) by symmetry and convexity. If any \(w\in K\cap L\) has \(0<|w_i|<1\), replacing \(e_i\) by \(w\) gives smaller positive index \(D|w_i|\), a contradiction. Hence every nonzero \(h\in H\) has centered Lee weight \(\ell(h)=\sum_i\operatorname{dist}(h_i,\mathbb Z)>1\); a centered representative of weight at most 1 would be in \(C\) with a fractional nonzero coordinate. As a coarse check, Minkowski's first theorem gives \(D\le24\) from \(\operatorname{vol}(C)=2/3\), \(\det L=1/D\), and the absence of nonzero lattice points in the open crosspolytope.
 
@@ -96,9 +83,9 @@ If \(D\) is even, the involution has weight at least \(3/2\). The nonzero weight
 \]
 where numerators are divided by \(D\).
 
-This is not the Euclidean successive-minima problem. [Keller–Martinet–Schürmann (2012)](https://arxiv.org/abs/0904.3110) classify Minkowskian sublattices generated by representatives of Euclidean successive minima; see also [Minkowski bases, Korkin–Zolotarev bases and successive minima](https://arxiv.org/abs/2106.03183). Their Euclidean hypotheses do not immediately yield the arbitrary origin-symmetric convex \(K\) assertion here. Nor would real span suffice: \(C\cap(\mathbb Z^4+\tfrac12(1,1,1,1)\mathbb Z)\) spans \(\mathbb R^4\) but generates only \(\mathbb Z^4\).
+This is a minimum-index problem for an arbitrary origin-symmetric convex set, not the classification of sublattices generated by Euclidean successive minima [4]. Integral generation matters: the crosspolytope in the lattice \(\mathbb Z^4+\tfrac12(1,1,1,1)\mathbb Z\) contains points spanning \(\mathbb R^4\) but generating only \(\mathbb Z^4\).
 
-### 2. Generator reduction and analytic cases
+## Generator reduction and analytic cases
 
 If \(H\ne0\), lattice generation gives a point \(u\in K\cap L\) in a unit generator class (automatic for prime indices; for index four the even classes alone generate a proper subgroup). It suffices to prove that \(\operatorname{conv}(C,u)\) contains a lattice point with a nonzero coordinate of modulus less than one. Reflect coordinates so \(u_i\ge0\); a nonintegral coordinate below one settles the matter directly. When a chosen half or fractional target \(r\) is prescribed in coordinate \(i\) of a coset of \(L/\mathbb Z^4\), choose nearest coset representatives in the other coordinates. At \(0\le t<1\), membership in the hull follows exactly if
 \[
@@ -150,13 +137,13 @@ d & \mathbb E B_\alpha & \max_{\rm grid}\mathbb E H_\alpha & \max_{\rm grid}\mat
 \]
 For reproduction, the two grid maxima of the same type occur respectively at \(331/200\) and \(1003/200\); the different type at \(7/4\). Each such expected tail function is \(1/2\)-Lipschitz in \(\beta\) because \(H_\eta\) is 1-Lipschitz and \(\mathbb E s=1/2\). Hence add \(1/800\) to each grid bound on \([1,20]\). For \(\beta\ge20\), each odd harmonic of the distance series has coefficient magnitude at most \(2/(\pi^2k^2)\), and the absolute triangular multiplier is at most \(1/(\pi^2k^2\beta^2R^2)\). Thus each tail is bounded by \(1/4+1/(48\cdot20^2 R_{\min}^2)\), with \(R_{\min}=14/100\) or \(12/100\); this is below the corresponding enlarged compact bounds. Summing gives deviation bounds \(0.961576\) and \(0.953174\). Adding \(3/80\) or \(5/108\) remains strictly below 1. This proves (1) for all \(A\ge40\) at index three and all \(A\ge54\) at index five, uniformly in all tail frequencies. The exact grid routine is part of the standalone certificate; the formulas, input rows, and the rational acceptance margins are all supplied above.
 
-### 3. Exhaustive finite certificates, including all unbounded tails
+## From unbounded tails to a finite certificate
 
 At fixed finite anchor \(a=A/d\), use the coset with positive anchor \(1/d\) to force the bad-vector localization. Write \(U\) for the other three coordinates of the actual generator and \(f+\mathbb Z^3\) for its actual tail residue; the chosen witness target is \(h+\mathbb Z^3\), not necessarily \(f+\mathbb Z^3\). For the origin-symmetric \(\ell_1\) ball \(C_R^{(3)}\), the possible tail points at time \(t\) are \(tU+C_{R(t)}^{(3)}\), with \(R(t)=1-t-|1/d-at|\). Their union for \(0\le t\le T=(d+1)/(d+A)\) is a full-dimensional closed convex body, namely the projection of the lifted convex hull of the balls at \(t=0,1/A,T\), the last of radius zero. If a bad \(U\) exists this body is disjoint from \(h+\mathbb Z^3\).
 
-By [Averkov–Codenotti–Macchia–Santos (2021), §5](https://arxiv.org/abs/1907.06199), its width in some primitive \(m\in\mathbb Z^3\) is \(<3.972<4\). At \(t_0=1/A\) it contains a ball of radius \(1-1/A\ge2/3\), so \(q=\|m\|_\infty\le2\). For \(s=m\cdot U\) the width is the sum, over both signs, of the maxima of \(\pm t_j s+R(t_j)q\) over the three knots; in particular \(T|s|+(1-1/d)q\) is a lower bound. Thus \(D'=ds\) ranges over a finite explicitly enumerated integer list of first right-hand sides in the generating residue. A sign normalization on primitive \(m\) loses nothing.
+By the three-dimensional flatness bound [5, Theorem 5.2], its width in some primitive \(m\in\mathbb Z^3\) is \(<3.972<4\). At \(t_0=1/A\) it contains a ball of radius \(1-1/A\ge2/3\), so \(q=\|m\|_\infty\le2\). For \(s=m\cdot U\) the width is the sum, over both signs, of the maxima of \(\pm t_j s+R(t_j)q\) over the three knots; in particular \(T|s|+(1-1/d)q\) is a lower bound. Thus \(D'=ds\) ranges over a finite explicitly enumerated integer list of first right-hand sides in the generating residue. A sign normalization on primitive \(m\) loses nothing.
 
-Let \(c\) be the nearest level in \(m\cdot h+\mathbb Z\) to \(t_0s\), let \(|m_\ell|=q\), and intersect with \(m\cdot x=c\). In lifted coordinates this is \(m\cdot e=c-ts\), so the lifted section is determined solely by \((m,s,c)\), independent of the as-yet unknown \(U\) beyond \(m\cdot U=s\). Drop coordinate \(\ell\). At \(t_0\) the projected section contains a translated \(\ell_1\) ball of radius \(\rho=(1-1/A-|c-t_0s|/q)/2>0\): the omitted coordinate changes by at most the \(\ell_1\) size of the retained displacement. Its projected affine lattice has difference lattice \(\{z\in\mathbb Z^2:\widehat m\cdot z=0\bmod q\}\) and dual \(\mathbb Z^2+\mathbb Z\,\widehat m/q\), by primitivity. The planar flatness theorem of [Hurkens (1990)](https://doi.org/10.1016/0024-3795(90)90010-A) yields normal \(w=k/q\) of width at most \(9/4>1+2/\sqrt3\) (the earlier four-half verifier uses \(5/2\)). In particular \(\|k\|_\infty\le q\,(\text{width cap})/(2\rho)\). Take the lifted section vertices from original vertices on the level and intersections of vertex pairs on opposite sides, which generate the whole section by decomposing convex coefficients across the equality. Testing width on every ordered pair of these rational vertices bounds all possible \(E=d\,k\cdot U_{\widehat\ell}\); keep its exact generating-residue congruence. Division and comparison are rational; the odd verifier can clear one common denominator. This gives a second independent integer normal (its coefficient at \(\ell\) is zero). Consequently every bad \(U\) is on a finite enumerated list of affine lines.
+Let \(c\) be the nearest level in \(m\cdot h+\mathbb Z\) to \(t_0s\), let \(|m_\ell|=q\), and intersect with \(m\cdot x=c\). In lifted coordinates this is \(m\cdot e=c-ts\), so the lifted section is determined solely by \((m,s,c)\), independent of the as-yet unknown \(U\) beyond \(m\cdot U=s\). Drop coordinate \(\ell\). At \(t_0\) the projected section contains a translated \(\ell_1\) ball of radius \(\rho=(1-1/A-|c-t_0s|/q)/2>0\): the omitted coordinate changes by at most the \(\ell_1\) size of the retained displacement. Its projected affine lattice has difference lattice \(\{z\in\mathbb Z^2:\widehat m\cdot z=0\bmod q\}\) and dual \(\mathbb Z^2+\mathbb Z\,\widehat m/q\), by primitivity. The planar flatness theorem of Hurkens [6] yields normal \(w=k/q\) of width at most \(9/4>1+2/\sqrt3\) (the earlier four-half verifier uses \(5/2\)). In particular \(\|k\|_\infty\le q\,(\text{width cap})/(2\rho)\). Take the lifted section vertices from original vertices on the level and intersections of vertex pairs on opposite sides, which generate the whole section by decomposing convex coefficients across the equality. Testing width on every ordered pair of these rational vertices bounds all possible \(E=d\,k\cdot U_{\widehat\ell}\); keep its exact generating-residue congruence. Division and comparison are rational; the odd verifier can clear one common denominator. This gives a second independent integer normal (its coefficient at \(\ell\) is zero). Consequently every bad \(U\) is on a finite enumerated list of affine lines.
 
 
 **Inclusive ranges and exact rounding.** Set \(C_3=993/250\). A primitive first normal may be replaced by its negative to make its first nonzero coordinate positive, without changing width. Every permissible \(D'=ds\) lies in the closed integer interval \([-U,U]\), \(U=\lfloor d(C_3-R(0)q)/T\rfloor\), since width is at least \(T|s|+R(0)q\). Include equality in that interval and in testing the width at its three knots; keep \(D'\equiv m\cdot (df)\pmod d\), and discard an all-nonnegative normal only if it violates the applicable lower coordinate bound. Similarly include \(\|k\|_\infty\le\lfloor C_2q/(2\rho)\rfloor\) for the rational planar cap \(C_2\), and take one sign of the primitive nonzero normal in that dual lattice. Primitivity of \(k/q\) refers to the projected dual, and may be enforced by testing the divisors of the coordinate gcd of \(k\) for continued congruence admissibility.
@@ -169,26 +156,35 @@ A positive coefficient gives the floor of the quotient as inclusive upper bound,
 
 On each compatible line write \(U=b+s v\) with primitive integer \(v\), integer \(s\) constrained by minimum and ordering conditions. Congruence is solved exactly using a rational moment or an explicit unimodular kernel basis. A bounded parameter interval is exhausted by direct evaluations of (1). An infinite ray is oriented \(s\ge0\); for a positive \(v_i\), the virtual phases \(tb+\lambda v\) matching a target coordinate are \(\lambda=(h_i+n-b_it)/v_i\), \(n\bmod v_i\). For any closed positive-length interval on which (1) holds on that branch, the actual time grid \((b_i+s v_i)t\equiv h_i+n\bmod v_i\) intersects it as soon as the spacing \(v_i/(b_i+s v_i)\) is no longer than the interval. Smaller \(s\) are checked by exact grid tests and actual point checks. Candidate intervals come from exact rational piecewise-linear costs; the faster fixed-nearest-lift method is a sufficient interval upper bound with the complete piecewise fallback retained. Equality is accepted only by exact comparison. A missing interval or failed residual point aborts the certificate; none occurred. It is not necessary to claim that a useful virtual branch exists on unknown lines: it is verified on every infinite line of the finite list.
 
-The finite cases are the following. The two half-code suites use the odd anchors \(A=3,\ldots,19\), nine each (the integral tail code uses \(B\ge a+b\)). At \(d=3\) use \(A=4,\ldots,38\), \(3\nmid A\), and all four tail multisets 111,112,122,222. At \(d=5\) use \(A=6,\ldots,53\), \(5\nmid A\); if \(b=\min(A\bmod5,5-A\bmod5)\), the same-type tail is either \(b\) or \(5-b\), and the other two form one of the three two-element multisets from \(\{3-b,5-(3-b)\}\). These are all sign/unit-normalized generators; only equal-residue tail coordinates are ordered. There are 348 complete finite cases in total. The self-contained Node verifier is verify-rank-four.js; its audit checks an exact union of profile intervals for each expected legal case. The D2 ledger components and D3 and D5 manifest record all checked cases with no failed lines. Thus (1) supplies a reducing point in all five codes and contradicts the minimum-index choice unless \(D=1\), proving Theorem 1.
+The finite cases are the following. The two half-code suites use the odd anchors \(A=3,\ldots,19\), nine each (the integral tail code uses \(B\ge a+b\)). At \(d=3\) use \(A=4,\ldots,38\), \(3\nmid A\), and all four tail multisets 111,112,122,222. At \(d=5\) use \(A=6,\ldots,53\), \(5\nmid A\); if \(b=\min(A\bmod5,5-A\bmod5)\), the same-type tail is either \(b\) or \(5-b\), and the other two form one of the three two-element multisets from \(\{3-b,5-(3-b)\}\). These are all sign/unit-normalized generators; only equal-residue tail coordinates are ordered. There are 348 complete finite cases in total. The attached verifier checks the complete range for each case using exact arithmetic. Section 5 gives the commands. Thus (1) supplies a reducing point in all five codes and contradicts the minimum-index choice unless \(D=1\), proving Theorem 2 in rank four.
 
-### 4. Exact projection from a smooth reflexive suspension
+To finish Theorem 1, apply Theorem 2 to \(K=P\cap(-P)\) using the integral generation proved in Section 2.
 
-Write \(P=\{x:a_i\cdot x\le c_i\}\) in primitive facet normals with \(c_i\ge1\) integral. Set \(r_i=c_i-1\) and
-\[
- Q=\{(x,y):y_{ij}\ge-1,\ a_i\cdot x+\sum_{j=1}^{r_i}y_{ij}\le1\}.
-\]
-This is the polytope form of the iterated suspension of [Voskresenskii and Klyachko, Proposition 9](https://doi.org/10.1070/IM1985V024I02ABEH001229); see [the dimension-three note](#dimension-three-and-the-integral-generation-step) for the classical construction and attribution. Translating each fiber to \(z_{ij}=y_{ij}+1\), its i-th factor is \(z_{ij}\ge0,\ \sum z_{ij}\le c_i-a_i\cdot x\). This proves boundedness and the exact projection onto \(P\). A vertex projects to a vertex of \(P\): any decomposition of its \(x\) into distinct base points lifts by fixing the simplex proportions in each fiber (zero slack at the midpoint forces zero slack at both ends). At a base vertex an active base facet has all lower fiber normals and its upper normal active; an inactive facet has \(r_i\) independent fiber normals at its simplex vertex. Eliminating those fiber rows by determinant-one pivots leaves exactly the active \(a_i\) of the base vertex, a unimodular matrix by smoothness. Consequently \(Q\) is a smooth lattice polytope. The origin is interior, and all facet inequalities have primitive integer normals and support 1 there, so \(Q\) is reflexive.
+\clearpage
 
-There is **equality** \(\pi(E(Q))=E(P)\) of lattice point sets. Indeed the symmetric inequalities give \(|y_{ij}|\le1\) and \(|a_i\cdot x+\sum_j y_{ij}|\le1\), hence \(|a_i\cdot x|\le c_i\). Conversely if \(x\in E(P)\), choose an integer \(S_i\in[-r_i,r_i]\) putting \(a_i\cdot x+S_i\) in \([-1,1]\), and realize \(S_i\) as a sum of \(r_i\) numbers in \(\{-1,0,1\}\). Thus lattice generation of \(E(Q)\) implies lattice generation of \(E(P)\). Apply Theorem 1 to \(K=P\cap(-P)\). Classical Ewald, [Ewald 1988, Conjecture 2](https://doi.org/10.1007/BF02187895), supplies the required generation in the suspension dimension if assumed in arbitrary dimension. The endpoint is precisely dimension four of Nill's 2009 assertion as stated in [Crespo–Pelayo–Santos, Proc. Lond. Math. Soc. 132 (2026), e70144, Conjecture 1.5](https://doi.org/10.1112/plms.70144).
+# 5. Computational certificate and Lean scope
 
-### Reproduction and scope
+The rank-four proof reduces the five possible quotient types to the analytic estimates of Section 4 and a finite list of candidate families. The [verifier](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/ewald-implies-nill/verify-rank-four.js) uses exact integer and rational arithmetic. From the source directory, with Node.js 18 or newer, run:
 
-Run [verify-rank-four.js](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/geometry/ewald-implies-nill/verify-rank-four.js) with Node 18 or newer. The standalone checker embeds the separate full-half, support-three, odd cutoffs and shared exact width engines. The command node verify-rank-four.js --list gives 348 finite certificate keys and two rational cutoff rows. An uninterrupted node verify-rank-four.js > replay.jsonl runs all cases, and node verify-rank-four.js --audit replay.jsonl checks completeness; scoped --suite half4|half3|odd3|odd5|cutoffs and --case odd d A F lo:hi also work. The audit checks coverage/consistency of the outputs, not their provenance; rerunning the mathematical verifier is what checks witnesses. No approximation or outside dataset enters the finite proof.
+~~~sh
+node verify-rank-four.js > replay.jsonl
+node verify-rank-four.js --audit replay.jsonl
+~~~
 
+The complete run checks 348 finite cases and two rational cutoff bounds. The first command checks the witnesses; the second confirms that the output covers every required case. The [alternative index-five certificate](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/ewald-implies-nill/index-five-cutoff.md) gives a shorter replay for that branch.
 
-The optional [short index-five certificate](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/geometry/ewald-implies-nill/index-five-cutoff.md) replaces the larger index-five check with a signed-box bound and 24 finite cases. The original full replay remains self-contained.
+The [Lean files and replay instructions](https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/geometry/ewald-implies-nill/lean) cover the integral projection and basis extraction through rank three, with their geometric inputs explicit. The rank-four result in this note uses the mathematical proof and exact verifier above.
 
-### AI Usage
+# AI Usage
 
-OpenAI’s Dot developed and checked the dimension-four argument and its computational certificates and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI’s Dot developed the reduction and its computational certificate, checked the argument, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+
+# References
+
+1. G. Ewald, *On the classification of toric Fano varieties*, Discrete & Computational Geometry **3** (1988), 49–54. [DOI](https://doi.org/10.1007/BF02187895).
+2. L. Crespo, Á. Pelayo, and F. Santos, *Ewald's conjecture and integer points in algebraic and symplectic toric geometry*, Proceedings of the London Mathematical Society **132** (2026), e70144. [DOI](https://doi.org/10.1112/plms.70144).
+3. V. E. Voskresenskii and A. A. Klyachko, *Toroidal Fano varieties and root systems*, Mathematics of the USSR-Izvestiya **24** (1985), 221–244. [DOI](https://doi.org/10.1070/IM1985V024I02ABEH001229).
+4. W. Keller, J. Martinet, and A. Schürmann, *On classifying Minkowskian sublattices*, Mathematics of Computation **81** (2012), 1063–1092. [DOI](https://doi.org/10.1090/S0025-5718-2011-02528-7).
+5. G. Averkov, G. Codenotti, A. Macchia, and F. Santos, *A local maximizer for lattice width of 3-dimensional hollow bodies*, Discrete Applied Mathematics **298** (2021), 129–142. [arXiv:1907.06199](https://arxiv.org/abs/1907.06199).
+6. C. A. J. Hurkens, *Blowing up convex sets in the plane*, Linear Algebra and its Applications **134** (1990), 121–128. [DOI](https://doi.org/10.1016/0024-3795(90)90010-A).
 
