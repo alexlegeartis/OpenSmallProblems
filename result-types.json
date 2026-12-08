@@ -49,5 +49,6 @@
   "fuglede-odd-prime-power-elimination": "Reduction",
   "kneser-poulsen-spanning-tree": "Reduction",
   "conway-thrackle-curvature-bound": "Proof",
-  "barker-larman-even-period": "Reduction"
+  "barker-larman-even-period": "Reduction",
+  "erdos-matching-two-orders": "Reduction"
 }

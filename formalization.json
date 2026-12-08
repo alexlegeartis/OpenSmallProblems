@@ -153,5 +153,9 @@
   "fuglede-odd-prime-power-elimination": {
     "inputs": "Theorem 1 and the full cyclic reduction use only Mathlib. The prime-power cardinality and small-prime-support corollaries take [Song–Wang, Theorem 1](https://arxiv.org/abs/2611.38476v1) as one explicit theorem parameter.",
     "work": "[Lean checks the full result](lean/README.md): prime-power digit elimination for actual spectral pairs, injectivity on both sides, and exact cyclic reduction preserving both tilings and the full exponents of retained primes."
+  },
+  "conway-thrackle-curvature-bound": {
+    "inputs": "[Filković (2026), Theorem 1.1 and Lemma 4.2](https://arxiv.org/html/2612.01414v1) and [Song (2026), Lemmas 2–4 and §6](https://arxiv.org/html/2612.06932v1) are explicit inputs: the embedding, local facial facts and the 17-vertex theta exclusion.",
+    "work": "[Lean checks the complete improved bound](lean/README.md) on actual finite planar drawings, including the patch and its boundary payments, the closed case, both graph variants and integer rounding."
   }
 }

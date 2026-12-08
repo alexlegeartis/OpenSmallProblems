@@ -1,0 +1,189 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.74in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact two-order reduction for the Erd\H{o}s matching conjecture},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An exact two-order reduction for the Erd\H{o}s matching conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{abstract}
+For each uniformity and matching parameter, the Erd\H{o}s matching
+conjecture need only be checked at the two consecutive orders where its
+candidate bounds exchange dominance, and only for shifted maximal families
+with a maximum matching avoiding the first vertex. We give a simultaneous
+induction in the two parameters using exact separation of their transition
+orders. This combines Frankl's deletion and link reductions with the
+critical-order approach of Hou, Hu and Liu, without an auxiliary
+lower-rank hypothesis or a large-parameter restriction. The remaining
+boundary inequalities are not proved here.
+\end{abstract}
+
+Let $\nu(\mathcal F)$ denote the maximum number of pairwise disjoint
+members of a family $\mathcal F$ of $r$-subsets of $[n]$. Erd\H{o}s's
+1965 conjecture \cite{erdos}, in its standard form, asserts that for
+$n\ge r(s+1)$ and $\nu(\mathcal F)\le s$,
+\begin{equation}
+ |\mathcal F|\le \max\{A_r(s), B_r(n,s)\},\qquad
+ A_r(s)=\binom{r(s+1)-1}{r},\quad
+ B_r(n,s)=\binom nr-\binom{n-s}{r}.
+ \label{eq:emc}
+\end{equation}
+The two constructions are the family supported on $r(s+1)-1$ vertices
+and the family meeting a fixed $s$-set. For each $r,s\ge1$, let
+\[
+ N_r(s)=\min\{n\ge r(s+1): B_r(n,s)\ge A_r(s)\}.
+\]
+This minimum exists by Lemma~\ref{lem:gaps}. The cover bound
+$B_r(n,s)$ is nondecreasing in $n$, and is strictly increasing throughout
+the admissible range for $r\ge2$.
+
+Call a family \emph{shifted} when replacing an element of an edge by a
+smaller element not already in that edge always gives an edge.
+A family with matching number $s$ has \emph{property ONE} if some
+$s$-matching avoids vertex $1$. It is \emph{maximal} if no missing
+$r$-set can be added without increasing the matching number.
+
+\begin{theorem}\label{thm:reduction}
+The full conjecture \eqref{eq:emc} is equivalent to its restriction to
+$r,s\ge2$ and shifted maximal families of matching number $s$ with
+property ONE, on $n=N_r(s)-1$ or $n=N_r(s)$ vertices. The lower order
+is omitted if it is below $r(s+1)$.
+\end{theorem}
+
+Frankl \cite[Section~5]{frankl} rules out non-ONE minimal counterexamples,
+gives the largest-vertex link induction, and states the two-order test
+for $r=3$. For shifted families, property ONE is equivalent to
+Frankl's resilience \cite{resilient}: if the witnessing matching uses
+a vertex $v\ne1$, replace that occurrence of $v$ by $1$ to obtain a
+matching avoiding $v$. Hou, Hu and Liu
+\cite[Section~2, especially Lemmas~2.3, 2.5 and~2.7]{hhl} give a
+general critical-order reduction under a lower-rank cover bound and
+asymptotic parameter conditions, and go further by deriving local
+finite-board tests in their range. The argument below combines these
+ideas at the exact transition orders for all $r,s$. It is independent of
+the fixed-rank, sufficiently-large-$s$ result of Chi, Sun and Wang
+\cite[Theorem~1.4]{csw}.
+
+\begin{lemma}\label{lem:gaps}
+For $r,s\ge1$,
+\[
+ r(s+1)\le N_r(s)\le r(s+1)+s-1.
+\]
+In particular, $N_r(s)\ge N_{r-1}(s)+2$ if $r\ge2$.
+Also, $N_r(s)\ge N_r(s-1)+2$ for $r,s\ge2$.
+\end{lemma}
+\begin{proof}
+At $n=r(s+1)+s-1$, the ratio
+\[
+ \frac{\binom nr}{\binom{n-s}r}
+ =\prod_{j=0}^{r-1}\left(1+\frac{s}{rs+j}\right)
+\]
+is at least its value $2$ at $s=1$, by monotonicity of each factor.
+Here $\binom{n-s}{r}=A_r(s)$, proving the upper bound. The claimed
+rank gap follows from $N_{r-1}(s)\le r(s+1)-2$.
+
+For the matching-parameter gap, $r=2$ follows directly from
+$N_2(s)=\lceil(5s+3)/2\rceil$. For $r\ge3$ fix $s\ge2$ and set
+$N=N_r(s-1)+1\le rs+s-1$. If $N<r(s+1)$ there is nothing to prove.
+Write $D_s(n)=B_r(n,s)-A_r(s)$. Pascal's identity gives
+\begin{align*}
+ D_{s-1}(N-2)-D_s(N)
+ &=\sum_{i=-1}^{r-2}\binom{rs+i}{r-1}
+ -\binom{N-1}{r-1}-\binom{N-2}{r-1}
+ +\binom{N-s-1}{r-1}.
+\end{align*}
+If $r\ge4$, each of the first $r$ summands is at least
+$\binom{rs-1}{r-1}$, while
+\[
+ \frac{\binom{N-1}{r-1}}{\binom{rs-1}{r-1}}
+ \le \left(1+\frac1r\right)^{r-1}.
+\]
+Indeed the shift in each factor is at most $s-1$ and its denominator
+is at least $r(s-1)+1$. The displayed difference is positive, since
+$2(1+1/r)^{r-1}<r$ (directly for $r=4,5$, and by $2e<6$ for $r\ge6$).
+If $r=3$, the difference decreases with $N$:
+incrementing $N$ by one changes it by $2-N-s<0$.
+At $N=4s-1$ it equals $2s^2+12s-5>0$.
+
+By minimality of $N_r(s-1)$ we have $D_{s-1}(N-2)<0$ whenever
+$N-2\ge rs$. If $N-2=rs-1$, the clique accounts for every
+$r$-set while the cover omits some, so again $D_{s-1}(N-2)<0$.
+Consequently $D_s(N)<0$, proving the second gap.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+The forward implication is immediate. Assume the restricted bounds,
+and prove \eqref{eq:emc} by induction on $r+s$, with $r=1$ immediate.
+For fixed $r,s$, we may shift a family without decreasing its size
+or increasing its matching number. In a standard $(i,j)$-shift with
+$i<j$, each set containing $j$ but not $i$ is moved only when its
+replacement is absent. In a matching after a shift, at most one edge
+is newly created. Revert that edge to its original if $j$ is unused.
+Otherwise the edge of the matching using $j$ must have its shifted
+image in the original family, so the two edges can exchange $i,j$.
+This lifts the matching, and repeated nontrivial shifts terminate
+because they decrease the sum of all edge labels.
+
+At an admissible critical order with $s\ge2$, take a largest shifted
+superfamily with matching number at most $s$. It is maximal: if one
+edge could be added safely, shifting afterward could not remove any
+of the old shifted family, and would produce a larger shifted
+superfamily. If there is an $s$-matching avoiding $1$, the assumed
+test applies. Otherwise, the family avoiding $1$ has matching number
+at most $s-1$, with $n-1\ge N_r(s-1)$ by Lemma~\ref{lem:gaps}.
+The smaller-$s$ bound and the trivial count of edges containing $1$
+give
+\[
+ |\mathcal F|\le B_r(n-1,s-1)+\binom{n-1}{r-1}=B_r(n,s).
+\]
+For $s=1$ the only admissible critical order is $2r$.
+Complementary pairs of $r$-sets give the result there, since a family
+of matching number at most one takes at most one from each pair.
+
+For orders below $N_r(s)$, pad by isolated vertices up to
+$N_r(s)-1$ and use the already checked clique bound. For
+$n>N_r(s)$, induct on $n$ and split the shifted family into
+the family avoiding $n$ and the $(r-1)$-uniform link at $n$.
+The first has size at most $B_r(n-1,s)$. If the link contained
+$s+1$ disjoint edges, we could append distinct unused vertices of
+$[n-1]$ to them, because $n-1\ge r(s+1)$. Shiftedness would make all
+the resulting $r$-sets edges of the original family, a contradiction.
+Since $n-1\ge N_{r-1}(s)$ by Lemma~\ref{lem:gaps}, the lower-rank
+induction bounds the link by $B_{r-1}(n-1,s)$. Adding the two bounds
+gives $B_r(n,s)$ by Pascal's identity.
+\end{proof}
+
+\section*{AI Usage}
+OpenAI's Dot developed and checked the reduction and drafted this note as part of
+OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{erdos}
+P. Erd\H{o}s, \href{https://users.renyi.hu/~p_erdos/1965-01.pdf}{A problem on independent $r$-tuples},
+\emph{Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math.} \textbf{8} (1965), 93--95.
+\bibitem{frankl}
+P. Frankl, \href{https://doi.org/10.1016/j.dam.2016.08.003}{On the maximum number of edges in a hypergraph with given matching number},
+\emph{Discrete Appl. Math.} \textbf{216} (2017), 562--581.
+\bibitem{resilient}
+P. Frankl, \href{https://doi.org/10.1007/s00493-016-3579-3}{Resilient hypergraphs with fixed matching number},
+\emph{Combinatorica} \textbf{38} (2018), 1079--1094.
+\bibitem{hhl}
+J. Hou, C. Hu, and X. Liu, \href{https://arxiv.org/html/2605.26060v2}{The Erd\H{o}s Matching Conjecture for $4$-uniform hypergraphs},
+arXiv:2605.26060v2 (2026).
+\bibitem{csw}
+C. Chi, S. Sun, and Y. Wang, \href{https://arxiv.org/html/2610.16203v1}{A proof of the Erd\H{o}s Matching Conjecture for large matchings via sharp tail probability for sums of i.i.d. nonnegative random variables},
+arXiv:2610.16203 (2026).
+\end{thebibliography}
+\end{document}
