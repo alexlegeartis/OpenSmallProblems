@@ -56,5 +56,6 @@
   "grunbaum-typical-barycentric-cuts": "Restricted proof",
   "split-order-arithmetic-chaos": "Reduction",
   "green69-implies-big-line-big-clique": "Reduction",
-  "rectangle-ramsey-gyarfas-lehel": "Reduction"
+  "rectangle-ramsey-gyarfas-lehel": "Reduction",
+  "dynamical-lang-implies-elliptic-lang": "Reduction"
 }

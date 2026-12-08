@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dynamical Lang implies Lang's elliptic height conjecture},
+pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\Dmin}{\mathfrak{D}}
+\newcommand{\hhat}{\widehat h}
+\newcommand{\modh}{h_{\mathcal M_4}}
+\title{Dynamical Lang implies Lang's elliptic height conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The degree-four case of the moduli-height dynamical Lang conjecture on
+\(\PP^1\) implies Lang's lower bound for the canonical height of
+non-torsion points on elliptic curves, uniformly over number fields of
+bounded degree. The argument recovers the minimal discriminant, not just
+the \(j\)-invariant, by reconstructing a bounded-height model of the actual
+twist from the coordinates of a point.
+\end{abstract}
+
+Write \(h\) for the absolute logarithmic Weil height and normalize the
+N\'eron--Tate height by \(2\hhat_E(P)=\lim_{n\to\infty}4^{-n}h(x([2^n]P))\).
+Let \(\Dmin(E/K)\) be the minimal discriminant ideal.
+
+\begin{theorem}
+Fix \(D\ge1\). Assume the case \(N=1,d=4\) of the moduli-height dynamical
+Lang conjecture~\cite[Conj.~16.3]{trends}, allowing an additive loss:
+\[
+ \hhat_f(z)\ge a_D\modh([f])-b_D
+\]
+for every number field \(K\) with \([K:\Q]\le D\), every degree-four
+morphism \(f:\PP^1\to\PP^1\) over \(K\), and every \(z\in\PP^1(K)\) of
+infinite forward orbit, with \(a_D>0\). Then for some \(c_D>0\), every
+elliptic curve \(E/K\) and non-torsion \(P\in E(K)\) satisfy
+\[
+ \hhat_E(P)\ge c_D
+ \max\bigl\{1,h(j(E)),\log N_{K/\Q}\Dmin(E/K)\bigr\}.
+\]
+This is the strengthened Lang height conjecture~\cite[p.~92]{lang}
+\cite[Conj.~VIII.9.9]{aec}. The fixed-field
+input~\cite[Conj.~25]{history} also suffices for the fixed-field conclusion.
+\end{theorem}
+
+\begin{proof}
+\emph{The moduli height.}
+For a nonsingular short model \(E:y^2=x^3+Ax+B\), doubling intertwines
+the quotient \(q=x:E\to\PP^1\) by inversion with the degree-four map
+\[
+ f_E(X)=\frac{X^4-2AX^2-8BX+A^2}{4(X^3+AX+B)}.
+\]
+For non-torsion \(P\) the \(f_E\)-orbit of \(x(P)\) is infinite, since a
+repetition implies \([2^m]P=\pm[2^n]P\) for \(m>n\).
+The defining limits give \(\hhat_{f_E}(x(P))=2\hhat_E(P)\). Here both
+\(f_E\) and \(x(P)\) are defined over \(K\), whether or not \(E\) is a
+nontrivial twist.
+
+An elliptic curve isomorphism descends to a projective conjugacy of the
+maps, so \([f_E]\) depends only on \(j(E)\). Conversely, since \([2]\)
+is \'etale, the local degree of \(f_E\) at \(q(Q)\) is
+\(e_q(2Q)/e_q(Q)\). Thus the critical values are the images of the three
+nonzero two-torsion points, all of which map to \(q(O)\). The postcritical
+set is the four-point branch set \(q(E[2])\), which recovers \(j(E)\)
+by the cross-ratio formula. The models \(y^2=x^3-3tx-2t\), where
+\(t=j/(j-1728)\), give a rational map from the \(j\)-line to
+\(\mathcal M_4\) away from \(0,1728\). Composing with the fixed projective
+embedding defining \(\modh\) extends to a nonconstant morphism from
+\(\PP^1_j\), of pullback degree \(e>0\) on \(\mathcal O(1)\).
+Consequently \(\modh([f_E])=e\,h(j(E))+O(1)\) off two values.
+The dynamical assumption gives
+\[
+ h(j(E))\ll_D 1+\hhat_E(P).
+ \tag{1}
+\]
+The exceptional \(j\)-values satisfy (1) with a bounded constant.
+
+\emph{A model of the actual twist.}
+Put \(H=1+h(j(E))+\hhat_E(P)\). Choose the reference short model \(E_0\)
+from the \(j\)-line above, and for \(j=0,1728\) use \(y^2=x^3+1\) and
+\(y^2=x^3+x\), respectively. Let \((X,Y)\) be the image of \(P\) under
+the scaling isomorphism over \(\overline K\). The coefficient heights
+of \(E_0\) are \(O(1+h(j(E)))\), so
+\[
+ h(X)\le 2\hhat_E(P)+O(1+h(j(E))),\qquad h(Y)\ll H.
+ \tag{2}
+\]
+Indeed, the uniform degree-four height-difference estimate is
+\(\lvert h(f(z))-4h(z)\rvert\ll1+h_{\mathrm{coeff}}(f)\).
+The upper bound follows by evaluation; the lower uses the Sylvester
+resultant identities expressing the resultant times each seventh
+power of a coordinate in the ideal of the two binary quartics.
+The cofactors are degree-seven in the coefficients and cubics in
+the coordinates. The product formula and telescoping give the
+\(X\)-bound, and the equation gives the \(Y\)-bound. This height
+comparison and its use on a fixed quadratic-twist family are standard;
+see \cite[Exs.~8.17--8.18]{aec}.
+
+For \(j\ne0,1728\), write \(E\) as the quadratic twist of \(E_0\) by
+\(d\in K^\times\), with \(X=x/d\), \(Y=y/(\sqrt d)^3\).
+Then \(Y^2=y^2/d^3\in K^\times\) represents \(d\) modulo squares, so (2)
+bounds the coefficients of the short model obtained by twisting by
+\(Y^2\). For \(j=1728\), write \(E:y^2=x^3+Ax\), use \(u^4=A\),
+\(Y=y/u^3\), and replace \(A\) by \(Y^4=A(y/A)^4\).
+For \(j=0\), write \(E:y^2=x^3+B\), use \(u^6=B\), \(X=x/u^2\),
+\(Y=y/u^3\), and set \(a=X^3=x^3/B\) and \(b=Y^2=y^2/B\).
+The element \(a^2b^3=B(xy/B)^6\) can replace \(B\) and has height \(O(H)\).
+The quantities used are nonzero: \(y=0\) implies two-torsion, and
+for \(j=0\) with \(x=0\) the horizontal tangent gives three-torsion.
+Thus in every case \(E\) has a short model over \(K\) with coefficients
+\(A',B'\) of absolute height \(O(H)\).
+
+Let \(\Delta=-16(4(A')^3+27(B')^2)\). At a finite prime \(\mathfrak p\)
+take \(b_{\mathfrak p}=\max\{0,-v_{\mathfrak p}(A'),-v_{\mathfrak p}(B')\}\),
+ignoring zero coefficients. Scaling \(x,y\) by
+\(\pi^{2b_{\mathfrak p}},\pi^{3b_{\mathfrak p}}\) gives an integral model
+over \(K_{\mathfrak p}\) with discriminant valuation
+\(v_{\mathfrak p}(\Delta)+12b_{\mathfrak p}\); this bounds the local
+minimal exponent. Summing with weights \(\log N\mathfrak p\) gives
+\[
+ \frac{\log N_{K/\Q}\Dmin(E/K)}{[K:\Q]}
+ \le h(\Delta)+12h(A')+12h(B')\ll H.
+ \tag{3}
+\]
+This uses \(h(1/\Delta)=h(\Delta)\) and does not require a global minimal
+model.
+
+\emph{The constant.}
+Equations (1) and (3) prove the claimed estimate with \(1+\hhat_E(P)\)
+in place of \(\hhat_E(P)\) on the left, since \([K:\Q]\le D\).
+If \(\hhat_E(P)<1\), the reconstructed coefficients have bounded height
+and degree at most \(D\). There are finitely many such coefficient pairs
+by Northcott. On this finite list the points of canonical height below
+one and degree at most \(D\) also form a finite set, using (2) on each
+model and the equation for \(y\). The non-torsion heights in that set
+have a positive minimum if the set is nonempty, absorbing the loss.
+\end{proof}
+
+\paragraph{Relation to earlier formulations.}
+The conjecture in~\cite{trends,history} is motivated by Lang's elliptic
+conjecture. The implication here uses only its moduli-height term; it does
+not require the minimal-resultant term in the original formulation
+\cite[Conj.~4.98]{ads}, as discussed in~\cite[Conj.~3.17]{zhang}.
+The postcritical portrait alone sees \(j\), not the actual twist.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{trends}
+R.~Benedetto, P.~Ingram, R.~Jones, M.~Manes, J.~H.~Silverman, and T.~J.~Tucker,
+Current trends and open problems in arithmetic dynamics,
+\emph{Bull. Amer. Math. Soc.} \textbf{56} (2019), 611--685.
+\href{https://doi.org/10.1090/bull/1665}{DOI: 10.1090/bull/1665};
+\href{https://arxiv.org/html/1806.04980v2#S16}{arXiv:1806.04980v2, \S16}.
+
+\bibitem{lang}
+S.~Lang, \emph{Elliptic Curves: Diophantine Analysis}, Springer, 1978.
+\href{https://doi.org/10.1007/978-3-662-07010-9}{DOI: 10.1007/978-3-662-07010-9}.
+
+\bibitem{aec}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves},
+2nd ed., Springer, 2009, \href{https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=268}
+{Conjecture VIII.9.9, p.~253}.
+
+\bibitem{history}
+J.~H.~Silverman, Dynamical degrees, arithmetic degrees, and canonical
+heights: history, conjectures, and future directions,
+\href{https://arxiv.org/pdf/2408.01559#page=9}{arXiv:2408.01559}, 2024.
+
+\bibitem{ads}
+J.~H.~Silverman, \emph{The Arithmetic of Dynamical Systems}, Springer, 2007.
+\href{https://doi.org/10.1007/978-0-387-69904-2}{DOI: 10.1007/978-0-387-69904-2}.
+
+\bibitem{zhang}
+R.~Zhang, The \(abcd\) conjecture, uniform boundedness, and dynamical
+systems, \emph{Publ. Math. Besan\c{c}on Alg\`ebre Th\'eorie Nr.}
+(2024), 119--134. \href{https://doi.org/10.5802/pmb.58}{DOI: 10.5802/pmb.58}.
+\end{thebibliography}
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
+
+
+\end{document}
+

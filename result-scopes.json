@@ -26,5 +26,6 @@
   "grunbaum-typical-barycentric-cuts": "Baire-generic bodies",
   "split-order-arithmetic-chaos": "Conditional implication; universal compact set, not a two-digit bound",
   "green69-implies-big-line-big-clique": "Conditional implication between Green’s Problems 69 and 70; visibility in the full ambient set",
-  "rectangle-ramsey-gyarfas-lehel": "Bidirectional implication between the diagonal rectangle Ramsey and linear piercing conjectures"
+  "rectangle-ramsey-gyarfas-lehel": "Bidirectional implication between the diagonal rectangle Ramsey and linear piercing conjectures",
+  "dynamical-lang-implies-elliptic-lang": "Uniform over number fields of bounded degree"
 }
