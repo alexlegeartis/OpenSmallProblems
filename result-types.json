@@ -82,5 +82,6 @@
   "bezdek-litvak-vertex-index": "Proof",
   "vojta-erdos-powerful-gap": "Reduction",
   "css-discrete-surface-area": "Proof",
-  "vojta-ruzsa-divisors": "Reduction"
+  "vojta-ruzsa-divisors": "Reduction",
+  "vojta-cilleruelo-granville-short-arcs": "Reduction"
 }
