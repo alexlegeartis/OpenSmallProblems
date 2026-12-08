@@ -196,5 +196,9 @@
   "circumscribed-cylinder-maximin-counterexample": {
     "inputs": "The pyramid volume formula for polytopes (Klain, 2004, Proposition 3, equation (2)) and Cauchy’s projection-area formula for polytopes (Gruber, 2007, proof of Theorem 6.15).",
     "work": "[Lean proof and replay instructions](lean/README.md). Lean proves the exact minimum 77/50 for the published convex body, checking the literal convex hull, all 24 facets, the radial function, and minimization over all directions."
+  },
+  "abc-square-implies-brocard-ramanujan": {
+    "inputs": "Granville–Tucker (2002), p. 1227: the explicit coefficient-one square-exponent abc bound, stated for positive pairwise coprime triples.",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean verifies the bound n < 1024 and checks all smaller n, obtaining exactly the three pairs (4, 5), (5, 11), and (7, 71)."
   }
 }

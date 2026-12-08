@@ -35,5 +35,6 @@
   "vojta-ruzsa-divisors": "external",
   "thomasse-circular-interval-counterexamples": "mathlib",
   "vojta-cilleruelo-granville-short-arcs": "external",
-  "circumscribed-cylinder-maximin-counterexample": "external"
+  "circumscribed-cylinder-maximin-counterexample": "external",
+  "abc-square-implies-brocard-ramanujan": "external"
 }
