@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={The Polynomial Growth of Meyer's Bounded Projection Ratio},pdfauthor={Alexey Kravatskiy}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{The Polynomial Growth of Meyer's Bounded Projection Ratio}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an origin-symmetric convex body, minimize the volume ratio of a parallel hyperplane projection to the central section in the same hyperplane. We show that the largest possible minimum in dimension \(n\) is between \(c\sqrt{n/\log(n+1)}\) and \(C\sqrt n\). This determines the polynomial exponent in Mathieu Meyer's 2013 question and rules out a dimension-independent bound. The lower bound uses finite symmetry to control all central sections of the same body whose shadows are large.
+\end{abstract}
+
+\section{The question and answer}
+For \(K=-K\subset\R^n\) a convex body, let
+\[
+ M(K)=\min_{\substack{u,v\in S^{n-1}\\\ip uv\ne 0}}
+ \frac{|P_{v,u^\perp}K|_{n-1}}{|K\cap u^\perp|_{n-1}},
+ \qquad M_n=\sup_{K=-K}M(K).
+\]
+Here \(P_{v,u^\perp}\) is projection onto \(u^\perp\) parallel to \(v\), and \(|\cdot|_j\) denotes \(j\)-dimensional volume. Mathieu Meyer asked to find an asymptotic bound for this quantity in Section~2 of the 2013 AIM problem list \cite{aim}, which states the bounds \(1\le M_n\le2^{n-1}\). The ratio is invariant under invertible linear maps: both sets in each ratio lie in the same hyperplane and transform by the same volume factor.
+
+\begin{theorem}
+There are absolute \(c,C>0\) such that for every \(n\ge2\),
+\[
+ c\sqrt{\frac{n}{\log(n+1)}}\le M_n\le C\sqrt n.
+\]
+Consequently \(\lim_{n\to\infty}\log M_n/\log n=1/2\). The theorem does not determine the remaining logarithmic factor.
+\end{theorem}
+
+Write \(\Pi K\) for the projection body, with support function \(h_{\Pi K}(v)=|P_{v^\perp}K|_{n-1}\) for unit \(v\). Orthogonal projection of \(u^\perp\) onto \(v^\perp\) scales volume by \(|\ip uv|\): it fixes their common \((n-2)\)-plane and has that singular value in the remaining direction. Composing it with \(P_{v,u^\perp}\) gives \(P_{v^\perp}\). Thus
+\begin{equation}\label{eq:radial}
+ \min_{v:\ip uv\ne0}|P_{v,u^\perp}K|_{n-1}
+ =\min_{v:\ip uv>0}\frac{h_{\Pi K}(v)}{\ip uv}
+ =\rho_{\Pi K}(u),
+\end{equation}
+where the last identity is the supporting-halfspace description of \(\Pi K\). The minimum is attained since the ratio diverges when \(\ip uv\) tends to zero. John's ellipsoid and Blaschke selection also give attainment of the outer supremum: normalize to \(B_2^n\subset K\subset\sqrt n\,B_2^n\), then the projected volumes and central section volumes vary continuously, uniformly on the unit sphere.
+
+Let \(X\) be uniform on \(K\) and let \(f_u\) be the density of \(\ip Xu\). By Brunn--Minkowski it is symmetric log-concave and \(f_u(0)=|K\cap u^\perp|_{n-1}/|K|_n\). If its standard deviation is \(\sigma_u\), then
+\begin{equation}\label{eq:marginal}
+ \frac{3}{16\sigma_u}\le f_u(0)\le \frac{C_0}{\sigma_u}
+\end{equation}
+for an absolute \(C_0\). The first inequality is Chebyshev on \([-2\sigma_u,2\sigma_u]\). For the second, if \(b=f_u(0)\), normalization gives \(f_u(1/b)\le b/2\), hence \(f_u(t)\le b\,2^{-bt}\) for \(t\ge1/b\) by log-concavity. Integration of \(t^2 f_u(t)\) proves the estimate.
+
+\section{Upper bound}
+Normalize the covariance of \(K\) to \(\sigma^2 I\) by a linear map. Then \(h_K(u)\ge \sigma\) in every unit direction, so the first Minkowski formula \(n|K|_n=\int h_K\,dS_K\) gives \(S(K)\le n|K|_n/\sigma\), where \(S(K)\) is surface area. Cauchy's projection formula and \(\E|\ip{U}{v}|\le1/\sqrt n\) for uniform \(U\in S^{n-1}\) and unit \(v\) yield
+\[
+ \min_u |P_{u^\perp}K|_{n-1}\le \frac{S(K)}{2\sqrt n}
+       \le \frac{\sqrt n\,|K|_n}{2\sigma}.
+\]
+In that direction use the orthogonal projection and the lower bound in \eqref{eq:marginal} for the section.
+
+\section{Lower bound}
+First work in dimension \(d\) with a finite orthogonal group \(G\) of polynomial size in \(d\) whose invariant symmetric matrices are all scalar. Ball's Lemma~7 \cite{ball} gives \(2d\) unit vectors \(u_i\) with \(\sum_i|\ip{x}{u_i}|\ge\delta\sqrt d\,\|x\|_2\) for an absolute \(\delta>0\). On the indexed multiset \((w_j)_{j=1}^m=(g u_i)_{g,i}\), \(m=2d\,|G|\), therefore
+\[
+ \frac1m\sum_j|\ip{x}{w_j}|\ge\frac{\delta}{2\sqrt d}\|x\|_2.
+\]
+Let \(L\) be the unique maximum-volume polytope among \(\{x:|\ip{x}{w_j}|\le t_j\}\) with positive slab half-widths \(t_j\) of mean \(1\). Ball's Lemma~6 (Minkowski's theorem with prescribed facet-area proportions) gives
+\begin{equation}\label{eq:shadow}
+ h_{\Pi L}(x)=\frac{d\,|L|_d}{2m}\sum_j|\ip{x}{w_j}|
+             \ge\frac{\delta}{4}\sqrt d\,|L|_d\,\|x\|_2 .
+\end{equation}
+Coincident normal lines can be merged by adding weights. Uniqueness and preservation of the multiset imply \(g L=L\) for all \(g\in G\), so its covariance is \(\sigma_L^2 I\).
+
+The competitor \(L_0\) with all half-widths \(1\) satisfies \(|L|_d\ge|L_0|_d\). Put \(a=\sqrt{2\log(4m)}\). For standard Gaussian \(Z\), the union bound gives \(\Pr(Z\in a L_0)\ge1/2\), since \(\Pr(|\ip{Z}{w_j}|>a)\le2e^{-a^2/2}\) for each \(j\). Bounding the Gaussian density by \((2\pi)^{-d/2}\) proves \(|L|_d^{1/d}\ge c_1/a\). Comparing the second moment of \(L\) with that of a centered equal-volume ball gives
+\[
+ \sigma_L^2=\frac1{d\,|L|_d}\int_L |x|^2\,dx
+ \ge\frac1{d+2}\left(\frac{|L|_d}{\omega_d}\right)^{2/d}
+ \ge c_2 |L|_d^{2/d},
+\]
+where \(\omega_d=|B_2^d|\) and the constants are absolute. Thus for \(K=L/\sigma_L\), which has covariance \(I\), \eqref{eq:shadow} scales to
+\begin{equation}\label{eq:uniform}
+ h_{\Pi K}(x)\ge c_3\sqrt{d/\log(d+1)}\,|K|_d\,\|x\|_2 .
+\end{equation}
+This support bound is a ball inclusion and hence is also a radial lower bound. Inequality \eqref{eq:marginal} bounds every section by \(C_0 |K|_d\), so \eqref{eq:radial} proves the claim in these dimensions.
+
+In even dimension \(d=2r\), view \(\mathbb C^r\) as real. The cyclic shift \(e_j\mapsto e_{j+1}\), diagonal map \(e_j\mapsto e^{2\pi i j/r}e_j\), and multiplication by \(i\) generate a group of order at most \(4r^3\): shifting and multiplying commute up to a scalar \(r\)-th root of unity. A real symmetric operator commuting with \(i\) is complex-linear Hermitian; commuting with the diagonal map makes it diagonal, and commuting with the shift makes it scalar. In dimension \(d=q-1\) for \(q=2^k\), use the zero-sum subspace of \(\mathbb R^{\mathbb F_q}\). The \(q(q-1)\) affine permutations \(x\mapsto ax+b\), \(a\ne0\), act doubly transitively. An invariant symmetric matrix, extended by zero on the constant vectors, has constant diagonal and constant off-diagonal entries, so is scalar on the zero-sum subspace.
+
+For odd \(n\ge7\), take the largest power of two \(q\le(n+1)/2\). The dimensions \(d=q-1\) and \(e=n-d\) are both comparable to \(n\), with \(e\) even. The product of the constructed bodies \(K_d,K_e\) has covariance \(I\). Its facet measures split between the two factors, so
+\[
+ \frac{h_{\Pi (K_d\times K_e)}(x,y)}{|K_d\times K_e|_n}
+ =\frac{h_{\Pi K_d}(x)}{|K_d|_d}+\frac{h_{\Pi K_e}(y)}{|K_e|_e}.
+\]
+Equation \eqref{eq:uniform} now supplies the same lower bound in dimension \(n\). Absorb the remaining finite dimensions by using the Euclidean ball.
+
+Ball's large-shadow theorem compares projection volume to total volume. Here the finite group controls the sections of the same body, in the coordinates where its shadows are large. This is also distinct from comparing sections of one body with projections of another, as in \cite{hosle}.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{aim} American Institute of Mathematics, \emph{List of Proposed Problems for August, 2013 A.I.M.\ Meeting on Sections of Convex Bodies}, compiled by P. Spencer, 2013, \href{https://aimath.org/pastworkshops/sectionsconvexproblems.pdf#page=2}{Section 2}.
+\bibitem{ball} K. Ball, \emph{Shadows of convex bodies}, Trans. Amer. Math. Soc. 327 (1991), 891--901. \href{https://doi.org/10.1090/S0002-9947-1991-1035998-3}{DOI}; \href{https://arxiv.org/pdf/math/9201204}{arXiv}.
+\bibitem{hosle} J. Hosle, \emph{The isomorphic section-projection problem for convex bodies}, 2026, \href{https://arxiv.org/abs/2607.10881}{arXiv:2607.10881}.
+\end{thebibliography}
+
+\section*{AI Usage}
+OpenAI's Dot identified the question, developed and checked the argument, and drafted this note. Alexey Kravatskiy directed and curated the work.
+\end{document}

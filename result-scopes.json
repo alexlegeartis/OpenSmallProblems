@@ -48,5 +48,6 @@
   "hoang-strengthened-hamiltonicity": "Strengthened degree condition at toughness three, and at toughness two for odd order",
   "koldobsky-discrete-slicing-linear": "Optimal order in all dimensions",
   "hilbert-eisenstein-zeta-residue": "Standard Eisenstein series at the principal cusp",
-  "elliott-halberstam-murty-murty": "Leading asymptotic under Elliott–Halberstam"
+  "elliott-halberstam-murty-murty": "Leading asymptotic under Elliott–Halberstam",
+  "meyer-bounded-projection": "Sharp polynomial exponent; logarithmic gap remains"
 }
