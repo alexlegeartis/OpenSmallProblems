@@ -84,5 +84,6 @@
   "css-discrete-surface-area": "Proof",
   "vojta-ruzsa-divisors": "Reduction",
   "vojta-cilleruelo-granville-short-arcs": "Reduction",
-  "css-weighted-tetrahedron-projections": "Refutation"
+  "css-weighted-tetrahedron-projections": "Refutation",
+  "sierksma-prime-logarithmic-bound": "proof"
 }

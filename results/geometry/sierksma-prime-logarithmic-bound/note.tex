@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tv}{\operatorname{Tv}}
+\newcommand{\ind}{\operatorname{ind}}
+\title{The sharp logarithmic Sierksma bound for large primes}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sierksma's conjecture predicts at least $((r-1)!)^d$ Tverberg partitions at the Tverberg threshold. We attain the conjectured leading logarithm as the order tends to infinity through primes, uniformly in dimension: every continuous map at the threshold has at least $\exp\bigl(d\log((p-1)!)-O(dp\log\log p)\bigr)$ unordered partitions. The proof constructs small families of label assignments using cyclic covers with maximal even cohomological index, then counts independently shifted constraints.
+\end{abstract}
+
+\section{Statement}
+Let $p$ be an odd prime, $d\ge1$, and $N=(p-1)(d+1)$. A full Tverberg partition of $f:\Delta_N\to\R^d$ consists of $p$ nonempty disjoint faces with a common image point whose vertex sets exhaust the input vertices. Write $\Tv(f)$ for the number of unordered full partitions. Sierksma's 1979 conjecture asks for at least $((p-1)!)^d$ unordered partitions for affine maps. At generic affine maps all Tverberg partitions are full, and the cluster example attains the conjectured number \cite[Conjecture~1.2 and Fig.~1]{BB}. The prime-order bound of Vu\v{c}i\'c and \v{Z}ivaljevi\'c \cite{VZ} has coefficient $1/2$ in the leading $dp\log p$ term as both parameters grow; the recent arbitrary-order result \cite[Theorems~1.3--1.4]{BB} recovers it at primes.
+
+\begin{theorem}
+Let $\ell$ be the length of any increasing addition chain from $1$ to $p$. For each integer $1\le k<p$ put $b=2k+2$ and
+\[
+ C_{p,k}=2(3\ell+1)^k\frac{(2k+1)!}{2^k}.
+\]
+Every continuous $f:\Delta_N\to\R^d$ satisfies
+\begin{equation}\label{eq:exact}
+ \Tv(f)\ge \frac{1}{(p-1)!}
+ \left(\frac{p^{2k+1}}{C_{p,k}}\right)^{\lfloor(N+1)/b\rfloor}.
+\end{equation}
+Consequently, uniformly in $d\ge1$ as $p$ grows through odd primes,
+\begin{equation}\label{eq:asymptotic}
+ \log\Tv(f)\ge d\log((p-1)!)-O(dp\log\log p).
+\end{equation}
+\end{theorem}
+The affine cluster example also belongs to the continuous class, so \eqref{eq:asymptotic} has the sharp leading logarithm for the minimum in either class. The exact conjectured bound at fixed $p,d$ remains open in general.
+
+\section{A small block of maximal even index}
+Let $G=\Z/p$. Choose an increasing addition chain $1=a_0<a_1<\cdots<a_\ell=p$, each new entry the sum of two earlier entries. Binary doubling and addition of one give $\ell\le2\lfloor\log_2p\rfloor$. Build an ordered two-dimensional $\Delta$-complex $M$ with vertices $A<B<C$. For each $s\in\{0,a_0,\ldots,a_{\ell-1}\}\subset G$ include directed edges $AB_s,BC_s,AC_s$; parallel edges are permitted. Include a triangle with $(AB,BC,AC)$ shifts $(0,0,0)$ and, for each nonzero $s$, triangles $(s,0,s)$ and $(0,s,s)$. For each addition $a_i=a_j+a_l$ include the triangle $(a_j,a_l,a_i\bmod p)$. There are $3\ell+1$ triangles, all edges belong to triangles, and the face maps preserve the order.
+
+In the fundamental-group presentation collapse $AB_0,BC_0$. The zero triangle trivializes $AC_0$, and the identity triangles for each $s$ identify its three edge generators with a single $g_s$. The addition triangles impose $g_{a_i}=g_{a_j}g_{a_l}$ with $g_0=1$. Every generator is thus a power of $g_1$ and $g_1^p=1$. The shifts give a surjective homomorphism to $G$, since they sum consistently on triangles, so $\pi_1(M)\cong G$.
+
+Let $u\in H^1(M;\Fp)$ be the nonzero character and $v=\beta u$ its Bockstein for $0\to\Z/p\to\Z/p^2\to\Z/p\to0$. Every homomorphism $G\to\Z/p^2$ reduces to zero modulo $p$, so $u$ does not lift to $H^1(M;\Z/p^2)$ and $v\ne0$. On $Y=M^k\times S^1$ let $\widetilde Y\to Y$ be the principal $G$-cover classified by $U=\sum_i u_i+w$, where $w$ generates $H^1(S^1;\Fp)$. The standard generators of $H^*(BG;\Fp)=\Lambda(u_{\rm univ})\otimes\Fp[v_{\rm univ}]$ pull back to $U$ and $V=\beta U=\sum_i v_i$. By degree, $v_i^2=u_i v_i=0$. The field K\"unneth theorem therefore gives
+\[
+ U V^k=k!\,w\,v_1\cdots v_k\ne0\qquad(k<p).
+\]
+For a finite free $G$-complex $X$, let $\ind X$ be the dimension of the image of $H^*(BG;\Fp)\to H^*(X/G;\Fp)$. The above product is nonzero in degree $2k+1$, so its even and odd factors show nonvanishing in every lower degree. Since $\dim Y=2k+1$, $\ind\widetilde Y=b$.
+
+\paragraph{Label assignments.}
+Use a circle with two parallel edges between distinct ordered vertices. On each top product cell $(\Delta^2)^k\times\Delta^1$, use the staircase triangulation: top simplices are the $(2k+1)!/2^k$ monotone paths from $(0,\ldots,0)$ to $(2,\ldots,2,1)$, each step increasing one coordinate by one. On a face this restricts to the staircase triangulation of the inherited ordered face, so all identifications agree. The number of top simplices is at most $C_{p,k}$. Color a vertex by the sum of its coordinate ranks, using $0,1,2$ on $A,B,C$ and $0,1$ on the circle. Every staircase top simplex has one vertex of each color $0,\ldots,b-1$.
+
+Lift this cell subdivision to $\widetilde Y$, which has at most $pC_{p,k}$ top simplices. Deck action preserves the colors and every vertex orbit is free. Assign label $0$ to one representative of each orbit and label $g$ to its translate by $g$. Send each vertex of color $i$ to its label in slot $i$ of the join $G^{*b}$ and extend affinely. This gives an equivariant map and at most $pC_{p,k}$ allowed full assignments, one image for each top simplex. The map agrees even across parallel faces, since it is defined on their identified vertices. Every source point lies in a top simplex by purity, so every partial support in the image extends to an allowed full assignment.
+
+\section{Joining blocks and counting}
+Use the join law for finite free $G$-complexes:
+\[
+ \ind(X*X')=\ind X+\ind X'
+ \quad\text{when at least one of the two indices is even}.
+\]
+This is \cite[Proposition~3.9(v)]{GKPS}, in the free-complex formulation of \cite[Theorem~1.1]{GG}. We do not require additivity for two odd indices.
+
+Split the $N+1$ input slots into $h=\lfloor(N+1)/b\rfloor$ blocks of size $b$ and $s=N+1-hb$ free slots. Use $X=\widetilde Y^{*h}*G^{*s}$ with diagonal $G$-action, omitting empty factors. The factor $G$ has index 1; $G*G$ has index 2 because it is connected and one-dimensional and its connected principal cover has nonzero degree-one character. Pair the free slots, adding the even pair indices first and leaving at most one singleton. Combining them with the even block indices gives $\ind X=hb+s=N+1$.
+
+Independently shift the label of every input slot by an element of $G$. These shifts commute with the action. For each shift choice, the block maps give an equivariant map $X\to G^{*(N+1)}$. On the latter join use the Tverberg test map. For each label $j$, let $s_j$ be its total barycentric weight and let $x_j\in\Delta_N$ be its normalized weighted input point if $s_j>0$. Subtract the common mean from the $p$ vectors $s_j(1,f(x_j))$, taking zero if $s_j=0$. This is continuous and equivariant into $W_p^{\oplus(d+1)}$, with $W_p$ the sum-zero label representation. Without a zero, normalizing the composite would map $X$ equivariantly to the free sphere of dimension $N-1$, of index at most $N$, contradicting monotonicity of the index. The sphere action is free since nonidentity elements act transitively on the $p$ labels and thus have no nonzero fixed vectors in $W_p$.
+
+At a zero all $s_j=1/p$ and all $f(x_j)$ coincide. Complete the partial support to an allowed full assignment using a containing top simplex in each active block and any allowed assignment in an inactive block; free slots are unrestricted. Enlarging the input faces preserves the common image point. Every shift choice therefore allows at least $p$ ordered full partitions, since all cyclic translates are allowed and are distinct for nonempty parts.
+
+Now take the shifts independently and uniformly. A fixed full ordered partition is compatible in one block with probability at most $pC_{p,k}/p^b$: subtracting the shifts gives a uniform word in $G^b$. Compatibilities of disjoint blocks are independent. The expected number of compatible ordered partitions is thus at most $p!\Tv(f)(C_{p,k}/p^{2k+1})^h$ and at least $p$. This proves \eqref{eq:exact}.
+
+With $k=\lfloor\log p\rfloor$ one has $(\log C_{p,k})/b=O(\log\log p)$ and $(\log p)/b\le1/2$. The floor loses fewer than $b=O(\log p)$ slots. The logarithm of \eqref{eq:exact}'s right side is consequently at least
+\[
+ (d+1)(p-1)\log p-\log((p-1)!)-O\big((d+1)p\log\log p+(\log p)^2\big),
+\]
+which gives \eqref{eq:asymptotic} uniformly for $d\ge1$.
+
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot identified the counting problem, developed and checked the argument, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{VZ} A.~Vu\v{c}i\'c and R.~T.~\v{Z}ivaljevi\'c.
+Note on a conjecture of Sierksma.
+\emph{Discrete Comput. Geom.} \textbf{9} (1993), 339--349.
+\href{https://link.springer.com/content/pdf/10.1007/BF02189327.pdf}{Journal PDF}.
+
+\bibitem{BB} M.~Blagojevi\'c and P.~V.~M.~Blagojevi\'c.
+The number of Tverberg partitions beyond prime powers.
+\href{https://arxiv.org/abs/2610.32086v1}{arXiv:2610.32086v1}, October 2026.
+
+\bibitem{GKPS} G.~Granja, Y.~Karshon, M.~Pabiniak, and S.~Sandon.
+Givental's non-linear Maslov index on lens spaces.
+\emph{Int. Math. Res. Not.} \textbf{2021} (23), 18225--18299.
+\href{https://arxiv.org/abs/1704.05827}{arXiv:1704.05827}.
+
+\bibitem{GG} R.~Gomes and G.~Granja.
+The cohomological index of free $\Z/p$-actions is not additive with respect to join.
+\href{https://arxiv.org/abs/2012.06378v2}{arXiv:2012.06378v2}, January 2021.
+\end{thebibliography}
+\end{document}
+

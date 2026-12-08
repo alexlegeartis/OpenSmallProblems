@@ -55,5 +55,6 @@
   "css-discrete-surface-area": "Conjecture C in all dimensions; refutation of the equality classification in A",
   "vojta-ruzsa-divisors": "Full Ruzsa #886 and Letendre Conjecture 2 under rational truncated Vojta",
   "vojta-cilleruelo-granville-short-arcs": "Full Cilleruelo–Granville short-arc conjecture under truncated Vojta over ℚ(i)",
-  "css-weighted-tetrahedron-projections": "Exact second covering minimum for a family of weighted tetrahedra; exceeds every coordinate projection"
+  "css-weighted-tetrahedron-projections": "Exact second covering minimum for a family of weighted tetrahedra; exceeds every coordinate projection",
+  "sierksma-prime-logarithmic-bound": "Sharp leading logarithm of the Tverberg partition count as prime order grows, uniformly in dimension"
 }
