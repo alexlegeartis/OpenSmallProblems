@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[top=0.83in,bottom=0.82in,left=0.93in,right=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A counterexample to dual affine quermassintegral monotonicity}
+\author{Alexey Kravatskiy}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gardner asked whether the normalized moments of central section volumes
+increase with section dimension after the dimension-dependent root.
+This is false even when both section dimensions are at least two.
+In dimension five, a smooth origin-symmetric strictly convex perturbation
+of the ball reverses the comparison of the fifth moments for dimensions
+two and three.
+\end{abstract}
+
+\section{Question and result}
+For $r>0$ let
+\[
+ M_{j,r}(K)=\left(\int_{G_{n,j}}
+   \left(\frac{|K\cap F|_j}{\kappa_j}\right)^r\,dF\right)^{1/(rj)} ,
+\]
+where $G_{n,j}$ has Haar probability measure and $\kappa_j$ is
+the $j$-dimensional unit ball volume. The monotonicity question asks
+whether $M_{m,r}(K)\le M_{k,r}(K)$ for $m<k$ and $0<r\le n$.
+The question at $r=n$ was Problem~9.6 in the first edition of
+\emph{Geometric Tomography}, as noted in~\cite{gardner07}.
+Gardner~\cite[Theorems~7.4 and~7.7]{gardner07} proved the comparison
+when $r\le k$ and disproved it at $r=n$ when $m=1$.
+His 2025 update~\cite[p.~44, Eq.~(42)]{gardner25} asks whether
+monotonicity could still hold on excluding line sections.
+
+\begin{theorem}
+Let $2\le m<k\le n-1$ and $0<r\le n$. If
+\[
+ 3(r-1)\left(\frac{(n+2)(n+4)}{(m+2)(k+2)}-1\right)>n^2-1,
+\]
+there are smooth origin-symmetric strictly convex bodies $K\subset\mathbb R^n$,
+arbitrarily close to the ball, with $M_{k,r}(K)<M_{m,r}(K)$.
+At $r=n$ the hypothesis is $(m+2)(k+2)<3(n+2)$;
+in particular the inequality is reversed for $(m,k,n)=(2,3,5)$.
+\end{theorem}
+
+In Gardner's codimension notation
+$\widetilde\Phi_{n-j,r}=\kappa_n M_{j,r}^{\,j}$.
+The five-dimensional example directly reverses
+Eq.~(42) of~\cite{gardner25} for $n=r=5$ and the codimension indices
+$i=2$, $j=3$. These satisfy the proposed restriction $j\le n-2$.
+
+\section{Proof}
+Let
+\[
+ Y(u)=u_1^4-\frac{6u_1^2}{n+4}+\frac{3}{(n+2)(n+4)}
+ \qquad (u\in S^{n-1}),
+\]
+the fourth zonal harmonic, with zero spherical mean.
+Take $\rho_{K_t}=1+tY$. For both signs of sufficiently small $t$,
+$h=1/(1+tY)$ is positive and $C^2$-close to $1$, so
+$\nabla^2 h+hI$ is positive definite. Thus $h$ is the support
+function of a smooth positive-curvature body; its polar $K_t$ has
+the stated radial function and is smooth, strictly convex, and
+origin-symmetric.
+
+Let $R_j f(F)$ be the average of $f$ over the sphere in $F$.
+Radial integration gives
+\[
+ V_j(F,t):=\frac{|K_t\cap F|_j}{\kappa_j}
+ =R_j(1+tY)^j
+ =1+jtR_jY+\frac{j(j-1)}2t^2R_j(Y^2)+O(t^3).
+\]
+The remainder is uniform in $F$, and $V_j$ stays uniformly away from
+zero. Rotation invariance and Fubini give $\int R_jY=0$ and
+$\int R_j(Y^2)=\|Y\|_2^2$, with the norm on the probability sphere in
+$\mathbb R^n$. The binomial expansion for $V_j^r$ now yields
+\[
+ \log M_{j,r}(K_t)=
+ \left(\frac{j-1}{2}\|Y\|_2^2+
+       \frac{r-1}{2j}\int_{G_{n,j}}(jR_jY)^2\,dF\right)t^2+O(t^3).
+\tag{1}
+\]
+The needed spherical and Grassmannian moments are also used
+by Chen--Li--Wang~\cite[Lemma~4.1]{clw26} for a comparison of projections.
+To see them here, put $q=|P_F e_1|^2$. Averaging the squared and fourth
+powers of a spherical coordinate in $F$ gives
+\[
+ jR_jY=\frac{3q^2}{j+2}-\frac{6q}{n+4}+\frac{3j}{(n+2)(n+4)}.
+\]
+The distribution of $q$ is the sum of the first $j$ coordinate squares
+of a uniform point of $S^{n-1}$, so
+$\mathbb E\,q^\ell=\prod_{a=0}^{\ell-1}(j+2a)/(n+2a)$.
+Inserting these moments in the square of the preceding display gives
+\[
+ \frac{\int_{G_{n,j}}(jR_jY)^2\,dF}{j\|Y\|_2^2}
+ =\frac{3(n-j)(n-j+2)}{(j+2)(n-1)(n+1)} .
+\tag{2}
+\]
+The same coordinate moments give
+$\|Y\|_2^2=24(n-1)(n+1)/[n(n+2)^2(n+4)^2(n+6)]$.
+Subtracting the two instances of (1) using (2) gives
+\begin{align*}
+ \log\frac{M_{k,r}(K_t)}{M_{m,r}(K_t)}
+ &=\frac{(k-m)\|Y\|_2^2}{2}
+ \left[1-\frac{3(r-1)}{n^2-1}
+   \left(\frac{(n+2)(n+4)}{(m+2)(k+2)}-1\right)\right]t^2
+   +O(t^3).
+\end{align*}
+The coefficient is strictly negative under the hypothesis.
+For $m=2$, $k=3$, $n=r=5$ the two moment ratios in (2) are
+$15/32$ and $1/5$, respectively, and the final coefficient is
+$-4/40425$. Thus both signs of sufficiently small nonzero $t$
+give the desired strict reversal.
+
+\begin{thebibliography}{9}
+\bibitem{gardner07}
+R. J. Gardner,
+\href{https://doi.org/10.1016/j.aim.2007.05.018}{The dual
+Brunn--Minkowski theory for bounded Borel sets: Dual affine
+quermassintegrals and inequalities},
+\emph{Adv. Math.} \textbf{216} (2007), 358--386.
+\bibitem{gardner25}
+R. J. Gardner,
+\href{https://faculty.gardner.wwu.edu/Update\%20Version\%202_1.pdf\#page=44}{Geometric
+Tomography, second edition: Corrections and Update},
+version 2.1, November 28, 2025.
+\bibitem{clw26}
+S. Chen, Y. Li, and X. Wang,
+\href{https://arxiv.org/html/2604.26828v3}{On the monotonicity of affine
+quermassintegrals}, arXiv:2604.26828v3, May 1, 2026.
+\end{thebibliography}
+
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot identified Gardner's
+open comparison, developed and checked the radial perturbation argument,
+and drafted the note. Alexey Kravatskiy directs and curates the project.
+\end{document}

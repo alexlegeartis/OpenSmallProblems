@@ -39,5 +39,6 @@
   "planar-triangle-bm-bound": "Unconditional upper bound 449/200 for distance to a triangle, not the all-pairs planar diameter",
   "bipartite-strongly-common-not-sidorenko": "Connected bipartite graphs that are strongly common in two colors but not Sidorenko",
   "planar-axiality-five-sevenths": "Unconditional lower bound 5/7 for every planar convex body; exact axiality remains open",
-  "planar-converse-plank-bound": "Unconditional disk covering with prescribed strip orientations; improves the sufficient width, not the exact planar threshold"
+  "planar-converse-plank-bound": "Unconditional disk covering with prescribed strip orientations; improves the sufficient width, not the exact planar threshold",
+  "gardner-dual-section-monotonicity": "Central sections of dimensions two and three already violate the fifth-moment comparison in dimension five"
 }
