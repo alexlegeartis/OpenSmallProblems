@@ -92,5 +92,6 @@
   "schneider-difference-body-three-dimensions": "Proof",
   "paley-primitive-roots-sumsets": "Reduction",
   "abc-cramer-erdos-smooth-runs": "Reduction",
-  "harmonic-distance-turan": "Proof"
+  "harmonic-distance-turan": "Proof",
+  "hardy-littlewood-consecutive-prime-progressions": "Reduction"
 }
