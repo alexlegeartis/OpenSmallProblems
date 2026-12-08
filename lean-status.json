@@ -39,5 +39,6 @@
   "abc-square-implies-brocard-ramanujan": "external",
   "bes-eight-five-star-chromatic-index": "external",
   "hoang-strengthened-hamiltonicity": "external",
-  "rectangle-ramsey-gyarfas-lehel": "external"
+  "rectangle-ramsey-gyarfas-lehel": "external",
+  "green69-implies-big-line-big-clique": "external"
 }

@@ -212,5 +212,9 @@
   "rectangle-ramsey-gyarfas-lehel": {
     "inputs": "Finite incidence LP duality; Rao–Eom–Kim (2026), Lemma 3.3 for rounding and Theorem 2.1 only for the quantitative bound.",
     "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the equivalence, the three suprema, the exact constants and the coloring and weak-net consequences."
+  },
+  "green69-implies-big-line-big-clique": {
+    "inputs": "Turán’s theorem; irreducible conic arcs from Leroux (2021), Proposition 5.3.6 plus singular-conic classification; irreducible cubic graph arcs from Sarkar (2026), Lemma 4.2.",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the full implication with literal planar visibility, ambient blockers, polynomial factorization, line components, and finite curve pieces."
   }
 }
