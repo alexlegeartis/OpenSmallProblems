@@ -67,5 +67,6 @@
   "bes-eight-five-star-chromatic-index": "Reduction",
   "planar-triangle-bm-bound": "Proof",
   "bipartite-strongly-common-not-sidorenko": "Refutation",
-  "planar-axiality-five-sevenths": "Proof"
+  "planar-axiality-five-sevenths": "Proof",
+  "planar-converse-plank-bound": "Proof"
 }

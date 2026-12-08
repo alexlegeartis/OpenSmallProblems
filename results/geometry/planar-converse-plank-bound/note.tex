@@ -1,0 +1,165 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\EE}{\mathbb E}
+\title{Translating prescribed strips to cover a disk}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\hypersetup{pdftitle={Translating prescribed strips to cover a disk},pdfauthor={Alexey Kravatskiy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A family of closed strips of prescribed orientations and total width at
+least $4.644205$ times the radius can be translated to cover any planar
+disk. The exact sufficient constant is $\pi/\cos\psi$, where $\psi$
+is the unique solution of $\sin\psi=1-\psi/\pi$ in $(0,\pi/2)$.
+The proof averages a scalar cap bound over all starting directions of
+an angular sweep.
+\end{abstract}
+
+\section{The bound}
+
+Groemer~\cite{groemer81} and Makai--Pach~\cite{makai83} asked the converse
+of the classical plank problem: for each dimension, does sufficiently
+large total width guarantee that planks of prescribed orientations can be
+translated to cover a unit ball? The planar existence statement is due to
+Makai--Pach and, independently, to Erd\H{o}s--Straus (unpublished; see
+\cite{groemer84,kupavskii26}). Groemer's Theorem~1(2) in~\cite{groemer84}
+gives $4\sqrt 2$ for the unit-radius disk. His proof sorts the strips by
+angle before cutting. We keep that order, but replace the perimeter
+argument with a scalar cap comparison and average over the starting
+angle. The existence question in dimensions $d\ge3$ remains open in
+Kupavskii--Pach~\cite[\S 1]{kupavskii26}.
+
+\begin{theorem}
+Let $\psi\in(0,\pi/2)$ be the unique solution of
+$\sin\psi=1-\psi/\pi$ and put $C_*=\pi/\cos\psi$.
+Every finite family of closed planar strips of total width at least
+$RC_*$ can be individually translated, without rotating any strip,
+to cover a disk of radius $R>0$. The strips can be ordered so that
+the uncovered part remains convex at each step.
+\end{theorem}
+
+\section{Proof}
+
+By rescaling coordinates, take the unit disk $B$ centered at the origin.
+Let $n(\theta)=(\cos\theta,\sin\theta)$ and $g(c)=\sqrt{1-c^2}$ for
+$-1\le c\le1$. Strip orientations are represented by normal angles
+modulo $\pi$; choosing the sign of a normal does not rotate a strip.
+
+\paragraph{Cap support.}
+For $0\le h\le\pi$ and $-1<c\le1$, the support of the closed cap
+$B\cap\{x:n(\theta)\cdot x\le c\}$ in direction $n(\theta+h)$ is
+\[
+\Phi_h(c)=\cos\bigl(\max\{\arccos c-h,0\}\bigr).
+\tag{1}\label{eq:flow}
+\]
+If $\cos h\le c$, the point $n(\theta+h)$ belongs to the cap and
+the support is $1$. Otherwise write
+$x=z n(\theta)+y n(\theta+\pi/2)$. At fixed $z$ the maximum is
+$z\cos h+\sqrt{1-z^2}\sin h$; it increases up to $z=\cos h$,
+so on $[-1,c]$ the maximum is at $c$. This proves \eqref{eq:flow}.
+As a function of $h$, the scalar state $\Phi_h(c)$ has derivative
+$g(\Phi_h(c))$, including after it saturates at $1$.
+
+\paragraph{Sweep.}
+Choose a starting phase $s$ modulo $\pi$, not an input normal angle,
+and lift all normal angles to $(s,s+\pi)$. Process the strips in
+increasing order, breaking ties arbitrarily. Start with the scalar
+state $1$ at $s$ and use \eqref{eq:flow} between angles. At a strip
+of width $w$ and angle $\theta$, let $u$ be the pre-strip state.
+Translate it to
+\[
+ \{x:u-w\le n(\theta)\cdot x\le u\}
+\]
+and set the new state to $u-w$. The current uncovered set lay below
+$n(\theta)\cdot x=u$, so after the placement it lies in the strict
+half-plane $n(\theta)\cdot x<u-w$. Induction using the closed-cap
+support bound validates every step. In particular the uncovered sets
+are convex, and if the state reaches $-1$ or smaller at a strip, they
+are empty. The strict half-plane keeps the stopping criterion valid
+at equality for the closed disk.
+
+\paragraph{Phase averaging.}
+Suppose no phase succeeds at the scalar stopping test.
+Write $c_s(t)$ for the right-continuous state at angle $s+t$,
+$0\le t\le\pi$, and let $W$ denote total width and $a=W/\pi$.
+Here it suffices to consider $W\ge C_*$, so $a>1$.
+Every state is in $(-1,1]$. For uniform phase $s$,
+each strip is met within the first $t$ radians with probability
+$t/\pi$. Integrating the flow and subtracting the jumps gives
+the absolutely continuous average
+\[
+ m(t)=\EE_s c_s(t)
+     =1-at+\int_0^t\EE_s g(c_s(v))\,dv .
+\]
+The states are bounded and measurable, so we may interchange the
+two integrals. Since $g$ is concave, $m'\le g(m)-a$ almost everywhere.
+By the chain rule and $m(0)=1$, $m(\pi)>-1$,
+\[
+ \pi\le\int_{m(\pi)}^{1}\frac{dc}{a-\sqrt{1-c^2}}
+     <\int_{-1}^{1}\frac{dc}{a-\sqrt{1-c^2}}.
+\tag{2}\label{eq:compare}
+\]
+The integral on the right decreases strictly in $a>1$. Set
+$a=\sec\psi$, where $0<\psi<\pi/2$. Substitution $c=\cos\theta$ and then
+$z=\tan((\theta-\pi/2)/2)$ gives its value
+\[
+ \frac{4a}{\sqrt{a^2-1}}\arctan\sqrt{\frac{a+1}{a-1}}-\pi
+ =\frac{2(\pi-\psi)}{\sin\psi}-\pi.
+\]
+Thus it equals $\pi$ at the unique solution
+$\sin\psi=1-\psi/\pi$ (one side is strictly increasing, the other
+strictly decreasing). Inequality \eqref{eq:compare} is impossible
+for $W\ge C_*$. This completes the proof.
+
+\section{Scope}
+
+A finite search over cyclic angular orders finds a successful sweep.
+Indeed, inside an interval between successive distinct normal angles
+the initial flow leaves state $1$ and all subsequent inter-angle gaps
+are unchanged. A countable family of total width strictly greater
+than $RC_*$ has a sufficient finite subfamily.
+
+For an exact comparison with Groemer's constant, note that at
+$a=1+2/\pi$ the final integral in \eqref{eq:compare} is strictly
+less than $2/(a-1)=\pi$. It follows that
+$C_*<\pi+2<4\sqrt2$.
+A lower bound for the optimal constant is $2\sqrt2$: take perpendicular
+strips of equal width $w<\sqrt2$. In each coordinate there is a point
+outside the corresponding strip interval of absolute value at most
+$w/2+\varepsilon$. Choosing both coordinates in this way leaves a
+point strictly inside the unit disk uncovered for small $\varepsilon$.
+The exact planar threshold is not determined here.
+
+\begin{thebibliography}{9}
+\bibitem{groemer81}
+H. Groemer,
+\href{https://doi.org/10.1090/S0002-9939-1981-0609663-7}{On coverings
+of convex sets by translates of slabs},
+\emph{Proc. Amer. Math. Soc.} \textbf{82} (1981), 261--266.
+\bibitem{makai83}
+E. Makai Jr. and J. Pach,
+\href{https://www.renyi.hu/~pach/publications/1_25.html}{Controlling
+function classes and covering Euclidean space},
+\emph{Studia Sci. Math. Hungar.} \textbf{18} (1983), 435--459.
+\bibitem{groemer84}
+H. Groemer,
+\href{https://doi.org/10.4153/CMB-1984-033-9}{Some remarks on
+translative coverings of convex domains by strips},
+\emph{Canad. Math. Bull.} \textbf{27} (1984), 233--237.
+\bibitem{kupavskii26}
+A. Kupavskii and J. Pach,
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2026.67}{Non-dissective
+coverings by planks}, \emph{SoCG 2026}, LIPIcs \textbf{367}, 67:1--67:11.
+\end{thebibliography}
+
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot developed the
+cap-flow and phase-averaging argument and helped check and draft
+the proof. Alexey Kravatskiy directs and curates the project.
+\end{document}
