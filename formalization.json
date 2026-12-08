@@ -74,8 +74,8 @@
     "work": "Verify the completeness of the finite search against those inputs and the rank-zero filters. This is separate from the [Lean proof of classical Rudin from abc](https://github.com/alexlegeartis/RudinConjecture/blob/3fd777450db94362b38a173a2b0652daca43a6e7/lean/RudinABC/PinnedDeepMind.lean#L19), which has a different conclusion."
   },
   "weighted-sidon-sets": {
-    "inputs": "The upper bound takes [Yang's container encoding](https://arxiv.org/html/2611.39808v1#S4) and finite record budgets as hypotheses. The lower bound takes the modular seed data (CRT and primitive-root laws) from [Ruzsa, §4](https://doi.org/10.4064/aa-65-3-259-282). The seed existence, real-activity limits and asymptotics are outside Lean.",
-    "work": "Lean checks the [finite weighted-container upper bound](lean/WeightedSidonContainers.lean) and the [finite modular lower construction](lean/WeightedSidonLifts.lean), with distinct Sidon sets and exact integer-activity weight."
+    "inputs": "[Yang’s container records, Lemmas 4.1 and 4.4–4.7 and Claim 4.8](https://arxiv.org/html/2611.39808v1#S4), and his Eq. (4.8) only for the unit-activity width; [Ruzsa’s modular Sidon sets, Theorem 4.4](https://doi.org/10.4064/aa-65-3-259-282); and the prime number theorem in relative intervals.",
+    "work": "[Lean checks both theorems and the corollary](lean/README.md): the uniform pressure limit, all first-order transitions, simultaneous spatial concentration including the uniform case, and fixed-size entropy, conditional concentration and coexistence."
   },
   "one-sample-forecast": {
     "inputs": "No external mathematical hypotheses. Mathlib’s real logarithm is used; the examples start from a uniform four-state source and conditional Bernoulli draws.",

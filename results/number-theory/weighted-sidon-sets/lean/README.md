@@ -1,19 +1,33 @@
-# Lean verification
+# Weighted Sidon sets: Lean formalization
 
-## Finite weighted-container upper bound
+The files check the note's two theorems and Corollary 3 on actual finite Sidon subsets of {1,...,n}, allowing repeated summands in the defining unordered-sum condition. The weight of a set is the product of the positive real site activities. At constant activity c the exact probability is its weighted mass divided by the entire Sidon partition function.
 
-[WeightedSidonContainers.lean](WeightedSidonContainers.lean) checks the finite counting argument behind (1) in [Weighted Sidon sets: exact pressure, phase transitions, and typical spatial profile](../solution.md), §1.
+- Theorem 1: `weighted_sidon_pressure` gives the uniform limit on every compact interval [l,H] contained in c>0, with `pressureConstant c` the actual attained maximum of the width scores. `unique_phase_root`, `unique_width_transition`, `two_winners_iff_transition`, `transpose_local_direction`, and `transitions_accumulate_only_at_zero` classify all widths and switching points. `actual_pressure_corner` verifies both derivatives of h ↦ C(c exp h) at a switch and the strict upward jump.
+- Theorem 2: `weighted_sidon_spatial_profile` gives the simultaneous exponentially small deviation over every interval; `unweighted_sidon_spatial_profile` specializes to the unique width 4, T=2/5. `weightedEvent_one_eq_fraction` identifies activity one with the uniform proportion of the entire Sidon family.
+- Corollary 3: `weighted_sidon_fixed_size` proves the stated entropy value for every sequence of sizes k(n) with k(n)/sqrt(n)→ρ, including both widths at a transition. The fixed-size entropy estimate is derived using an exact binomial mode argument: it does not assume Stirling. `weighted_sidon_coexistence` gives the full exponential rate in every neighborhood of both slopes and the exponential tail outside any fixed enlargement of their interval. `weighted_sidon_conditioned_profile` gives the exponentially small conditional failure for every qualifying size sequence at a unique width.
 
-The main declaration, `OSP.WeightedSidon.weighted_mass_of_injective_encoding`, assumes a weight-dominating injection from the distinct source sets into admitted tagged container/deletion slots and explicit bounds on record costs. It proves that the weighted sum is at most the number of records times W^K M, where W bounds deleted-site weights, K bounds sites recorded as deleted, and M bounds each product of one-element choice factors. For unrestricted profiles each part contributes exactly 1 + the sum of its site weights. The proof uses no independence assumption about the actual sets. The formally checked inequality is for nonnegative integer site weights; a separate parameter in the profile-product identity permits an integer weight for the empty choice.
+## Precisely typed published inputs
 
-The encoding's existence and asymptotic budgets come from [Yang (2026), §4](https://arxiv.org/html/2611.39808v1#S4) and remain inputs. This does not formalize Yang's theorem, the full real-activity pressure/transition statements, or the spatial concentration theorem.
+- `RuzsaModularSeeds`: for every prime q, a modular Sidon subset of [0,q(q−1)) of exactly q−1 residues. [Ruzsa, 1993, Theorem 4.4, pp. 267–268](https://doi.org/10.4064/aa-65-3-259-282).
+- `PrimeNearBelow`: for every 0<η<1 and all sufficiently large real x there is a prime q in [(1−η)x,x], the standard immediate relative-short-interval consequence of the prime number theorem. No assumption on narrower prime gaps.
+- `YangSpatialInput` and its weaker projection `YangHomogeneousInput`: for every positive δ and all sufficiently large n, Yang's container/deletion records reconstruct each `sidonFamily n` member, retaining at most one site per small part. The disjoint nonempty small parts lie in [1,n]; the raw bounds are log record count ≤ δ√n, recorded deletion size ≤ δ√n, aggregate part mass ≤ (1+δ)√n, and total positive autocorrelation excess ≤ δn for the spatial version. These are from [Yang, November 2026, §4, Lemmas 4.1 and 4.4–4.7 and Claim 4.8](https://arxiv.org/html/2611.39808v1#S4). The real weighted product bound, interval tilt, smoothing, probability bounds, and phase classification are derived in Lean, not accepted as input.
+- `YangUnitWidthInput`: the published strict-equality form of [Yang, Eq. (4.8)](https://arxiv.org/html/2611.39808v1#S4.SS4), used only for the statement that c=1 has unique width 4.
 
-Checked with local Lean 4.33.0-pre WASM: Problems 0. All four printed declarations use only [propext, Quot.sound]. Replay with a compatible toolchain: `lean WeightedSidonContainers.lean`. Exact source SHA-256: `7f4a9d075981d33419651e4f63619a20a2d498a1b023534e458d82672332362d`.
+These are ordinary explicit theorem parameters, not Lean axioms. The named assertions above use only [propext, Classical.choice, Quot.sound]; no sorry or native computation axiom.
 
-## Exact finite modular lower construction
+## Replay
 
-[WeightedSidonLifts.lean](WeightedSidonLifts.lean) is a companion to [section 2 of the weighted Sidon note](../solution.md); independent of the previously checked section 1 container upper bound. The finite seed interface is specifically the CRT and primitive-root data from [Ruzsa's modular construction (Acta Arith., 1993, §4)](https://doi.org/10.4064/aa-65-3-259-282): p>1, prime divisibility, residues in [0,p(p−1)), CRT congruences mod p and p−1, injectivity of the powers, and the power product-period law. From those inputs the file proves the modular Sidon property by sum/product reconstruction (including repetition), then proves all width-a lifts are Sidon inside [1,a p(p−1)] and that distinct option records give different physical sets. It builds the complete independent option list on b=|Fin b| slots, proves no duplicate records, and has a finite theorem giving the support property and exact sum (1+a·activity)^b for natural-number activity. Each chosen option selects exactly one site and no sites coincide across the slots. Taking b=p−1 is the intended seed instance.
+Use Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`, with `Mathlib.Analysis.SpecialFunctions.Log.Deriv` and other dependencies built. From the Mathlib project, run:
 
-The primitive-root and CRT existence, prime-number theorem, passage to arbitrary positive real activities, fixed-size Stirling asymptotics, and limiting pressure are not formalized. Replay `lean WeightedSidonLifts.lean`. Local Lean 4.33.0-pre WASM finished with Problems 0. Eight printed theorem statements use only propext and Quot.sound, plus Classical.choice where needed. No custom axioms/sorry.
+```sh
+lake env sh -c '
+  set -e
+  cd "$1"
+  export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
+  for module in WeightedSidonRealLower WeightedSidonRealUpper WeightedSidonPressure WeightedSidonWindow WeightedSidonTiltShape WeightedSidonLocalTilt WeightedSidonSpatialPressure WeightedSidonSpatialTail WeightedSidonPhases WeightedSidonBinomial WeightedSidonFixedLimit WeightedSidonCoexistence; do
+    lean -j 1 -M 3100 -o "$module.olean" "$module.lean"
+  done
+' sh /absolute/path/to/lean
+```
 
-Exact source SHA-256: `e3c7c45fb23159ea8eacf57e4a201fcfdf5b8578eafb2020b19acd50635eb4db`.
+[Earlier finite-only checks](finite-checks.md) remain available but are not used by this proof. The modular construction cited in the article is Ruzsa's Theorem 4.4, pp. 267–268 (the article's reference to §2 should read Theorem 4.4).
