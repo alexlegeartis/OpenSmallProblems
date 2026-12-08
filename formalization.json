@@ -185,5 +185,8 @@
   "vojta-ruzsa-divisors": {
     "inputs": "Vojta (1998), Conjecture 2.3, equation (2.3.1), in the rational product chart with common prime-support truncation and the exceptional set represented by a nonzero polynomial.",
     "work": "[Lean source and replay](lean/README.md). The complete deduction gives the uniform bound at every center, the exact Erdős #886 interval, and Letendre’s uniform statement."
+  },
+  "thomasse-circular-interval-counterexamples": {
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean verifies the entire circulant construction, including maximality, primeness, failure of every circular-interval ordering, and a counterexample to each threshold strictly below one third. The proof uses Mathlib only."
   }
 }

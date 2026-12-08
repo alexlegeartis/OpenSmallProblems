@@ -32,5 +32,6 @@
   "split-order-arithmetic-chaos": "external",
   "css-discrete-surface-area": "mathlib",
   "css-weighted-tetrahedron-projections": "external",
-  "vojta-ruzsa-divisors": "external"
+  "vojta-ruzsa-divisors": "external",
+  "thomasse-circular-interval-counterexamples": "mathlib"
 }
