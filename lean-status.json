@@ -16,5 +16,6 @@
   "explicit-k-grid-dense-forests": "mathlib",
   "typical-induced-c6-chromatic-gap": "external",
   "seymour-even-faithful-circuit-cover": "external",
-  "weighted-sidon-sets": "external"
+  "weighted-sidon-sets": "external",
+  "nayar-tkocz-lp-sections": "external"
 }

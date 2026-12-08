@@ -23,8 +23,8 @@
     "work": "Prove that an arbitrary polygon dissection can be completed in the form the projective argument needs, including the zero-area faces, and transfer algebraicity back to the original vertices."
   },
   "nayar-tkocz-lp-sections": {
-    "inputs": "[Symmetric logarithmic Brunn–Minkowski, OpenAI 2026, Theorem 1.1](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf). This is an external theorem used in the proof, not an open premise of the result. In the Lean fragment, the coordinate-basis exchange rule and inverse diagonal scalings are explicit hypotheses.",
-    "work": "[Lean checks](lean/NayarTkoczDilation.lean) the finite implication from equal coordinate-basis sums to setwise diagonal invariance of the section. The converse, the integral transfer and the log-concavity proof are outside this replay."
+    "inputs": "[Symmetric log–Brunn–Minkowski, OpenAI (2026), Theorem 1.1](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf), [Prékopa (1973)](https://doi.org/10.1016/0047-259X(73)90024-9), and [Dubuc’s equality theorem (1977), Théorème 12](https://doi.org/10.5802/aif.645).",
+    "work": "[Lean checks the full finite-$p$ result](lean/README.md) on actual Euclidean subspaces with intrinsic Lebesgue volume: positivity, log-concavity for every $p>0$, and equality exactly when the relative diagonal map preserves the subspace, equivalently when all coordinate-basis sums are equal. The formal equality proof uses Dubuc and exhausts basis boxes."
   },
   "sphere-prefix-optimal-distance": {
     "inputs": "[Beck's lower bound on the sphere](https://doi.org/10.1112/S0025579300010639) is used for optimality of the order, not to construct the sequence.",
