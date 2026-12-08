@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=1.00in,vmargin=0.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The rectangle Ramsey problem and the Gyarfas--Lehel piercing conjecture},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\lvert V(G)\rvert}
+\title{The rectangle Ramsey problem is equivalent to\\the Gy\'arf\'as--Lehel piercing conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two classical problems ask whether axis-parallel rectangles in the plane have a linear piercing-to-packing bound, and whether every family of \(n\) such rectangles has a pairwise intersecting or pairwise disjoint subfamily of size \(\Omega(\sqrt n)\). The piercing conjecture was known to imply the Ramsey conjecture. We prove the converse by showing that the diagonal Ramsey constant exactly determines the unweighted fractional packing gap. A rounding lemma of Rao, Eom, and Kim then gives the covering bound. Neither conjecture is resolved unconditionally here.
+\end{abstract}
+
+\section{The two conjectures}
+
+All rectangles are nonempty, closed, bounded and axis-parallel in \(\R^2\). For a nonempty finite family \(\F\) let \(\nu(\F)\) be its maximum number of pairwise disjoint members, \(\tau(\F)\) the minimum number of points meeting every member, and \(G\) its intersection graph. Write \(\alpha(G),\omega(G),\chi(G)\) for the independence, clique and chromatic numbers.
+
+\smallskip
+\noindent\textbf{Piercing conjecture (Gy\'arf\'as--Lehel, 1985).} There is an absolute \(B\) such that \(\tau(\F)\le B\nu(\F)\) for every \(\F\) \cite[Problem 4.3, p.~175]{gyarfas}. This is not Wegner's bound \(2\nu-1\), which was disproved in 2026 \cite{ajwani}.
+
+\smallskip
+\noindent\textbf{Diagonal rectangle Ramsey conjecture.} There is \(c>0\) such that \(\max(\alpha(G),\omega(G))\ge c\sqrt{\V}\) for every rectangle intersection graph \(G\). Larman, Matou\v{s}ek, Pach, and T\"or\H{o}csik conjectured this scale and proved that it would follow from the piercing conjecture \cite[Theorem 2 and Section 4, Remark 4]{larman}. Brass, Moser, and Pach record it as folklore and state the product bound \(\alpha(G)\omega(G)\ge c'\V\) separately as an apparently stronger version \cite[Section 9.7, Conjecture 5 and following paragraph]{brass}. We show that they are equally strong after adjusting the constant. Tomon \cite[Section 1.2]{tomon} uses the known piercing-to-Ramsey route quantitatively; the planar piercing bound was improved in \cite[Theorem 1.1]{rao}, but the two conjectures remain open.
+
+\begin{theorem}\label{th:main}
+The diagonal rectangle Ramsey conjecture and the Gy\'arf\'as--Lehel conjecture are equivalent. More precisely, if the former holds with \(c>0\), then the latter holds with
+\[
+ B=2c^{-2}\bigl[1+8\log(12e\,24^{1/4}c^{-2})\bigr].
+\]
+Conversely, a piercing bound with \(B\) gives the Ramsey bound with \(c=B^{-1/2}\).
+\end{theorem}
+
+\section{From diagonal Ramsey to fractional packing}
+
+Let \(\nu^*(\F)\) denote the maximum of \(\sum_{R\in\F} x_R\), subject to \(x_R\ge0\) and \(\sum_{R\ni p}x_R\le1\) for every \(p\in\R^2\). Its finite linear-programming dual is the minimum fractional piercing weight \(\tau^*(\F)\): use a single representative of each nonempty realized point-incidence pattern. Thus \(\nu^*=\tau^*\le\tau\). Rectangles have the pairwise Helly property, by the interval Helly property in each coordinate separately, so these inequalities are exactly the clique constraints on \(G\). In particular
+\[
+ \nu(\F)=\alpha(G),\qquad \frac{\V}{\omega(G)}\le \nu^*(\F).
+ \tag{1}
+\]
+
+Two operations preserve the rectangle graph class. Disjoint unions are realized by translating bounded families far apart. A vertex can also be replaced by a clique of any number of copies, with exactly the complete or empty adjacency to other copy-cliques prescribed by the original graph. To realize the copies as distinct rectangles, enlarge each original rectangle outwards by tiny, pairwise suitably chosen distances. The positive distance between every originally disjoint pair is preserved if the enlargements are sufficiently small; every original intersection survives because the enlargements contain the originals. With finitely many originals and copies, the enlargement sizes can be chosen to avoid any coincidence.
+
+\begin{theorem}\label{th:sup}
+With suprema over all nonempty finite families and their graphs, respectively,
+\[
+ \sup_{\F}\frac{\nu^*(\F)}{\nu(\F)}
+ =\sup_G\frac{\V}{\alpha(G)\omega(G)}
+ =\sup_G\frac{\V}{\max(\alpha(G),\omega(G))^2}.
+ \tag{2}
+\]
+The equality includes the possibility that all three suprema are infinite.
+\end{theorem}
+\begin{proof}
+For the second equality, set \(a=\omega(G)\), \(b=\alpha(G)\), \(n=\V\). First replace each vertex by a clique of \(b\) copies, then take \(a\) disjoint copies of the resulting graph. In the new graph both extremal numbers are \(ab\) and there are \(nab\) vertices. Its diagonal ratio is exactly \(n/(ab)\). The other inequality follows from \(\max(a,b)^2\ge ab\).
+
+For the first equality, (1) gives one inequality. For the other, choose an optimal rational solution of the bounded rational fractional packing program and write \(x_R=m_R/M\) with a common positive integer denominator; omit vertices with \(m_R=0\). Replace each remaining vertex by a clique of \(m_R\) copies to get a rectangle graph \(H\). Then
+\[
+ |V(H)|=M\nu^*(\F),\qquad \omega(H)\le M,\qquad \alpha(H)\le\nu(\F).
+\]
+Indeed, a clique projects to a clique of \(G\) and the sum of its multiplicities is at most \(M\); an independent set chooses at most one copy per rectangle. This gives a product ratio for \(H\) of at least \(\nu^*(\F)/\nu(\F)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+With a Ramsey constant \(c\le1\), (2) gives \(\tau^*=\nu^*\le c^{-2}\nu\) uniformly, including on every subfamily. Apply Rao--Eom--Kim \cite[Lemma 3.3]{rao} with the constant function \(g=c^{-2}\) and \(\rho=\theta=1/2\). It yields
+\[
+ \tau(\F)\le 2\tau^*(\F)[1+8\log(12e\,24^{1/4}c^{-2})]\le B\nu(\F).
+\]
+This fractional-to-integral rounding is the result of \cite{rao}. The converse is the 1994 argument: (1) and \(\tau\le B\nu\) give \(\V\le B\omega(G)\alpha(G)\).
+\end{proof}
+
+\section{Consequences}
+
+\textbf{Linear coloring.}
+Since \(\V\le \chi(G)\alpha(G)\), a linear chromatic bound \(\chi(G)\le C\omega(G)\) for planar rectangle graphs implies Gy\'arf\'as--Lehel with \(B=2C[1+8\log(12e\,24^{1/4}C)]\). The linear coloring question follows the work of Asplund and Gr\"unbaum \cite{asplund}; the known bound is \(O(\omega\log\omega)\) \cite{chalermsook,tomonnew}. The connection from coloring to the clique-constrained packing program already appears in \cite{chalermsook}.
+
+\medskip\noindent
+\textbf{A quantitative Ramsey bound.}
+Rao--Eom--Kim \cite[Theorem 2.1]{rao} record the earlier fractional estimate \(\tau^*(\F)\le A\nu(\F)\log\log(e^e+\nu(\F))\). Applied in (1) it gives unconditionally
+\[
+ \max(\omega(G),\alpha(G))\ge
+ \sqrt{\frac{\V}{A\log\log(e^e+\V)}}.
+\]
+This is an immediate consequence of the fractional estimate. It is stronger than the \(\Omega(\sqrt n/\log\log n)\) planar guarantee discussed in \cite[Section 1.2]{tomon}.
+
+\medskip\noindent
+\textbf{Weak nets.}
+Under the piercing conjecture, fix a finitely supported probability measure and \(0<\varepsilon\le1\). Replace each rectangle of mass at least \(\varepsilon\) by the bounding box of the support points it contains. There are finitely many resulting rectangles and their packing number is at most \(1/\varepsilon\), since disjoint ones each have mass at least \(\varepsilon\). Piercing this family gives a weak \(\varepsilon\)-net of size at most \(B/\varepsilon\). This addresses the linear weak-net question discussed by Green \cite[Problem 76]{green} and implies the half-size question with an unspecified threshold of Pach and Tardos \cite[Problem 5]{pach}. It does not yield Green's fixed threshold of \(1000\) from an unspecified \(B\).
+
+\begin{thebibliography}{11}
+\bibitem{gyarfas} A. Gy\'arf\'as and J. Lehel, \href{https://users.renyi.hu/~gyarfas/Cikkek/23_GyarfasLehel_CoveringAndColoringProblemsForRelativesOfIntervals.pdf#page=9}{Covering and coloring problems for relatives of intervals}, \emph{Discrete Math.} 55 (1985), 167--180.
+\bibitem{ajwani} D. Ajwani, R. Gajjala, R. Raman, and S. Ray, \href{https://arxiv.org/abs/2606.17854}{Counterexamples to Wegner's conjecture for rectangles}, arXiv:2606.17854 (2026).
+\bibitem{larman} D. Larman, J. Matou\v{s}ek, J. Pach, and J. T\"or\H{o}csik, \href{https://www.renyi.hu/~pach/publications/larmanramsey.pdf#page=8}{A Ramsey-type result for convex sets}, \emph{Bull. London Math. Soc.} 26 (1994), 132--136.
+\bibitem{brass} P. Brass, W. Moser, and J. Pach, \href{https://doi.org/10.1007/0-387-29929-7_10}{Research Problems in Discrete Geometry}, Springer, 2005, Section 9.7, p.~410.
+\bibitem{tomon} I. Tomon, \href{https://arxiv.org/html/2209.09887v2#S1.SS2}{Lower bounds for piercing and coloring boxes}, \emph{Adv. Math.} 435 (2023), 109360.
+\bibitem{rao} W. Rao, T. Eom, and M. Kim, \href{https://arxiv.org/html/2610.16703v1#S3.SS2}{Piercing boxes and products of trees}, arXiv:2610.16703v1 (2026).
+\bibitem{asplund} E. Asplund and B. Gr\"unbaum, \href{https://doi.org/10.7146/math.scand.a-10607}{On a coloring problem}, \emph{Math. Scand.} 8 (1960), 181--188.
+\bibitem{chalermsook} P. Chalermsook and B. Walczak, \href{https://doi.org/10.1137/1.9781611976465.54}{Coloring and maximum weight independent set of rectangles}, in \emph{Proc. SODA}, 2021, 860--868.
+\bibitem{tomonnew} I. Tomon, \href{https://arxiv.org/html/2610.03517v1#S1.SS1}{Geometric triangle-free graphs of large chromatic number}, arXiv:2610.03517v1 (2026).
+\bibitem{green} B. Green, \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=36}{100 Open Problems}, Problem 76, circulated since 2018, updated 2025.
+\bibitem{pach} J. Pach, \href{https://www.renyi.hu/~emlektab/emlektabla2withresults.pdf#page=5}{Boxes and the art of \(\varepsilon\)-net maintenance}, 2nd Eml\'ekt\'abla Workshop, 2011, Problem 5 (Pach and Tardos).
+\end{thebibliography}
+
+\section*{AI Usage}
+OpenAI Dot developed the equivalence, checked the prior literature and mathematical dependencies, and drafted this note. Alexey Kravatskiy directed and curated the OpenSmallProblems work.
+\end{document}
+
