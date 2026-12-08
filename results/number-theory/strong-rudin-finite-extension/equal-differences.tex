@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Four Equal Differences and a Conditional Bound for Rudin's Problem}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\hypersetup{pdftitle={Four Equal Differences and a Conditional Bound for Rudin's Problem},pdfauthor={Alexey Kravatskiy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the classical $abc$ inequality at a fixed exponent $1+\varepsilon<4/3$, we prove that an $N$-term integer arithmetic progression has at most $(\sqrt3+o(1))\sqrt N$ square terms. Four pairs of square indices with the same positive gap force a polynomial upper bound on the reduced common difference. This uses a Pl\"ucker relation for factorizations of a fixed difference of two squares. The resulting constant is within $6.1\%$ of the benchmark $\sqrt{8/3}$ from $24n+1$. We also show that a sufficiently large counterexample to the strong conjecture would require its reduced common difference to be divisible by every odd prime $p\le N^{1/2-\delta}$, for any fixed $\delta>0$.
+\end{abstract}
+
+\section{Four pairs with a common difference}
+Let $Q(N)$ be the maximal square count in a nonconstant integer arithmetic progression of length $N$. The strong conjecture studied by Gonz\'alez-Jim\'enez and Xarles~\cite{GJX} says that the progression $24n+1$ attains this maximum for $N\ge6$. Its square count is $\sqrt{8/3}\sqrt N+O(1)$. We use the classical inequality
+\begin{equation}
+ c\le C_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}
+ \quad(a+b=c,\ \gcd(a,b)=1),\qquad 0<\varepsilon<1/3, \label{abc}
+\end{equation}
+for positive integers $a,b,c$. In contrast to the five equal-sum pairs in~\cite{weak}, the lemma below uses four equal-difference pairs.
+
+\begin{lemma}\label{four}
+Suppose $\gcd(a,q)=1$, $q>0$, and write $x_i=\sqrt{a+qi}$ at indices where a positive square occurs. If for some $d>0$ there are four different indices $i$ for which both $x_i$ and $x_{i+d}$ exist, then $q\ll_\varepsilon N^{B_\varepsilon}$ under~\eqref{abc}, for some $B_\varepsilon$ independent of the progression.
+\end{lemma}
+\begin{proof}
+For each of the four records write $(S_i,T_i)=(x_{i+d}+x_i,x_{i+d}-x_i)$. Both entries are positive, $S_iT_i=qd$, and $S_i^2+T_i^2=4a+4qi+2qd$. We can swap $S_i,T_i$ in any records without changing these identities. For $i\ne j$ set
+\[
+ \Delta_{ij}=S_iT_j-T_iS_j,\qquad \Psi_{ij}=S_iS_j-T_iT_j.
+\]
+The two minors satisfy
+\begin{equation}
+ \Delta_{ij}\Psi_{ij}=qd\bigl[(S_i^2+T_i^2)-(S_j^2+T_j^2)\bigr]=4q^2d(i-j). \label{identity}
+\end{equation}
+In particular neither vanishes, under any independent swaps.
+
+Remove from $q$ the factor $2^{v_2(q)}$ when $v_2(q)\le2$, giving a modulus $Q$ with $q/Q\le4$; when $v_2(q)\ge3$ keep $Q=q$. For an odd prime power $p^e\parallel Q$, exactly one entry of each record is a $p$-adic unit: $p$ cannot divide both $x_{i+d}+x_i$ and $x_{i+d}-x_i$. The other entry has valuation at least $e$. If two records put their unit in the same coordinate, $\Psi_{ij}$ is a unit, and~\eqref{identity} implies $p^{2e}\mid\Delta_{ij}$. For opposite coordinates, $\Delta_{ij}$ is a unit and $p^{2e}\mid\Psi_{ij}$. For $2^e\parallel Q$ with $e\ge3$, the roots are odd. One entry has valuation one, the other valuation at least $e-1$. In the same-coordinate case $\Psi_{ij}$ has valuation exactly two, since its two products have valuations $2$ and at least $4$; in the opposite case this holds for $\Delta_{ij}$. The other minor is therefore divisible by $2^{2e}$ by~\eqref{identity}. Treat the entry of valuation one as the unit for the purpose of labelling.
+
+Let $W_{ij}$ be the product of retained prime powers at which the two labels agree. Then
+\[
+ \Delta_{ij}=J_{ij}W_{ij}^2,\qquad
+ \Psi_{ij}=J'_{ij}(Q/W_{ij})^2,\qquad
+ 1\le |J_{ij}J'_{ij}|\le64N^2.
+\]
+Apply the Pl\"ucker relation to the four two-dimensional rows, using the three pairings $(12,34)$, $(13,24)$, $(14,23)$. For a given prime power the three unsigned products $W_{ij}W_{kl}$ have equal valuations unless the labels split $2+2$, in which case the valuations are $2e,0,0$ in some order. Divide these three products by their common gcd before squaring them in the Pl\"ucker relation. The result, after moving terms and taking absolute values, is
+\[
+ c_1P_1^4+c_2P_2^4=c_3P_3^4,
+ \qquad 1\le c_\nu\le B:=4096N^4.
+\]
+The $P_\nu$ are pairwise coprime; every prime power with a balanced split occurs in one of them. The gcd of the three terms divides $c_1c_2c_3$ and the radical of their product is at most $B^3M^3$, where $M=\max P_\nu$. Therefore~\eqref{abc} gives $M^{1-3\varepsilon}\le C_\varepsilon B^{6+3\varepsilon}$.
+
+Up to global complement, label patterns are vectors in $\mathbb F_2^3$, with the fourth label fixed to zero. The balanced patterns are $110,101,011$. Applying the swaps $000,110,001,111$ translates this balanced set so that the four copies cover all eight patterns. Each prime power dividing $Q$ thus occurs in at least one of twelve polynomially bounded bases. This bounds $Q$, and hence $q$, by a power of $N$.
+\end{proof}
+
+\section{Consequences for the square count}
+\begin{theorem}
+Assume~\eqref{abc}. Then $\limsup_{N\to\infty}Q(N)/\sqrt N\le\sqrt3$. Moreover, fix $0<\delta<1/2$. For all sufficiently large $N$, a primitive length-$N$ progression beating $24n+1$ has $p\mid q$ for every odd prime $p\le N^{1/2-\delta}$.
+\end{theorem}
+\begin{proof}
+First consider primitive progressions. At a polynomially bounded $q$, the number $R$ of roots of $x^2\equiv a\pmod q$ is $N^{o(1)}$, uniformly: the Chinese remainder theorem gives $R\le2^{\omega(q)+1}$, and $2^{\omega(q)}\ll_\theta q^\theta$ for every $\theta>0$. The roots of the square terms are in an interval of length at most $\sqrt{q(N-1)}$. Thus their number is at most $R\sqrt{N/q}+R$. Direct inspection of the prime-power factors gives $R/\sqrt q\le\sqrt{8/3}$ and, for $q\ne24$, at most $\sqrt{32/15}$. Indeed, the maximizing factors at $2,3$ are $4/\sqrt8$ and $2/\sqrt3$ respectively; at all other primes, including the prime in the modulus changes the ratio by at most $2/\sqrt5$. Changing the maximizing power at $2$ costs at least a factor $1/\sqrt2$, and changing it at $3$ costs at least $\sqrt3/2$. For $q=24$, the roots are $1,5\pmod6$. In their increasing list the index gaps $(x_{j+1}^2-x_j^2)/24$ are $2k-1,k$ for $k=1,2,\dots$. Each parity of the gap list is nondecreasing; the sum of $m$ gaps starting at the second gap minus that starting at the first is the $(m+1)$-st gap minus the first, which is nonnegative. A translated progression therefore cannot improve on the initial window $24n+1$. This excludes every polynomially bounded primitive step for a sufficiently large strong counterexample.
+
+For the remaining progressions Lemma~\ref{four} implies that every positive index difference occurs at most three times between positive square indices. If no zero square occurs, all hits are positive; a zero square adds at most one. More generally partition the positive square indices into $\nu$ classes modulo an integer $p\ge1$. Inside each class count differences to the next $t$ entries, or to all remaining entries if fewer than $t$ remain, and divide each difference by $p$. If $K$ is the number of positive hits, the number $M$ of counted differences is at least $Kt-\nu t(t+1)/2$. Their sum is at most $\nu (N/p)t(t+1)/2$: for each neighbour distance $j$, telescoping bounds the sum in one class by $jN/p$. Every positive scaled difference can occur at most three times across all classes. The sum is thus at least $M^2/6$, by filling the smallest possible positive integers with multiplicity three. Combining yields
+\[
+ K\ \le\ \sqrt{3\nu(N/p)(1+1/t)}+\nu(t+1)/2 .
+\]
+With $p=1$ and $t=\lfloor N^{1/4}\rfloor$, this gives the claimed $\sqrt3$. If $p$ is odd prime and does not divide $q$, square indices occupy at most $\nu=(p+1)/2$ classes: the progression is a bijection modulo $p$. For $p\le N^{1/2-\delta}$ use $t=\lfloor N^{\delta/2}\rfloor$. Uniformly in this range the bound is then at most $(\sqrt2+o(1))\sqrt N$, below the benchmark. This proves the divisibility statement.
+
+For the unrestricted square-count inequality, first strip the square part of $\gcd(a,q)$, then pass to the unique index class modulo the remaining squarefree gcd that can contain square terms. Dividing its values by the square of that gcd makes the progression primitive, without losing hits or increasing length; the details appear in~\cite[Sec.~2]{weak}. Applying the primitive bound at the resulting length proves the unrestricted limsup. If the remaining squarefree gcd is greater than one, that length is at most \(\lceil N/2\rceil\), so the bound is only \((\sqrt{3/2}+o(1))\sqrt N\). A sufficiently large counterexample must therefore become primitive just by dividing out its common square factor, without shortening.
+\end{proof}
+
+\section*{AI Usage}
+OpenAI's Dot developed and checked the argument and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{GJX}
+E. Gonz\'alez-Jim\'enez and X. Xarles,
+On a conjecture of Rudin on squares in arithmetic progressions,
+\emph{LMS J. Comput. Math.} \textbf{17} (2014), 58--76.
+\href{https://doi.org/10.1112/S1461157013000259}{doi:10.1112/S1461157013000259}.
+\bibitem{weak}
+A. Kravatskiy,
+Rudin's conjecture on squares in arithmetic progressions from the $abc$ conjecture,
+\href{https://arxiv.org/abs/2611.37753}{arXiv:2611.37753}, 2026.
+\end{thebibliography}
+\end{document}

@@ -105,6 +105,16 @@ For a primitive progression, discard at most a factor four from $q$ to get a mod
 
 [Alon's perturbed-identity rank bound](https://doi.org/10.1017/S0963548307008917) excludes the range between fixed multiples of $\log N$ and $\sqrt K\log N$ for $\log Q$; the trace and Frobenius bounds then exclude the rest of the interval through $(1-\eta)K\log K$. Both use that the rank is at most $\omega(Q)\le(1+o(1))\log Q/\log\log Q$. For polynomially bounded $q$, the Chinese remainder theorem instead bounds the leading square-root coefficient by $\sqrt{32/15}<\sqrt{8/3}$ except at $q=24$, which is handled exactly. Stripping the square part of the common gcd, then passing to a single residue class for any remaining squarefree gcd, transfers the result to all progressions. The complete estimates and the rank argument are in the [proof PDF](large-step.pdf) and [LaTeX source](large-step.tex).
 
+## Conditional bound from four equal differences
+
+Assume the classical \(abc\) inequality at one fixed exponent \(1+\varepsilon<4/3\). Then
+\[
+\limsup_{N\to\infty}\frac{Q(N)}{\sqrt N}\le\sqrt3,
+\]
+about \(6.1\%\) above the benchmark \(\sqrt{8/3}\) from \(24n+1\). Four representations of one positive difference as a difference of two hit squares force the reduced step to be polynomially bounded. A Plücker relation on their two-factor representations isolates fourth powers of prime-power products; independent swaps of the two factors let the argument cover every prime in the step. In the remaining regime every positive index gap is used at most three times. Counting short gaps gives the upper bound. An odd prime \(p\le N^{1/2-\delta}\) missing from the reduced step would further restrict hits to at most \((p+1)/2\) residue classes, pushing the bound below the benchmark. Thus for fixed \(\delta>0\) every such prime must divide the reduced step of a sufficiently large counterexample.
+
+This is a conditional asymptotic bound, not the strong conjecture. [Proof PDF](equal-differences.pdf) · [LaTeX source](equal-differences.tex) · [Exact arithmetic checks](verify-equal-differences.py).
+
 ## References
 
 1. E. González-Jiménez and X. Xarles, [*On a conjecture of Rudin on squares in arithmetic progressions*](https://doi.org/10.1112/S1461157013000259), LMS Journal of Computation and Mathematics **17** (2014), 58–76.
