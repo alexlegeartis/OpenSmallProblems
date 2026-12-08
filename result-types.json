@@ -41,5 +41,6 @@
   "ordowski-implies-pomerance": "Reduction",
   "alweiss-cyclic-recurrence-counterexample": "Refutation",
   "goel-cap-cover-equality": "Proof",
-  "tuza-fano-minor-equivalence": "Reduction"
+  "tuza-fano-minor-equivalence": "Reduction",
+  "seymour-even-faithful-circuit-cover": "Reduction"
 }
