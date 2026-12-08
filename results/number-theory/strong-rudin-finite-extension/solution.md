@@ -121,6 +121,10 @@ Suppose a nonconstant progression of length 157 has 22 square terms. Each length
 
 By González-Jiménez–Xarles (2014, §4), the associated curve is \(E:y^2=x(x+1)(x+155^2)\). The 2-isogeny descent described above, with \((A,B)=(24026,24025)\) and \((A',B')=(-48052,577152576)\), bounds the two image sizes by 4 and 1. On \(E\), modulus 13 leaves only \(\{-155,-1,1,155\}\). On the isogenous curve negative classes are excluded over the reals, and moduli \(5,9,49,64,1024\) exclude every positive class except 1. The [standalone integer check](verify/verify-157.py) verifies both lists. Therefore \(E\) has rank zero. Since 155 is not a square, Corollary 12 gives only the eight trivial rational points, none from a nonconstant progression. This rules out 22 hits, with no assumption on the step. The benchmark \(24j+1\) has 21 hits in this window, so \(Q(157)=Q(157;24,1)=21\).
 
+## Eventual exact equality under strengthened \(abc\) and GRH
+
+The [conditional proof](eventual-kummer.md) gives exact equality for all sufficiently large \(N\) from Baker's strengthening of \(abc\) and GRH for Dedekind zeta functions of certain elliptic division fields. The new step converts compulsory small prime divisors of the common difference into rational divisibility of an elliptic-curve point associated to four square hits. This forces an exponential lower bound on \(\log q\), which Baker's condition rules out. It does not supply an overlap with the finite interval verified above. [PDF](eventual-kummer.pdf) · [LaTeX](eventual-kummer.tex).
+
 ## References
 
 1. E. González-Jiménez and X. Xarles, [*On a conjecture of Rudin on squares in arithmetic progressions*](https://doi.org/10.1112/S1461157013000259), LMS Journal of Computation and Mathematics **17** (2014), 58–76.
