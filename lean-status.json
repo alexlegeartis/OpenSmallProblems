@@ -23,5 +23,6 @@
   "borg-cross-intersecting-hereditary": "mathlib",
   "pal-isominwidth-three": "external",
   "fuglede-odd-prime-power-elimination": "external",
-  "conway-thrackle-curvature-bound": "external"
+  "conway-thrackle-curvature-bound": "external",
+  "barker-larman-even-period": "mathlib"
 }
