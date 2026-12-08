@@ -145,5 +145,9 @@
   "borg-cross-intersecting-hereditary": {
     "inputs": "Mathlib only. There are no external mathematical assumptions beyond the hypotheses in Borg’s statements.",
     "work": "[Lean checks both exact maxima and their attainment](lean/README.md) for pairwise cross-intersecting subfamilies of a finite hereditary family. The Walsh projection and the two-family odds inequality are also proved."
+  },
+  "pal-isominwidth-three": {
+    "inputs": "Five classical inputs are explicit: [planar Pál (1921)](https://doi.org/10.1007/BF01458387), the Cauchy and Minkowski area identities, planar Steiner for a triangle, the elementary triangle determinant area, and unit coordinate-simplex volume.",
+    "work": "[Lean checks the full three-dimensional volume lower bound](lean/README.md) for every compact convex body of minimum width at least w>0. It verifies the enclosing-ball contacts, disjoint frusta, opposite-edge cap volumes, overlap multiplicity and the 221-node exact interval certificate."
   }
 }

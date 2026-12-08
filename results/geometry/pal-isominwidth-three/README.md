@@ -8,4 +8,4 @@
 
 **Date:** 8 December 2026
 
-[PDF](note.pdf) · [Proof](solution.md) · [LaTeX source](note.tex) · [Exact verifier](verify.cjs) · [Independent rational checker](independent.py).
+[PDF](note.pdf) · [Proof](solution.md) · [LaTeX source](note.tex) · [Exact verifier](verify.cjs) · [Independent rational checker](independent.py) · [Lean](lean/README.md).
