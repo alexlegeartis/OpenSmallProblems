@@ -13,5 +13,6 @@
   "random-half-implies-small-transversal": "external",
   "square-grid-dense-forests": "mathlib",
   "tuza-fano-minor-equivalence": "external",
-  "explicit-k-grid-dense-forests": "mathlib"
+  "explicit-k-grid-dense-forests": "mathlib",
+  "typical-induced-c6-chromatic-gap": "external"
 }

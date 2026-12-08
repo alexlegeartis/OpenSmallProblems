@@ -8,4 +8,4 @@
 **Author:** Alexey Kravatskiy  
 **Proof date:** 6 December 2026
 
-[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib)
+[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Bibliography](refs.bib) · [Lean](lean/README.md)

@@ -39,8 +39,8 @@
     "work": "[Lean checks the full implication](lean/README.md): the clique blow-up, the exact independent deletion law, the finite transversal bound, and the uniform vanishing proportion for transversal size."
   },
   "typical-induced-c6-chromatic-gap": {
-    "inputs": "[Reed's typical partition theorem, Theorem 2 and §8](https://arxiv.org/html/2506.03544v1#S8) and the [sparse container and matching encoding used by Yang](https://arxiv.org/html/2610.39595v1).",
-    "work": "Formalize the support-sensitive refinement of the counting bound and the transfer from girth-at-least-five graphs to typical induced-cycle-free graphs."
+    "inputs": "[Reed’s typical partition theorem (2025), Theorem 2 and §8](https://arxiv.org/html/2506.03544v1#S8); the [Morris–Saxton sparse hosts and Yang’s raw container and matching encoding (2026)](https://arxiv.org/html/2610.39595v1), not its support-sensitive refinement; [Brown’s polarity graphs (1966), §3](https://doi.org/10.4153/CMB-1966-036-2) with the prime number theorem.",
+    "work": "[Lean checks the full counting and typicality argument](lean/README.md), including the prescribed independent-set pressure, exponential tail in graphs of girth at least five, and the chromatic–clique gap after every deletion of up to n/8 vertices."
   },
   "typical-k2t-free-graphs": {
     "inputs": "The input plan supplies container selectors, per-port capacity, and a deletion budget. The concentration step takes normalized rational weighted-sum bounds at its two thresholds. Yang's container existence, analytic pressure estimates, and the asymptotic argument are outside Lean.",
