@@ -11,3 +11,4 @@
 - [Exact checker](verify.cjs) and [independent C++ checker](verify.cc).
 
 Run the JavaScript version with Node.js. The other checker uses C++17 with GCC or Clang on a platform supporting 128-bit unsigned integers.
+- [Lean formalization](lean/README.md): full Euclidean proof and sharpness, only Mathlib.

@@ -223,5 +223,8 @@
   "abc-cramer-erdos-smooth-runs": {
     "inputs": "[Classical abc](https://www.ams.org/notices/200210/fea-granville.pdf), the stated consecutive-prime-gap coefficient (exponent 2 for [Cramér](https://doi.org/10.4064/aa-2-1-23-46)), and the upper half of the prime number theorem for Chebyshev’s theta.",
     "work": "[Lean verifies](lean/README.md) the exact upper-limit coefficient and the two-thirds exponent for the literal least guaranteed nonsmooth run length. It proves the incidence estimate, prime enclosure, and asymptotic passage."
+  },
+  "erdos-982-convex-decagons": {
+    "work": "[Lean verifies](lean/README.md) the exact ten-vertex theorem for real Euclidean distances and sharpness at every vertex of the regular decagon. Both order certificates are checked as ordinary Lean proof terms. The proof uses Mathlib only."
   }
 }
