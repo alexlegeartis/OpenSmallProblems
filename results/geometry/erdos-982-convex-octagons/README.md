@@ -25,3 +25,5 @@ Run `node verify.cjs` with Node.js 14 or later. There are exactly two surviving 
 ## How to cite
 
 Alexey Kravatskiy, [*OpenSmallProblems: Automated Mathematical Discovery with OpenAI Dot*](https://opensmallproblems.github.io/overview/) (2026), section “Erdős’s Pinned-Distance Conjecture for Convex Octagons.”
+
+See also the [separate ten-vertex proof](https://opensmallproblems.github.io/notes/erdos-982-convex-decagons/).

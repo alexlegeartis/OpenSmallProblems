@@ -64,5 +64,6 @@
   "paley-primitive-roots-sumsets": "Sharp asymptotic and two-element extremizers under the quadratic Paley character-sum conjecture; unconditional when the smaller summand has size at most p^(1/2−η) for fixed η>0.",
   "abc-cramer-erdos-smooth-runs": "Power upper bound for Erdős #961 conditional on classical abc and Cramér’s prime-gap conjecture. The proposed logarithmic-squared order remains open.",
   "harmonic-distance-turan": "Exact and unique weighted graph extremum on a line, and on a cycle of length divisible by q; geometric blocker lower bound only.",
-  "hardy-littlewood-consecutive-prime-progressions": "Uniform Hardy–Littlewood implies Erdős #141 and #218; the exact tie count is restricted to fixed logarithmic windows."
+  "hardy-littlewood-consecutive-prime-progressions": "Uniform Hardy–Littlewood implies Erdős #141 and #218; the exact tie count is restricted to fixed logarithmic windows.",
+  "erdos-982-convex-decagons": "Exact bound for strictly convex decagons over the reals; general Erdős #982 remains open."
 }
