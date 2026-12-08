@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Surf}{\operatorname{Surf}}
+\newcommand{\fr}[1]{\{#1\}}
+\title{Covering radii of non-hollow simplices\\and a counterexample to an equality conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Codenotti, Santos and Schymura's discrete surface-area bound for simplices with rational vertex directions (Conjecture C). The bound implies the covering-minimum formula for standard terminal simplices conjectured by Gonz\'alez Merino and Schymura in 2017. We also exhibit a lattice $12$-simplex with covering radius $6$ that is not a direct sum of translated standard terminal simplices, refuting the equality characterization in Conjecture A. The two arguments use a pairwise count of jumps of fractional-part functions and an exact covering system modulo $30$.
+\end{abstract}
+
+\section{The discrete surface-area bound}
+For a full-rank lattice $\Lambda\subset\R^d$, let $\mu(K,\Lambda)=\inf\{\lambda\ge0:\lambda K+\Lambda=\R^d\}$. For a simplex $S$ with $0$ in its interior and with rational vertex directions relative to $\Lambda$, let $\ell_i$ be the length of the chord through the $i$th vertex and the origin, in units of the primitive lattice vector along that chord. Write $\Surf_\Lambda S=\sum_i\Vol_{\pi_i(\Lambda)}(\pi_i S)$, where $\pi_i$ projects along the $i$th ray and volumes are normalized so that a unimodular simplex has volume one. The equality of the two bounds below is the volume--chord identity of \cite[Lemma~4.1]{CSS}.
+
+\begin{theorem}
+For every such simplex,
+\[
+ \mu(S,\Lambda)\ \le\ \frac12\sum_{i=0}^{d}\frac1{\ell_i}
+   \ =\ \frac12\,\frac{\Surf_\Lambda S}{\Vol_\Lambda S}.
+\]
+\end{theorem}
+\begin{proof}
+Write the vertices as $\omega_i p_i$, where $p_i\in\Lambda$ is primitive and $\omega_i>0$. Set $c_i=\omega_i^{-1}$ and choose positive integers $\alpha_i$ such that $\sum_i\alpha_i p_i=0$. This is possible since the $p_i$ span $\R^d$, have a rational one-dimensional space of relations and admit a relation with all coefficients positive. Let $D=\sum_i c_i\alpha_i$.
+
+For any $x\in\R^d$ choose real $a_i$ with $x=\sum_i a_i p_i$ and put
+\[
+ F(t)=\sum_{i=0}^{d}c_i\fr{a_i+\alpha_i t},\qquad
+ \fr{u}=u-\lfloor u\rfloor.
+\]
+For every $t$, subtracting the lattice point $\sum_i\lfloor a_i+\alpha_i t\rfloor p_i$ from $x$ gives a nonnegative combination of the vertices whose coefficients sum to $F(t)$. Thus $x\in F(t)S+\Lambda$.
+
+Put $b_i=\fr{a_i}$. For $1\le k\le\alpha_i$, let $t_{i,k}=(k-b_i)/\alpha_i$ be the jumps of the $i$th term in $(0,1]$. At any $t$ in that interval, the number of its jumps up to and including $t$ is $\lfloor b_i+\alpha_i t\rfloor$. In particular, the $i$th term vanishes at each $t_{i,k}$.
+
+For $i\ne j$, set $R_{ij}=\sum_{k=1}^{\alpha_i}\fr{b_j+\alpha_j t_{i,k}}$. In $R_{ij}+R_{ji}$, the sum before subtracting the floors is
+\[
+ \sum_{k=1}^{\alpha_i}(b_j+\alpha_j t_{i,k})
+ +\sum_{k=1}^{\alpha_j}(b_i+\alpha_i t_{j,k})
+ =\alpha_i\alpha_j+\frac{\alpha_i+\alpha_j}{2}.
+\]
+The sum of the floors counts each pair of an $i$-jump and a $j$-jump at least once: one jump occurs no later than the other, and ties are counted twice. Hence $R_{ij}+R_{ji}\le(\alpha_i+\alpha_j)/2$. Weighting each sample at $t_{i,k}$ by $c_i$ now gives
+\[
+ \min_t F(t)\le
+ \frac{1}{D}\sum_i c_i\sum_{k=1}^{\alpha_i}F(t_{i,k})
+ \le\frac{1}{2D}\sum_{i<j}c_i c_j(\alpha_i+\alpha_j)
+ =\frac12\sum_i c_i-\frac{1}{2D}\sum_i\alpha_i c_i^2.
+\]
+The barycentric coordinate of $0$ at the $i$th vertex is $b_i=\alpha_i c_i/D$. The opposite endpoint of its chord is $-b_i\omega_i p_i/(1-b_i)$, giving $\ell_i=\omega_i/(1-b_i)$. The last displayed bound is consequently $\tfrac12\sum_i\ell_i^{-1}$. This works for every $x$, and $F(t)S$ lies in that fixed dilate because $0\in S$. No assumption that the rays generate all of $\Lambda$ is needed.
+\end{proof}
+
+\begin{corollary}
+Every non-hollow $d$-dimensional lattice polytope has covering radius at most $d/2$. For $T_n=\conv(-\mathbf1_n,e_1,\ldots,e_n)$ its $j$th covering minimum is $\mu_j(T_n,\Z^n)=j/2$ for $1\le j\le n$.
+\end{corollary}
+The first conclusion follows by \cite[Corollary~4.3]{CSS}. In the simplex case with an interior lattice point at $0$, it is immediate from $\omega_i\ge1$ and $\sum_i(1-b_i)=d$. In general, choose a simplex spanned by a minimal subset of the vertices containing $0$ in its relative interior (after translating an interior lattice point to $0$). If its dimension is $k<d$, project the polytope along the span of this simplex to the quotient lattice, where the origin is again interior. By induction the quotient costs at most $(d-k)/2$ in covering scale; an additional $k/2$ from the simplex covers the residual along the span. The scales add by convexity, as in \cite[Lemma~2.1]{CSS}. The second conclusion is the implication of \cite[Theorem~1.2]{CSS} and proves \cite[Remark~4.10]{GMS}. Here $\mu_j$ is the least scale for which every affine subspace of codimension $j$ meets the lattice translates of the dilated body. A public Lean proof by \texttt{@pmaster} \cite{LTS} also establishes the numerical bound $d/2$ for non-hollow lattice polytopes. Its stated theorem does not include the discrete surface-area bound or an equality characterization.
+
+\section{Equality without a sum of standard simplices}
+\begin{theorem}
+Let $\alpha=(1,5,5,3,3,3,3,2,1,1,1,1,1)$, indexed by $0,\ldots,12$. Set $p_j=e_j$ for $1\le j\le12$, $p_0=-(\alpha_1,\ldots,\alpha_{12})$, and $P=\conv(p_0,p_1,\ldots,p_{12})$. Then $\mu(P,\Z^{12})=6$. Yet $P$ is not obtainable by direct sums and lattice translations of standard terminal simplices.
+\end{theorem}
+\begin{proof}
+The rays are primitive and $\sum_i\alpha_i p_i=0$. Use the residue classes $r_i\bmod m_i$ in the following table, with the class $25\bmod30$ assigned to index $0$ and the others in the displayed order.
+\[
+ \begin{array}{c|l}
+ m&r\\\hline
+ 6&2,4\\
+ 10&1,3,7,9\\
+ 15&0\\
+ 30&5,6,12,18,24,25
+ \end{array}
+\]
+These classes partition $\Z$ (check the residues modulo $30$), and $\alpha_i=30/m_i$. We take them from Schnabel \cite[Example~3.1]{Schnabel}. Put $a_i=-r_i/m_i$ and $x=\sum_i a_i p_i$. In the notation of the first proof, all weights $c_i$ are $1$. A jump of the $i$th term occurs at $t=k/30$ exactly when $k\equiv r_i\bmod m_i$. Thus $F$ has a unit jump at each of the $30$ equally spaced times and has slope $30$ in between, so all its post-jump values are equal. There are no ties, so every pairwise inequality in the first proof is an equality. The weighted average of the post-jump values is therefore $(13-1)/2=6$, as is their common value.
+
+To see this is a lower bound for the scale covering $x$, suppose $x-z\in\lambda P$ with $z\in\Z^{12}$. Write $z=\sum_i u_i p_i$ with $u_i\in\Z$ and $x-z=\sum_i h_i p_i$ with $h_i\ge0$ and $\sum_i h_i=\lambda$. The only relation among the $p_i$ is the line spanned by $\alpha$, so $h_i=a_i-u_i+\alpha_i t$ for some $t$. In particular $h_i\ge\fr{a_i+\alpha_i t}$ and $\lambda\ge F(t)\ge6$. The preceding corollary supplies the matching upper bound.
+
+It remains to rule out the prescribed equality family. For any $y\in P\cap\Z^{12}$, its barycentric coordinate at $p_0$ is $s/30$ for an integer $s$ with $0\le s\le30$, since this coordinate is $(1-\sum_{j=1}^{12}y_j)/30$. The other coordinates satisfy $b_i=y_i+s\alpha_i/30$ for $i\ge1$. The cases $s=0,30$ give only vertices. If $6\le s<30$, the six coordinates with $\alpha_i=1$ already sum to at least $6s/30>1$. If $1\le s\le5$, every $s\alpha_i/30$ is strictly between $0$ and $1$, and gives a lower bound on the respective barycentric coordinate. Their sum is $s$. This permits only $s=1$, where every coordinate equals $\alpha_i/30$ and $y=0$. Thus $0$ is the only lattice point of $P$ other than its vertices.
+
+Every positive-dimensional polytope built from standard terminal simplices by direct sums and lattice translations retains a nonvertex lattice point: the interior lattice point of any simplex leaf lies in an open segment, and that segment persists. In a final nontrivial direct sum (translate $P$ back if needed), the two factors lie in complementary subspaces and meet at the origin. Their nonvertex lattice points must agree, because $P$ has only one, so both factors have their origin as a nonvertex. Every vertex of either factor then survives as a vertex of the sum. Indeed, its projection onto its factor is a nonzero extreme point, and the fiber over it is a singleton. The sum has at least $(\dim P)+2$ vertices, contrary to $P$ being a simplex. A single standard terminal simplex also cannot give $P$: its sole nonvertex lattice point has all barycentric coordinates equal, whereas the coordinates here are $\alpha_i/30$.
+\end{proof}
+
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot identified the covering-radius questions in the literature, developed and checked the arguments, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{CSS} G.~Codenotti, F.~Santos, and M.~Schymura.
+\newblock The covering radius and a discrete surface area for non-hollow simplices.
+\newblock \emph{Discrete Comput. Geom.} \textbf{67} (2022), 65--111. First posted as \href{https://arxiv.org/abs/1903.02866}{arXiv:1903.02866} (2019).
+\newblock \href{https://doi.org/10.1007/s00454-021-00330-3}{doi:10.1007/s00454-021-00330-3}.
+
+\bibitem{GMS} B.~Gonz\'alez Merino and M.~Schymura.
+\newblock On densities of lattice arrangements intersecting every $i$-dimensional affine subspace.
+\newblock \emph{Discrete Comput. Geom.} \textbf{58} (2017), 663--685.
+\newblock \href{https://doi.org/10.1007/s00454-017-9911-x}{doi:10.1007/s00454-017-9911-x}.
+
+\bibitem{LTS} \texttt{@pmaster}.
+\newblock Lean proof for \texttt{arxiv-1903.02866}, \emph{Left to Solve}, 2 December 2026.
+\newblock \href{https://lefttosolve.com/p/arxiv-1903.02866}{Problem and proof record}; \href{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-1903.02866.lean}{Lean source}.
+
+\bibitem{Schnabel} O.~Schnabel.
+\newblock On the reducibility of exact covering systems.
+\newblock \emph{Integers} \textbf{15} (2015), A34.
+\newblock \href{https://math.colgate.edu/~integers/p34/p34.pdf}{Journal PDF}.
+\end{thebibliography}
+\end{document}

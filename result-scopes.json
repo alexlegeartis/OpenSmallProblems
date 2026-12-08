@@ -51,5 +51,6 @@
   "elliott-halberstam-murty-murty": "Leading asymptotic under Elliott–Halberstam",
   "meyer-bounded-projection": "Sharp polynomial exponent; logarithmic gap remains",
   "bezdek-litvak-vertex-index": "Improved unrestricted lower bound; exact conjecture open",
-  "vojta-erdos-powerful-gap": "Full positive-power gap under Vojta’s truncated conjecture"
+  "vojta-erdos-powerful-gap": "Full positive-power gap under Vojta’s truncated conjecture",
+  "css-discrete-surface-area": "Conjecture C in all dimensions; refutation of the equality classification in A"
 }
