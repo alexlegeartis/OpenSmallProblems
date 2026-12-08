@@ -36,5 +36,6 @@
   "thomasse-circular-interval-counterexamples": "mathlib",
   "vojta-cilleruelo-granville-short-arcs": "external",
   "circumscribed-cylinder-maximin-counterexample": "external",
-  "abc-square-implies-brocard-ramanujan": "external"
+  "abc-square-implies-brocard-ramanujan": "external",
+  "bes-eight-five-star-chromatic-index": "external"
 }

@@ -200,5 +200,9 @@
   "abc-square-implies-brocard-ramanujan": {
     "inputs": "Granville–Tucker (2002), p. 1227: the explicit coefficient-one square-exponent abc bound, stated for positive pairwise coprime triples.",
     "work": "[Lean proof and replay instructions](lean/README.md). Lean verifies the bound n < 1024 and checks all smaller n, obtaining exactly the three pairs (4, 5), (5, 11), and (7, 71)."
+  },
+  "bes-eight-five-star-chromatic-index": {
+    "inputs": "The Brown–Erdős–Sós (8,5) conjecture. For the f(n,5,9) corollary only, the Gyárfás–Sárközy additive comparison, §2.3 (2023).",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the finite edge bounds and the full deductions of uniform sparsity and superlinear star chromatic indices on both complete and complete bipartite graphs."
   }
 }
