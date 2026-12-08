@@ -10,9 +10,10 @@ cd "$MATHLIB_DIR"
 lake env bash -euc '
   cd "$1"
   export LEAN_PATH="$1:$LEAN_PATH"
-  for m in CSSCyclic CSSCyclicPair CSSCyclicWeighted CSSCover CSSRadius CSSIntegerRays CSSRaySpan CSSChord CSSAssembled CSSConjectureC; do
+  for m in CSSCyclic CSSCyclicPair CSSCyclicWeighted CSSCover CSSRadius CSSIntegerRays CSSRaySpan CSSChord CSSAssembled CSSConjectureC CSSCounterFract CSSCounterGeometry CSSCounterTerminal CSSCounterExtreme CSSCounterSplit CSSCounterBuilt CSSCounterRefute CSSCounterTranslation CSSCounterMain; do
     lean -j1 -o "$m.olean" "$m.lean"
   done
 ' _ "$scratch" | tee "$scratch/receipt.txt"
 grep -Fx "'OSP.CSS.conjectureC_chord_form' depends on axioms: [propext, Classical.choice, Quot.sound]" "$scratch/receipt.txt"
+grep -Fx "'OSP.CSS.css_A_equality_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]" "$scratch/receipt.txt"
 if grep -q 'sorryAx' "$scratch/receipt.txt"; then exit 1; fi

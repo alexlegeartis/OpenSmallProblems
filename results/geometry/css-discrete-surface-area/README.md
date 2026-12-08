@@ -10,6 +10,6 @@
 
 Run `node check.cjs` to check the residue partition, last-covered point, and terminality arithmetic. The analytical bound and the connection to the example are proved in the note.
 
-## Lean formalization
+## Lean replay
 
-The full chord-form covering inequality (Theorem 1) is kernel-checked against Mathlib alone. The equality counterexample is separate and is not covered by this formalization. [Exact statement and replay instructions](lean/README.md).
+Lean checks both main results: the chord-form covering inequality in all dimensions (Theorem 1), and the full 12-dimensional counterexample to the proposed equality classification (Theorem 3). Both declarations use Mathlib only. [Exact statements, scope, and replay](lean/README.md).
