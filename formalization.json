@@ -208,5 +208,9 @@
   "hoang-strengthened-hamiltonicity": {
     "inputs": "Hoàng–Robin (2024), Lemmas 2.1–2.2; Hoàng (1995), Theorem 3; Bauer–Broersma–van den Heuvel–Veldman (1995), Corollary 12.",
     "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the entire implication for toughness three and for toughness two at odd order, including the corresponding cases of the originally printed condition."
+  },
+  "rectangle-ramsey-gyarfas-lehel": {
+    "inputs": "Finite incidence LP duality; Rao–Eom–Kim (2026), Lemma 3.3 for rounding and Theorem 2.1 only for the quantitative bound.",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the equivalence, the three suprema, the exact constants and the coloring and weak-net consequences."
   }
 }
