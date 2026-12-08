@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Hilbert Eisenstein Congruences from a p-adic Zeta Residue},pdfauthor={Alexey Kravatskiy}}
+\title{Exact Hilbert Eisenstein Congruences\\ from a \(p\)-adic Zeta Residue}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a totally real field \(K\) and an odd prime \(p\), we determine all even weights for which the normalized standard Hilbert Eisenstein series has principal-cusp expansion congruent to \(1\) modulo \(p^m\). The criterion involves the tame cyclotomic norm image and the valuation of Colmez's \(p\)-adic zeta residue. Reinhart's counterexample to the Ankeny--Artin--Chowla conjecture gives an explicit counterexample to the unconditional special-value formula in Andreatta and Goren's 2003 preprint, Proposition 14.2.
+\end{abstract}
+
+\section{The exact criterion}
+Let \(D=(p-1)/[K\cap\mathbb Q(\zeta_p):\mathbb Q]\) and \(\rho=\operatorname{Res}_{s=1}\zeta_{K,p}(s)\), where the \(p\)-adic zeta function is normalized by interpolation with all Euler factors over \(p\) removed. Use \(v_p(0)=+\infty\). Let \(E_{K,k}\) denote the constant-term-one standard level-one Hilbert Eisenstein series at the principal cusp, in even weight \(k\ge2\) (\(k\ge4\) if \(K=\mathbb Q\)). Then, for every integer \(m\ge1\),
+\[
+ E_{K,k}\equiv1\pmod{p^m}
+ \quad\Longleftrightarrow\quad
+ D\mid k\quad\text{and}\quad v_p(k)\ge m+v_p(\rho).
+\]
+Congruence includes coefficientwise \(p\)-integrality. Consequently a congruence modulo \(p\) of this Eisenstein type exists at some even weight if and only if Leopoldt's conjecture holds for \((K,p)\). In the affirmative case the smallest permissible weight is the least multiple of \(D p^{\max(0,m+v_p(\rho))}\) satisfying the displayed restriction on \(k\).
+
+\begin{proof} Write \(Z_k=\zeta_K^{(p)}(1-k)\) for the value after deleting the Euler factors over \(p\). Those factors at \(1-k\) are \(1-(N\mathfrak p)^{k-1}\), hence \(p\)-units. Thus \(v_p(Z_k)=v_p(\zeta_K(1-k))\). The unnormalized Eisenstein series has constant coefficient \(2^{-[K:\mathbb Q]}\zeta_K(1-k)\), integral nonconstant coefficients and coefficient \(1\) at \(q^1\). See \cite[Eq.~(15)]{Goren} and \cite[Thm.~18.3, 105-page version]{AG}. Therefore the desired congruence is precisely \(v_p(Z_k)\le-m\).
+
+The image of the cyclotomic norm \(N\) on the abelian Galois group unramified outside \(p\) at finite places is \(\operatorname{Gal}(K(\mu_{p^\infty})/K)\subseteq\mathbb Z_p^\times\). Its tame image has order \(D\): restriction to \(\mathbb Q(\zeta_p)\) is the automorphism group over the intersection with \(K\). Its wild part is \(1+p^b\mathbb Z_p\) for an integer \(b\ge1\). These are direct factors of the image, since their orders are prime to \(p\) and pro-\(p\), respectively. In particular, \(D\) is even because \(K\) is totally real. Take \(u\) a topological generator of the wild part and an element \(g\) with \(N(g)=u\).
+
+We use Deligne and Ribet's integrality theorem \cite[Thm.~(0.4)]{DR}, in the formulation of \cite[\S1]{RW}. For any fixed \(g\), if \(\sum_i c_i N(x)^{k_i-1}\) is \(p\)-integral for all \(x\), with constant test functions \(c_i\) and positive even weights \(k_i\), then
+\[
+ \sum_i c_i(1-N(g)^{k_i})Z_{k_i}\in\mathbb Z_p .
+\]
+For \(D\nmid k\), choose \(g\) with \(N(g)^k\not\equiv1\pmod p\). A single test \(c_1=1\) proves \(v_p(Z_k)\ge0\).
+
+For \(D\mid k\), define \(A(k)=(1-u^k)Z_k\), which is integral by the same single test. If \(D\mid k,\ell\), the tame factors of \(N(x)^{k-\ell}\) are \(1\), so \(N(x)^{k-1}-N(x)^{\ell-1}\) is divisible by \(p^{b+v_p(k-\ell)}\) for every \(x\). Applying the two tests \(c_1=-c_2=p^{-b-v_p(k-\ell)}\) gives
+\[
+ v_p(A(k)-A(\ell))\ge b+v_p(k-\ell).
+\]
+Let \(\ell=(p-1)p^j\) tend to zero \(p\)-adically. Interpolation and Colmez's residue formula \cite[pp.~371--372]{Colmez} give
+\[
+ A(\ell)\longrightarrow \rho\log_p(u),\qquad
+ v_p(A(k)-\rho\log_p(u))\ge b+v_p(k).
+\]
+Here \(v_p(\log_p(u))=b\) and \(v_p(1-u^k)=b+v_p(k)\). If \(v_p(\rho)<v_p(k)\), the inequality gives \(v_p(Z_k)=v_p(\rho)-v_p(k)\). Otherwise it gives \(v_p(Z_k)\ge0\), including when \(\rho=0\). This proves the criterion. Colmez's formula expresses \(\rho\) as \(2^{[K:\mathbb Q]-1}h_KR_p(K)\prod_{\mathfrak p\mid p}(1-N\mathfrak p^{-1})/\sqrt{\operatorname{disc}K}\); the non-regulator factors are nonzero. Thus \(\rho\ne0\) is Leopoldt's conjecture in its regulator form.
+\end{proof}
+
+\section{An explicit failure at Reinhart's prime}
+
+Suppose \(p\equiv1\pmod4\), \(K=\mathbb Q(\sqrt p)\), and \(\varepsilon=(t+u_0\sqrt p)/2\) is the fundamental unit. Then \(D=(p-1)/2\) and \(v_p(\rho)=v_p(u_0)-1\). To see the latter, the single prime above \(p\) has norm \(p\), and Colmez's formula reduces in valuation to
+\[
+ v_p(\rho)=v_p(h_K)+v_p(\log_p\varepsilon)-\tfrac12-1.
+\]
+The Minkowski bound \(X=\sqrt p/2\) gives \(h_K\le\sum_{n\le X}\tau(n)\le X(1+\log X)<p\). Also \(t\) is a \(p\)-unit by the norm equation and
+\[
+ \varepsilon/\overline\varepsilon=1+\frac{2u_0\sqrt p}{t-u_0\sqrt p}.
+\]
+The deviation on the right has valuation \(v_p(u_0)+1/2>1/(p-1)\), so its logarithm has the same valuation. That logarithm is \(2\log_p\varepsilon\) because the norm is \(\pm1\).
+
+Reinhart \cite[Thm.~2.3]{Reinhart} exhibits \(P=331914313984493\) with \(P\mid u_0\). Therefore \(\zeta_K(1-(P-1)/2)\) is \(P\)-integral. This contradicts the valuation \(-1\) asserted in \cite[Prop.~14.2]{AG} at \(r=1\) (Proposition 20.2 in the author's 105-page version). That proof treats \(\zeta(1-(p-1)/2)\) as a \(p\)-unit; by the Ankeny--Artin--Chowla congruence its positive valuation is precisely the possible obstruction. The attached integer checker refines the known divisibility to \(v_P(u_0)=1\): the ordinary continued fraction for \(\sqrt P\) has odd period \(4453237\), and the square-root coefficient \(y\) of its fundamental Pell unit satisfies \(y/P\equiv85987431746628\pmod P\). Since \(P\equiv5\pmod8\), the reduction of units modulo \(2\mathcal O_K\) is in \(\mathbb F_4^\times\); the fundamental Pell unit is either \(\varepsilon\) or \(\varepsilon^3\). In the cube case its coefficient is \(u_0(3t^2+Pu_0^2)/8\), so the valuation is unchanged. The exact criterion then gives smallest weight \(P^m(P-1)/2\) modulo \(P^m\).
+
+Goren \cite[\S3]{Goren} already connected Eisenstein lifting in high weights to Leopoldt and gave the unit criterion for certain unramified fields and weights prime to \(p\) after division by \(p-1\). The result here is an exact boundary for all even weights and every totally real field, including ramification, and the explicit failure above. It concerns the normalized standard Eisenstein series, not arbitrary lifts. It does not give a conclusion about Vandiver's conjecture or a new Ankeny--Artin--Chowla counterexample.
+
+\section*{AI Usage}
+
+OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identified the literature connection, developed and checked the weight criterion, replayed the Pell arithmetic, and drafted this note. Alexey Kravatskiy directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{Goren}
+E.~Z.~Goren,
+\href{https://www.math.mcgill.ca/goren/PAPERSpublic/Hasse.pdf\#page=13}{Hasse invariants for Hilbert modular varieties},
+\emph{Israel J. Math.} \textbf{122} (2001), 157--174, \S3 and (15).
+\bibitem{AG}
+F.~Andreatta and E.~Z.~Goren,
+\href{https://arxiv.org/pdf/math/0308040\#page=61}{Hilbert modular forms: mod \(p\) and \(p\)-adic aspects},
+arXiv:math/0308040 (2003), Prop.~14.2;
+\href{https://www.math.mcgill.ca/goren/PAPERSpublic/congruences07112003.pdf\#page=103}{105-page author version}, Prop.~20.2.
+\emph{Mem. Amer. Math. Soc.} \textbf{173}, no.~819 (2005),
+\href{https://doi.org/10.1090/memo/0819}{doi:10.1090/memo/0819}.
+\bibitem{DR}
+P.~Deligne and K.~A.~Ribet,
+\href{https://math.berkeley.edu/~ribet/Articles/deligne-ribet.pdf\#page=3}{Values of abelian \(L\)-functions at negative integers over totally real fields},
+\emph{Invent. Math.} \textbf{59} (1980), 227--286, Thm.~(0.4).
+\bibitem{RW}
+J.~Ritter and A.~Weiss,
+\href{https://arxiv.org/pdf/0711.0589\#page=2}{Congruences between abelian pseudomeasures},
+\emph{Math. Res. Lett.} \textbf{15} (2008), 715--725, \S1.
+\bibitem{Colmez}
+P.~Colmez,
+\href{https://webusers.imj-prg.fr/~pierre.colmez/residu.pdf\#page=2}{R\'esidu en \(s=1\) des fonctions z\^eta \(p\)-adiques},
+\emph{Invent. Math.} \textbf{91} (1988), 371--389.
+\bibitem{Reinhart}
+A.~Reinhart,
+\href{https://arxiv.org/abs/2410.21864v3}{A counterexample to the Conjecture of Ankeny, Artin and Chowla},
+arXiv:2410.21864 (2024, v3 2025), Thm.~2.3; forthcoming in \emph{Algebra \& Number Theory}.
+\end{thebibliography}
+\end{document}
+
