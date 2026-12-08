@@ -216,5 +216,9 @@
   "green69-implies-big-line-big-clique": {
     "inputs": "Turán’s theorem; irreducible conic arcs from Leroux (2021), Proposition 5.3.6 plus singular-conic classification; irreducible cubic graph arcs from Sarkar (2026), Lemma 4.2.",
     "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the full implication with literal planar visibility, ambient blockers, polynomial factorization, line components, and finite curve pieces."
+  },
+  "harmonic-distance-turan": {
+    "inputs": "Mathlib's finite Turán theorem. The blocker corollaries take the one-unit charge bound per blocker as an explicit hypothesis.",
+    "work": "[Lean verifies](lean/README.md) both unique optimizers, both closed-form values (including the antipodal term), and the passage from pair charges to blocker lower bounds. The geometric charge estimate itself is not part of the replay."
   }
 }

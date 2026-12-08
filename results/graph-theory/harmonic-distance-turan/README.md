@@ -9,3 +9,4 @@
 - [Proof](solution.md)
 - [Article](note.pdf) ([LaTeX source](note.tex))
 - [Exact small-order check](check.cjs), run with `node check.cjs`
+- [Lean formalization](lean/README.md): both graph minima, uniqueness, exact values, and the blocker-count implication from the charge estimate.
