@@ -9,3 +9,7 @@
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [Exact check of the example](check.cjs)
 
 Run `node check.cjs` to check the residue partition, last-covered point, and terminality arithmetic. The analytical bound and the connection to the example are proved in the note.
+
+## Lean formalization
+
+The full chord-form covering inequality (Theorem 1) is kernel-checked against Mathlib alone. The equality counterexample is separate and is not covered by this formalization. [Exact statement and replay instructions](lean/README.md).
