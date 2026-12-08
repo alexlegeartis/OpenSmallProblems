@@ -2,9 +2,9 @@
 
 Alexey Kravatskiy · 8 December 2026
 
-**Abstract.** The explicit bound $C\le \operatorname{rad}(ABC)^2$ for every coprime positive triple $A+B=C$ implies the primitive Jeśmanowicz conjecture. The argument in fact works with exponent $21/10$ in place of $2$.
+**Abstract.** The primitive Jeśmanowicz conjecture follows from the explicit bound $C\le(2\operatorname{rad}(ABC))^{63/25}$ for coprime positive triples $A+B=C$. The stronger square-exponent $abc$ bound is a special case.
 
-**Theorem.** Suppose every coprime positive triple $A+B=C$ satisfies $C\le\operatorname{rad}(ABC)^{21/10}$ with coefficient $1$. Then for every primitive positive Pythagorean triple $a^2+b^2=c^2$, the only solution of $a^x+b^y=c^z$ in positive integers is $(2,2,2)$.
+**Theorem.** Suppose every coprime positive triple $A+B=C$ satisfies $C\le(2\operatorname{rad}(ABC))^{63/25}$. Then for every primitive positive Pythagorean triple $a^2+b^2=c^2$, the only positive integer solution of $a^x+b^y=c^z$ is $(2,2,2)$.
 
 Granville and Tucker [1, p. 1227] discuss the stronger square-exponent inequality with coefficient $1$. In Browkin’s parameterized formulation [2, §2], the cases $abc(2)$ and $abc(21/10)$ are precisely these two bounds, because no triple in his Table 1 has quality above $2$. Baker’s explicit $abc$ conjecture [3, Conjecture 4] also suffices by Laishram–Shorey [4, Theorem 1]. This theorem resolves the full primitive statement of Jeśmanowicz’s conjecture [6, 7] under the stated hypothesis. The version for arbitrary simultaneous scalings is outside its scope. Kitayama, Tagawa and Urahashi [8] give a related conditional result for a family of scaled triples with primitive core $(4k^2-1,4k,4k^2+1)$, where $k$ is a power of a prime congruent to $3$ modulo $4$.
 
@@ -16,7 +16,7 @@ For $z>2$ at least one exponent exceeds $z$, because $a^z+b^z<c^z$. Let $t=\max(
 $$
 10z(z+1)-21(3z+2)=(z-6)(10z+7)\ge0.
 $$
-Thus $z\in\{3,4,5\}$ under either of the stated antecedents.
+Thus $z\in\{3,4,5\}$ under the stronger coefficient-one bound with exponent $21/10$. The ensuing exclusions of $z\le5$ are independent of that bound. Section 6 handles the additional cases needed for the weaker hypothesis.
 
 The two triples with $c<17$ are $(3,4,5)$ and $(5,12,13)$; the accompanying verifier checks all 330 exponent triples in $1\le z\le5,\ 1\le x,y<2z$. Henceforth $c\ge17$. As $(c/\sqrt2)^{z+1}>c^z$ for $z\le5$, the two exponents cannot both exceed $z$; the larger exponent is on the smaller leg.
 
@@ -110,6 +110,37 @@ Indeed $24^3/32^2=27/2$ and $24^3/128^2=27/32$. Because $1<F<1+8\delta$ and $0<E
 For either orientation and either $h$, it therefore suffices to check $L<2^{17}$, where $w^7<L^3<2^{51}$ gives $w<160$. The accompanying verifier enumerates the divisors satisfying the two first-level congruences above, as well as the primitive conditions and $w^7<L^3$. In the even orientation, trial division of $4w^4-1$ lists each possible $m-w$, and $m+w\mid4w^4+1$ is checked. In the odd orientation, trial division of $w^4+1$ lists each possible $m$, and $n=m-w\mid w^4-1$ is checked. The even orientation has exactly nine pairs $(m,n)$, the odd orientation exactly one. Direct substitution with $h=1,2$ gives no solution. All comparisons and divisibility tests in the replay use exact integer arithmetic.
 
 Thus every remaining case is excluded.
+
+## 6. A weaker explicit hypothesis
+
+The earlier exclusions for $z\le5$ are unconditional. We now exclude all $z=6$ and the case $(z,t)=(7,8)$.
+
+**The case $z=6$.** Write $a=m^2-n^2$, $b=2mn$, $c=m^2+n^2$, with $m>n\ge1$, coprime and of opposite parity. Both legs exceed $\sqrt c$ ($a\ge m+n>\sqrt c$, $b^2\ge4(c-1)>c$), so $x,y<12$. The only such triples with $c<17$ are $(3,4,5),(5,12,13)$, exhausted by the 242 exact integer comparisons in `verify.py`. Assume $c\ge17$. At least one exponent exceeds 6 because $a^6+b^6<c^6$; both cannot, since $(c/\sqrt2)^7>c^6$. Put $t=\max(x,y)$ on leg $v$ and $h$ on the other leg $u$; then $7\le t\le11$ and $h\le6$. In particular $v<c^{6/7}<c/\sqrt2<u$.
+
+If $h=6$ is on $a$, the quotient $(c^6-a^6)/(c^2-a^2)=c^4+c^2a^2+a^4$ is odd; the identity $c^2-a^2=b^2$ forces $t=2$ by the 2-adic valuation. If $h=6$ is on $b$, then $a^{t-2}=c^4+c^2b^2+b^4\equiv3b^4\pmod a$, so $a\mid3$, forcing $a=3$ and $c=5$. Thus $h\le5$.
+
+When $t=7$, reducing modulo $u$ and using $c^2\equiv v^2\pmod u$ gives $u\mid v-1$, impossible. When $t=8$ or $10$, the larger factor in
+$u^h=(c^3-v^{t/2})(c^3+v^{t/2})$
+already exceeds $c^3$, so $h\ge4$. When $t=9$, the corresponding factorization
+$u^h=(c^2-v^3)(c^4+c^2v^3+v^6)$
+gives $h>4$. All first factors in these two displays are positive integers.
+
+For the rest, put $j=6-h$ and $\gamma=12/t-1$. The size and congruence test in §2 of the published note specializes as follows. If $v=b$, then $2^tm^tn^t<c^6<2^6m^{12}$ gives $n<m^\gamma$, while reduction modulo $m^2$ gives $m^2\mid n^{2j}-(-1)^h$ (cancel the unit $n^{2h}$). If $v=a$, put $S=m+n$ and $D=m-n$; these are coprime odd integers. As $c<S^2$, one has $D<S^\gamma$. Reduction of $2^6a^t=(S^2+D^2)^6-2^j(S^2-D^2)^h$ modulo $S^2$ gives $S^2\mid D^{2j}-(-1)^h2^j$.
+
+For $t=8,9,10$ the previous factor bounds give $j\le2$ and $j\gamma\le1$. For $v=a$, therefore $D^j\le S-2$ by parity, so the odd, nonzero residue has magnitude at most $(S-2)^2+4<S^2$. When $t=11$, $j\le5$ and $D^{2j}\le D^{10}<S$. If $S\ge7$ the magnitude is $<S+32<S^2$. The only smaller possible $S$ is 5, since $c\ge17$; then $D^{11}<S$ forces $D=1$, which gives $c=13$, impossible.
+
+For $v=b$, in every remaining case $j\gamma\le1$, so $n^j\le m-1$ and $|n^{2j}-(-1)^h|<m^2$. Thus the residue can only vanish, which requires $n=1$, $m$ even, and $h\in\{2,4\}$. Reduction modulo $m^4$ of $(2m)^t=(m^2+1)^6-(m^2-1)^h$ gives $m^2\mid 6+h$. No even square divides $10$; the only even square dividing $8$ is 4, which forces $m=2$ and $c=5$. This completes the exclusion.
+
+
+**The case $z=7,t=8$.** Assume $c\ge17$. Since $a^7+b^7<c^7$, the larger exponent $t\ge8$, and both exponents cannot exceed $7$ since $(c/\sqrt2)^8=c^8/16>c^7$. The smaller exponent $h$ cannot be 7. Indeed, if the exponent of $a$ is 7, then $v_2(c^7-a^7)=v_2(c-a)=1+2v_2(n)$, since the difference-of-powers quotient is odd. With $s=v_2(m)+v_2(n)\ge1$, this is either $1$ or $2s+1$, neither divisible by $v_2(b)=s+1$. If the exponent of $b$ is 7, modulo $m+n$ one has $a\equiv0,\ c\equiv-b$, forcing $m+n\mid 2b^7$, impossible since $m+n>1$ is odd and coprime to $b$. Thus $h\le6$.
+
+Suppose $t=8$, on $v$. Then $v/c<c^{-1/8}\le17^{-1/8}$, and $17^{-1/8}<\min\{\sqrt3/2,\sqrt5/3\}$ because $17\cdot81>256$ and $17\cdot625>6561$.
+
+- **$v=b$.** Write $D=m-n,\ S=m+n$. Modulo $D$ and $S$ one has $c\equiv2n^2,\ b\equiv\pm2n^2$, respectively; both moduli divide $a$ and are coprime to $2n^2$. From $b^8=c^7-a^h$ each modulus divides $2n^2-1$. As $D,S$ are coprime, $a=DS$ divides $2n^2-1$. But $b/c<\sqrt3/2$ yields $3(m^2+n^2)^2-16m^2n^2=(3m^2-n^2)(m^2-3n^2)>0$, hence $a>2n^2$, contradiction.
+- **$v=a$.** Reducing $a^8=c^7-b^h$ modulo $m$ gives $n^{14}(n^2-1)\equiv0$, and modulo $n$ gives $m^{14}(m^2-1)\equiv0$. Thus $m\mid n^2-1,\ n\mid m^2-1$, so $mn\mid D^2-1$. If $D^2\ge mn$, then $c=D^2+2mn\ge3mn$, so $b/c\le2/3$ and $a/c\ge\sqrt5/3$, contradiction. Consequently $0\le D^2-1<mn$ and $D=1$. Then $a^2=2c-1,\ b=c-1$, giving $c^7-b^h\ge c^7-(c-1)^7\ge c^6>16c^4>a^8$, also a contradiction.
+
+The $338$ small-case pairs at $z=7$ are also checked in `verify.py`. The $z=7$ branch therefore needs $t\ge9$, so $z/(2+z/t)\ge63/25$. For $z\ge8$, the ratio is at least $z(z+1)/(3z+2)\ge36/13>63/25$, by $(z-8)(13z+9)\ge0$. With the same strict radical inequality $2\operatorname{rad}(abc)\le abc<c^{2+z/t}$, every hypothetical nontrivial primitive solution gives a coprime triple $A+B=C$ with $C>(2\operatorname{rad}(ABC))^{63/25}$. Thus the full primitive conjecture follows from the inclusive reverse bound at exponent $63/25$ (coefficient $2^{63/25}$). Neither the other $z=7$ cases nor a scaled version is asserted here.
+
 
 ## AI Usage
 

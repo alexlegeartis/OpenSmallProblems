@@ -14,11 +14,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The explicit bound \(C\le\operatorname{rad}(ABC)^2\) for every coprime positive triple \(A+B=C\) implies the primitive Je\'smanowicz conjecture. The argument also works with exponent \(21/10\) in place of \(2\). It bounds the possible exponents by the radical inequality and excludes the remaining cases by elementary congruences.
+The primitive Je\'smanowicz conjecture follows from the explicit bound \(C\le(2\operatorname{rad}(ABC))^{63/25}\) for coprime positive triples \(A+B=C\). In particular it follows from the stronger square-exponent \(abc\) bound. The proof restricts the possible exponents by a radical inequality and excludes the remaining cases by elementary congruences.
 \end{abstract}
 
 \begin{theorem}
-Suppose every coprime positive triple \(A+B=C\) satisfies \(C\le\operatorname{rad}(ABC)^{21/10}\) with coefficient \(1\). Then for every primitive positive Pythagorean triple \(a^2+b^2=c^2\), the only positive integer solution of \(a^x+b^y=c^z\) is \((2,2,2)\).
+Suppose every coprime positive triple \(A+B=C\) satisfies \(C\le(2\operatorname{rad}(ABC))^{63/25}\). Then for every primitive positive Pythagorean triple \(a^2+b^2=c^2\), the only positive integer solution of \(a^x+b^y=c^z\) is \((2,2,2)\).
 \end{theorem}
 
 Granville and Tucker \cite[p.~1227]{GT} discuss the stronger square-exponent bound with coefficient \(1\). In Browkin's formulation \cite[\S2]{Browkin}, \(abc(2)\) and \(abc(21/10)\) are the two stated bounds, since no triple in his Table~1 has quality above \(2\). Baker's explicit \(abc\) conjecture \cite[Conjecture~4]{Baker} also suffices by Laishram and Shorey \cite[Theorem~1]{LS}. The conclusion is the primitive statement of Je\'smanowicz's conjecture \cite{Jes,Miyazaki}. Arbitrary simultaneous scalings are outside its scope. Kitayama, Tagawa and Urahashi \cite{KTU} give a related conditional result for a family of scaled triples with primitive core \((4k^2-1,4k,4k^2+1)\), where \(k\) is a power of a prime congruent to \(3\) modulo \(4\).
@@ -31,7 +31,7 @@ For \(z>2\) at least one exponent exceeds \(z\), because \(a^z+b^z<c^z\). Let \(
 \[
 10z(z+1)-21(3z+2)=(z-6)(10z+7)\ge0.
 \]
-Thus \(z\in\{3,4,5\}\) under either of the stated antecedents.
+Thus \(z\in\{3,4,5\}\) under the stronger coefficient-one hypothesis with exponent \(21/10\). The rest of this argument excludes \(z\le5\) without any radical hypothesis. Section~\ref{sec:extension} treats the additional cases needed for the weaker hypothesis.
 
 The two triples with \(c<17\) are \((3,4,5)\) and \((5,12,13)\); the accompanying verifier checks all 330 exponent triples in \(1\le z\le5,\ 1\le x,y<2z\). Henceforth \(c\ge17\). As \((c/\sqrt2)^{z+1}>c^z\) for \(z\le5\), the two exponents cannot both exceed \(z\); the larger exponent is on the smaller leg.
 
@@ -125,6 +125,78 @@ Indeed \(24^3/32^2=27/2\) and \(24^3/128^2=27/32\). Because \(1<F<1+8\delta\) an
 For either orientation and either \(h\), it therefore suffices to check \(L<2^{17}\), where \(w^7<L^3<2^{51}\) gives \(w<160\). The accompanying verifier enumerates the divisors satisfying the two first-level congruences above, as well as the primitive conditions and \(w^7<L^3\). In the even orientation, trial division of \(4w^4-1\) lists each possible \(m-w\), and \(m+w\mid4w^4+1\) is checked. In the odd orientation, trial division of \(w^4+1\) lists each possible \(m\), and \(n=m-w\mid w^4-1\) is checked. The even orientation has exactly nine pairs \((m,n)\), the odd orientation exactly one. Direct substitution with \(h=1,2\) gives no solution. All comparisons and divisibility tests in the replay use exact integer arithmetic.
 
 Thus every remaining case is excluded. \hfill\(\square\)
+
+
+\section{A weaker explicit hypothesis}\label{sec:extension}
+
+The exclusions above for \(z\le5\) do not themselves use \(abc\).
+We now exclude \(z=6\) and \((z,t)=(7,8)\). For \(c<17\),
+the same two triples as before suffice: the exact verifier checks the
+\(242\) pairs at \(z=6\) and \(338\) pairs at \(z=7\), using \(x,y<2z\).
+We henceforth take \(c\ge17\).
+
+\paragraph{The case \(z=6\).}
+As \((c/\sqrt2)^7>c^6\), the larger exponent satisfies
+\(7\le t\le11\), the other \(h\le6\), and
+\(v<c^{6/7}<c/\sqrt2<u\).
+If \(h=6\) is on the odd leg \(a\), the quotient
+\((c^6-a^6)/(c^2-a^2)\) is odd, so the valuation of \(b^t\)
+forces \(t=2\). If \(h=6\) is on \(b\), then
+\[
+a^{t-2}=c^4+c^2b^2+b^4\equiv3b^4\pmod a,
+\]
+so \(a\mid3\), forcing \(a=3\) and \(c=5\). Thus \(h\le5\).
+When \(t=7\), reduction modulo \(u\) gives \(u\mid v-1\),
+impossible. For \(t=8,10\), the larger factor of the difference of
+squares \(c^6-v^t\) exceeds \(c^3\), so \(h\ge4\).
+For \(t=9\), the larger factor of the difference of cubes
+\((c^2)^3-(v^3)^3\) exceeds \(c^4\), so \(h\ge5\).
+
+Use the size and congruence test of \S2 with \(j=6-h\) and
+\(\alpha=12/t-1\). In the odd high-leg case its residue is
+\(D^{2j}-(-1)^h2^j\bmod S^2\). For \(t=8,9,10\) we have
+\(j\le2\), \(j\alpha\le1\), and \(D^j\le S-2\) by parity.
+The residue is odd and has magnitude at most \((S-2)^2+4<S^2\).
+For \(t=11\), \(D^{11}<S\) and \(2j\le10\), so the magnitude
+is less than \(S+32<S^2\) if \(S\ge7\). The only smaller possible
+\(S=m+n\) at \(c\ge17\) is \(5\), where \(D^{11}<5\) forces
+\(D=1\) and \(c=13\).
+In the even high-leg case \(j\alpha\le1\) throughout, so
+\(n^j\le m-1\) and \(m^2\mid n^{2j}-(-1)^h\) forces the residue
+to vanish. Hence \(n=1\), \(m\) is even, and \(h=2\) or \(4\).
+Modulo \(m^4\), the equation
+\((2m)^t=(m^2+1)^6-(m^2-1)^h\) yields \(m^2\mid 6+h\).
+No positive even square divides \(10\), and \(m^2\mid8\) then
+forces \(m=2\) and \(c=5\). This excludes all of \(z=6\).
+
+\paragraph{The case \(z=7,\ t=8\).}
+Here \((c/\sqrt2)^8>c^7\) excludes both exponents exceeding
+\(7\), and the same odd-\(z\) argument from \S1 excludes \(h=7\).
+We have \(v/c<c^{-1/8}<\min\{\sqrt3/2,\sqrt5/3\}\), since
+\(17\cdot81>256\) and \(17\cdot625>6561\).
+If \(v=b\), reducing \(b^8=c^7-a^h\) modulo \(m\pm n\),
+where \(c\equiv2n^2\) and \(b\equiv\pm2n^2\), shows that
+each modulus divides \(2n^2-1\). The moduli are coprime, so
+\(a\mid2n^2-1\). But \(b/c<\sqrt3/2\) yields
+\((3m^2-n^2)(m^2-3n^2)>0\), hence \(a>2n^2\).
+If \(v=a\), reducing \(a^8=c^7-b^h\) modulo \(m,n\) gives
+\(m\mid n^2-1,\ n\mid m^2-1\), hence \(mn\mid D^2-1\).
+If \(D^2\ge mn\), then \(c\ge3mn\) gives \(b/c\le2/3\) and
+\(a/c\ge\sqrt5/3\), a contradiction. Thus \(D=1\).
+Now \(a^2=2c-1\) and \(h\le6\), so
+\(c^7-b^h\ge c^6>16c^4>a^8\), also impossible.
+
+\paragraph{The explicit bound.}
+Any remaining solution has either \(z=7,\ t\ge9\) or \(z\ge8\).
+In the first case \(z/(2+z/t)\ge63/25\); in the second it is at
+least \(z(z+1)/(3z+2)\ge36/13>63/25\).
+Since \(4\mid b\), we have
+\[
+ 2\operatorname{rad}(abc)\le abc<c^{\,2+z/t}.
+\]
+The coprime additive triple \((a^x,b^y,c^z)\) therefore violates
+\(C\le(2\operatorname{rad}(ABC))^{63/25}\) strictly, proving the
+stated implication, including its endpoint.
 
 \section*{AI Usage}
 OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.

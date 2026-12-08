@@ -112,7 +112,24 @@ def verify():
     print("z=5, t=8: 72 even-leg pairs: no solution")
 
 
+def verify_extension():
+    counts = [0, 0]
+    for m in range(2,5):
+        for n in range(1,m):
+            if not eligible(m,n) or m*m+n*n >= 17:
+                continue
+            a,b,c = triple(m,n)
+            for i,z in enumerate((6,7)):
+                for x in range(1,2*z):
+                    for y in range(1,2*z):
+                        assert a**x + b**y != c**z
+                        counts[i] += 1
+    assert counts == [242,338]
+    print("z=6 and z=7, c<17: 242 and 338 exact comparisons, no solution")
+
+
 if __name__ == "__main__":
     verify_table()
     verify()
+    verify_extension()
 

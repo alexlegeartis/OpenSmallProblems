@@ -57,7 +57,7 @@
   "vojta-cilleruelo-granville-short-arcs": "Full Cilleruelo–Granville short-arc conjecture under truncated Vojta over ℚ(i)",
   "css-weighted-tetrahedron-projections": "Exact second covering minimum for a family of weighted tetrahedra; exceeds every coordinate projection",
   "sierksma-prime-logarithmic-bound": "Sharp leading logarithm of the Tverberg partition count as prime order grows, uniformly in dimension",
-  "abc-square-implies-primitive-jesmanowicz": "Full primitive Jeśmanowicz conjecture under a coefficient-one explicit abc bound; not arbitrary simultaneous scalings",
+  "abc-square-implies-primitive-jesmanowicz": "Full primitive Jeśmanowicz conjecture under an explicit abc bound with exponent 63/25 and coefficient 2^(63/25); not arbitrary simultaneous scalings.",
   "sierksma-all-orders-affine-bound": "Improved all-orders affine Tverberg partition lower bound; large-order logarithmic rate at least (3/4 − o(1)) r log r.",
   "erdos-szemeredi-balanced-sieve-equality": "Counterexample to the 1975 equality-case speculation for disjoint prime classes; the sharp sieve upper bound is separate."
 }
