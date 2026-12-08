@@ -89,5 +89,6 @@
   "abc-square-implies-primitive-jesmanowicz": "Reduction",
   "sierksma-all-orders-affine-bound": "Proof",
   "erdos-szemeredi-balanced-sieve-equality": "Refutation",
-  "schneider-difference-body-three-dimensions": "Proof"
+  "schneider-difference-body-three-dimensions": "Proof",
+  "paley-primitive-roots-sumsets": "Reduction"
 }

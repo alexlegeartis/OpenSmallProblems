@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Largest Sumsets of Primitive Roots under the Paley Conjecture},pdfauthor={Alexey Kravatskiy}}
+\title{Largest Sumsets of Primitive Roots\\under the Paley Conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the quadratic double-character-sum Paley conjecture, the largest nontrivial sumset contained in the primitive roots modulo $p$ has size $(2\alpha^2-\alpha^3+o(\alpha^2))p$, where $\alpha=\varphi(p-1)/(p-1)$. Every maximizer has a two-element summand for all sufficiently large primes. This implies the conjectured additive indecomposability of the primitive roots.
+\end{abstract}
+
+Let $P_p$ be the set of primitive roots in $\mathbb F_p$ for an odd prime $p$. Dartyge and S\'ark\"ozy asked whether $P_p$ admits a nontrivial additive decomposition for sufficiently large $p$ \cite{DS}. We prove a sharp conditional bound for all sumsets contained in $P_p$, not just those equal to it. The antecedent is the double-character-sum Paley conjecture for all odd primes \cite[Conjecture~1]{GM}, restricted to the quadratic character. It is not a clique-number conjecture for undirected Paley graphs.
+
+\begin{theorem}
+Suppose there are $0<\varepsilon<1/2$ and $\delta>0$ such that for every sufficiently large odd prime $p$ and all $A,B\subseteq\mathbb F_p$ with $|A|,|B|>p^\varepsilon$,
+\[
+\left|\sum_{a\in A,\ b\in B}\chi_2(a+b)\right|
+\le p^{-\delta}|A||B|,
+\]
+where $\chi_2$ is the quadratic character, extended by zero at zero. Let $M(p)$ be the largest $|A+B|$ for $A+B\subseteq P_p$ with $|A|,|B|\ge2$, and put $\alpha=\varphi(p-1)/(p-1)$. Then
+\[
+M(p)=p(2\alpha^2-\alpha^3)+O\!\left(\sqrt p\,2^{3\omega(p-1)}\right).
+\]
+Every maximizing pair has a two-element summand for all sufficiently large $p$. In particular,
+\[ M(p)/|P_p|=2\alpha-\alpha^2+o(1)\le 3/4+o(1). \]
+\end{theorem}
+
+\begin{proof}
+Put $W=2^{\omega(p-1)}$. For a set $T$ of $r$ distinct shifts, let $N_P(T)$ count the $x$ for which all $x+t$ are primitive roots, and $N_-(T)$ count the $x$ for which all $x+t$ are quadratic nonresidues. Uniformly in $T$,
+\begin{equation}
+N_P(T)=p\alpha^r+O(r\sqrt p\,W^r),\qquad
+N_-(T)=p\,2^{-r}+O(r\sqrt p).
+\label{eq:shifts}
+\end{equation}
+For the first estimate, expand the primitive-root indicator \cite[Lemma~2.1]{WS}:
+\[
+1_{P_p}(x)=\alpha\sum_{d\mid p-1}\frac{\mu(d)}{\varphi(d)}
+\sum_{\mathrm{ord}\,\psi=d}\psi(x).
+\]
+The absolute coefficients sum to $\alpha W$, and every character, including the principal one, is extended by zero at zero. Omit the $r$ possible zeros of shifted arguments. The all-principal term gives $(p-r)\alpha^r$. In any other term, writing the characters as powers of a generator gives a product of distinct linear factors with exponents in $\{0,\ldots,p-2\}$, not all zero. This polynomial is not a $(p-1)$st power. Weil's bound in terms of the number of distinct roots \cite[Lemma~2.3]{WS}, with the omitted inputs restored if needed, is $O(r\sqrt p)$ per term. For the second estimate use $(1-\chi_2(x))/2$ away from zero, with absolute coefficient sum $1$. We use below the standard $\alpha\gg1/\log\log p$ and $\omega(p-1)=O(\log p/\log\log p)$.
+
+Let $A+B\subseteq P_p$, with $m=|A|\le |B|$. Every primitive root is a quadratic nonresidue, so the Paley sum equals $-|A||B|$ and $m\le p^\varepsilon$. For a fixed $A$, the largest admissible second set is $B_*=\{x:x+A\subseteq P_p\}$. If $m=2$, translate oppositely to take $A=\{0,d\}$ with $d\ne0$. Then $A+B_*$ is the union of $P_p\cap(P_p-d)$ and $P_p\cap(P_p+d)$. Each set imposes two distinct shifts and their intersection imposes three, as $p$ is odd. Equation \eqref{eq:shifts} gives the size
+\begin{equation}
+p(2\alpha^2-\alpha^3)+O(\sqrt p\,W^3).
+\label{eq:two}
+\end{equation}
+Also $|B_*|\ge2$ for large $p$ by \eqref{eq:shifts}, so this construction is admissible for every nonzero $d$.
+
+Set $L=\lceil 10\log_2(\log\log p)\rceil$ and $R=\lceil (\log_2 p)/2\rceil$. If $3\le m<L$, the errors in \eqref{eq:shifts}, even multiplied by $m$, are uniformly $p^{1/2+o(1)}=o(p\alpha^2)$ because $W^L=p^{o(1)}$. For $m\ge4$, the union of the $m$ translates of $B_*$ has size at most $m p\alpha^m+o(p\alpha^2)\le4p\alpha^4+o(p\alpha^2)$. For $m=3$, subtract the overlap of any two translates. Their two shift sets share the zero shift, so the overlap requires at most five distinct shifts, giving at least $p\alpha^5-o(p\alpha^2)$ points by \eqref{eq:shifts}. This bounds the union by $p(3\alpha^3-\alpha^5)+o(p\alpha^2)$. Both bounds are separated from \eqref{eq:two} by a positive multiple of $p\alpha^2$, since for $0<\alpha\le1/2$,
+\[
+2-\alpha-4\alpha^2\ge 1/2,\qquad 2-4\alpha+\alpha^3\ge1/8.
+\]
+
+If $L\le m\le R$, use the nonresidue bound in \eqref{eq:shifts} with all $m$ shifts. Then $|A+B|\le m|B|\le pL2^{-L}+O(R^2\sqrt p)=o(p\alpha^2)$. If $R<m\le p^\varepsilon$, use any $R$ shifts, yielding $|B|=O(R\sqrt p)$. Thus $|A+B|\le O(p^{\varepsilon+1/2}R)=o(p\alpha^2)$. This exhausts the cases and proves that any maximizer has a two-element summand. Equation \eqref{eq:two} gives the asserted maximum.
+\end{proof}
+
+The proof gives the same sharp maximum unconditionally in the range $\min(|A|,|B|)\le p^{1/2-\eta}$ for any fixed $0<\eta<1/2$. For the equality problem $A+B=P_p$, Dartyge and S\'ark\"ozy already showed that both sizes would be $p^{1/2+o(1)}$ \cite[Theorem~2.1]{DS}; Paley then rules out equality directly. The sharp bound above is for containment and does not follow from the known cardinality restriction for equality. The set of nonzero squares, considered in the ordinary S\'ark\"ozy conjecture proved by Kalmynin \cite{K}, is different from $P_p$.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{4}
+\bibitem{DS} C. Dartyge and A. S\'ark\"ozy,
+\href{https://link.springer.com/article/10.1007/s00605-011-0360-y}{\emph{On additive decompositions of the set of primitive roots modulo $p$}},
+\emph{Monatsh. Math.} \textbf{169} (2013), 317--328; published online 25 November 2011.
+\bibitem{GM} A. M. G\"ulo\u{g}lu and M. R. Murty,
+\href{https://repository.bilkent.edu.tr/server/api/core/bitstreams/22057ab0-3a1d-4e52-be40-b4a7b25798c0/content\#page=3}{\emph{The Paley graph conjecture and Diophantine $m$-tuples}},
+\emph{J. Combin. Theory Ser. A} \textbf{170} (2020), 105155.
+\bibitem{WS} H.-L. Wu and Y.-F. She,
+\href{https://arxiv.org/pdf/2202.05021v3\#page=3}{\emph{On additive decompositions of primitive elements in finite fields}},
+\emph{Int. J. Number Theory} \textbf{20} (2024), 603--613.
+\bibitem{K} A. Kalmynin,
+\href{https://arxiv.org/abs/2504.10202}{\emph{On additive irreducibility of multiplicative subgroups}},
+arXiv:2504.10202 (2025).
+\end{thebibliography}
+\end{document}
