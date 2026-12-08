@@ -1,12 +1,12 @@
 \documentclass[10pt]{article}
-\usepackage[margin=0.93in]{geometry}
+\usepackage[margin=0.83in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newcommand{\EE}{\mathbb E}
-\title{Translating prescribed strips to cover a disk}
+\title{\vspace{-1.6em}Translating prescribed strips to cover a disk}
 \author{Alexey Kravatskiy}
 \date{8 December 2026}
 \hypersetup{pdftitle={Translating prescribed strips to cover a disk},pdfauthor={Alexey Kravatskiy}}
@@ -29,10 +29,13 @@ large total width guarantee that planks of prescribed orientations can be
 translated to cover a unit ball? The planar existence statement is due to
 Makai--Pach and, independently, to Erd\H{o}s--Straus (unpublished; see
 \cite{groemer84,kupavskii26}). Groemer's Theorem~1(2) in~\cite{groemer84}
-gives $4\sqrt 2$ for the unit-radius disk. His proof sorts the strips by
-angle before cutting. We keep that order, but replace the perimeter
-argument with a scalar cap comparison and average over the starting
-angle. The existence question in dimensions $d\ge3$ remains open in
+gives $4\sqrt 2$ for the unit-radius disk. Smurov and Spivak~\cite{smurov98}
+improved this to $\pi+2$ by a disk-specific application of angular shaving,
+proved a lower bound of $\pi$, and asked whether $\pi$ suffices. See also
+Doledenok and Doledenok~\cite[\S 6]{doledenok19}.
+We keep the angular ordering but replace the perimeter argument with
+a scalar cap comparison averaged over the starting angle.
+The existence question in dimensions $d\ge3$ remains open in
 Kupavskii--Pach~\cite[\S 1]{kupavskii26}.
 
 \begin{theorem}
@@ -129,14 +132,30 @@ For an exact comparison with Groemer's constant, note that at
 $a=1+2/\pi$ the final integral in \eqref{eq:compare} is strictly
 less than $2/(a-1)=\pi$. It follows that
 $C_*<\pi+2<4\sqrt2$.
-A lower bound for the optimal constant is $2\sqrt2$: take perpendicular
-strips of equal width $w<\sqrt2$. In each coordinate there is a point
-outside the corresponding strip interval of absolute value at most
-$w/2+\varepsilon$. Choosing both coordinates in this way leaves a
-point strictly inside the unit disk uncovered for small $\varepsilon$.
-The exact planar threshold is not determined here.
+The known lower bound of $\pi$~\cite{smurov98,doledenok19} follows by
+inscribing a regular centered $2n$-gon in $B$. It is the zonogon
+$\sum_{i=1}^n[-v_i,v_i]$, where $2v_i$ are the directed edges along half of
+its boundary: as a support normal turns, the support vertex of that sum
+changes by precisely $2v_i$ or $-2v_i$ at each crossing of a perpendicular
+to $v_i$, giving exactly the polygon's edge list.
+Take strips normal to $v_i$, with widths $w_i<2\|v_i\|$, and let $b_i$
+be the centers of any translates measured along $u_i=v_i/\|v_i\|$. Choose signs
+$\sigma_i=\pm1$ maximizing
+\[
+ \left\|\sum_i\sigma_i v_i\right\|^2-2\sum_i\sigma_i\|v_i\|\,b_i .
+\]
+Flipping one sign shows that $x=\sum_i\sigma_i v_i$ satisfies
+$\sigma_i(u_i\cdot x-b_i)\ge\|v_i\|>w_i/2$ for every $i$. Thus $x$
+is an uncovered point in the polygon. The sum $2\sum_i\|v_i\|$ is half
+the polygon perimeter, which tends to $\pi$. Consequently the optimal
+planar constant satisfies $\pi\le C_2\le C_*$; the question
+whether $C_2=\pi$ remains unresolved here.
 
-\begin{thebibliography}{9}
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot developed the
+cap-flow and phase-averaging argument and helped check and draft
+the proof. Alexey Kravatskiy directs and curates the project.
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
 \bibitem{groemer81}
 H. Groemer,
 \href{https://doi.org/10.1090/S0002-9939-1981-0609663-7}{On coverings
@@ -152,14 +171,19 @@ H. Groemer,
 \href{https://doi.org/10.4153/CMB-1984-033-9}{Some remarks on
 translative coverings of convex domains by strips},
 \emph{Canad. Math. Bull.} \textbf{27} (1984), 233--237.
+\bibitem{smurov98}
+M. V. Smurov and A. V. Spivak,
+\href{https://kvant.mccme.ru/pdf/1998/04/17.pdf}{Coverings by strips}
+(in Russian), \emph{Kvant} (1998), no.~4, 17--22; no.~5, 6--12.
+\bibitem{doledenok19}
+A. V. Doledenok and A. N. Doledenok,
+\href{https://old.mccme.ru/free-books/matpros/pdf/mp-24.pdf\#page=96}{Covering by strips}
+(in Russian), \emph{Mat. Prosveshchenie}, Ser.~3, \textbf{24} (2019),
+75--100.
 \bibitem{kupavskii26}
 A. Kupavskii and J. Pach,
 \href{https://doi.org/10.4230/LIPIcs.SoCG.2026.67}{Non-dissective
 coverings by planks}, \emph{SoCG 2026}, LIPIcs \textbf{367}, 67:1--67:11.
 \end{thebibliography}
 
-\section*{AI Usage}
-This note is part of OpenSmallProblems. OpenAI's Dot developed the
-cap-flow and phase-averaging argument and helped check and draft
-the proof. Alexey Kravatskiy directs and curates the project.
 \end{document}

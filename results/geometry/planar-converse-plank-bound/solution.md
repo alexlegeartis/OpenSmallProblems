@@ -11,7 +11,7 @@ The strips are closed. Neither their individual widths nor their orientations ar
 
 ## Background
 
-Groemer (1981) and Makai–Pach (1983) asked the converse of the classical plank problem: for each dimension, does sufficiently large total width guarantee a translative cover of a unit ball? The plane case was established by Makai–Pach and independently by Erdős–Straus (unpublished, as credited by Groemer). Groemer's 1984 Theorem 1(2), applied to the unit-radius disk, gives \(C_2\le4\sqrt 2\). His proof uses a cutting order obtained by sorting the strip angles. We keep the angular ordering but replace its perimeter bookkeeping with a rotating one-cap comparison averaged over all choices of starting direction. The general existence question in dimensions \(d\ge3\) remains open in the primary account of Kupavskii–Pach (2026, §1); the results below concern the disk only.
+Groemer (1981) and Makai–Pach (1983) asked the converse of the classical plank problem: for each dimension, does sufficiently large total width guarantee a translative cover of a unit ball? The plane case was established by Makai–Pach and independently by Erdős–Straus (unpublished, as credited by Groemer). Groemer's 1984 Theorem 1(2), applied to the unit-radius disk, gives \(C_2\le4\sqrt 2\). Smurov and Spivak (1998) gave the stronger \(C_2\le\pi+2\) by a disk-specific application of angular shaving, proved \(C_2\ge\pi\), and asked whether \(\pi\) suffices. Doledenok and Doledenok (2019, §6) give the same interval. We keep the angular ordering but replace its perimeter bookkeeping with a rotating one-cap comparison averaged over all choices of starting direction. The general existence question in dimensions \(d\ge3\) remains open in the primary account of Kupavskii–Pach (2026, §1); the results below concern the disk only.
 
 ## Proof
 
@@ -45,14 +45,21 @@ For \(a=\sec\psi>1\) the last integral is
 \]
 For example, put \(c=\cos\theta\), then use \(z=\tan((\theta-\pi/2)/2)\). The integral is strictly decreasing in \(a>1\); it equals \(\pi\) at the unique \(\psi\in(0,\pi/2)\) specified above. Thus the displayed strict inequality is impossible when \(W\ge C_*\). This proves the theorem, including its finite equality endpoint. The sweep order changes only when the starting direction passes through an input direction. Thus a finite search over the cyclic orders finds a successful choice; after the final strip the unused flow only increases the state.
 
-A countable family of total width strictly larger than \(RC_*\) has a sufficient finite subfamily. For an exact comparison, at \(a=1+2/\pi\) the full integral is strictly less than \(2/(a-1)=\pi\), so \(C_*<\pi+2<4\sqrt2\). A simple lower bound on the optimal constant is \(C_2\ge2\sqrt 2\). Take two perpendicular strips of equal width \(w<\sqrt 2\). For each interval of length \(w\) in one coordinate, there is a point outside it of absolute value at most \(w/2+\varepsilon\). Their two coordinates together give an uncovered point strictly inside the unit disk for small \(\varepsilon\). Thus the proved upper bound does not identify the exact planar constant.
+A countable family of total width strictly larger than \(RC_*\) has a sufficient finite subfamily. For an exact comparison, at \(a=1+2/\pi\) the full integral is strictly less than \(2/(a-1)=\pi\), so \(C_*<\pi+2<4\sqrt2\). The known lower bound \(\pi\) can be seen directly. A regular centered \(2n\)-gon inscribed in \(B\) is the zonogon \(\sum_{i=1}^n[-v_i,v_i]\), where \(2v_i\) are the directed edges in one half of its boundary. Indeed the support vertex of this sum changes by precisely \(2v_i\) or \(-2v_i\) each time a rotating support normal passes a perpendicular to \(v_i\), giving exactly the polygon's edges. Take strips normal to \(v_i\), with widths \(w_i<2\|v_i\|\). For arbitrary translated centers \(b_i\) along the unit normals \(u_i=v_i/\|v_i\|\), maximize
+\[
+ \left\|\sum_i\sigma_i v_i\right\|^2-2\sum_i\sigma_i\|v_i\|b_i
+ \quad\text{over }\sigma_i\in\{-1,1\}.
+\]
+Flipping \(\sigma_i\) shows that \(x=\sum_i\sigma_i v_i\) satisfies \(\sigma_i(u_i\cdot x-b_i)\ge\|v_i\|>w_i/2\) for every \(i\). Thus \(x\) remains uncovered. Since the sum \(2\sum_i\|v_i\|\) is half the polygon perimeter and tends to \(\pi\), we have \(\pi\le C_2\le C_*\). In particular the \(C_2=\pi\) question remains open here.
 
 ## References
 
 1. H. Groemer, [On coverings of convex sets by translates of slabs](https://doi.org/10.1090/S0002-9939-1981-0609663-7), *Proc. Amer. Math. Soc.* **82** (1981), 261–266.
 2. E. Makai Jr. and J. Pach, [Controlling function classes and covering Euclidean space](https://www.renyi.hu/~pach/publications/1_25.html), *Studia Sci. Math. Hungar.* **18** (1983), 435–459.
 3. H. Groemer, [Some remarks on translative coverings of convex domains by strips](https://doi.org/10.4153/CMB-1984-033-9), *Canad. Math. Bull.* **27** (1984), 233–237.
-4. A. Kupavskii and J. Pach, [Non-dissective coverings by planks](https://doi.org/10.4230/LIPIcs.SoCG.2026.67), *SoCG 2026*, LIPIcs **367**, 67:1–67:11.
+4. M. V. Smurov and A. V. Spivak, [Coverings by strips](https://kvant.mccme.ru/pdf/1998/04/17.pdf) (in Russian), *Kvant* (1998), no. 4, 17–22; no. 5, 6–12.
+5. A. V. Doledenok and A. N. Doledenok, [Covering by strips](https://old.mccme.ru/free-books/matpros/pdf/mp-24.pdf#page=96) (in Russian), *Mat. Prosveshchenie*, Ser. 3, **24** (2019), 75–100, §6.
+6. A. Kupavskii and J. Pach, [Non-dissective coverings by planks](https://doi.org/10.4230/LIPIcs.SoCG.2026.67), *SoCG 2026*, LIPIcs **367**, 67:1–67:11.
 
 ## AI Usage
 
