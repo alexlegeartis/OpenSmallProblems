@@ -136,5 +136,9 @@
   "seymour-even-faithful-circuit-cover": {
     "inputs": "Veblen's even-subgraph circuit decomposition ([Bondy–Murty, Theorem 2.17](https://link.springer.com/book/9781846289699)) and Seymour's rational circuit-cone theorem (1979), both stated as explicit hypotheses.",
     "work": "[Lean checks both reductions and the corollary](lean/README.md): the two cubic normal forms, the equivalence of the even-half-degree case with eventual perfect-matching double coverage, and the implication from generalized Berge–Fulkerson."
+  },
+  "lee-noel-disjoint-edge-threshold": {
+    "inputs": "[Lee–Noel (2026), Eq. (1) and Observation 8](https://doi.org/10.37236/12664): graphon commonness for the disjoint union; [Lovász–Szegedy (2006), Theorem 2.2 and Lemma 2.4(b,c)](https://arxiv.org/pdf/math/0408173v2): compactness of the three-density profile and finite sampling moments; [Razborov (2008)](https://people.cs.uchicago.edu/~razborov/files/triangles.pdf): the triangle-density bound.",
+    "work": "[Lean checks the full result](lean/README.md): the limiting disjoint-edge threshold, its bounded additive error and attained graphon minimum, the certified interval, and valid finite-graph certificates of arbitrary precision."
   }
 }
