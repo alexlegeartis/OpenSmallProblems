@@ -204,5 +204,9 @@
   "bes-eight-five-star-chromatic-index": {
     "inputs": "The Brown–Erdős–Sós (8,5) conjecture. For the f(n,5,9) corollary only, the Gyárfás–Sárközy additive comparison, §2.3 (2023).",
     "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the finite edge bounds and the full deductions of uniform sparsity and superlinear star chromatic indices on both complete and complete bipartite graphs."
+  },
+  "hoang-strengthened-hamiltonicity": {
+    "inputs": "Hoàng–Robin (2024), Lemmas 2.1–2.2; Hoàng (1995), Theorem 3; Bauer–Broersma–van den Heuvel–Veldman (1995), Corollary 12.",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the entire implication for toughness three and for toughness two at odd order, including the corresponding cases of the originally printed condition."
   }
 }
