@@ -54,5 +54,6 @@
   "flatness-three-full-dimensional-contact": "Case reduction",
   "frankl-regular-bipartite-graphs": "Reformulation",
   "grunbaum-typical-barycentric-cuts": "Restricted proof",
-  "split-order-arithmetic-chaos": "Reduction"
+  "split-order-arithmetic-chaos": "Reduction",
+  "green69-implies-big-line-big-clique": "Reduction"
 }

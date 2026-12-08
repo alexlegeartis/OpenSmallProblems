@@ -24,5 +24,6 @@
   "flatness-three-full-dimensional-contact": "Eliminates the planar square from the extremal search; 19 section-width certificates leave at most 43 candidate shapes of volume at most 17/6",
   "frankl-regular-bipartite-graphs": "Equivalent graph formulation; the 1/2 bound remains open",
   "grunbaum-typical-barycentric-cuts": "Baire-generic bodies",
-  "split-order-arithmetic-chaos": "Conditional implication; universal compact set, not a two-digit bound"
+  "split-order-arithmetic-chaos": "Conditional implication; universal compact set, not a two-digit bound",
+  "green69-implies-big-line-big-clique": "Conditional implication between Green’s Problems 69 and 70; visibility in the full ambient set"
 }
