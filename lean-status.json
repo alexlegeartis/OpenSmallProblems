@@ -26,5 +26,6 @@
   "conway-thrackle-curvature-bound": "external",
   "barker-larman-even-period": "mathlib",
   "erdos-matching-two-orders": "mathlib",
-  "frankl-regular-bipartite-graphs": "mathlib"
+  "frankl-regular-bipartite-graphs": "mathlib",
+  "pach-planar-circle-upper": "mathlib"
 }

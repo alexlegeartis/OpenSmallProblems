@@ -8,4 +8,4 @@
 
 **Date:** 8 December 2026
 
-[PDF](note.pdf) · [Proof](solution.md) · [LaTeX source](note.tex)
+[PDF](note.pdf) · [Proof](solution.md) · [LaTeX source](note.tex) · [Lean proof and replay](lean/README.md)
