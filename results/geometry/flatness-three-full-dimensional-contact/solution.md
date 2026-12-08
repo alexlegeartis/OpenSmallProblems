@@ -5,7 +5,7 @@ Alexey Kravatskiy
 
 ## Abstract
 
-Averkov, Codenotti, Macchia and Santos reduced the determination of the three-dimensional flatness constant to full-dimensional empty lattice contact polytopes and one planar case, the unimodular square. We show that some flatness maximizer has a full-dimensional empty contact polytope, so the planar case can be removed from the extremal search. A first-order argument identifies a deformation of a square-contact tetrahedron that cannot decrease any directional width and can be continued to a new lattice contact.
+Averkov, Codenotti, Macchia and Santos reduced the determination of the three-dimensional flatness constant to full-dimensional empty lattice contact polytopes and one planar case, the unimodular square. We show that some flatness maximizer has a full-dimensional empty contact polytope, so the planar case can be removed from the extremal search. A first-order argument identifies a deformation of a square-contact tetrahedron that cannot decrease any directional width and can be continued to a new lattice contact. An exact enumeration then leaves at most 62 candidate contact polytopes up to affine unimodular equivalence, each of volume at most $17/6$.
 
 ## Statement
 
@@ -16,9 +16,9 @@ $$
 $$
 A body is *hollow* if its interior is disjoint from $\mathbb Z^3$. The maximum lattice width of a hollow convex body is the flatness constant $\operatorname{Flt}(3)$. A lattice polytope is *empty* if its only lattice points are its vertices. Following [2, §5.3], a lattice polytope $P\subseteq K$ is *inscribed* if it contains a lattice point in the relative interior of every facet of $K$.
 
-**Theorem 1.** There is a hollow convex body $K$ with $w(K)=\operatorname{Flt}(3)$ that has a full-dimensional empty inscribed lattice polytope. Consequently the determination of $\operatorname{Flt}(3)$ can be restricted to the full-dimensional contact polytopes of [2, Theorem 5.4], of volume at most $22/3$.
+**Theorem 1.** There is a hollow convex body $K$ with $w(K)=\operatorname{Flt}(3)$ that has a full-dimensional empty inscribed lattice polytope. Consequently the determination of $\operatorname{Flt}(3)$ can be restricted to the full-dimensional contact polytopes of [2, Theorem 5.4].
 
-The theorem removes the planar case in the finite reduction. It leaves the optimization over the three-dimensional cases open.
+The theorem removes the planar case. The finite enumeration below narrows the remaining search to 62 candidate contact shapes. The optimization over these candidates remains open.
 
 ## Proof
 
@@ -28,7 +28,7 @@ Select one such point per facet. The convex hull of the selected points is empty
 
 If $T$ contains a lattice point off the square plane, take one, $q$, of least nonzero absolute height. Then $\operatorname{conv}(Q\cup\{q\})$ is the required empty inscribed lattice polytope. Its intermediate height levels have no lattice points, and its two end slices have only their stated vertices.
 
-Suppose instead that $T$ contains no off-plane lattice points. Its only lattice points in the plane are the four blockers. Indeed, an additional point $r$ has the parity of exactly one corner $p_i$. If $r$ does not lie on $F_i$, its midpoint with $p_i$ is an interior lattice point. Otherwise write $r-p_i=2^k a$, where $k\ge1$ and $a$ is nonzero modulo $2\mathbb Z^2$. The point $p_i+a$ belongs to $F_i$ and has the parity of a different corner $p_j$; its midpoint with $p_j$ is again interior and integral.
+Suppose instead that $T$ contains no off-plane lattice points. Its only lattice points in the plane are the four blockers. Indeed, an additional point $r$ has the parity of exactly one corner $p_i$. If $r$ does not lie on $F_i$, its midpoint with $p_i$ is an interior lattice point. Otherwise write $r-p_i=2^k a$, where $k\ge1$ and $a$ is nonzero modulo $2\mathbb Z^2$. The point $p_i+a$ lies in the relative interior of $F_i$ and has the parity of a different corner $p_j$; its midpoint with $p_j$ is again interior and integral.
 
 **The contact plane is parallel to two opposite edges.** Let $\lambda_i$ be the affine barycentric coordinates of $T$, and put
 $$
@@ -67,6 +67,31 @@ Hence all directional widths are nondecreasing, while $\operatorname{vol}(T_s)=s
 
 For $s>1$ sufficiently close to $1$, no off-plane lattice point has entered $T_s$; its original blockers stay in their facet interiors. Some $T_s$ is nonhollow, since otherwise all would be width maximizers, contrary to the uniform volume bound [2, Theorem 5.2]. Let $s_*$ be the infimum of the nonhollow parameters. The body $T_{s_*}$ is hollow by openness of the interior-contact condition. By approaching $s_*$ from nonhollow parameters and using finiteness of the lattice in the uniformly bounded bodies along this sequence, one obtains an off-plane lattice point of $T_{s_*}$. Its original four blockers remain in place. Adjoining a lattice point of least nonzero absolute height to $Q$, as above, gives a full-dimensional empty inscribed lattice polytope. Since $w(T_{s_*})\ge w(T)$, this proves the theorem. $\square$
 
+## An explicit stock of 62 contact shapes
+
+Every full-dimensional empty lattice polytope inside a flatness maximizer lies in a stock of **62** affine-unimodular classes, each of ordinary volume at most **17/6**. Some classes in the stock may not occur in a maximizer. This strengthens the volume limit on the *inscribed polytope* in [2, Theorem 5.4], not the numerical bound on the flatness constant.
+
+A full-dimensional empty lattice polytope in dimension three has lattice width one, by Howe's theorem as used in [2, Theorem 5.4]. After a unimodular change of coordinates it is the convex hull of two planar lattice polytopes $A$ and $B$ at heights $0$ and $1$. An empty planar lattice polytope is a point, a primitive segment, a unimodular triangle or a unit square up to affine-unimodular equivalence. The parity argument bounds the number of vertices by four, and Pick's theorem gives the triangle case. An empty quadrilateral splits across a primitive diagonal into two unimodular triangles; in coordinates with diagonal endpoints $(0,0),(1,0)$ and other vertices $(0,1),(a,-1)$, convexity forces $a=1$.
+
+For a lattice polytope $P$ inside a width maximizer $K$, [2, equation (24)] gives
+$$
+\lambda_1(P-P)\ge\lambda_1(K-K)\ge
+1-\frac{1+2/\sqrt3}{2+\sqrt2}>\frac{46}{125},
+$$
+where $\lambda_1$ is the first successive minimum. The strict rational comparison follows from $\sqrt2>707/500$, $\sqrt3>400/231$ and $(632/1000)(3414/1000)>2155/1000$. The central section $D=(P-P)\cap\{z=0\}$ is $\operatorname{conv}(A-A,B-B)$: differences at the same height $t$ give $(1-t)(A-A)+t(B-B)$. Hence $(46/125)D$ contains no nonzero lattice point and Minkowski's theorem gives $\operatorname{area}(D)\le4(125/46)^2<30$.
+
+If one layer has area, put it in standard triangle or square position, choosing a square if both types occur. The central section contains $\pm e_1,\pm e_2$. For each difference $w$ in the other layer, the diamond $\operatorname{conv}(\pm e_i,\pm w)$ has area $2|\det(e_i,w)|$, so the coordinates of $w$ lie in $[-14,14]$. A shear fixes the first layer and puts a vertex of the second at the origin. The other layer is then generated by a primitive vector or a pair of vectors of determinant $\pm1$, as appropriate, in the stated box. If both layers are segments, normalize them to $[0,e_1]$ and $[0,(a,b)]$ with $0\le a<b$ and $\gcd(a,b)=1$. Here the diamond has area $2b$, so $b\le14$. This exhausts the layer possibilities.
+
+The exact checker filters these candidates by the area bound and evaluates all integer points in the bounding box of $(46/125)D$ against its supporting edges. It computes volume by integrating the area of the height-$t$ section:
+$$
+6\operatorname{vol}(P)=\operatorname{area}(A)+\operatorname{area}(B)+\operatorname{area}(A+B).
+$$
+The largest normalized volume in the surviving stock is $17$, attained by a candidate with two quadrilateral layers.
+
+To deduplicate, if a candidate has a unimodular simplex among its vertices, take the least sorted vertex list over all affine coordinate changes which send such an ordered simplex to the standard simplex. Equivalent vertex sets have the same lists; the normalization gives 53 classes. The remaining candidates are two-segment tetrahedra of determinant greater than one. Testing the affine map determined by every permutation of the target vertices for integrality and determinant $\pm1$ gives nine further classes.
+
+The [integer checker](check-stock.cjs) prints the surviving counts and maximum per layer type; `--objects` prints all 62 representative vertex sets. A second implementation gives the same counts.
+
 ## References
 
 1. G. Averkov. A proof of Lovász's theorem on maximal lattice-free sets. *Beiträge zur Algebra und Geometrie* **54** (2013), 105–109. [arXiv:1110.1014](https://arxiv.org/abs/1110.1014).
@@ -76,5 +101,5 @@ For $s>1$ sufficiently close to $1$, no off-plane lattice point has entered $T_s
 
 ## AI Usage
 
-This note is part of OpenSmallProblems. OpenAI’s Dot identified the unresolved square case, developed and checked the deformation argument, and drafted the manuscript. Alexey Kravatskiy directs and curates the project.
+This note is part of OpenSmallProblems. OpenAI’s Dot identified the unresolved square case, developed and checked the argument and enumeration, and drafted the manuscript. Alexey Kravatskiy directs and curates the project.
 

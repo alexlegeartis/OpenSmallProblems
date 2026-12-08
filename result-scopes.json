@@ -21,5 +21,5 @@
   "conway-thrackle-curvature-bound": "General and bipartite planar thrackles; sharpness remains open",
   "barker-larman-even-period": "Uniqueness except possibly for rational rotation numbers of even denominator",
   "erdos-matching-two-orders": "Two transition orders and shifted maximal families; the remaining inequalities are open in general",
-  "flatness-three-full-dimensional-contact": "Eliminates the planar square from the extremal search; the exact flatness constant remains open"
+  "flatness-three-full-dimensional-contact": "Eliminates the planar square from the extremal search and leaves at most 62 candidate contact shapes of volume at most 17/6; the exact constant remains open"
 }
