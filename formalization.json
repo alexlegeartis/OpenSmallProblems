@@ -192,5 +192,9 @@
   "vojta-cilleruelo-granville-short-arcs": {
     "inputs": "Truncated Vojta (1998), Conjecture 2.3 over ℚ(i), in the affine product chart; for the Fourier corollary only, Cilleruelo–Granville (2006), Conjectures 13–14 equivalence and Theorem 16.",
     "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the uniform count of actual Gaussian lattice points on all short arcs, including small radii, and the precise square-frequency implication."
+  },
+  "circumscribed-cylinder-maximin-counterexample": {
+    "inputs": "The pyramid volume formula for polytopes (Klain, 2004, Proposition 3, equation (2)) and Cauchy’s projection-area formula for polytopes (Gruber, 2007, proof of Theorem 6.15).",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean proves the exact minimum 77/50 for the published convex body, checking the literal convex hull, all 24 facets, the radial function, and minimization over all directions."
   }
 }

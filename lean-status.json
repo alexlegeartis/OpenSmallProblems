@@ -34,5 +34,6 @@
   "css-weighted-tetrahedron-projections": "external",
   "vojta-ruzsa-divisors": "external",
   "thomasse-circular-interval-counterexamples": "mathlib",
-  "vojta-cilleruelo-granville-short-arcs": "external"
+  "vojta-cilleruelo-granville-short-arcs": "external",
+  "circumscribed-cylinder-maximin-counterexample": "external"
 }
