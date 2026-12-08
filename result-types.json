@@ -63,5 +63,6 @@
   "renyi-locally-perfect": "Proof",
   "busemann-self-area-counterexample": "Refutation",
   "thomasse-circular-interval-counterexamples": "Refutation",
-  "quantitative-monsky-littlewood": "Proof"
+  "quantitative-monsky-littlewood": "Proof",
+  "bes-eight-five-star-chromatic-index": "Reduction"
 }
