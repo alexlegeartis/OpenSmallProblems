@@ -20,5 +20,6 @@
   "kneser-poulsen-spanning-tree": "Intersection reduction; refutation of individual-wall convexity for nine balls",
   "conway-thrackle-curvature-bound": "General and bipartite planar thrackles; sharpness remains open",
   "barker-larman-even-period": "Uniqueness except possibly for rational rotation numbers of even denominator",
-  "erdos-matching-two-orders": "Two transition orders and shifted maximal families; the remaining inequalities are open in general"
+  "erdos-matching-two-orders": "Two transition orders and shifted maximal families; the remaining inequalities are open in general",
+  "flatness-three-full-dimensional-contact": "Eliminates the planar square from the extremal search; the exact flatness constant remains open"
 }
