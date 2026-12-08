@@ -1,4 +1,4 @@
-# Lean formalization: convex decagons
+# Lean formalization: convex ten- and eleven-gons
 
 [The Euclidean theorem](DecagonMain.lean) proves that every strictly
 convex cyclic list of ten points in the real plane has a vertex with
@@ -6,7 +6,7 @@ five distinct distances. Strict convexity is expressed by injectivity
 and positive orientation of every triple in cyclic order.
 [The regular decagon](DecagonRegular.lean) is strictly convex and has
 exactly five squared distances at every vertex. Thus the bound is sharp.
-This is the ten-vertex case of Erdős #982, not the general conjecture.
+[The eleven-gon theorem](Hendecagon.lean) restricts to the first ten vertices and verifies that the regular eleven-gon is strictly convex with exactly five Euclidean distances at every vertex. This proves the ten- and eleven-vertex cases of Erdős #982, not the general conjecture.
 
 The proof uses only Mathlib. The two finite order certificates are
 compressed Lean source. The replay decompresses them and checks ordinary

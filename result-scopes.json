@@ -65,5 +65,5 @@
   "abc-cramer-erdos-smooth-runs": "Power upper bound for Erdős #961 conditional on classical abc and Cramér’s prime-gap conjecture. The proposed logarithmic-squared order remains open.",
   "harmonic-distance-turan": "Exact and unique weighted graph extremum on a line, and on a cycle of length divisible by q; geometric blocker lower bound only.",
   "hardy-littlewood-consecutive-prime-progressions": "Uniform Hardy–Littlewood gives frequencies in fixed logarithmic windows for Erdős #141 and the gap-order limits of #218; conditional existence for #141 was already known.",
-  "erdos-982-convex-decagons": "Exact bound of five for strictly convex ten- and eleven-gons; the Lean replay covers the decagon theorem and sharpness."
+  "erdos-982-convex-decagons": "Exact bound of five for strictly convex ten- and eleven-gons; both cases and sharp examples are verified in Lean."
 }

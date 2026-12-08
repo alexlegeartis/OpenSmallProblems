@@ -20,7 +20,7 @@ lake env bash -euc '
   p1=$!
   wait "$p0"
   wait "$p1"
-  for m in DecagonBridge0 DecagonBridge1 DecagonMain; do
+  for m in DecagonBridge0 DecagonBridge1 DecagonMain Hendecagon; do
     lean -j1 -o "$m.olean" "$m.lean"
   done
 ' _ "$out" "${LEAN_OVERLAY:-}"
