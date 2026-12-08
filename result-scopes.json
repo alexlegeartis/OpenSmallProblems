@@ -22,6 +22,6 @@
   "barker-larman-even-period": "Uniqueness except possibly for rational rotation numbers of even denominator",
   "erdos-matching-two-orders": "Two transition orders and shifted maximal families; the remaining inequalities are open in general",
   "flatness-three-full-dimensional-contact": "Eliminates the planar square from the extremal search; 19 section-width certificates leave at most 43 candidate shapes of volume at most 17/6",
-  "frankl-regular-bipartite-graphs": "Frankl's conjecture is equivalent to its restriction to the regular, one-shore-transitive bipartite graphs described here; the frequency inequality remains open",
+  "frankl-regular-bipartite-graphs": "Equivalent graph formulation; the 1/2 bound remains open",
   "grunbaum-typical-barycentric-cuts": "Baire-generic bodies"
 }
