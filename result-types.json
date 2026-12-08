@@ -42,5 +42,6 @@
   "alweiss-cyclic-recurrence-counterexample": "Refutation",
   "goel-cap-cover-equality": "Proof",
   "tuza-fano-minor-equivalence": "Reduction",
-  "seymour-even-faithful-circuit-cover": "Reduction"
+  "seymour-even-faithful-circuit-cover": "Reduction",
+  "pach-planar-circle-upper": "Proof"
 }

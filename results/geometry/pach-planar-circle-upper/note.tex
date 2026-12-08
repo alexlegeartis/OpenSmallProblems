@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Circle Upper Bound for Pach's Planar Selection Constant}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given three equally large planar point sets, Pach's selection problem asks how large a fraction can always be selected from each color so that all rainbow triangles share a point. We show that three nearly uniform color classes on a circle can force this fraction to be at most \(1/6+O(1/n)\), where \(n\) is the class size. The bound is exact for the uniform circle measure. Together with the lower bound of B\'ar\'any, F\"uredi, and Lov\'asz, it gives \(1/12\leq c_2^{\rm sup}\leq1/6\).
+\end{abstract}
+
+\section{Statement}
+For three labelled \(n\)-point sets \(X_1,X_2,X_3\) in the plane, a choice of subsets \(Y_i\subset X_i\) is homogeneous if some point belongs to every closed triangle with one vertex in each \(Y_i\). Let \(c_2^{\rm sup}\) be the largest fraction guaranteed in every class for every configuration, as in \cite{karasev}. Pach's original theorem \cite{pach} uses disjoint sites in general position and strict interiors. The example below has disjoint sites in general position and allows closed containment, so it bounds both versions.
+
+\begin{theorem}
+For every \(n\) there are three disjoint \(n\)-point sets on the unit circle for which every homogeneous choice has \(\min_i |Y_i|\leq n/6+O(1)\), with an absolute constant. For three copies of the uniform arc-length measure, the maximum common fraction is exactly \(1/6\), even with strict interiors.
+\end{theorem}
+
+\section{An angular bound for a strict common point}
+Suppose \(p\) is strictly inside every rainbow triangle from three nonempty finite sets \(Y_i\) on the unit circle. The same holds if each \(Y_i\) is replaced by its convex hull: otherwise a closed half-plane through \(p\) contains a point of each hull, and thus a point of each \(Y_i\). In particular, \(p\) lies outside each hull. By convexity and strict separation, the ray directions from \(p\) meeting a given hull form a closed arc in an open semicircle. These direction arcs are pairwise disjoint. If two hulls met the same ray, the line of that ray and a side containing a point of the third hull would supply the prohibited closed half-plane.
+
+Radial projection about the interior point \(p\) is a homeomorphism from the physical circle to the direction circle. Pulling the arcs back gives disjoint physical arcs containing the \(Y_i\). Any point selected from a physical arc lies on a ray carrying a point of the corresponding hull. Positive scaling of the three vectors about \(p\) preserves a positive linear dependence, so every rainbow triangle from these arcs still strictly contains \(p\).
+
+If all physical arcs are longer than \(L=\pi/3\), shorten each to length \(L\) so the three intervening gaps \(g_1,g_2,g_3\) are unequal; sliding one shortened arc inside its original arc makes this possible. Write \(a_i,b_i\) for the start and end of arc \(i\), with indices cyclic and \(g_i\) the gap from \(b_i\) to \(a_{i+1}\). Then \(\sum_i g_i=\pi\). Let \(u_i\) be the unit vector pointing to the midpoint of the positive arc from \(a_i\) to \(b_{i+1}\) across \(g_i\). The chord \(a_i b_{i+1}\) has equation \(u_i\cdot x=\cos(L+g_i/2)\). The third color lies on its complementary side, so
+\[
+u_i\cdot p\leq\cos(L+g_i/2).
+\]
+The forward angle from \(u_i\) to \(u_{i+1}\) is \(L+(g_i+g_{i+1})/2\). The coefficients in the planar determinant identity are therefore positive and give
+\[
+\sum_i \sin(5\pi/6-g_i/2)u_i=0.
+\]
+Multiply the chord inequalities by these coefficients and add. The product-to-sum identity yields
+\[
+0\leq\sum_i\sin(5\pi/6-g_i/2)\cos(\pi/3+g_i/2)
+  =\frac12\sum_i\cos g_i-\frac34.
+\]
+But \(\sum_i\cos g_i=1+4\prod_i\sin(g_i/2)\leq3/2\). The inequality follows from strict concavity of \(\log\sin\) on \((0,\pi)\), and is strict for unequal gaps (including the zero-gap case). This is a contradiction. Hence one color lies in a physical arc of length at most \(\pi/3\).
+
+\section{Finite and continuous consequences}
+For each color take a regular \(n\)-gon and perturb the angles by less than \(1/n\) so all sites are distinct and no three different chord lines concur inside the disk. Such perturbations exist: chords sharing a site cannot meet again in the disk, while for three chords with distinct endpoints, fixing five endpoints excludes at most one position for the sixth when the first two chord lines meet in the disk. Each forbidden condition is nowhere dense in the space of distinct sites. The count for any arc is its fractional arc length times \(n\), up to an absolute constant, uniformly over all arcs.
+
+A common point on the circle is a vertex of every triangle by strict convexity, so one selected color has at most one site. For an interior common point, every non-strict triangle uses an edge on one of at most two chord lines through the point. Delete one selected endpoint of each such chord. Unless a class is already of size at most two, the remaining choice has a strict common point. The angular bound and the discrepancy estimate now give \(\min_i |Y_i|\leq n/6+O(1)\).
+
+For the uniform circle model, if every selected color had mass greater than \(1/6\), it could not fit in a closed arc of length \(\pi/3\). The family of such arcs is compact, so each color has a finite subset that still cannot fit. For an interior common point, choose these finite subsets in order, removing from each subsequent color the finitely many already chosen sites and their antipodes through the common point. The removals do not change the masses. The resulting finite choice has strict containment, contradicting the angular bound. A boundary point cannot be common to three positive-mass selections, since some color would have to be supported at that point. For attainment, divide the circle into six consecutive open arcs of length \(\pi/3\). Taking the first, third, and fifth arcs gives strict triangles containing the center, since the largest angular gap in any triple is strictly less than \(\pi\).
+
+\paragraph{Comparison.}
+B\'ar\'any, F\"uredi, and Lov\'asz \cite[Lemma~10]{bfl} guarantee one twelfth of each color in the plane. Perturbing finite configurations and taking a limit gives the same guarantee for arbitrary labelled sets and closed triangles. The general-dimensional argument of \cite[Section~4]{karasev}, taken as stated with its \(2^d\) factor, gives \(2/3\) when specialized to \(d=2\); the circle argument instead couples the three chord constraints. The unrestricted value between \(1/12\) and \(1/6\) remains open.
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot found the question in the literature, developed and checked the circle argument, and drafted the note. Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{bfl} I.~B\'ar\'any, Z.~F\"uredi, and L.~Lov\'asz.
+On the number of halving planes. \emph{Combinatorica}, 10:175--183, 1990.
+\href{https://www.renyi.hu/~barany/cikkek/39.pdf\#page=7}{Lemma 10}.
+\bibitem{pach} J.~Pach. A Tverberg-type result on multicolored simplices.
+\emph{Computational Geometry}, 10:71--76, 1998.
+\href{https://doi.org/10.1016/S0925-7721(97)00022-9}{DOI}.
+\bibitem{karasev} R.~Karasev, J.~Kyn\v{c}l, P.~Pat\'ak, Z.~Pat\'akov\'a, and M.~Tancer.
+Bounds for Pach's selection theorem and for the minimum solid angle in a simplex.
+\emph{Discrete \& Computational Geometry}, 54:610--636, 2015.
+\href{https://arxiv.org/abs/1403.8147v4}{arXiv:1403.8147v4}.
+\end{thebibliography}
+\end{document}
