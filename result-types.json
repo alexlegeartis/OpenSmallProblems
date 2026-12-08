@@ -74,5 +74,6 @@
   "furedi-disk-covering": "Proof",
   "kuperberg-enclosing-quadrangles": "Proof",
   "brannen-symmetric-projection-volume": "Refutation",
-  "hoang-strengthened-hamiltonicity": "Restricted proof"
+  "hoang-strengthened-hamiltonicity": "Restricted proof",
+  "koldobsky-discrete-slicing-linear": "Proof"
 }

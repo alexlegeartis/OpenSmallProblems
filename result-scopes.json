@@ -45,5 +45,6 @@
   "furedi-disk-covering": "Unconditional sufficient area 49/20 for arbitrary prescribed disk radii; conjectured sharp 9/4 remains open",
   "kuperberg-enclosing-quadrangles": "Unconditional area upper bound 320/227 for planar convex bodies; conjectured sharp value remains open",
   "brannen-symmetric-projection-volume": "Central symmetry: exact counterexample in dimension ten, distinct from the unrestricted conjecture",
-  "hoang-strengthened-hamiltonicity": "Strengthened degree condition at toughness three, and at toughness two for odd order"
+  "hoang-strengthened-hamiltonicity": "Strengthened degree condition at toughness three, and at toughness two for odd order",
+  "koldobsky-discrete-slicing-linear": "Optimal order in all dimensions"
 }
