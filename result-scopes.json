@@ -56,5 +56,6 @@
   "vojta-ruzsa-divisors": "Full Ruzsa #886 and Letendre Conjecture 2 under rational truncated Vojta",
   "vojta-cilleruelo-granville-short-arcs": "Full Cilleruelo–Granville short-arc conjecture under truncated Vojta over ℚ(i)",
   "css-weighted-tetrahedron-projections": "Exact second covering minimum for a family of weighted tetrahedra; exceeds every coordinate projection",
-  "sierksma-prime-logarithmic-bound": "Sharp leading logarithm of the Tverberg partition count as prime order grows, uniformly in dimension"
+  "sierksma-prime-logarithmic-bound": "Sharp leading logarithm of the Tverberg partition count as prime order grows, uniformly in dimension",
+  "abc-square-implies-primitive-jesmanowicz": "Full primitive Jeśmanowicz conjecture under a coefficient-one explicit abc bound; not arbitrary simultaneous scalings"
 }

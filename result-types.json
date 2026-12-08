@@ -85,5 +85,6 @@
   "vojta-ruzsa-divisors": "Reduction",
   "vojta-cilleruelo-granville-short-arcs": "Reduction",
   "css-weighted-tetrahedron-projections": "Refutation",
-  "sierksma-prime-logarithmic-bound": "Proof"
+  "sierksma-prime-logarithmic-bound": "Proof",
+  "abc-square-implies-primitive-jesmanowicz": "Reduction"
 }
