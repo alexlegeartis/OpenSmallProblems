@@ -1,7 +1,17 @@
-# Explicit k-grid forests: the reduced determinant
+# Lean verification: explicit planar dense forests for all k
 
-Companion to [Explicit Planar Dense Forests from a Fixed Number of Grids](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/explicit-k-grid-dense-forests/solution.md), sections “A determinant whose reduction is always nonsingular” and “Real ranks and the visibility exponent”. The source proves multiplication commutes modulo p with substitution S=i=I in integral coordinates (D=p−1), derives the literal images 2j and 2, and proves the exact Gaussian row-norm identity before reducing coefficients. It proves that a primitive coordinate pair with a Bézout certificate survives and that j² gives distinct residues for 1≤j≤k and 2k<p, using the ordinary prime divisibility property.
+## Result and scope
 
-The main all-k theorem starts from the actual reduced row shapes, transforms each homogeneous null-row equation into a root of A·Frob(A)−u·B·Frob(B), handles zeros without dividing by B, proves this polynomial nonzero by parity, and contradicts the standard root bound. The next theorem lifts the contradiction to a nonzero integral determinant. The finite-field and polynomial-ring laws (“ResidueOps”), norm nonvanishing, and the determinant-to-kernel-polynomial interface are explicit typed inputs, not axioms. The proof does not construct the actual field instance or verify the analytic short normal, Hadamard, arbitrary translations or final visibility estimate; it does check the arithmetic of the two rank deficiencies separately.
+[ExplicitKGridFull.lean](ExplicitKGridFull.lean) proves the [visibility theorem](../solution.md) as `OSP.ExplicitGrid.explicit_dense_forest`. For every integer k ≥ 2, it chooses the least prime p > 2k with p ≡ 3 mod 4 and uses the prescribed generators wⱼ = (j+1) + (1−j)√(p−1)i for j = 1, …, k. For arbitrary fixed positive dilations, it gives C, ε₀ > 0 independent of the grid translations. For every such translate and 0 < ε ≤ ε₀, every Euclidean segment of length C ε^(-(k+1)/(k−1)) comes within ε of the union, and the visibility infimum obeys the same bound. Setting k = 4 specializes the exponent to 5/3.
 
-Replay `lean ExplicitKGridDeterminant.lean`. Local 4.33.0-pre WASM finished with Problems 0; all seven printed theorems depend only on propext, Classical.choice, Quot.sound. No custom axioms, no sorry.
+Lean constructs the residue algebra, proves determinant nonvanishing and the lower bound from the integral norm, verifies the two determinant estimates, and derives the visibility bound from primitive short normals. There are no additional theorem premises. The kernel reports only `propext`, `Classical.choice`, and `Quot.sound`. The claims about rational-basis variants and lack of uniform discreteness are separate observations, not part of this theorem. The earlier [determinant fragment](ExplicitKGridDeterminant.lean) is retained for reference.
+
+## Replay
+
+From Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474` with Lean 4.33.1, use `lake exe cache get` to fetch Mathlib's build cache. If using a selective cache, build any missing imports including `Mathlib.Algebra.QuadraticAlgebra.Basic` and `Mathlib.NumberTheory.DiophantineApproximation.Basic`. From that Mathlib checkout run:
+
+```sh
+lake env bash /path/to/OpenSmallProblems/results/geometry/explicit-k-grid-dense-forests/lean/replay.sh
+```
+
+The script builds the square-grid dependencies in a temporary directory before checking the endpoint.

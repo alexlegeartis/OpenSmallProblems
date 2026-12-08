@@ -90,8 +90,8 @@
     "work": "[Lean checks the complete visibility theorem](lean/README.md) for the two- and three-grid configurations, with arbitrary independent translations and all real widths in the stated ranges. It constructs the empty corridors and verifies the matching bounds and exact constants."
   },
   "explicit-k-grid-dense-forests": {
-    "inputs": "Standard residue-field and polynomial laws, the relevant nonzero norm hypothesis, and the determinant-to-polynomial-kernel bridge are typed inputs. The actual field instantiation and the analytic bounds on normals and visibility are not checked.",
-    "work": "[Lean checks](lean/ExplicitKGridDeterminant.lean) the concrete reduction of the grid-normal rows and the all-k degree/root contradiction excluding a null vector, then transfers this to determinant nonvanishing under those inputs."
+    "inputs": "No external theorem is assumed. The short-normal argument uses Dirichlet approximation and Bézout from Mathlib, via the previously checked square-grid module.",
+    "work": "[Lean checks the full visibility theorem](lean/README.md): the explicit construction for every k ≥ 2, arbitrary translations and independent positive dilations, with visibility bounded by C ε⁻⁽ᵏ⁺¹⁾ᐟ⁽ᵏ⁻¹⁾. The finite-field, determinant, and geometric steps are all checked."
   },
   "green25-monochromatic-sums": {
     "inputs": "[Hoeffding’s inequality (1963), Theorem 2](https://doi.org/10.1080/01621459.1963.10500830) for independent bounded variables.",

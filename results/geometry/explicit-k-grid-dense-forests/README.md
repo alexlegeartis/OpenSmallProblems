@@ -7,6 +7,6 @@
 
 Alexey Kravatskiy · 6 December 2026
 
-[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Finite-field check](verify.cjs) · [Lean: the determinant reduction](lean/README.md)
+[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [Finite-field check](verify.cjs) · [Lean: the full visibility theorem](lean/README.md)
 
 Run `node verify.cjs` to replay the small finite-field checks, and `latexmk -pdf note.tex` to build the note.
