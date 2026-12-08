@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\rad}{rad}
+\hypersetup{pdftitle={An explicit abc bound implies the Brocard--Ramanujan conjecture},pdfauthor={Alexey Kravatskiy}}
+\title{An explicit \texorpdfstring{$abc$}{abc} bound implies the Brocard--Ramanujan conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Brocard and Ramanujan asked for all integer solutions of $n!+1=m^2$.
+Browkin showed that the three known positive solutions are exhaustive
+under an explicit $abc$ bound of exponent $1.8$. We obtain the same
+conclusion from the explicit square-exponent bound discussed by Granville and Tucker.
+Applying that bound to two consecutive factors of $n!/4$ gives $n<1024$,
+a range that can be checked directly with integer arithmetic.
+\end{abstract}
+
+The factorial-square problem was posed by Brocard \cite{Brocard} and
+Ramanujan \cite{Ramanujan}; see \cite[\S1]{BuiPrattZaharescu} for historical
+discussion. Overholt \cite{Overholt} proved finiteness under a weak
+form of the Szpiro conjecture. Browkin \cite[Theorem~6.1]{Browkin} proved
+the exact classification under his explicit $abc(1.8)$ conjecture
+using the triple $(1,n!,m^2)$. We use the explicit square-exponent bound discussed by Granville and
+Tucker \cite[p.~1227]{GranvilleTucker} with a different triple.
+
+\begin{theorem}
+Suppose that every triple of pairwise coprime positive integers
+$a+b=c$ satisfies $c\le\rad(abc)^2$, where $\rad(x)$ is the
+product of the distinct prime divisors of $x$. Then the only solutions
+of $n!+1=m^2$ in integers $n\ge0$ and $m\ge1$ are
+$(n,m)=(4,5),(5,11),(7,71)$.
+\end{theorem}
+
+\begin{proof}
+If $n\ge2$, then $m$ is odd. The positive integers $b=(m-1)/2$
+and $c=(m+1)/2$ satisfy $1+b=c$, $\gcd(b,c)=1$, and
+$bc=n!/4$. Thus the conjectured bound gives
+\[
+ c\le \rad(bc)^2\le P(n)^2,\qquad P(n)=\prod_{p\le n}p.
+\]
+For completeness, $P(n)\le4^{n-1}$ for all integers $n\ge1$.
+Induct on $n$: the cases $n=1,2$ are immediate, and larger even
+integers add no prime. For $n=2r+1\ge3$, each prime
+$r+1<p\le2r+1$ divides $\binom{2r+1}{r}$. The two equal central
+coefficients together sum to at most $2^{2r+1}$, so
+$\binom{2r+1}{r}\le 4^r$. Hence
+$P(2r+1)\le P(r+1)4^r\le4^{2r}$.
+
+It follows that $c\le16^n$. On the other hand,
+$c>\sqrt{n!}/2$. By integration, $\log(n!)\ge n(\log n-1)$.
+For $n\ge1024=2^{10}$, we have
+\begin{align*}
+ \log\frac{\sqrt{n!}}{2\cdot16^n}
+ &\ge n\bigl(\tfrac12\log n-\tfrac12-4\log 2\bigr)-\log 2\\
+ &\ge n\bigl(\log 2-\tfrac12\bigr)-\log 2>0.
+\end{align*}
+The last inequality uses $2/3<\log 2<1$, from strict convexity of
+$t\mapsto1/t$ and integration over $[1,2]$. This contradicts
+$c\le16^n$, so $n<1024$.
+
+We check $0\le n<1024$ by taking the integer square root of
+$n!+1$ and squaring it back. There are exactly three equalities:
+$25,121,5041$ at $n=4,5,7$. The companion \texttt{verify.py}
+independently filters the range using square-residue tables for eleven moduli.
+It then tests the three surviving indices by direct substitution.
+\end{proof}
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops
+proofs and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{Brocard}
+H. Brocard, Question 166, \emph{Nouvelles Correspondances
+Math\'ematiques} \textbf{2} (1876), 287; \href{https://www.numdam.org/item/NAM_1885_3_4__391_0/}{Question 1532},
+\emph{Nouvelles Annales de Math\'ematiques}, 3rd series, \textbf{4}
+(1885), 391.
+\bibitem{Browkin}
+J. Browkin, \href{https://doi.org/10.7169/facm/1229696557}{A weak effective $abc$-conjecture},
+\emph{Funct. Approx. Comment. Math.} \textbf{39} (2008), 103--111.
+\bibitem{BuiPrattZaharescu}
+H. M. Bui, K. Pratt, and A. Zaharescu,
+\href{https://doi.org/10.1016/j.aim.2023.109021}{Power savings for counting solutions to polynomial-factorial equations},
+\emph{Adv. Math.} \textbf{422} (2023), 109021.
+\bibitem{GranvilleTucker}
+A. Granville and T. J. Tucker,
+\href{https://www.ams.org/notices/200210/fea-granville.pdf\#page=4}{It's As Easy As $abc$},
+\emph{Notices Amer. Math. Soc.} \textbf{49} (2002), 1224--1231.
+\bibitem{Overholt}
+M. Overholt, \href{https://doi.org/10.1112/blms/25.2.104}{The Diophantine equation $n!+1=m^2$},
+\emph{Bull. London Math. Soc.} \textbf{25} (1993), 104.
+\bibitem{Ramanujan}
+S. Ramanujan, Question 469, \emph{J. Indian Math. Soc.} \textbf{5} (1913), 59.
+\end{thebibliography}
+\end{document}
