@@ -87,5 +87,6 @@
   "css-weighted-tetrahedron-projections": "Refutation",
   "sierksma-prime-logarithmic-bound": "Proof",
   "abc-square-implies-primitive-jesmanowicz": "Reduction",
-  "sierksma-all-orders-affine-bound": "Proof"
+  "sierksma-all-orders-affine-bound": "Proof",
+  "erdos-szemeredi-balanced-sieve-equality": "Refutation"
 }

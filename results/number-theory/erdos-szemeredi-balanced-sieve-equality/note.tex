@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Asymptotic Equality with Balanced Prime Mass in an Erdos--Szemeredi Problem},pdfauthor={Alexey Kravatskiy}}
+\title{Asymptotic Equality with Balanced Prime Mass\\in an Erd\H{o}s--Szemer\'edi Problem}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s and Szemer\'edi asked whether asymptotic equality in their sharp sieve bound requires one prime class to have vanishing reciprocal mass. We show instead that asymptotic equality is compatible with any prescribed positive proportions of the reciprocal mass, even for one fixed prime partition along a subsequence. The sharp upper bound itself is not addressed.
+\end{abstract}
+
+For a set of primes $Q$, let $A_Q(x)$ count the positive integers at most $x$ with all prime factors in $Q$, and write $H_Q(x)=\sum_{p\le x,\ p\in Q}1/p$. Erd\H{o}s and Szemer\'edi asked whether $A_Q(x)A_R(x)\le (1+o(1))x^2/\log x$ for disjoint prime sets $Q,R$, then asked whether asymptotic equality requires $\min\{H_Q(x),H_R(x)\}\to0$ \cite[p.~9]{report}\cite[p.~423]{journal}. The latter is false.
+
+\begin{theorem}
+For each $0<\alpha<1$ there are prime partitions $Q_x\sqcup R_x$, defined for all sufficiently large $x$, such that
+\[
+\frac{A_{Q_x}(x)A_{R_x}(x)\log x}{x^2}\to 1,\qquad
+\frac{H_{Q_x}(x)}{\log\log x}\to\alpha,\qquad
+\frac{H_{R_x}(x)}{\log\log x}\to1-\alpha.
+\]
+There is also one fixed partition $Q\sqcup R$ for which the same limits hold along a common sequence $x_j\to\infty$.
+\end{theorem}
+\begin{proof}
+Fix $\alpha<\beta<1$, and put $y=\exp((\log x)^\alpha)$ and $t=\exp((\log x)^\beta)$. For an arbitrary subset $S$ of the primes at most $y$, let $Q_x$ consist of $S$ and all primes greater than $x/t$; let $R_x$ be the complement. Set $U=\prod_{p\in S}(1-1/p)^{-1}$. We prove, uniformly in $S$, that
+\begin{equation}
+A_{Q_x}(x)\sim \frac{xU}{\log x},\qquad A_{R_x}(x)\sim \frac{x}{U}.
+\label{eq:est}
+\end{equation}
+
+Call an integer $S$-smooth when all its prime factors belong to $S$. Its harmonic sum over all such integers is $U$, and its logarithm-weighted harmonic sum is
+\[
+\sum_{m\ S\text{-smooth}}\frac{\log m}{m}
+=U\sum_{p\in S}\frac{\log p}{p-1}=O(U\log y),
+\]
+by the prime number theorem and partial summation. The harmonic mass above $\sqrt t$ is therefore $o(U)$. Also the number of $S$-smooth integers at most $x$ is $O(Ux\exp(-\log x/\log y))=o(xU/\log x)$. Indeed, Rankin's bound with exponent $\sigma=1-1/\log y$ gives $x^\sigma\prod_{p\in S}(1-p^{-\sigma})^{-1}$; the logarithm of the product's ratio to $U$ is $O(\sum_{p\le y}(\log p)/(p\log y))=O(1)$.
+
+Every other integer counted by $A_{Q_x}(x)$ is uniquely $mp$, with $m\le t$ $S$-smooth and $p>x/t>\sqrt x$. Uniformly for $m\le t$, the prime number theorem gives $\pi(x/m)=(1+o(1))x/(m\log x)$. For the upper bound sum over $m\le t$. For the lower bound restrict to $m\le\sqrt t$ and subtract at most $\sqrt t\,\pi(x/t)=O(x/(\sqrt t\log x))$ for primes below the cutoff. This proves the first estimate in \eqref{eq:est}.
+
+To count $R_x$, first count integers without a prime factor in $S$. Bonferroni inequalities with adjacent truncations at $k=\lceil(\log\log x)^2\rceil$ and $k+1$ give $x/U+o(x/U)$ uniformly in $S$. The total floor error is $O((k+2)y^{k+1})=x^{o(1)}$. For the main terms, replacing either truncated expression by the full Euler product costs at most $x\sum_{r>k}H^r/r!$, where $H=\sum_{p\in S}1/p\le\log\log x+O(1)$ by Mertens' theorem. The error is $o(x/\log x)$ by $r!\ge(r/e)^r$ and the ratio of consecutive tail terms, which is $o(1)$. Mertens' product theorem gives $U=O(\log y)$. Finally, among the integers counted this way, those divisible by a prime greater than $x/t$ number at most
+\[
+O\!\left(\frac{x}{\log x}\right)
+\sum_{\substack{m\le t\\m\text{ has no factor in }S}}\frac1m
+\le O\!\left(\frac{x}{\log x}\right)
+\prod_{\substack{p\le t\\p\notin S}}(1-1/p)^{-1}
+=O\!\left(\frac{x\log t}{U\log x}\right)
+=o(x/U).
+\]
+This proves \eqref{eq:est}.
+
+Taking $S$ to be all primes at most $y$ gives the first assertion, since $\sum_{x/t<p\le x}1/p=o(1)$ and $\log\log y=\alpha\log\log x$. For one fixed partition, choose $x_j$ increasingly so that $y_j>x_{j-1}$ and
+\[\log\log x_{j-1}=o(\log\log x_j).\] At stage $j$ keep all existing assignments, assign the uncolored primes at most $y_j$ to $Q$, those in $(y_j,x_j/t_j]$ to $R$, and those in $(x_j/t_j,x_j]$ to $Q$. At $x_j$, the actual set $S$ on the $Q$ side up to $y_j$ differs from the full set of primes at most $y_j$ only among the primes at most $x_{j-1}$. This changes the reciprocal mass by $o(\log\log x_j)$. Estimate \eqref{eq:est} applies to this $S$, and future assignments do not affect the counts at $x_j$.
+\end{proof}
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{2}
+\bibitem{report} P. Erd\H{o}s and E. Szemer\'edi,
+\href{https://ftpmirror.your.org/pub/misc/bitsavers/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-75-485-ocr.pdf\#page=12}{\emph{On Multiplicative Representations of Integers}}, Stanford University Computer Science Department, report STAN-CS-75-485, March 1975, p.~9.
+\bibitem{journal} P. Erd\H{o}s and E. Szemer\'edi,
+\href{https://www.renyi.hu/~p_erdos/1976-24.pdf\#page=6}{\emph{On multiplicative representations of integers}}, \emph{J. Aust. Math. Soc.} \textbf{21} (1976), 418--427, specifically p.~423.
+\href{https://doi.org/10.1017/S144678870001925X}{doi:10.1017/S144678870001925X}.
+\end{thebibliography}
+\end{document}
