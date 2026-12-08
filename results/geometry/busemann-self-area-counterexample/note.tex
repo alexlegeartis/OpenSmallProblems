@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We disprove the conjecture that the Busemann area of a normed unit sphere is at least that of a Euclidean sphere for every dimension $n\ge3$. In dimension three an arbitrarily small, smooth, origin-symmetric perturbation in a spherical harmonic of degree six has Busemann area less than $4\pi$. We compute the second variation in all dimensions. In dimension three, degree six is the only decreasing harmonic mode; in dimensions $n\ge4$, the ball is a strict $C^2$ local minimizer modulo linear transformations.
+We disprove the conjecture that the Busemann area of a normed unit sphere is at least that of a Euclidean sphere for every dimension $n\ge3$. In dimension three an arbitrarily small, smooth, origin-symmetric perturbation in a spherical harmonic of degree six has Busemann area less than $4\pi$. We compute the second variation in all dimensions. In dimension three, degree six is the only decreasing harmonic mode; in dimensions $n\ge4$, the ball is a strict local minimizer in Banach--Mazur distance.
 \end{abstract}
 
 \section{The conjecture}
@@ -39,7 +39,7 @@ For sufficiently small $|t|$, the body is smooth, strictly convex and origin-sym
 Thus $\A(K_t)<4\pi$ for all sufficiently small nonzero $t$. The companion exact interval certificate verifies the explicit choice $t=-1/25$ and gives $\A(K_{-1/25})<(9997/10000)\,4\pi$.
 \end{theorem}
 \begin{theorem}\label{thm:local}
-On even radial perturbations the kernel of the second variation at the Euclidean ball consists precisely of degrees $0$ and $2$. In dimension three its only negative eigenspace is degree $6$, of dimension $13$. In dimensions $n\ge4$ the other even harmonic modes all have positive second variation. Moreover, in these dimensions, in a $C^2$ neighborhood of the ball, $\A(K)\ge n\kappa_n$ with equality exactly for ellipsoids.
+On even radial perturbations the kernel of the second variation at the Euclidean ball consists precisely of degrees $0$ and $2$. In dimension three its only negative eigenspace is degree $6$, of dimension $13$. In dimensions $n\ge4$ the other even harmonic modes all have positive second variation. Moreover, in these dimensions, in a Banach--Mazur neighborhood of the ball, $\A(K)\ge n\kappa_n$ with equality exactly for ellipsoids.
 \end{theorem}
 
 \section{A uniform quadratic expansion}
@@ -92,6 +92,42 @@ $|m\lambda_\ell|\le15/[(m+2)(m+4)]\le3/7$ gives $c_\ell\ge L_\ell/14$; the same 
 
 To remove those modes, take $T=e^A$ for symmetric $A$ near zero and project $\rho_{TK}-1$ onto the degree-zero and degree-two spaces. The identity
 $\rho_{TK}(Tu/|Tu|)=|Tu|\rho_K(u)$ and the angular Jacobian $\det(T)/|Tu|^n$ give a continuously differentiable finite moment map in $A$ and $\rho$ after change of variables. At $(A,\rho)=(0,1)$ its derivative in $A$ is $A\mapsto (u\mapsto u^TAu)$, an isomorphism onto those two spaces. The implicit function theorem gives a near-identity $T$ annihilating both modes for each nearby $\rho$. The transformed radial function is still $C^2$-close to one. Now \eqref{eq:Q}, the spectral gap and $\A(TK)=\A(K)$ prove Theorem~\ref{thm:local}.
+
+\section{The Banach--Mazur neighborhood}
+For $n\ge4$ we can weaken $C^2$-closeness in the last argument to radial uniform closeness for convex bodies. We first consider smooth bodies whose polars have positive curvature and prove a uniform expansion with $\delta=\|f\|_\infty$:
+\begin{equation}
+ \A(K)=n\kappa_n+\Q(f)+O_n(\sqrt{\delta}\,\|f\|_{H^1}^2).
+ \label{eq:BM}
+\end{equation}
+All constants below depend only on the dimension. The radial moment normalization still applies in $C^0$, since after the change of variables each moment is an integral linear in $\rho$ with a smooth kernel in $T$.
+
+Write $h=1/\rho$ for the polar support function. Because the polar is between Euclidean balls of radii $1+O(\delta)$, its reverse Gauss parametrization $hv+\nabla h$ has length $1+O(\delta)$, giving $\|\nabla h\|_\infty+\|\nabla f\|_\infty=O(\sqrt{\delta})$. For $0\le s\le1$ put $h_s=1+s(h-1)$, $X_s=h_s v+\nabla h_s$ and $\nu_s=X_s/|X_s|$. At $s=1$ this is the unit normal of the original radial graph, and $\nu_0(v)=v$. The angular Jacobian is
+\[
+ J_{\nu_s}=\frac{h_s}{|X_s|^{m+1}}
+          \det(\nabla^2h_s+h_s I)\ \gtrsim\ (1-s)^m ,
+\]
+since the determinant's matrix is at least $(1-s)I$ by convexity of the polar. The formula follows by composing the reverse Gauss parametrization with radial projection. Each $\nu_s$ for $s<1$ is a diffeomorphism. Hence composition with $\nu_s$ costs at most $C_p(1-s)^{-m/p}$ on $L^p$. For fixed $v$ the path lies on a great circle at angle $\arctan(s|\nabla h|/(1+s(h-1)))$. Differentiating gives
+\[
+ |\nu_s'|\lesssim|\nabla f|,\quad
+ |\nabla_s\nu_s'|\lesssim\delta|\nabla f|,\quad
+ \nu'_0=-\nabla f+O(\delta|\nabla f|).
+\]
+
+The Funk eigenvalue formula shows a gain of $(m-1)/2$ derivatives in $L^2$ Sobolev spaces. Indeed, its absolute multipliers have order $O((1+\ell)^{-(m-1)/2})$ by the ratio of rising factorials $(1/2)_k/(m/2)_k$. By Sobolev embedding for $m\ge3$,
+\[
+ \|\nabla\F g\|_{2m}+\|\nabla^2\F g\|_{2m/3}\lesssim\|g\|_{H^1}.
+\]
+Integrate the derivative of $\F g\circ\nu_s$ along the path. With $p=2m$, H\"older's inequality and the Jacobian bound give an integrable factor $(1-s)^{-1/2}$, and the displacement costs at most $C\|f\|_{H^1}$. Thus the $L^1$ composition error is $O(\|g\|_{H^1}\|f\|_{H^1})$. For $g=f^2$ this is $O(\delta H^2)$ with $H=\|f\|_{H^1}$; for the cubic binomial remainder it is $O(\delta^2 H^2)$. The unshifted cubic term has $L^1$ size $O(\delta H^2)$.
+
+For the main term $\F f$, Taylor's formula along $\nu_s$ uses weight $(1-s)$ on the second derivative. The Hessian contribution costs $(1-s)^{-3/2}$ from $p=2m/3$. The remaining factor is bounded by $C\sqrt{\delta}\|f\|_{H^1}^2$: if $p'$ is conjugate to $p$ and $H=\|f\|_{H^1}$, then
+\[
+ \|\nabla^2\F f\|_p\,\big\||\nabla f|^2\big\|_{p'}
+ \lesssim H\,\|\nabla f\|_\infty\|\nabla f\|_{p'}
+ \lesssim \sqrt\delta\,H^2,
+\]
+where $p\ge2$ and therefore $p'\le2$. The weighted singularity is integrable. The acceleration term is smaller by the first-derivative estimate with the extra factor $\delta$. Substituting $\nu'_0=-\nabla f+O(\delta|\nabla f|)$ costs $O(\delta H^2)$ by Cauchy--Schwarz. This gives the original quadratic denominator, now with $L^1$ error $O(\sqrt\delta H^2)$. The numerator expansion has $L^1$ error $O(\delta H^2)$ using $|\nabla f|^2=O(\delta)$, and both factors are within $O(\delta)$ of one uniformly. The reciprocal and product estimates from Section~2 prove \eqref{eq:BM}.
+
+After the $C^0$ moment normalization, the spectral gap and \eqref{eq:BM} give $\A(K)-n\kappa_n\ge c_n\|\rho_{TK}-1\|_2^2$. This inequality passes to nonsmooth convex bodies by smoothing the polar supports by rotation averaging and adding positive constants tending to zero. The radial functions converge uniformly, their finite moment normalizations vary continuously, and the Busemann areas converge by weak continuity of Euclidean surface area measures and uniform convergence of the positive section factors. Equality thus forces $\rho_{TK}\equiv1$. A small Banach--Mazur distance to the Euclidean ball gives, after a linear map, precisely the uniform radial closeness used above. This proves the full local statement of Theorem~\ref{thm:local}.
 
 \section*{AI Usage}
 OpenAI's Dot identified the question in the literature, developed and cross-checked the proof, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.

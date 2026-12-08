@@ -1,10 +1,10 @@
-# The strong Rudin conjecture through length 156
+# The strong Rudin conjecture through length 157
 
 **Author:** Alexey Kravatskiy.
 
-**Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-05.
+**Status:** exact computer-assisted extension using published small-pattern classifications. **Updated:** 2026-12-08.
 
-For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le156$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
+For a nonconstant integer arithmetic progression of length $N$, let $Q(N)$ be the maximum possible number of square terms. The strong conjecture of González-Jiménez and Xarles (2014) says that, for $N\ge6$, the progression $1+24j$, $0\le j<N$, attains this maximum. Their paper proves the conjecture up to length 52. We extend that range to $6\le N\le157$ using exact computations and their published rational-point classifications. We do not rerun the underlying rational-point proofs.
 
 ## Bounding square-index patterns
 
@@ -114,6 +114,12 @@ Assume the classical \(abc\) inequality at one fixed exponent \(1+\varepsilon<4/
 about \(6.1\%\) above the benchmark \(\sqrt{8/3}\) from \(24n+1\). Four representations of one positive difference as a difference of two hit squares force the reduced step to be polynomially bounded. A Plücker relation on their two-factor representations isolates fourth powers of prime-power products; independent swaps of the two factors let the argument cover every prime in the step. In the remaining regime every positive index gap is used at most three times. Counting short gaps gives the upper bound. An odd prime \(p\le N^{1/2-\delta}\) missing from the reduced step would further restrict hits to at most \((p+1)/2\) residue classes, pushing the bound below the benchmark. Thus for fixed \(\delta>0\) every such prime must divide the reduced step of a sufficiently large counterexample.
 
 This is a conditional asymptotic bound, not the strong conjecture. [Proof PDF](equal-differences.pdf) · [LaTeX source](equal-differences.tex) · [Exact arithmetic checks](verify-equal-differences.py).
+
+## Length 157: the endpoints force one symmetric quartet
+
+Suppose a nonconstant progression of length 157 has 22 square terms. Each length-155 subwindow has at most 20 square terms. Thus the subwindow on indices \(0,\ldots,154\) forces both 155 and 156 to be square positions; the one on indices \(2,\ldots,156\) forces 0 and 1. The resulting primitive symmetric quartet is \(\{0,1,155,156\}\).
+
+By González-Jiménez–Xarles (2014, §4), the associated curve is \(E:y^2=x(x+1)(x+155^2)\). The 2-isogeny descent described above, with \((A,B)=(24026,24025)\) and \((A',B')=(-48052,577152576)\), bounds the two image sizes by 4 and 1. On \(E\), modulus 13 leaves only \(\{-155,-1,1,155\}\). On the isogenous curve negative classes are excluded over the reals, and moduli \(5,9,49,64,1024\) exclude every positive class except 1. The [standalone integer check](verify/verify-157.py) verifies both lists. Therefore \(E\) has rank zero. Since 155 is not a square, Corollary 12 gives only the eight trivial rational points, none from a nonconstant progression. This rules out 22 hits, with no assumption on the step. The benchmark \(24j+1\) has 21 hits in this window, so \(Q(157)=Q(157;24,1)=21\).
 
 ## References
 

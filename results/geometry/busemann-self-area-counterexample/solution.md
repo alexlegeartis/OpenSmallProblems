@@ -15,7 +15,7 @@ For sufficiently small nonzero \(t\), this is a smooth strictly convex origin-sy
 \]
 The explicit parameter \(t=-1/25\) has \(\mathcal A(K_t)<(9997/10000)\,4\pi\), as checked in the [exact interval certificate](explicit-certificate.md).
 
-In contrast, in dimensions \(n\ge4\) the Euclidean ball is a strict \(C^2\) local minimizer up to linear equivalence. The global minimum in those dimensions is not determined here.
+In contrast, in dimensions \(n\ge4\) the Euclidean ball is a strict local minimizer in Banach–Mazur distance, with equality only for ellipsoids. The global minimum in those dimensions is not determined here.
 
 ## Proof
 
@@ -37,7 +37,7 @@ c_\ell=L/2+m(L-m)\lambda+m^2\lambda^2.
 \]
 In dimension three \(\lambda_6=P_6(0)=-5/16\) and \(L_6=42\), so \(c_6=-231/64\). Integrating \(P_6^2\) on the Euclidean unit sphere gives \(4\pi/13\), yielding the stated coefficient for \(K_t\).
 
-For even \(\ell=2k\), the eigenvalue is \((-1)^k(2k-1)!!/[m(m+2)\cdots(m+2k-2)]\). The coefficients of degrees zero and two vanish. In dimension three the coefficient for degree six is the only negative one: the remaining negative transform eigenvalues satisfy \(|2\lambda|<1/2\). For \(m\ge3\), every degree at least six satisfies \(|m\lambda|\le3/7\), so \(c_\ell\ge L/14\); degree four also has this bound. Removing degrees zero and two by a near-identity linear change of variables and controlling the remainder by \(O(\|f\|_{C^2}\|f\|_{H^1}^2)\) proves the local minimum in dimensions four and higher. The [PDF proof](note.pdf) gives the uniform remainder bound and the normalization argument.
+For even \(\ell=2k\), the eigenvalue is \((-1)^k(2k-1)!!/[m(m+2)\cdots(m+2k-2)]\). The coefficients of degrees zero and two vanish. In dimension three the coefficient for degree six is the only negative one: the remaining negative transform eigenvalues satisfy \(|2\lambda|<1/2\). For \(m\ge3\), every degree at least six satisfies \(|m\lambda|\le3/7\), so \(c_\ell\ge L/14\); degree four also has this bound. Removing degrees zero and two by a near-identity linear change of variables and controlling the remainder by \(O(\|f\|_{C^2}\|f\|_{H^1}^2)\) proves the local minimum in dimensions four and higher. To obtain the same conclusion without a smoothness assumption, interpolate the polar support function with that of the Euclidean ball. The Jacobian of the resulting angular normal map is bounded below by a constant times \((1-s)^m\). The Funk transform gains \((m-1)/2\) derivatives, giving integrable Taylor errors along this path and a remainder \(O(\sqrt{\|f\|_\infty}\|f\|_{H^1}^2)\) controlled only by uniform radial closeness and convexity. The [PDF proof](note.pdf) gives this estimate and the passage to nonsmooth bodies.
 
 ## AI Usage
 
