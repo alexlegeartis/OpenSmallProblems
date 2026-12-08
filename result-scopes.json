@@ -47,5 +47,6 @@
   "brannen-symmetric-projection-volume": "Central symmetry: exact counterexample in dimension ten, distinct from the unrestricted conjecture",
   "hoang-strengthened-hamiltonicity": "Strengthened degree condition at toughness three, and at toughness two for odd order",
   "koldobsky-discrete-slicing-linear": "Optimal order in all dimensions",
-  "hilbert-eisenstein-zeta-residue": "Standard Eisenstein series at the principal cusp"
+  "hilbert-eisenstein-zeta-residue": "Standard Eisenstein series at the principal cusp",
+  "elliott-halberstam-murty-murty": "Leading asymptotic under Elliott–Halberstam"
 }
