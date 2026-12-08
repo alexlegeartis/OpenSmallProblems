@@ -48,5 +48,6 @@
   "borg-cross-intersecting-hereditary": "Proof",
   "fuglede-odd-prime-power-elimination": "Reduction",
   "kneser-poulsen-spanning-tree": "Reduction",
-  "conway-thrackle-curvature-bound": "Proof"
+  "conway-thrackle-curvature-bound": "Proof",
+  "barker-larman-even-period": "Reduction"
 }

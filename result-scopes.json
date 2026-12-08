@@ -18,5 +18,6 @@
   "borg-cross-intersecting-hereditary": "Both conjectures, all finite hereditary families",
   "fuglede-odd-prime-power-elimination": "Spectral-to-tiling; odd prime powers coprime to the spectral size",
   "kneser-poulsen-spanning-tree": "Intersection reduction; refutation of individual-wall convexity for nine balls",
-  "conway-thrackle-curvature-bound": "General and bipartite planar thrackles; sharpness remains open"
+  "conway-thrackle-curvature-bound": "General and bipartite planar thrackles; sharpness remains open",
+  "barker-larman-even-period": "Uniqueness except possibly for rational rotation numbers of even denominator"
 }
