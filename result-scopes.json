@@ -42,5 +42,6 @@
   "planar-converse-plank-bound": "Unconditional disk covering with prescribed strip orientations; improves the sufficient width, not the exact planar threshold",
   "gardner-dual-section-monotonicity": "Central sections of dimensions two and three already violate the fifth-moment comparison in dimension five",
   "lutwak-critical-projection-exponent": "Critical projection-moment exponent, except the line-versus-plane endpoint in dimension ten",
-  "furedi-disk-covering": "Unconditional sufficient area 49/20 for arbitrary prescribed disk radii; conjectured sharp 9/4 remains open"
+  "furedi-disk-covering": "Unconditional sufficient area 49/20 for arbitrary prescribed disk radii; conjectured sharp 9/4 remains open",
+  "kuperberg-enclosing-quadrangles": "Unconditional area upper bound 320/227 for planar convex bodies; conjectured sharp value remains open"
 }
