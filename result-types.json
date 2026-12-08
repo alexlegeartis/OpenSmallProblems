@@ -62,5 +62,6 @@
   "circumscribed-cylinder-maximin-counterexample": "Refutation",
   "renyi-locally-perfect": "Proof",
   "busemann-self-area-counterexample": "Refutation",
-  "thomasse-circular-interval-counterexamples": "Refutation"
+  "thomasse-circular-interval-counterexamples": "Refutation",
+  "quantitative-monsky-littlewood": "Improved bound"
 }

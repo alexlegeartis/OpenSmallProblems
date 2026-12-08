@@ -32,5 +32,6 @@
   "circumscribed-cylinder-maximin-counterexample": "3D counterexample to the ellipsoidal threshold",
   "renyi-locally-perfect": "All locally perfect confusability graphs; Rényi orders 1/2 to 2",
   "busemann-self-area-counterexample": "Counterexample in 3D; Banach–Mazur local theorem in dimensions four and higher",
-  "thomasse-circular-interval-counterexamples": "Unconditional counterexamples at every order 3k+2 ≥ 11; this does not refute Caccetta–Häggkvist"
+  "thomasse-circular-interval-counterexamples": "Unconditional counterexamples at every order 3k+2 ≥ 11; this does not refute Caccetta–Häggkvist",
+  "quantitative-monsky-littlewood": "All large odd numbers of triangles, allowing T-junctions; the exponential-rate question is open"
 }
