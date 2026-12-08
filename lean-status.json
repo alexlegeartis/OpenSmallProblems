@@ -18,5 +18,6 @@
   "seymour-even-faithful-circuit-cover": "external",
   "weighted-sidon-sets": "external",
   "nayar-tkocz-lp-sections": "external",
-  "lee-noel-disjoint-edge-threshold": "external"
+  "lee-noel-disjoint-edge-threshold": "external",
+  "erdos-912-factorial-exponents": "external"
 }

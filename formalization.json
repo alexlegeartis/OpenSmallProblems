@@ -55,8 +55,9 @@
     "work": "[Lean checks the full implication](lean/README.md): every odd integer greater than three occurs as the number of conjugacy classes of a nonabelian group of odd order, realized by a single affine group."
   },
   "erdos-912-factorial-exponents": {
-    "hypothesis": "[Montgomery–Soundararajan's quantitative uniform Hardy–Littlewood input, Eq. (20)](https://arxiv.org/pdf/math/0409258#page=5), in the range of polylogarithmic shifts specified in the note.",
-    "work": "State that uniform error bound explicitly. The formal work is the reciprocal-bin moment argument and its pointwise limit over all integers, conditional on that bound."
+    "hypothesis": "[Montgomery–Soundararajan (2004), Eq. (20)](https://arxiv.org/pdf/math/0409258#page=5), an open quantitative uniform Hardy–Littlewood hypothesis, restricted to polylogarithmic shifts.",
+    "inputs": "Gallagher’s mean of the singular series; the prime number theorem and Mertens’ product bound; the classical van der Corput, Kuzmin–Landau and Erdős–Turán estimates.",
+    "work": "[Lean checks the full conditional implication](lean/README.md): for actual prime exponents in $n!$, the normalized count converges to $\\sqrt{2\\pi}$ along all integers. Phase decorrelation, prime-bin moments, occupancy and tails are proved in the replay."
   },
   "lonely-runner-five-replacements": {
     "inputs": "The 379 rational test times and the negative finite cover outcomes for the 4,944 deletion masks are explicit certificate inputs. Their separate numerical replay remains outside Lean.",
