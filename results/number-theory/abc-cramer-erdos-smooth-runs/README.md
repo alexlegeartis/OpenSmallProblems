@@ -8,3 +8,4 @@
 
 - [Proof](solution.md)
 - [Article](note.pdf) ([LaTeX source](note.tex))
+- [Lean formalization](lean/README.md): exact upper-limit coefficient and Cramér specialization.

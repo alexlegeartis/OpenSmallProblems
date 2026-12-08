@@ -41,5 +41,6 @@
   "hoang-strengthened-hamiltonicity": "external",
   "rectangle-ramsey-gyarfas-lehel": "external",
   "green69-implies-big-line-big-clique": "external",
-  "harmonic-distance-turan": "mathlib"
+  "harmonic-distance-turan": "mathlib",
+  "abc-cramer-erdos-smooth-runs": "external"
 }
