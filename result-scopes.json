@@ -13,5 +13,6 @@
   "goel-cap-cover-equality": "All equality cases on S² and S³",
   "tuza-fano-minor-equivalence": "Graphs ↔ Fano-minor-free binary matroids",
   "seymour-even-faithful-circuit-cover": "Two vertex types; matching equivalence for even half-degrees",
-  "pach-planar-circle-upper": "Planar upper bound; sharp on the circle"
+  "pach-planar-circle-upper": "Planar upper bound; sharp on the circle",
+  "pal-isominwidth-three": "Unconditional volume lower bound"
 }
