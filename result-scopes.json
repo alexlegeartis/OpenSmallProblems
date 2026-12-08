@@ -54,5 +54,6 @@
   "vojta-erdos-powerful-gap": "Full positive-power gap under Vojta’s truncated conjecture",
   "css-discrete-surface-area": "Conjecture C in all dimensions; refutation of the equality classification in A",
   "vojta-ruzsa-divisors": "Full Ruzsa #886 and Letendre Conjecture 2 under rational truncated Vojta",
-  "vojta-cilleruelo-granville-short-arcs": "Full Cilleruelo–Granville short-arc conjecture under truncated Vojta over ℚ(i)"
+  "vojta-cilleruelo-granville-short-arcs": "Full Cilleruelo–Granville short-arc conjecture under truncated Vojta over ℚ(i)",
+  "css-weighted-tetrahedron-projections": "Exact second covering minimum for a family of weighted tetrahedra; exceeds every coordinate projection"
 }

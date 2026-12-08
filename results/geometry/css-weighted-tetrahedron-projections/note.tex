@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\title{A non-coordinate extremal projection of a weighted tetrahedron}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Codenotti, Santos and Schymura conjectured that the covering minima of a weighted standard terminal simplex are attained by coordinate projections. We refute this conjecture for the tetrahedra with weights $(1,1,t,t)$, $t>1$, by computing their second covering minimum exactly. It equals $1/2+1/(1+t)$, whereas the best coordinate projection has covering radius $(t+2)/(2t+1)$.
+\end{abstract}
+
+\section{Statement and lower bound}
+For $\omega=(\omega_0,\ldots,\omega_d)>0$ write
+\[
+ S(\omega)=\conv\{-\omega_0\mathbf 1_d,\omega_1 e_1,\ldots,\omega_d e_d\}.
+\]
+The $j$th covering minimum $\mu_j(K,\Lambda)$ is the least dilate $\lambda$ for which $\lambda K+\Lambda$ meets every affine subspace of codimension $j$. For $j=d$, this is the covering radius, denoted by $\mu(K,\Lambda)$. Conjecture~5.3 of Codenotti, Santos and Schymura \cite{CSS}, restated by Krivoku\'ca \cite[Conjecture~5.3]{Krivokuca}, predicts that for nondecreasing $\omega$ the maximum covering radius among rank-$j$ lattice quotients is attained by projecting onto the first $j$ coordinates.
+
+\begin{theorem}
+For every $t\ge1$,
+\[
+ \mu_2(S(1,1,t,t),\Z^3)=\frac12+\frac{1}{1+t}.
+\]
+For $t>1$ this strictly exceeds the best coordinate-projection value by $(t-1)/(2(t+1)(2t+1))$.
+\end{theorem}
+
+The map $\pi(x_1,x_2,x_3)=(-x_1,x_1-x_2-x_3)$ sends $\Z^3$ onto $\Z^2$ and $S(1,1,t,t)$ onto
+\[
+ Q_t=\conv\{(-1,1),(1,1),(0,-t)\}.
+\]
+The horizontal section of $\lambda Q_t$ at height $s\in[-\lambda t,\lambda]$ is an interval centered at zero with half-width $(s+\lambda t)/(1+t)$. At a fixed height modulo $1$, the widest available section is obtained from the largest representative $s\le\lambda$, in $(\lambda-1,\lambda]$. If that representative is below $-\lambda t$, no section is available. Otherwise horizontal integer translates cover the full line precisely when the half-width is at least $1/2$.
+
+At $\lambda=1/2+1/(1+t)$ every top representative is in the support and has half-width at least $1/2$. For any smaller $\lambda$, taking $s$ just above $\lambda-1$ gives an absent section or a half-width less than $1/2$, leaving horizontal coordinate $1/2$ uncovered. Thus $\mu(Q_t,\Z^2)=1/2+1/(1+t)$, which is a lower bound for $\mu_2$. The coordinate projection to the first two coordinates is $S(1,1,t)$, of covering radius $(t+2)/(2t+1)$ by \cite[Theorem~1.4]{CSS}; it is the largest coordinate value as in \cite[Eq.~(13)]{CSS}. For example, with $t=2$ the two values are $5/6$ and $4/5$.
+
+\section{Matching upper bound}
+We use a planar consequence of the discrete surface-area bound; the short proof is included to fix the lattice normalization.
+
+\begin{lemma}
+Suppose $T=\conv(\omega_0p_0,\omega_1p_1,\omega_2p_2)$ contains $0$ in its interior, where $p_i$ are primitive vectors in a planar lattice $\Gamma$. If the barycentric coordinates of $0$ are $b_i$, then
+\[
+ \mu(T,\Gamma)\le \frac12\sum_{i=0}^2\frac{1-b_i}{\omega_i}.
+\]
+\end{lemma}
+\begin{proof}
+Set $c_i=1/\omega_i$ and choose a positive integer relation $\sum_i \alpha_i p_i=0$. For $x=\sum_i a_i p_i$, subtracting the integer parts of $a_i+\alpha_i s$ in these lattice directions puts $x$ in $F(s)T+\Gamma$, where $F(s)=\sum_i c_i\{a_i+\alpha_i s\}$. Here braces denote fractional part. The periodic function $F$ has slope $D=\sum_i c_i\alpha_i$ between downward jumps. For its combined jump sizes $J_s$, the net change of $F^2/2$ over a period gives
+\[
+ \sum_s J_s F(s)=D\int_0^1 F(s)\,ds-\tfrac12\sum_s J_s^2 .
+\]
+The mean is $\tfrac12\sum_i c_i$, the jump sizes sum to $D$, and $\sum_sJ_s^2\ge\sum_i\alpha_i c_i^2$. A weighted average gives $\min_s F(s)\le\frac12\sum_i c_i(1-\alpha_i c_i/D)$. The barycentric coordinate is $b_i=\alpha_i c_i/D$.
+\end{proof}
+
+Consider any rank-two lattice quotient, with image lattice $\Gamma$. Write $q_1,q_2,q_3$ for the images of $e_1,e_2,e_3$ and $q_0=-q_1-q_2-q_3$. Its image polytope is
+\[
+ Q=\conv(q_0,q_1,tq_2,tq_3).
+\]
+We call the first two points \emph{short} and the last two \emph{long}, referring to their weights rather than to their Euclidean lengths. A nonzero short point has primitive radial length at least $1$ and a nonzero long point has length at least $t$.
+
+First, if two nonzero rays form an antipodal pair, let their weights be $w_i,w_j\in\{1,t\}$, and let the remaining weights be $w_k,w_\ell$. The line section contains an interval of lattice length at least $w_i+w_j$. In the one-dimensional quotient along this line, the two other unweighted vectors project to opposite nonzero lattice vectors, since their original sum is in the line and $Q$ is two-dimensional. Their projected interval therefore has lattice length at least $w_k+w_\ell$. The covering scales of the section and projection add as an upper bound: use the projected covering first and the section to cover the residual along the line, then use convexity. Consequently
+\[
+ \mu(Q,\Gamma)\le (w_i+w_j)^{-1}+(w_k+w_\ell)^{-1}
+ \le \frac12+\frac{1}{1+t}.
+\]
+The sum is $2/(1+t)$ for a mixed pair and $1/2+1/(2t)$ otherwise.
+
+Second, if $Q$ contains a triangle of the listed points with $0$ in its interior and at most one short point, the lemma applies. Each coefficient $1-b_i$ is at most $1$ and the three sum to $2$, so the bound is at most $\tfrac12(1+1/t)$, again sufficient. If $q_0,q_1$ are dependent, these cases suffice: remove the zero vectors and choose a minimal positive relation among the remaining vectors (one exists since their sum is zero). This gives either an antipodal pair or a triangle, and a triangle with $0$ in its interior cannot use two linearly dependent vectors.
+
+It remains to consider independent $q_0,q_1$. In this basis write
+\[
+ q_2=(u,v),\qquad q_3=(-1-u,-1-v).
+\]
+If either long ray has both coordinates nonpositive, one such ray has coordinate sum at most $-1$: if the first candidate's sum is greater than $-1$, both its coordinates are greater than $-1$, so the other ray has both coordinates negative and sum less than $-1$. If a coordinate of the chosen ray is zero, it makes an antipodal pair with one short ray and the first case applies. Otherwise it gives a triangle with both short points and $0$ in its interior. Let $L$ be the linear functional taking value $1$ at $q_0,q_1$. On the chosen long point it is at most $-t$, hence that point's barycentric coordinate at $0$ satisfies $b\le1/(1+t)$. The lemma gives
+\[
+ \mu(Q,\Gamma)\le \frac{1+1/t}{2}+\frac{1-1/t}{2}\,b
+ \le \frac12+\frac{1}{1+t}.
+\]
+Finally, if neither long ray is in the closed negative quadrant, we can exchange coordinates so that $u>0$ and $v<-1$. Then
+\[
+ (-1-v)q_2+(-v)q_3=(v-u)q_0.
+\]
+Both left coefficients are positive and the right coefficient is negative. The two long rays are independent (their determinant in this basis is $v-u\ne0$), so this yields a triangle with one short point and completes the upper bound.
+
+By the quotient characterization of covering minima \cite{KL,CSS}, an upper bound for all rank-two lattice quotients is an upper bound for $\mu_2$. This matches the explicit lower bound and proves the theorem.
+
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot identified the weighted covering-minimum question, developed and checked the arguments, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{CSS} G.~Codenotti, F.~Santos, and M.~Schymura.
+The covering radius and a discrete surface area for non-hollow simplices.
+\emph{Discrete Comput. Geom.} \textbf{67} (2022), 65--111; preprint 2019, published online 17 November 2021.
+\href{https://doi.org/10.1007/s00454-021-00330-3}{doi:10.1007/s00454-021-00330-3}.
+
+\bibitem{Krivokuca} K.~Krivoku\'ca.
+Upper bounds on covering minima of convex bodies.
+\href{https://arxiv.org/abs/2601.15173v1}{arXiv:2601.15173v1}, 21 January 2026.
+
+\bibitem{KL} R.~Kannan and L.~Lov\'asz.
+Covering minima and lattice-point-free convex bodies.
+\emph{Ann. of Math.} \textbf{128} (1988), 577--602.
+\href{https://annals.math.princeton.edu/1988/128-3/p06}{Journal article}.
+\end{thebibliography}
+\end{document}
