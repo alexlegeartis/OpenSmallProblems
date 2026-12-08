@@ -69,7 +69,7 @@ The argument also gives a Blaschke symmetrization inequality in dimension three:
 3. J. Kotrbatý and T. Wannerer, [*On mixed Hodge–Riemann relations for translation-invariant valuations and Aleksandrov–Fenchel inequalities*](https://arxiv.org/abs/2011.10248), Communications in Contemporary Mathematics 24 (2022), 2150049.
 4. J. Haddad, D. Langharst, G. V. Livshyts and E. Putterman, [*On the polar of Schneider’s difference body*](https://arxiv.org/abs/2503.06191v4), 2025.
 5. D. Langharst, [*On moment-entropy inequalities in the space of matrices*](https://doi.org/10.1214/26-EJP1552), Electronic Journal of Probability 31 (2026), no. 95. Page 5 describes the dimension-three connection with Petty.
-6. S. Chen, Y. Feng, Y. Li, D. Xi and L. Xu, [*Petty’s conjectured projection inequality in dimension three*](https://doi.org/10.5281/zenodo.21828435), 2026. Theorem 1.1 is the sharp three-dimensional projection-volume inequality used here.
+6. S. Chen, Y. Feng, Y. Li, D. Xi and L. Xu, [*Petty’s conjectured projection inequality in dimension three*](https://www.researchgate.net/publication/411808818_PETTY%27S_CONJECTURED_PROJECTION_INEQUALITY_IN_DIMENSION_THREE), 2026. Theorem 1.1 is the sharp three-dimensional projection-volume inequality used here.
 
 ## AI Usage
 
