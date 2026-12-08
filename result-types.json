@@ -91,5 +91,5 @@
   "erdos-szemeredi-balanced-sieve-equality": "Refutation",
   "schneider-difference-body-three-dimensions": "Proof",
   "paley-primitive-roots-sumsets": "Reduction",
-  "abc-cramer-erdos-smooth-runs": "Conditional bound"
+  "abc-cramer-erdos-smooth-runs": "Reduction"
 }
