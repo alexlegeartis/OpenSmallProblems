@@ -19,5 +19,6 @@
   "weighted-sidon-sets": "external",
   "nayar-tkocz-lp-sections": "external",
   "lee-noel-disjoint-edge-threshold": "external",
-  "erdos-912-factorial-exponents": "external"
+  "erdos-912-factorial-exponents": "external",
+  "borg-cross-intersecting-hereditary": "mathlib"
 }

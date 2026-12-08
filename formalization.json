@@ -141,5 +141,9 @@
   "lee-noel-disjoint-edge-threshold": {
     "inputs": "[Lee–Noel (2026), Eq. (1) and Observation 8](https://doi.org/10.37236/12664): graphon commonness for the disjoint union; [Lovász–Szegedy (2006), Theorem 2.2 and Lemma 2.4(b,c)](https://arxiv.org/pdf/math/0408173v2): compactness of the three-density profile and finite sampling moments; [Razborov (2008)](https://people.cs.uchicago.edu/~razborov/files/triangles.pdf): the triangle-density bound.",
     "work": "[Lean checks the full result](lean/README.md): the limiting disjoint-edge threshold, its bounded additive error and attained graphon minimum, the certified interval, and valid finite-graph certificates of arbitrary precision."
+  },
+  "borg-cross-intersecting-hereditary": {
+    "inputs": "Mathlib only. There are no external mathematical assumptions beyond the hypotheses in Borg’s statements.",
+    "work": "[Lean checks both exact maxima and their attainment](lean/README.md) for pairwise cross-intersecting subfamilies of a finite hereditary family. The Walsh projection and the two-family odds inequality are also proved."
   }
 }
