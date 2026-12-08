@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An abc--Cramer bound on consecutive smooth integers},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\title{An \textit{abc}--Cram\'er Bound on Consecutive Smooth Integers}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(k)$ be the least length of a run of integers greater than $k$ that guarantees a prime factor exceeding $k$. Classical $abc$ and Cram\'er's logarithmic-squared prime-gap bound together give $f(k)=O(k^{2/3})$. The proof averages $abc$ over disjoint adjacent pairs and bounds the starting height of a smooth run in terms of its length.
+\end{abstract}
+Erd\H{o}s \cite{erdos} suggested the growth scale $(\log k)^2$. The classical unconditional upper bound is of order $k\log\log\log k/(\log k\log\log k)$; see \cite{ram,bb}. The power bound below is conditional and does not establish the proposed logarithmic order.
+
+\begin{theorem}
+Assume the classical $abc$ conjecture. For $\gamma>0$, let
+\[
+ C_\gamma=\limsup_{j\to\infty}\frac{p_{j+1}-p_j}{(\log p_j)^\gamma}.
+\]
+If $C_\gamma<\infty$, then
+\[
+ \limsup_{k\to\infty}\frac{f(k)}{k^{\gamma/(1+\gamma)}}
+ \ \le\ (2^\gamma C_\gamma)^{1/(1+\gamma)}.
+\]
+In particular, Cram\'er's prime-gap conjecture~\cite{cramer} together with $abc$ gives $f(k)=O(k^{2/3})$.
+\end{theorem}
+\begin{proof}
+Suppose $n,\ldots,n+L-1$ are all $k$-smooth, with $n>k$ and $L\ge2$. Sylvester--Schur gives $L<k$. For fixed $\varepsilon>0$, apply classical $abc$~\cite{abc} to the disjoint pairs $1+(n+2i)=n+2i+1$ to get
+\[
+ \lfloor L/2\rfloor\log n
+ \le (1+\varepsilon)\sum_{j=0}^{L-1}\log\operatorname{rad}(n+j)+O_\varepsilon(L).
+\]
+Primes $p\le L$ divide at most $1+L/p$ entries; primes $L<p\le k$ divide at most one. Hence
+\[
+ \sum_{j=0}^{L-1}\log\operatorname{rad}(n+j)
+ \le \vartheta(k)+L\sum_{p\le L}\frac{\log p}{p}
+ =\vartheta(k)+O(L\log(2L)),
+\]
+where $\vartheta(k)=\sum_{p\le k}\log p\sim k$ by the prime number theorem. The weighted estimate follows by partial summation. In particular $\log n=O_\varepsilon(k/L+\log k)$.
+
+The run contains no prime. Its bracketing consecutive primes are at least $L$ apart, and the lower prime is below $n$. It follows that $L\le(C_\gamma+\varepsilon)(\log n)^\gamma$ for all sufficiently large $k$. Combining this with the bound on $\log n$ gives
+\[
+ L=O_{\varepsilon,\gamma}\bigl(k^{\gamma/(1+\gamma)}+(\log k)^\gamma\bigr),
+\]
+by distinguishing whether $k/L$ or $\log k$ is larger. Thus on any subsequence with the normalized length bounded away from zero, $L\to\infty$ and $L\log(2L)=o(k)$. Returning to the original estimate yields
+\[
+ \log n\le (2+2\varepsilon+o(1))\,k/L.
+\]
+Use the prime-gap bound again and let $\varepsilon$ tend to zero to obtain the stated upper limit. Sequences with vanishing normalized length already satisfy it. The maximum length is $f(k)-1$.
+\end{proof}
+A prime-gap bound controls the run in terms of its starting height, not its smoothness cutoff. Averaging $abc$ is what relates the two.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument and drafted the note as part of OpenSmallProblems. Alexey Kravatskiy directs the project and curates its results.
+
+\begin{thebibliography}{5}
+\bibitem{erdos} P. Erd\H{o}s, \href{https://combinatorica.hu/~p_erdos/1955-04.pdf}{On consecutive integers}, \textit{Nieuw Arch. Wisk.} (3) \textbf{3} (1955), 124--128.
+\bibitem{cramer} H. Cram\'er, \href{https://doi.org/10.4064/aa-2-1-23-46}{On the order of magnitude of the difference between consecutive prime numbers}, \textit{Acta Arith.} \textbf{2} (1936), 23--46.
+\bibitem{ram} K. Ramachandra and T. N. Shorey, \href{https://doi.org/10.4064/aa-24-1-99-111}{On gaps between numbers with a large prime factor}, \textit{Acta Arith.} \textbf{24} (1973), 99--111.
+\bibitem{abc} A. Granville and T. J. Tucker, \href{https://www.ams.org/notices/200210/fea-granville.pdf}{It's as easy as abc}, \textit{Notices Amer. Math. Soc.} \textbf{49} (2002), 1224--1231.
+\bibitem{bb} M. Bauer and M. A. Bennett, \href{https://doi.org/10.1090/S0025-5718-08-02134-0}{Prime factors of consecutive integers}, \textit{Math. Comp.} \textbf{77} (2008), 2455--2459.
+\end{thebibliography}
+\end{document}

@@ -61,5 +61,6 @@
   "sierksma-all-orders-affine-bound": "Improved all-orders affine Tverberg partition lower bound; large-order logarithmic rate at least (3/4 − o(1)) r log r.",
   "erdos-szemeredi-balanced-sieve-equality": "Counterexample to the 1975 equality-case speculation for disjoint prime classes; the sharp sieve upper bound is separate.",
   "schneider-difference-body-three-dimensions": "Complete dimension-three Schneider minimum for every order m≥2 and arbitrary convex bodies, including equality; higher dimensions are separate.",
-  "paley-primitive-roots-sumsets": "Sharp asymptotic and two-element extremizers under the quadratic Paley character-sum conjecture; unconditional when the smaller summand has size at most p^(1/2−η) for fixed η>0."
+  "paley-primitive-roots-sumsets": "Sharp asymptotic and two-element extremizers under the quadratic Paley character-sum conjecture; unconditional when the smaller summand has size at most p^(1/2−η) for fixed η>0.",
+  "abc-cramer-erdos-smooth-runs": "Power upper bound for Erdős #961 conditional on classical abc and Cramér’s prime-gap conjecture. The proposed logarithmic-squared order remains open."
 }
