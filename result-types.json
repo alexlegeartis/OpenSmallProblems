@@ -51,5 +51,6 @@
   "conway-thrackle-curvature-bound": "Proof",
   "barker-larman-even-period": "Reduction",
   "erdos-matching-two-orders": "Reduction",
-  "flatness-three-full-dimensional-contact": "Reduction"
+  "flatness-three-full-dimensional-contact": "Reduction",
+  "frankl-regular-bipartite-graphs": "Reduction"
 }
