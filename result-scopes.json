@@ -35,5 +35,6 @@
   "thomasse-circular-interval-counterexamples": "Unconditional counterexamples at every order 3k+2 ≥ 11; this does not refute Caccetta–Häggkvist",
   "quantitative-monsky-littlewood": "All large odd numbers of triangles, allowing T-junctions; the exponential-rate question is open",
   "bes-eight-five-star-chromatic-index": "Conditional implication: Brown–Erdős–Sós (8,5) would rule out linear star palettes for all dense graphs",
-  "strong-rudin-finite-extension": "Unconditional finite verification through 157; conditional exact equality for all sufficiently large N, with a remaining gap"
+  "strong-rudin-finite-extension": "Unconditional finite verification through 157; conditional exact equality for all sufficiently large N, with a remaining gap",
+  "planar-triangle-bm-bound": "Unconditional upper bound 449/200 for distance to a triangle, not the all-pairs planar diameter"
 }

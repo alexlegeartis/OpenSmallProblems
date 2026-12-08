@@ -64,5 +64,6 @@
   "busemann-self-area-counterexample": "Refutation",
   "thomasse-circular-interval-counterexamples": "Refutation",
   "quantitative-monsky-littlewood": "Proof",
-  "bes-eight-five-star-chromatic-index": "Reduction"
+  "bes-eight-five-star-chromatic-index": "Reduction",
+  "planar-triangle-bm-bound": "Proof"
 }
