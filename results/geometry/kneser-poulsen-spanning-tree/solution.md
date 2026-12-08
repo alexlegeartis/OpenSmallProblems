@@ -23,9 +23,7 @@ In the affine squared-distance motion of [Arman et al. (2.4)--(2.6)](https://arx
 
 **Theorem 2**. *There is a contraction of nine rational centers in $\mathbb R^3$ whose unchanged-distance graph is exactly a path on the nine labels, and a shortened pair $ij$, for which $J_{ij}''(s)<0$ for all sufficiently large $s$. This holds for the nearest and farthest power diagrams with separate choices of positive rational squared radii.*
 
-*Proof.* *The centers.* Number the centers $0$ through $8$, with $p_0=q_0=0$, and obtain the remaining centers by taking cumulative sums of the steps in Table [1](#tab:steps). A row $(u,v,\sigma)$ denotes the rational unit vector $$\frac{(\sigma(10000-u^2-v^2),\,200u,\,200v)}{10000+u^2+v^2}.$$ The eight adjacent distances are $1$ at both endpoints. All source steps have first coordinate greater than $4/5$, while each sum of two consecutive target steps has norm less than $6/5$. For $k\geq 2$ consecutive steps, the source distance thus exceeds $4k/5$, whereas the target distance is at most $\frac65\lfloor k/2\rfloor+(k\bmod 2)<4k/5$. The unchanged-distance graph is exactly the path.
-
-<a id="tab:steps"></a>
+*Proof.* *The centers.* Number the centers $0$ through $8$, with $p_0=q_0=0$, and obtain the remaining centers by taking cumulative sums of the steps in Table 1. A row $(u,v,\sigma)$ denotes the rational unit vector $$\frac{(\sigma(10000-u^2-v^2),\,200u,\,200v)}{10000+u^2+v^2}.$$ The eight adjacent distances are $1$ at both endpoints. All source steps have first coordinate greater than $4/5$, while each sum of two consecutive target steps has norm less than $6/5$. For $k\geq 2$ consecutive steps, the source distance thus exceeds $4k/5$, whereas the target distance is at most $\frac65\lfloor k/2\rfloor+(k\bmod 2)<4k/5$. The unchanged-distance graph is exactly the path.
 
 | Step | Source $(u,v,\sigma)$ | Target $(u,v,\sigma)$ |
 | ---: | ---: | ---: |
@@ -41,9 +39,7 @@ In the affine squared-distance motion of [Arman et al. (2.4)--(2.6)](https://arx
 **Table 1.** Consecutive unit steps for the nine rational centers.
 
 *Affine dependencies and radii.* Let $i=1$, $j=6$, and let $L$ be the set of the other seven labels. Write $E_\ell=(p_\ell,q_\ell)$. Form the $7\times7$ matrix $T$ with rows $(1,E_\ell)$ for $\ell\in L$ in increasing order. Its determinant is nonzero. For $\ell\in L$ let $T_{\ell,i}$ and $T_{\ell,j}$ replace its row $\ell$ by $(1,E_i)$ and $(1,E_j)$, respectively. Put $$g_\ell=(-\det T_{\ell,i},-\det T_{\ell,j})\quad(\ell\in L),\qquad
-g_i=(\det T,0),\quad g_j=(0,\det T).$$ By Cramer's rule, these vectors encode two independent affine dependencies: $\sum_\ell g_\ell=0$ and $\sum_\ell g_\ell E_\ell=0$, the latter interpreted coordinatewise. Put $A=g_4$, $B=g_8$, and $V=\sum_\ell g_\ell(\|q_\ell\|^2-\|p_\ell\|^2)$. Table [2](#tab:cone) gives rational enclosures for their coordinates in the basis $(A,B)$. In particular every $g_\ell$ for $\ell\in L$ is a nonzero nonnegative combination of $A,B$, and $V=V_AA+V_BB$ has $V_A>0>V_B$. These signs, the determinant tests, and the distance comparisons can be reproduced from the rational steps by the accompanying exact-arithmetic checker.
-
-<a id="tab:cone"></a>
+g_i=(\det T,0),\quad g_j=(0,\det T).$$ By Cramer's rule, these vectors encode two independent affine dependencies: $\sum_\ell g_\ell=0$ and $\sum_\ell g_\ell E_\ell=0$, the latter interpreted coordinatewise. Put $A=g_4$, $B=g_8$, and $V=\sum_\ell g_\ell(\|q_\ell\|^2-\|p_\ell\|^2)$. Table 2 gives rational enclosures for their coordinates in the basis $(A,B)$. In particular every $g_\ell$ for $\ell\in L$ is a nonzero nonnegative combination of $A,B$, and $V=V_AA+V_BB$ has $V_A>0>V_B$. These signs, the determinant tests, and the distance comparisons can be reproduced from the rational steps by the accompanying exact-arithmetic checker.
 
 | Vector | $A$ coordinate $\times 1000$ | $B$ coordinate $\times 1000$ |
 |:-------|:----------------------------:|:----------------------------:|
