@@ -8,4 +8,4 @@
 
 **Date:** 8 December 2026
 
-[Proof](solution.md) · [PDF](note.pdf) · [LaTeX source](note.tex) · [Exact arithmetic checker](audit.cjs)
+[Proof](solution.md) · [PDF](note.pdf) · [LaTeX source](note.tex) · [Exact arithmetic checker](audit.cjs) · [Lean proof and replay](lean/README.md)
