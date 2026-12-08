@@ -14,5 +14,6 @@
   "tuza-fano-minor-equivalence": "Graphs ↔ Fano-minor-free binary matroids",
   "seymour-even-faithful-circuit-cover": "Two vertex types; matching equivalence for even half-degrees",
   "pach-planar-circle-upper": "Planar upper bound; sharp on the circle",
-  "pal-isominwidth-three": "Unconditional volume lower bound"
+  "pal-isominwidth-three": "Unconditional volume lower bound",
+  "borg-cross-intersecting-hereditary": "Both conjectures, all finite hereditary families"
 }
