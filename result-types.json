@@ -72,5 +72,7 @@
   "gardner-dual-section-monotonicity": "Refutation",
   "lutwak-critical-projection-exponent": "Refutation",
   "furedi-disk-covering": "Proof",
-  "kuperberg-enclosing-quadrangles": "Proof"
+  "kuperberg-enclosing-quadrangles": "Proof",
+  "brannen-symmetric-projection-volume": "Refutation",
+  "hoang-strengthened-hamiltonicity": "Restricted proof"
 }

@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=0.83in,bottom=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Om}{\Omega}
+\title{Ho\`ang's stronger degree condition at toughness three}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\hypersetup{pdftitle={Hoang's stronger degree condition at toughness three},
+pdfauthor={Alexey Kravatskiy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Ho\`ang's strengthened degree-sequence conjecture for
+Hamiltonicity at toughness \(t=3\), and at toughness \(t=2\) for graphs
+of odd order. The proof uses the known closures at degree-sum
+thresholds \(n-2\) and \(n-1\), respectively.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let \(t\in\{2,3\}\), let \(G\) be a finite simple \(t\)-tough graph of
+order \(n\ge 3\), and let \(d_1\le\cdots\le d_n\) be its degrees. Put
+\(p=\lfloor(n-1)/2\rfloor\). Suppose that for every \(1\le i\le p\) with
+\[
+d_i\le i,\qquad d_{n-i+t}<n-i,
+\]
+one has \(d_j+d_{n-j+t}\ge n\) for every \(i<j\le p\).
+If \(t=3\), or if \(t=2\) and \(n\) is odd, then \(G\) is Hamiltonian.
+\end{theorem}
+
+A graph is \(t\)-tough if deleting a set \(X\) that leaves at
+least two components leaves at most \(|X|/t\) components.
+A noncomplete \(t\)-tough graph has minimum degree at least \(2t\),
+by deleting the neighbors of a nonuniversal vertex. Thus all
+degree indices in the hypotheses are defined whenever tested.
+The condition in Theorem~\ref{main} is Conjecture~3 of
+Shan and Tanyel~\cite{ST}, their version of Ho\`ang's
+Conjecture~4~\cite{Hoang}. They replace the printed sum term
+\(d_{n-j+1}\) by \(d_{n-j+t}\), as in Ho\`ang's Conjecture~5.
+Their Theorem~4 handles \(t\ge4\). Ho\`ang's Theorem~6 at \(t=1\)
+uses the larger range \(j\le\lceil n/2\rceil\), as noted in
+\cite{ST,Tanyel}. The exact \(t=1\) and even-order \(t=2\) cases
+are not settled here.
+
+\begin{proof}
+Suppose \(G\) is not Hamiltonian and enlarge it to an edge-maximal
+non-Hamiltonian graph. The properties survive edge addition: toughness
+cannot decrease, each sorted degree can only increase, and the
+antecedent of the degree condition can only become harder to satisfy.
+Write \(v_1,\ldots,v_n\) for the vertices in degree order, and set
+\(q=t-1\). By Ho\`ang and Robin's Lemmas~2.1 and~2.2~\cite{HR},
+two distinct vertices of degree sum at least \(n-q\) are adjacent.
+Indeed, in the \(t=3\) case Lemma~2.2 applies with \(\epsilon=1\).
+Let \(\Om\) be the set of universal vertices.
+
+By Ho\`ang's Theorem~3~\cite{Hoang}, there is an index \(h\le p\)
+with \(d_h\le h\) and \(d_{n-h+t}<n-h\). It is unique, because
+the sum at a later such index would be less than \(n\).
+Let \(k\) be the first index with \(d_k\le k\). Then
+\(2t\le k\le h\) and \(d_k=k\) by minimality and monotonicity.
+For \(\alpha\le p\) put \(U^\alpha=\{v:d(v)\ge n-\alpha\}\).
+
+\emph{Universal-vertex test.}
+If each index \(j\) satisfies \(d_j\ge\alpha-q\) or \(d_j\ge j-q+1\),
+then \(U^\alpha\subseteq\Om\). Otherwise take
+\(u\in U^\alpha\) and a distinct nonneighbor \(v_j\) of greatest index.
+Closure gives \(d_j<\alpha-q\), hence \(d_j\ge j-q+1\).
+Maximality gives \(d(u)\ge n-j-1\). The degree sum is at least
+\(n-q\), a contradiction.
+
+\emph{Toughness bound.} We have \(|\Om|\le k-2\).
+Indeed \(|\Om|\le k\) because \(d_k=k\); if equality holds, deleting
+\(\Om\) isolates the first \(k\) vertices. If \(|\Om|=k-1\), those
+\(k\) vertices have at most one nonuniversal neighbor apiece.
+Their induced graph is a matching with, say, \(e\) edges, and
+there are at most \(k-2e\) exterior nonuniversal neighbors.
+Deleting \(\Om\) and those neighbors leaves at least \(k-e\ge2\)
+components, at a cost of at most \(2(k-e)-1\) vertices, contrary
+to \(2\)-toughness.
+
+For \(i<h\) with \(d_i\le i\), uniqueness of \(h\) gives
+\(|U^i|\ge i-q\). For \(h<i\le p\), the sum hypothesis makes
+\(v_i\) adjacent to all vertices with indices at least \(n-i+t\);
+in turn each such high vertex is adjacent to all vertices with
+indices at least \(i\), other than itself. Thus
+\[
+d_i\ge i-q,\qquad |U^i|\ge i-q\quad(h<i\le p).
+\]
+
+We show that \(h=p\). The inequalities \(d_j\ge j-q+1\) hold
+through \(j=k+q-1\). If \(\alpha\) is the first index in
+\([k+q,h]\) with \(d_\alpha\le\alpha\), these inequalities hold
+for all \(j<\alpha\), and \(d_\alpha\ge\alpha-q\): use \(d_k=k\)
+if \(\alpha=k+q\), and \(d_{\alpha-1}\ge\alpha\) otherwise.
+So \(U^\alpha\subseteq\Om\). If \(\alpha<h\), then
+\(|U^\alpha|\ge \alpha-q\ge k\), impossible.
+If \(\alpha=h<p\) and \(d_{h-1}\le h-1\), protection at \(h-1\)
+gives \(|U^h|\ge h-t\ge k-1\), again impossible. If instead
+\(d_{h-1}\ge h\), the top \(h+2-t\) vertices have degree at least
+\(n-h-1\) by the \(i=h+1\) argument. By closure they are adjacent
+to all vertices of index at least \(h-1\) except themselves.
+Hence they have degree at least \(n-h+1\), so
+\(|U^h|\ge h+2-t\ge k-1\), also impossible.
+
+If \(h<p\), it follows that \(h<k+q\) and
+\(d_j\ge j-q+1\) for \(j\le h\). If a first index \(i>h\) up
+to \(p\) has \(d_i=i-q\), the universal-vertex test applies at \(i\)
+and gives \(|\Om|\ge i-q\ge k-1\), impossible.
+Hence \(d_j\ge j-q+1\) through \(p\), and the same test at \(p\)
+gives \(|\Om|\ge p-q\ge k-1\). This contradiction proves \(h=p\).
+
+The first-\(\alpha\) argument with \(\alpha<h\) gives
+\(d_j\ge j-q+1\) for \(j<p\). If \(k=p\), then \(d_p=p\).
+If \(p\ge k+q+1\), then \(d_{p-1}\ge p\), again giving \(d_p=p\).
+But \(d_p=p\) is impossible: \(2p\ge n-q\) by the hypothesis on \(t,n\),
+so \(v_p\) is adjacent to all other vertices of index at least \(p\).
+It cannot be universal, so it has a greatest-index nonneighbor
+\(v_j\) with \(j<p\). Then
+\(d_p+d_j\ge n-j-1+j-q+1=n-q\), contrary to closure.
+Consequently \(k<p\le k+q\).
+
+At \(\alpha=k\) the universal-vertex test applies by definition
+of \(k\). Since \(k<h\), we get \(|\Om|\ge k-q\),
+contradicting the toughness bound if \(t=2\).
+If \(t=3\), we get \(\delta(G)\ge p-4\ge n/2-5\).
+The minimum-degree theorem of Bauer, Broersma, van den Heuvel
+and Veldman~\cite{BBHV} gives \(\delta(G)\le n/4-1\) for a
+non-Hamiltonian \(3\)-tough graph. Since \(\delta(G)\ge6\),
+we have \(n\ge28\), for which \(n/2-5>n/4-1\).
+This is the final contradiction.
+\end{proof}
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research.
+OpenAI's Dot identifies open problems in the literature, develops proofs
+and reductions, checks the arguments, and drafts the notes.
+Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{5}
+\bibitem{Hoang}
+C.~T. Ho\`ang, Hamiltonian degree conditions for tough graphs,
+\emph{Discrete Mathematics} \textbf{142} (1995), 121--139.
+\href{https://doi.org/10.1016/0012-365X(93)E0214-O}{doi:10.1016/0012-365X(93)E0214-O}.
+\bibitem{ST}
+S.~Shan and A.~Tanyel, A strengthening of a degree sequence condition
+for Hamiltonicity in tough graphs,
+\emph{Discrete Mathematics} \textbf{349} (2026), 115134.
+\href{https://doi.org/10.1016/j.disc.2026.115134}{doi:10.1016/j.disc.2026.115134}.
+\bibitem{Tanyel}
+A.~Tanyel, \href{https://auetd.auburn.edu/handle/10415/10237}{Some Conditions
+for Hamiltonicity in Tough Graphs}, Ph.D.\ thesis, Auburn University,
+2026, Conjecture~1.2.12 and Theorem~1.2.13.
+\bibitem{HR}
+C.~T. Ho\`ang and C.~Robin, A closure lemma for tough graphs and
+Hamiltonian degree conditions, \emph{Discrete Mathematics}
+\textbf{347} (2024), 113872.
+\href{https://doi.org/10.1016/j.disc.2024.113872}{doi:10.1016/j.disc.2024.113872}.
+\bibitem{BBHV}
+D.~Bauer, H.~J. Broersma, J.~van den Heuvel, and H.~J. Veldman,
+Long cycles in graphs with prescribed toughness and minimum degree,
+\emph{Discrete Mathematics} \textbf{141} (1995), 1--10.
+\href{https://doi.org/10.1016/0012-365X(93)E0204-H}{doi:10.1016/0012-365X(93)E0204-H}.
+\end{thebibliography}
+\end{document}
+
