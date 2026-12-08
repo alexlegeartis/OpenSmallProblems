@@ -181,5 +181,9 @@
   "css-weighted-tetrahedron-projections": {
     "inputs": "Kannan–Lovász (1988), rational-quotient characterization of the second covering minimum. This is an input only for identifying the exact value of the second covering minimum.",
     "work": "[Lean files and replay instructions](lean/README.md). The affine-line refutation for every $t>1$ and the exact maximum over all rational rank-two quotients for $t\\ge1$ are proved using Mathlib only. The equality with the second covering minimum for $t\\ge1$ uses the named Kannan–Lovász input."
+  },
+  "vojta-ruzsa-divisors": {
+    "inputs": "Vojta (1998), Conjecture 2.3, equation (2.3.1), in the rational product chart with common prime-support truncation and the exceptional set represented by a nonzero polynomial.",
+    "work": "[Lean source and replay](lean/README.md). The complete deduction gives the uniform bound at every center, the exact Erdős #886 interval, and Letendre’s uniform statement."
   }
 }
