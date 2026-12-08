@@ -132,5 +132,9 @@
   "tuza-fano-minor-equivalence": {
     "inputs": "Two standard graphic/regular inclusions from Tutte, [Seymour’s Fano-minor classification (1981), (6.5)](https://doi.org/10.1016/S0195-6698(81)80033-9), [Seymour’s regular-matroid decomposition (1980), (14.3)](https://web.math.princeton.edu/~pds/papers/regular/paper.pdf), and the [cographic bound of Nomoto–van der Pol (2024), Theorem 1.4](https://doi.org/10.1137/22M1511229) are explicit premises.",
     "work": "[Lean checks the full note](lean/README.md): equality of admissible constants for graphs, regular matroids and binary matroids without a Fano minor; extraction of a graphic restriction at ratio above 2; and the separate reduction for Fano-restriction-free matroids to internally 4-connected instances."
+  },
+  "seymour-even-faithful-circuit-cover": {
+    "inputs": "Veblen's even-subgraph circuit decomposition ([Bondy–Murty, Theorem 2.17](https://link.springer.com/book/9781846289699)) and Seymour's rational circuit-cone theorem (1979), both stated as explicit hypotheses.",
+    "work": "[Lean checks both reductions and the corollary](lean/README.md): the two cubic normal forms, the equivalence of the even-half-degree case with eventual perfect-matching double coverage, and the implication from generalized Berge–Fulkerson."
   }
 }

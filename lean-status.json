@@ -14,5 +14,6 @@
   "square-grid-dense-forests": "mathlib",
   "tuza-fano-minor-equivalence": "external",
   "explicit-k-grid-dense-forests": "mathlib",
-  "typical-induced-c6-chromatic-gap": "external"
+  "typical-induced-c6-chromatic-gap": "external",
+  "seymour-even-faithful-circuit-cover": "external"
 }
