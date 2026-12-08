@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Covering a Disk with Disks of Prescribed Radii}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite or countable family of closed disks of total area at least
+\((49/20)\pi\) can be translated to cover the unit disk. This improves the
+upper bound \(2.97\) of Dumitrescu and Jiang for the worst-case area ratio.
+The conjectured sharp ratio \(9/4\) remains open. We combine circular
+cap and annulus placements with rectangle covering theorems and an exact
+integer certificate for the continuum of input radii.
+\end{abstract}
+
+\section{Statement}
+Three disks of equal radius \(r<\sqrt{3}/2\) cannot cover the unit
+circumference: each covers an arc of angular length at most \(2\arcsin r\).
+Indeed a center at distance \(d>0\) from the origin can cover only
+directions whose cosine with its direction is at least
+\((1+d^2-r^2)/(2d)\ge\sqrt{1-r^2}\). This gives the lower bound \(9/4\)
+on the critical area ratio. Füredi's 2006 conjecture is that this
+obstruction is sharp, as recorded in \cite[\S2.1.3 and ref.~4]{DJ};
+Dumitrescu and Jiang gave the upper bound \(2.97\) in 2010
+\cite[Theorem~2]{DJ}.
+
+\begin{theorem}
+Every finite or countable family of closed disks with total area at least
+\((49/20)\pi\) admits a translative covering of the closed unit disk.
+For a countable family a finite subfamily suffices.
+\end{theorem}
+
+\section{Rectangle covering budgets}
+Measure the weight of a disk of radius \(r\) by \(r^2\).
+For a rectangle with sides \(w\ge h>0\), let \(x\) bound the largest
+available radius and put \(y=(99/70)x\). Four sufficient weights are
+\begin{align*}
+&\frac{w(h+y)+h\min(h,y)}2,\\
+&\begin{cases}(w^2+2h^2)/4 & \text{if }24w\ge25h,\\
+195w^2/256 &\text{otherwise},\end{cases}\\
+&\frac{195}{256}t\max(w,t),\qquad t=\max\{h,(27/25)x\},\\
+&\frac{61}{100}t\max(w,t),\qquad t=\max\{h,(8/3)x\}.
+\end{align*}
+The first uses inscribed squares of side \(\sqrt{2}r\)
+and Januszewski's bound \cite[Lemma~1]{DJ}. The second is
+\cite[Theorem~3.1]{Fekete}, because \(25/24\) exceeds its transition
+aspect ratio; in the other branch cover the enclosing square.
+The third uses \cite[Lemma~3.3]{Fekete} after padding to sides
+\(t,\max(w,t)\): the normalized largest squared radius is bounded by
+\((25/27)^2<\hat{\sigma}=195\sqrt{5257}/16384\), at which the
+coefficient is \(195/256\). The fourth uses \cite[Lemma~3.4]{Fekete}
+with the same padding, so the largest radius is at most \(3/8\)
+of the shorter side. Write \(B(w,h,x)\) for the minimum, first
+interchanging \(w,h\) if necessary.
+
+\section{Covering constructions}
+A supplied disk of radius at least one suffices alone. Otherwise sort
+the radii \(1>r_1\ge r_2\ge\cdots\ge0\), padding formulas with zeros.
+
+\paragraph{Opposite caps.}
+Put \(u_i=\sqrt{1-r_i^2}\), \(c_{ij}=u_i u_j-r_i r_j\).
+One disk of radius \(r_i\) covers the cap \(Y\ge u_i\), taking the cut
+chord as a diameter. Two disks of radii \(r_i,r_j\) cover the cap
+\(Y\ge c_{ij}\) \cite[Lemma~2]{DJ}. Indeed, choose successive arcs
+\(ps,sq\) of lengths \(2\arcsin r_i,2\arcsin r_j\) on the unit circle.
+Their diameter disks contain the respective arcs. The foot of \(s\)
+on \(pq\) lies on the chord and in both disks (the two base angles
+are at most \(\pi/2\)). Joining this foot to \(s\) cuts the cap into
+two pieces, each contained in its disk by convexity. This also covers
+caps exceeding a semicircle. A zero radius is a degenerate arc;
+if a cap has no disks, its supporting cut at height \(1\) can instead
+be included in the closed residual rectangle.
+
+For \(j=0,1,2,3,4\) use the first \(j\) disks in opposite caps with
+cuts \(Y=a_j\) and \(Y=-b_j\), from the list
+\[
+(a_j,b_j)=(1,1),\ (u_1,1),\ (c_{12},1),\ (c_{12},u_3),\ (c_{12},c_{34}).
+\]
+If \(a_j+b_j\le0\), the caps suffice. Otherwise the residual lies in
+a rectangle of height \(h=a_j+b_j\) and width
+\(w=2\sqrt{1-\max(0,-a_j,-b_j)^2}\), by the unit-circle equation.
+With \(S_j=\sum_{i\le j}r_i^2\), the budget is \(S_j+B(w,h,r_{j+1})\).
+
+Alternatively, if \(2r_{j+1}\ge h\), place the next disk to cover a
+full-height slice of width \(\ell=\sqrt{4r_{j+1}^2-h^2}\).
+If \(\ell\ge w\), this finishes the cover. Otherwise the
+remaining disks can cover a rectangle of width \(w-\ell\) and
+height \(h\), with total budget
+\(S_j+r_{j+1}^2+B(w-\ell,h,r_{j+2})\). The shaved disk is not used
+in the residual rectangle.
+
+\paragraph{Central disk and sector rectangles.}
+Center the largest disk and split \(r_1\le |z|\le1\) into eight
+sectors of angle \(\pi/4\). In axes along the sector bisector the
+coordinates satisfy \(r_1\cos(\pi/8)\le X\le1\) and
+\(\lvert Y\rvert\le\sin(\pi/8)\). Using
+\(\cos(\pi/8)\ge12/13\), \(2\sin(\pi/8)\le23/30\) and padding
+both sides for \cite[Lemma~3.4]{Fekete}, take
+\[
+ w=\max\{23/30,(8/3)r_2\},\qquad
+ h=\max\{1-(12/13)r_1,(8/3)r_2\}.
+\]
+Give each of the first seven rectangles the first remaining disks
+whose weight reaches \(61wh/100\); the overshoot each time is less
+than \(r_2^2\). Give the eighth rectangle the remainder. Thus the
+required total weight is \(r_1^2+8(61/100)wh+7r_2^2\).
+
+\clearpage
+\section{Exact certification}
+Only the first four radii are needed: after four cap disks the bound
+on every unused radius is \(r_4\), and a shave is tried only when
+its disk has index at most four. Begin with the nonincreasing part of
+\([0,1]^4\). The accompanying \texttt{check.py} represents box endpoints
+on the integer grid of denominator \(N=2^{24}\). In each box the order
+constraint tightens endpoints without discarding valid quadruples.
+If no construction is certified on the whole box, bisect a longest side
+at an integer grid point, retaining both closed child boxes.
+
+Since the cut heights decrease in their input radii, use lower endpoints
+and round square roots and pair formulas upwards. The resulting cuts
+\(a,b\) give an enclosing rectangle by the same height and clipped-width
+formulas. Disk charges and unused radii use upper endpoints. The slice
+width uses the lower radius, upper height and a downward square-root
+rounding. Each rectangle budget is evaluated on its enclosing rectangle,
+with rational comparison for the aspect-ratio test. All constants and
+budget comparisons use integers; no floating-point samples are needed.
+The check visits 57,723 boxes and closes 28,862 leaves, of depth at most~37.
+
+\begin{center}
+\begin{tabular}{lr}
+Construction selected on the box & Leaves\\ \hline
+Caps alone & 47\\
+Rectangle after \(0,2,3,4\) cap disks & \(312;\ 2630;\ 1126;\ 12646\)\\
+Shaving and rectangle after \(2,3\) cap disks & \(2315;\ 8827\)\\
+Caps and shave alone & 3\\
+Central disk and sector rectangles & 956
+\end{tabular}
+\end{center}
+
+The largest paid budget is \(689613632695189/281474976710656<49/20\);
+direct coverage branches need no tail weight. This proves the theorem
+for finite families. A countable family of weight at least \(49/20\)
+has a finite subfamily exceeding the verified budget, so no limiting
+placement is needed.
+
+\begin{thebibliography}{2}
+\setlength{\itemsep}{0pt}
+\bibitem{DJ} A.~Dumitrescu and M.~Jiang,
+\href{https://emis.de/ft/11182}{Covering a disk by disks},
+Beitr.\ Algebra Geom.\ \textbf{51} (2010), 91--109.
+\bibitem{Fekete} S.~P. Fekete, U.~Gupta, P.~Keldenich,
+C.~Scheffer and S.~Shah,
+\href{https://doi.org/10.1007/s00454-023-00582-1}{Worst-case optimal
+covering of rectangles by disks}, Discrete Comput.\ Geom.\
+\textbf{72} (2024), 1232--1283.
+\end{thebibliography}
+
+\section*{AI Usage}
+OpenAI Dot contributed to the geometric construction, exact integer checker,
+and drafting. Alexey Kravatskiy directed and curated the work.
+\end{document}
+
