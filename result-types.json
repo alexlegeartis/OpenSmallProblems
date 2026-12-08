@@ -94,5 +94,6 @@
   "abc-cramer-erdos-smooth-runs": "Reduction",
   "harmonic-distance-turan": "Proof",
   "hardy-littlewood-consecutive-prime-progressions": "Reduction",
-  "erdos-982-convex-decagons": "Restricted proof"
+  "erdos-982-convex-decagons": "Restricted proof",
+  "erdos-413-prime-factor-barriers": "Restricted proof"
 }
