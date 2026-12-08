@@ -13,3 +13,7 @@ For the weighted tetrahedron \(S(1,1,t,t)\) with \(t\ge1\), the second covering 
 - [Proof](solution.md)
 - [Article](note.pdf)
 - [LaTeX source](note.tex)
+
+## Lean replay
+
+[Lean files and verification instructions](lean/README.md). Mathlib alone checks the affine-line counterexample and the exact rational-quotient maximum. The identification with the second covering minimum uses the [Kannan–Lovász characterization](https://doi.org/10.2307/1971436) as a named external input.

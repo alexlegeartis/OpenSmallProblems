@@ -158,10 +158,28 @@
     "inputs": "[Filković (2026), Theorem 1.1 and Lemma 4.2](https://arxiv.org/html/2612.01414v1) and [Song (2026), Lemmas 2–4 and §6](https://arxiv.org/html/2612.06932v1) are explicit inputs: the embedding, local facial facts and the 17-vertex theta exclusion.",
     "work": "[Lean checks the complete improved bound](lean/README.md) on actual finite planar drawings, including the patch and its boundary payments, the closed case, both graph variants and integer rounding."
   },
-  "barker-larman-even-period": {"work":"[Lean proof and replay instructions](lean/README.md). The argument starts with compact convex planar bodies and equal tangent chord lengths. It verifies the common reduced rotation number and the least period of every disagreement component on the circle. It also proves uniqueness outside the even-denominator case. The formalization depends only on Mathlib."},
-  "erdos-matching-two-orders": {"work":"[Lean proof and replay instructions](lean/README.md). Lean proves the full equivalence with the two threshold orders for shifted maximal families satisfying property ONE. The combinatorial reductions, all base cases and the exact crossover inequalities are checked, using Mathlib only. The restricted tests remain open in general."},
-  "frankl-regular-bipartite-graphs": {"work":"[Lean proof and replay instructions](lean/README.md). Lean proves the full equivalence for regular bipartite graphs with the two-shore common-neighbor property, and separately checks the quantitative construction of uniform regular generators. The exact-type count, probability bound, OR map, and graph correspondence are verified on Mathlib alone. The remaining half-frequency inequality is open."},
-  "pach-planar-circle-upper": {"work":"[Lean proof and replay instructions](lean/README.md). Lean checks the finite three-color construction and the universal upper bound of 1/6. It proves that 1/6 is attained for uniform circle measure, with strict containment in every rainbow triangle. The proof uses Mathlib only."},
-  "kneser-poulsen-spanning-tree": {"inputs":"[Euclidean Kirszbraun](https://doi.org/10.4064/fm-22-1-77-108), [Brunn–Minkowski for compact sets](https://doi.org/10.1090/S0273-0979-02-00941-2), and the [affine area formula](https://doi.org/10.1007/978-3-642-62010-2) are explicit theorem parameters.","work":"[Lean proof and replay instructions](lean/README.md). Lean verifies both the spanning-tree theorem for actual ball intersections and the nine-ball obstruction for the true nearest and farthest integrated walls. The conjectured volume comparisons remain open."},
-  "split-order-arithmetic-chaos": {"inputs":"[McMullen’s bounded-digit implication](https://people.math.harvard.edu/~ctm/papers/home/text/papers/cf/cf.pdf#page=22), [Mercat’s Pell word transfer](https://www.numdam.org/item/10.5802/jtnb.829.pdf#page=33), and [Series’s modular flow coding](https://doi.org/10.1112/jlms/s2-31.1.69) with Serret’s rotation bound are explicit theorem arguments, alongside the stated split-order conjecture.","work":"[Lean proof and replay instructions](lean/README.md). Lean verifies the full exact-length implication in all real quadratic fields, with one field-independent compact set. It checks Pell-unit existence, exact least periods, the exceptional-residue bound, and the exponential number of distinct unoriented orbits."}
+  "barker-larman-even-period": {
+    "work": "[Lean proof and replay instructions](lean/README.md). The argument starts with compact convex planar bodies and equal tangent chord lengths. It verifies the common reduced rotation number and the least period of every disagreement component on the circle. It also proves uniqueness outside the even-denominator case. The formalization depends only on Mathlib."
+  },
+  "erdos-matching-two-orders": {
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean proves the full equivalence with the two threshold orders for shifted maximal families satisfying property ONE. The combinatorial reductions, all base cases and the exact crossover inequalities are checked, using Mathlib only. The restricted tests remain open in general."
+  },
+  "frankl-regular-bipartite-graphs": {
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean proves the full equivalence for regular bipartite graphs with the two-shore common-neighbor property, and separately checks the quantitative construction of uniform regular generators. The exact-type count, probability bound, OR map, and graph correspondence are verified on Mathlib alone. The remaining half-frequency inequality is open."
+  },
+  "pach-planar-circle-upper": {
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the finite three-color construction and the universal upper bound of 1/6. It proves that 1/6 is attained for uniform circle measure, with strict containment in every rainbow triangle. The proof uses Mathlib only."
+  },
+  "kneser-poulsen-spanning-tree": {
+    "inputs": "[Euclidean Kirszbraun](https://doi.org/10.4064/fm-22-1-77-108), [Brunn–Minkowski for compact sets](https://doi.org/10.1090/S0273-0979-02-00941-2), and the [affine area formula](https://doi.org/10.1007/978-3-642-62010-2) are explicit theorem parameters.",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean verifies both the spanning-tree theorem for actual ball intersections and the nine-ball obstruction for the true nearest and farthest integrated walls. The conjectured volume comparisons remain open."
+  },
+  "split-order-arithmetic-chaos": {
+    "inputs": "[McMullen’s bounded-digit implication](https://people.math.harvard.edu/~ctm/papers/home/text/papers/cf/cf.pdf#page=22), [Mercat’s Pell word transfer](https://www.numdam.org/item/10.5802/jtnb.829.pdf#page=33), and [Series’s modular flow coding](https://doi.org/10.1112/jlms/s2-31.1.69) with Serret’s rotation bound are explicit theorem arguments, alongside the stated split-order conjecture.",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean verifies the full exact-length implication in all real quadratic fields, with one field-independent compact set. It checks Pell-unit existence, exact least periods, the exceptional-residue bound, and the exponential number of distinct unoriented orbits."
+  },
+  "css-weighted-tetrahedron-projections": {
+    "inputs": "Kannan–Lovász (1988), rational-quotient characterization of the second covering minimum. This is an input only for identifying the exact value of the second covering minimum.",
+    "work": "[Lean files and replay instructions](lean/README.md). The affine-line refutation for every $t>1$ and the exact maximum over all rational rank-two quotients for $t\\ge1$ are proved using Mathlib only. The equality with the second covering minimum for $t\\ge1$ uses the named Kannan–Lovász input."
+  }
 }

@@ -30,5 +30,6 @@
   "pach-planar-circle-upper": "mathlib",
   "kneser-poulsen-spanning-tree": "external",
   "split-order-arithmetic-chaos": "external",
-  "css-discrete-surface-area": "mathlib"
+  "css-discrete-surface-area": "mathlib",
+  "css-weighted-tetrahedron-projections": "external"
 }
