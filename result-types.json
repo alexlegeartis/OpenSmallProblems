@@ -53,5 +53,6 @@
   "erdos-matching-two-orders": "Case reduction",
   "flatness-three-full-dimensional-contact": "Case reduction",
   "frankl-regular-bipartite-graphs": "Reformulation",
-  "grunbaum-typical-barycentric-cuts": "Restricted proof"
+  "grunbaum-typical-barycentric-cuts": "Restricted proof",
+  "split-order-arithmetic-chaos": "Reduction"
 }

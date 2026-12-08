@@ -23,5 +23,6 @@
   "erdos-matching-two-orders": "Two transition orders and shifted maximal families; the remaining inequalities are open in general",
   "flatness-three-full-dimensional-contact": "Eliminates the planar square from the extremal search; 19 section-width certificates leave at most 43 candidate shapes of volume at most 17/6",
   "frankl-regular-bipartite-graphs": "Equivalent graph formulation; the 1/2 bound remains open",
-  "grunbaum-typical-barycentric-cuts": "Baire-generic bodies"
+  "grunbaum-typical-barycentric-cuts": "Baire-generic bodies",
+  "split-order-arithmetic-chaos": "Conditional implication; universal compact set, not a two-digit bound"
 }
