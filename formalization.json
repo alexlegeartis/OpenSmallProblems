@@ -188,5 +188,9 @@
   },
   "thomasse-circular-interval-counterexamples": {
     "work": "[Lean proof and replay instructions](lean/README.md). Lean verifies the entire circulant construction, including maximality, primeness, failure of every circular-interval ordering, and a counterexample to each threshold strictly below one third. The proof uses Mathlib only."
+  },
+  "vojta-cilleruelo-granville-short-arcs": {
+    "inputs": "Truncated Vojta (1998), Conjecture 2.3 over ℚ(i), in the affine product chart; for the Fourier corollary only, Cilleruelo–Granville (2006), Conjectures 13–14 equivalence and Theorem 16.",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the uniform count of actual Gaussian lattice points on all short arcs, including small radii, and the precise square-frequency implication."
   }
 }

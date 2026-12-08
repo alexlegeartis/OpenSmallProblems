@@ -33,5 +33,6 @@
   "css-discrete-surface-area": "mathlib",
   "css-weighted-tetrahedron-projections": "external",
   "vojta-ruzsa-divisors": "external",
-  "thomasse-circular-interval-counterexamples": "mathlib"
+  "thomasse-circular-interval-counterexamples": "mathlib",
+  "vojta-cilleruelo-granville-short-arcs": "external"
 }
