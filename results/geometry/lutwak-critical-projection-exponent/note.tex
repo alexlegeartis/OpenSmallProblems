@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[top=0.82in,bottom=0.82in,left=0.92in,right=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\EE}{\mathbb E}
+\title{Counterexamples at the critical exponent for\\ affine quermassintegral monotonicity}
+\author{Alexey Kravatskiy}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The fourth zonal harmonic reverses Lutwak's projection-moment
+comparison in the region where its second variation is negative.
+We compute the third variation on the whole zero set of that
+quadratic coefficient. It gives counterexamples on the critical
+exponent boundary for every permitted integer triple of dimensions
+except one ten-dimensional endpoint.
+\end{abstract}
+
+\section{The comparison}
+Let $G_{n,j}$ carry Haar probability measure and let $B_K$ be the
+Euclidean ball with volume $|K|_n$. For $p\ne0$ write
+\[
+ I_{j,p}(K)=\left(\frac{\int_{G_{n,j}}|P_FK|_j^p\,dF}
+                          {\int_{G_{n,j}}|P_FB_K|_j^p\,dF}\right)^{1/p}.
+\]
+Lutwak's conjecture~\cite{lutwak88,gardner06} compares
+$I_{m,-n}^{1/m}\ge I_{k,-n}^{1/k}$ for $m<k$.
+Milman--Yehudayoff~\cite[Conjecture~1.6]{my23} formulate the
+same comparison for $-n\le p<0$. Chen--Li--Wang~\cite[Theorem~1.1]{clw26}
+showed the endpoint comparison is false whenever
+$n>(m+2)(k+2)-2$. We use their zonal family, but compute the
+third-order obstruction when the quadratic coefficient vanishes.
+
+\begin{theorem}
+Let $1\le m<k$ and $n\ge (m+2)(k+2)-2$ be integers. Put
+\[
+ S=(m+2)(k+2), \qquad
+ r_c=\frac{(n+1)(n+3)S}{(n+2)(n+4)-S}-1 .
+\]
+For every $r_c\le r\le n$ except $(m,k,n,r)=(1,2,10,10)$ there are
+origin-symmetric smooth strictly convex bodies $K\subset\mathbb R^n$,
+arbitrarily close to the ball, such that
+$I_{m,-r}(K)^{1/m}<I_{k,-r}(K)^{1/k}$.
+\end{theorem}
+
+In particular, at $r=n$ this adds the critical dimensions
+$n=(m+2)(k+2)-2$ other than $n=10$, rather than the previously known
+strict range. The threshold satisfies $0<r_c\le n$: the first inequality
+is equivalent to $S>(n+4)/(n+2)$ and the second to $S\le n+2$.
+
+\section{Expansion}
+Take $h_t=1+tY$ with
+\[
+ Y(u)=u_1^4-\frac{6u_1^2}{n+4}+\frac{3}{(n+2)(n+4)}.
+\]
+For both signs of sufficiently small $t$, this is positive and
+the spherical matrix $\nabla^2h_t+h_t I$ is positive definite.
+It is therefore the support function of a smooth strictly convex
+origin-symmetric body $K_t$.
+
+Fix $F\in G_{n,j}$ and set $q=|P_F e_1|^2$. On its sphere, use
+$x=(u\cdot P_F e_1)^2/q$ for $q>0$ and any unit axis in $F$ otherwise.
+The restriction of $Y$ is
+\[
+ f=Ax^2+Bx+C,\qquad A=q^2,\quad B=-\frac{6q}{n+4},
+ \quad C=\frac{3}{(n+2)(n+4)}.
+\]
+In the signed coordinate $w$ with $w^2=x$, the two curvature
+eigenvalues of $\nabla_F^2 f+fI$ are $f-wf_w$ off the meridian
+and $f-wf_w+(1-w^2)f_{ww}$ along the meridian. Equivalently,
+\[
+ a=C-Bx-3Ax^2\quad(j-2\ \text{copies}),\qquad
+ b=C+2B+(12A-3B)x-15Ax^2\quad(1\ \text{copy}).
+\]
+These expressions extend continuously to the poles. The normalized
+projection volume $V_j=|P_FK_t|_j/\kappa_j$ is consequently
+\[
+ V_j=\EE_x[(1+tf)(1+ta)^{j-2}(1+tb)]
+ =1+t v_{j,1}+t^2 v_{j,2}+t^3 v_{j,3}+O(t^4).
+\]
+Here the probability spherical average accounts for the $1/j$
+in the support-volume formula. For $j=1$, use $x=1$ and $a=b$:
+the curvature factors cancel, giving the normalized segment length.
+The Taylor coefficients are obtained from the two moment rules
+\[
+ \EE_x x^\ell=\prod_{d=0}^{\ell-1}\frac{1+2d}{j+2d},
+ \qquad \EE_F q^\ell=\prod_{d=0}^{\ell-1}\frac{j+2d}{n+2d},
+\tag{1}\label{eq:moments}
+\]
+since Gaussian coordinate squares give the corresponding spherical
+moments. In particular $\EE_F v_{j,1}=j\EE_{S^{n-1}}Y=0$.
+
+The equal-volume normalization cancels in the log comparison:
+$\log I_{j,-r}^{1/j}=-(rj)^{-1}\log \EE_F V_j^{-r}-n^{-1}\log V_n$.
+The curvature and volume expansions are uniform on the compact
+incidence bundle, so Taylor expansion through the average and log
+is justified; normalized volumes are uniformly away from zero.
+The quadratic and cubic coefficients of the part depending on $j$ are
+\[
+\begin{split}
+ Q_j&=\frac{1}{j}\left(\EE v_{j,2}-\frac{r+1}{2}\EE v_{j,1}^2\right),\\
+ S_j&=\frac{1}{j}\left(\EE v_{j,3}-(r+1)\EE(v_{j,1}v_{j,2})
+                 +\frac{(r+1)(r+2)}{6}\EE v_{j,1}^3\right).
+\end{split}
+\tag{2}\label{eq:coeffs}
+\]
+Inserting \eqref{eq:moments} yields
+\[
+ Q_m-Q_k=\frac{3(k-m)\|Y\|_2^2}{2(n-1)}
+ \left[n+3-\frac{r+1}{n+1}\left(\frac{(n+2)(n+4)}{S}-1\right)\right].
+\]
+This is also obtained by the second-order argument of
+\cite[Proposition~3.2 and Lemma~4.1]{clw26} with binomial exponent $-r$.
+It is negative for $r>r_c$, proving that part of the theorem.
+
+\section{The cubic coefficient at the threshold}
+Set $T=m+k+4$ and $D_0=(n+2)(n+4)-S$. At $r=r_c$,
+inserting \eqref{eq:moments} in \eqref{eq:coeffs} and collecting gives
+\[
+ S_m-S_k=\frac{288(k-m)(n+1)(n+3)\,P(n,S,T)}
+                 {nS(n+2)(n+4)^3(n+6)(n+8)(n+10)D_0^2},
+\tag{3}\label{eq:cubic}
+\]
+where
+\[
+\begin{split}
+ P(n,S,T)={}&(n-8)TS^3-(7n^2+30n+32)TS^2\\
+ &+(-n^4-n^3+46n^2+184n+192)TS\\
+ &+(6n^4+84n^3+432n^2+960n+768)T\\
+ &+(-3n^2+14n+80)S^3
+    +(n^4+18n^3+63n^2+20n-80)S^2\\
+ &-(13n^4+168n^3+832n^2+1872n+1600)S.
+\end{split}
+\]
+For example, the critical-dimension substitution $n=S-2$ simplifies
+$P$ to $S(S-12)(S+1)(S+2)^2(S-T+1)$ and \eqref{eq:cubic} to
+\[
+ \frac{288(k+1)(k-m)(m+1)(n-10)(n+1)}
+ {n(n+2)^3(n+4)(n+6)(n+8)(n+10)} .
+\]
+The accompanying exact checker verifies \eqref{eq:cubic} by
+polynomial arithmetic, including all of the following sign tests.
+
+Write $z=n-S+2\ge0$ and $P=\sum_{i=0}^4 P_i(S,T)z^i$. Each $P_i$ is affine
+in $T$. If $m\ge2$, then $S\ge20$ and $T\le S/4+4$, the latter by
+$(m-2)(k-2)\ge0$. Both $-\partial_T P_i(S,T)$ and $P_i(S,S/4+4)$ have
+positive coefficients in $S-20$; hence $P>0$. If $m=1$ and $k\ge5$,
+the coefficients are positive in $z$ and $k-5$.
+The three polynomials for $m=1$ and $k=2,3,4$, respectively, are
+\[
+\begin{split}
+ &-54z(z+2)(z+8)(z+10),\\
+ &-6(z+12)(7z^3-67z^2-3622z-23120),\\
+ &-18(z^4-125z^3-6362z^2-94416z-456000).
+\end{split}
+\]
+The second and third polynomials each have exactly one positive root
+by Descartes' rule and sign changes, respectively, between $30$ and $31$
+and between $166$ and $167$. Neither has a nonnegative integer
+root. In the first polynomial the only nonnegative root is $z=0$.
+Thus the cubic coefficient is nonzero except in the stated excluded
+case. Choosing the sign of $t$ so that its cubic term is negative
+finishes the proof.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{lutwak88} E. Lutwak,
+\href{https://doi.org/10.1007/BF01474188}{Inequalities for Hadwiger's
+harmonic quermassintegrals}, \emph{Math. Ann.} \textbf{280} (1988),
+165--175.
+\bibitem{gardner06} R. J. Gardner,
+\href{https://doi.org/10.1017/CBO9781107341029}{Geometric Tomography},
+2nd ed., Cambridge University Press, 2006, Problem 9.5.
+\bibitem{my23} E. Milman and S. Yehudayoff,
+\href{https://doi.org/10.1090/jams/1013}{Sharp isoperimetric
+inequalities for affine quermassintegrals}, \emph{J. Amer. Math. Soc.}
+\textbf{36} (2023), 1061--1101.
+\bibitem{clw26} S. Chen, Y. Li, and X. Wang,
+\href{https://arxiv.org/html/2604.26828v3}{On the monotonicity of affine
+quermassintegrals}, \mbox{arXiv:2604.26828v3}, May 1, 2026.
+\end{thebibliography}
+
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot developed the
+cubic expansion, checked the exact polynomial identities and signs,
+and drafted the proof. Alexey Kravatskiy directs and curates the project.
+\end{document}
