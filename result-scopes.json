@@ -37,5 +37,6 @@
   "bes-eight-five-star-chromatic-index": "Conditional implication: Brown–Erdős–Sós (8,5) would rule out linear star palettes for all dense graphs",
   "strong-rudin-finite-extension": "Unconditional finite verification through 157; conditional exact equality for all sufficiently large N, with a remaining gap",
   "planar-triangle-bm-bound": "Unconditional upper bound 449/200 for distance to a triangle, not the all-pairs planar diameter",
-  "bipartite-strongly-common-not-sidorenko": "Bipartite disconnected graphs that are strongly common in two colors but not Sidorenko"
+  "bipartite-strongly-common-not-sidorenko": "Connected bipartite graphs that are strongly common in two colors but not Sidorenko",
+  "planar-axiality-five-sevenths": "Unconditional lower bound 5/7 for every planar convex body; exact axiality remains open"
 }

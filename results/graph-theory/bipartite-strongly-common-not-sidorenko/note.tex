@@ -1,78 +1,82 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.87in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\title{A Bipartite Strongly Common Graph Need Not Be Sidorenko}
+\title{A Connected Bipartite Strongly Common Graph Need Not Be Sidorenko}
 \author{Alexey Kravatskiy}
 \date{8 December 2026}
-\hypersetup{pdftitle={A Bipartite Strongly Common Graph Need Not Be Sidorenko},pdfauthor={Alexey Kravatskiy}}
+\hypersetup{pdftitle={A Connected Bipartite Strongly Common Graph Need Not Be Sidorenko},pdfauthor={Alexey Kravatskiy}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We answer a question of Grzesik, Lee, Lidick\'y and Volec by constructing a bipartite graph that is common in two colors, even in the strong sense, but not Sidorenko. The graph is the disjoint union of OpenAI's 35-vertex counterexample and sufficiently many 4-cycles. In general, adjoining sufficiently many disjoint 4-cycles makes any fixed bipartite graph strongly common. In this construction the padding does not repair the Sidorenko violation.
+We answer a question of Grzesik, Lee, Lidick\'y and Volec by constructing a connected bipartite graph that is strongly common in two colors but fails the Sidorenko property. The graph is obtained from OpenAI's 35-vertex counterexample by identifying a vertex with the roots of many copies of the four-cycle. A signed-density estimate proves strong commonness, and normalized rooted four-cycle densities show that the original violation survives.
 \end{abstract}
 
-\section*{Theorems}\label{theorems}
+\section*{Theorem}\label{theorem}
 
-For a graphon \(W\colon[0,1]^2\to[0,1]\), let \(p=t(K_2,W)\), where \(t\) denotes homomorphism density. A graph \(G\) with \(e\) edges is \textbf{strongly common} if \[
-t(G,W)+t(G,1-W)\ge p^e+(1-p)^e
-\] for every \(W\). This implies ordinary two-color commonness, for which the right-hand side is \(2^{1-e}\). The Sidorenko property requires \(t(G,W)\ge p^e\) for every \(W\).
+Let \(H\) be the 35-vertex, 66-edge incidence graph in Table 1 of OpenAI's Sidorenko counterexample {[}2{]}. Fix a vertex \(u\) on its 13-vertex side. Form \(G_k\) by attaching \(k\) four-cycles at \(u\), with their other vertices all distinct and outside \(H\). For every integer \(k\ge2^{1704}\), the graph \(G_k\) is connected, bipartite, strongly common, and not Sidorenko.
 
-\textbf{Theorem 1.} For every fixed bipartite graph \(F\), the disjoint union \(F\sqcup kC_4\) is strongly common for all sufficiently large integers \(k\).
+For a graphon \(W\) (a symmetric measurable \([0,1]\)-valued kernel), let \(t(G,W)\) denote homomorphism density and \(p=t(K_2,W)\). A graph \(G\) with \(e\) edges is strongly common if \(t(G,W)+t(G,1-W)\ge p^e+(1-p)^e\) for every \(W\). Ordinary two-color commonness only asks for \(2^{1-e}\) on the right. The Sidorenko property requires \(t(G,W)\ge p^e\) for each \(W\). The theorem answers negatively the question of Grzesik, Lee, Lidický and Volec {[}1, p.~908{]}, even under a connectedness restriction. A \href{disconnected.pdf}{companion argument} gives disconnected examples with fewer added cycles.
 
-\textbf{Theorem 2.} Let \(H\) be the bipartite graph with 35 vertices and 66 edges in Table 1 of \href{https://github.com/openai/math/blob/main/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf}{OpenAI's Sidorenko counterexample} {[}2{]}. Then \(H\sqcup kC_4\) is strongly common but not Sidorenko for every \(k\ge 2^{144}\).
+\section*{Signed estimates}\label{signed-estimates}
 
-Theorem 2 answers negatively the question of Grzesik, Lee, Lidický and Volec {[}1, p.~908{]}. Their question does not require connectedness. The counterexamples here are disconnected.
+Write \(m=66\), \(M=m+4=70\), and \(F=G_1\). The graph \(H\) is \(K_{2,3}\)-free: each pair of points belongs to two faces, and distinct face triples share at most two points. Since a biconnected graph cannot straddle the articulation at \(u\), \(F\) is also \(K_{2,3}\)-free. Thus their only complete bipartite subgraphs other than stars are four-cycles.
 
-\section*{Four-cycle padding gives strong commonness}\label{four-cycle-padding-gives-strong-commonness}
-
-Remove isolated vertices from \(F\), and let \(m\ge1\) be its number of edges and \(a,b\) its bipartition sizes. The case \(m=0\) follows from the Sidorenko inequality for \(C_4\). Swap colors so that \(p\ge1/2\), and write \(r=1-p\), \(Z=W-p\), and \(g=t(C_4,W)-p^4\).
-
-Decompose \(L^2([0,1])\) into constants and mean-zero functions. The self-adjoint integral operator of \(W\) has the form \[
-T_W=\begin{pmatrix}p&f^*\\ f&A\end{pmatrix},
-\qquad
-T_Z=\begin{pmatrix}0&f^*\\ f&A\end{pmatrix}.
-\] Here \(A\) is the compression to mean-zero functions, \(\|A\|_{\rm op}\le1\), and \(P=\|f\|_2^2=t(P_3,Z)\) where \(P_3\) has two edges. The fourth trace of either operator is the squared Hilbert--Schmidt norm of its square. Consequently \[
+Swap colors so that \(p\ge1/2\), set \(r=1-p\), \(Z=W-p\), \(P=t(P_3,Z)\), \(T=t(C_4,Z)\), and \(g=t(C_4,W)-p^4\). Here \(P_3\) is the two-edge path. Decompose the integral operator in \(L^2\) into constants and mean-zero functions: \[
+T_W=\begin{pmatrix}p&f^*\\ f&A\end{pmatrix},\qquad
+T_Z=\begin{pmatrix}0&f^*\\ f&A\end{pmatrix},
+\qquad P=\|f\|_2^2,\quad \|A\|_{\rm op}\le1.
+\] The squared Hilbert--Schmidt norms of their squares give \[
 \begin{aligned}
-g &= 2p^2P+P^2+2\|(pI+A)f\|_2^2+\|A^2+ff^*\|_{\rm HS}^2,\\
-t(C_4,Z)&=P^2+2\|Af\|_2^2+\|A^2+ff^*\|_{\rm HS}^2.
+g &=2p^2P+P^2+2\|(pI+A)f\|_2^2+\|A^2+ff^*\|_{\rm HS}^2,\\
+T &=P^2+2\|Af\|_2^2+\|A^2+ff^*\|_{\rm HS}^2.
 \end{aligned}
-\] It follows that \(P\le2g\) and \(t(C_4,Z)\le g+2P\le5g\).
+\] In particular \(P\le2g\), \(T\le5g\), and \(g\le10P+T\).
 
-In the signed expansion of \(t(F,r-Z)\), a subgraph with a single-edge component contributes zero, since \(\int Z=0\). Each other nonempty subgraph has absolute signed density at most \(P+t(C_4,Z)\). To see this we can work componentwise, using \(|Z|\le1\). For a star with at least two edges, bound the higher power of the signed degree by its square. For an even cycle use the eigenvalue bound \(\|T_Z\|_{\rm op}\le1\). For \(K_{c,d}\) with \(c,d\ge2\), integrate one side, use \(|x|^d\le x^2\) for \(|x|\le1\), then integrate the other side and use \(|x|^c\le x^2\). This gives \(|t(K_{c,d},Z)|\le t(C_4,Z)\). For the remaining connected graphs, Lovász {[}3, Lemmas 3.19, 3.21, 3.22{]} gives the bound: minimum degree at least two, at least two leaves, or exactly one leaf, respectively. In the cases with a shortest cycle of length \(2j\), use \(t(C_{2j},Z)\le t(C_4,Z)\). Thus the blue deficit satisfies \[
-t(F,1-W)\ge r^m-7\cdot 2^m g. \tag{1}
+For every nonempty edge subgraph of \(F\), with isolated vertices ignored, the absolute signed density at \(Z\) or at \(-Z\) is at most \(P+T\). A single-edge component gives zero, a star of at least two edges is bounded by \(P\) by integrating the signed degree, and a single even cycle is bounded by \(T\) by the spectral theorem and \(\|T_Z\|_{\rm op}\le1\). For all other connected subgraphs, Lovász {[}3, Lemmas 3.19, 3.21, 3.22{]} gives the stronger bound \(T^{1/8}(P+T)\): the lemmas cover minimum degree two outside cycles and complete bipartite graphs, at least two leaves outside stars, and exactly one leaf, respectively. Disconnected subgraphs factor. If there are at least two nonempty components and \(T\le1/16\), their product also satisfies this stronger bound: \(P\le\|T_Z\|_{\rm op}^2\le T^{1/2}\), so \(P+T\le2T^{1/2}\le T^{1/8}\).
+
+\section*{Strong commonness}\label{strong-commonness}
+
+For either color \(U\), write \(q=t(K_2,U)\), \(h_U(x)=t(H,U;u=x)\), and \(c_U(x)=t(C_4,U;\mathrm{root}=x)\). A semicolon fixes the specified vertex instead of integrating its variable. Then \[
+t(G_k,U)=\int h_U(x)c_U(x)^k\,dx.
+\] Let \(D_U=\int h_U(c_U-q^4)=t(F,U)-q^4t(H,U)\). Expand in the signed kernel \(U-q=\pm Z\); in \(D_U\) all terms without a new edge cancel. The signed estimates give \[
+t(H,U)\ge q^m-Cg,\qquad |D_U|\le A_0g,\qquad
+C=7\cdot2^m,\quad A_0=7\cdot2^M. \tag{1}
 \]
 
-The same signed expansion around \(p\) gives \(t(F,W)\ge p^m-7\cdot 2^m g\). Write \(C=7\cdot 2^m\) and set \(g_0=2^{-2m-4}\). If \(g\le g_0\), then \(Cg\le(7/16)2^{-m}\le p^m/2\), so \(t(F,W)\ge p^m/2\). Expanding the red contribution to the padded graph gives \[
-\begin{aligned}
-t(F,W)(p^4+g)^k
-&\ge t(F,W)p^{4k}+k g\, t(F,W)p^{4k-4}\\
-&\ge p^{m+4k} + (k\,2^{-m-1}-C)g\,p^{4k}.
-\end{aligned}
-\] Since \(t(C_4,1-W)\ge r^4\), the blue deficit below \(r^{m+4k}\) is at most \(Cg\,r^{4k}\) by (1). This remains true when the lower bound in (1) is negative. Since \(r\le p\), the two contributions give strong commonness for \(k\ge28\cdot2^{2m}\).
+\textbf{Small \(g\).} Set \(\gamma=2^{-24M-11}\) and \(\eta=2^{-2M-5}\). If \(g\le\gamma\) and \(q\ge1/4\), then \(D_U\ge\eta g\). To prove this, group the stars centered at the attachment vertex \(u\). If \(d=\deg_H(u)\) and \(x\) is the signed degree at \(u\) divided by \(q\), then \(x\ge-1\) and their contribution, after factoring \(q^M\) and removing the integrated linear term, is \[
+x\big((1+x)^d(2+x)-2\big)
+=x^2+x(2+x)((1+x)^d-1)\ge x^2.
+\] The stars centered at each new vertex contribute \(q^{M-2}P\), and the only single cycle using a new edge is the added four-cycle, contributing \(q^{M-4}T\). The remaining signed terms cost at most \(2^MT^{1/8}(P+T)\). Thus \[
+D_U\ge(4^{-M}-2^MT^{1/8})(P+T)\ge\eta g,
+\] using \(T\le5g\), \(g\le10(P+T)\), and the chosen \(\gamma\).
 
-If \(g\ge g_0\), use \(t(F,W)\ge t(K_{a,b},W)\ge p^{ab}\), by pointwise domination and two applications of Jensen's inequality. The red contribution alone is at least \[
-p^{m+4k}\,2^{m-ab}(1+g_0)^k.
-\] Choose \(k\) large enough that the factor multiplying \(p^{m+4k}\) is at least \(2\). This pays for both baselines since \(r\le p\). This proves Theorem 1. In Theorem 2, \(m=66\), \(a=13\), \(b=22\), and \(g_0=2^{-136}\). By Bernoulli's inequality \((1+g_0)^{1/g_0}\ge2\); hence \(k=2^{144}\) gives 256 such blocks, more than the 221 needed. It also exceeds \(28\cdot2^{132}\). Every larger \(k\) works.
+The tangent inequality for \(x\mapsto x^k\) on nonnegative inputs gives \[
+t(G_k,U)\ge q^{4k}t(H,U)+kq^{4k-4}D_U. \tag{2}
+\] For red, \(p\ge1/2\), so (1)--(2) give \(p^{m+4k}-Cg p^{4k}+k\eta g p^{4k-4}\). If the blue density \(r\ge1/4\), blue gives at least \(r^{m+4k}-Cg r^{4k}\), and \(k\ge2C/\eta\) suffices. Otherwise the extra possible blue loss is \(kA_0g r^{4k-4}\), at most \(kA_0g p^{4k-4}2^{-4k+4}\). Both losses are absorbed when \(k\ge4C/\eta\) and \(A_0 2^{-4k+4}\le\eta/2\).
 
-\section*{The Sidorenko violation survives padding}\label{the-sidorenko-violation-survives-padding}
+\textbf{Large \(g\).} Put \(c=c_W\) and \(h=h_W\). Let \(a=13,b=22\), and \(d(x)=\int W(x,y)\,dy\). For \(d(x)>0\) define \(B(x,z)=\int W(x,y)W(z,y)\,dy\). Dominate \(H\) by the rooted \(K_{a,b}\); applying Jensen with the product probability law \(W(x,y)\,dy/d(x)\) at the \(b\) opposite-side vertices gives \[
+h(x)\ge d(x)^{b(2-a)}\left(\int B(x,z)^b\,dz\right)^{a-1}
+\ge c(x)^{b(a-1)/2}=c(x)^{132}.
+\] For the second inequality use \(d(x)\le1\), \(b\ge2\), and \(c(x)=\int B(x,z)^2\,dz\). The bound also holds at \(d(x)=0\).
 
-Fix the dimension, activation laws, thinning and sufficiently small dilution parameter from {[}2, Section 3{]}, and let the odd prime \(q\) in the rank-layer construction tend to infinity. Use \(W_q\) for the resulting asymmetric kernel, with mean one. Equations (3.24)--(3.26) of {[}2{]} give \[
-t_{I,J}(H,W_q)\,t_{I,J}(H,W_q^\top)\longrightarrow c<1,
-\] where \(t_{I,J}\) integrates the two specified sides of \(H\) against the corresponding spaces. We use a further property of the same construction: \[
-t_{I,J}(C_4,W_q)\longrightarrow1,\qquad
-t_{I,J}(C_4,W_q^\top)\longrightarrow1. \tag{2}
-\] Here \(C_4\) is the four incidences of a pair of points with its two faces, among the graph in Table 1. In the rank-layer limit {[}2, Lemma 3.1 and Eq. (3.4){]}, the only possible quartet supported on these four incidences is the quartet itself. Expanding across the finitely many coordinates thus gives one term for each set \(\alpha\) of coordinates that select the quartet. Conditional on the vertex types, the activation samples at the four incidences are independent. For \(\alpha\ne\varnothing\), each incidence factor has mean zero by {[}2, Eq. (3.7){]}, which is preserved by thinning and dilution. The empty set contributes one. The rank-layer statement also applies to reversed differences, so the argument gives the transpose limit as well.
+Since \(0\le c\le1\) and \(\int c=p^4+g\), the set \(c\ge p^4+g/2\) has measure at least \(g/2\). If \(g>\gamma\), the red contribution divided by \(p^{m+4k}\) is therefore at least \[
+(\gamma/2)\,2^{-462}(1+\gamma/2)^k.
+\] The exponent \(462\) is \(4\cdot132-66\). Here \(\gamma/2=2^{-1692}\), and Bernoulli yields \((1+\gamma/2)^{2^{1692}}\ge2\). Thus \(k\ge2^{1704}\) gives at least 4096 such blocks, exceeding the 2155 needed for this lower bound to be at least two. This pays for both baselines since \(r\le p\). The same \(k\) satisfies the small-\(g\) requirements, proving strong commonness.
 
-The crossed product from {[}2, Eq. (3.28){]}, \[
- V_q((x,y),(x',y'))=W_q(x,y')W_q(x',y),
-\] is symmetric and has mean one. For every bipartite graph its density in \(V_q\) factors as the two oriented densities in \(W_q\), because the coordinates used by the two orientations are independent. Thus (2) gives \(t(C_4,V_q)\to1\), while \(t(H,V_q)\to c<1\). For each fixed finite \(k\), multiplicativity over components now gives \[
-t(H\sqcup kC_4,V_q)=t(H,V_q)t(C_4,V_q)^k\longrightarrow c<1.
-\] For sufficiently large \(q\), divide by the finite maximum of \(V_q\) to obtain a graphon in \([0,1]\). Homogeneity preserves the strict Sidorenko deficit relative to its edge density. This completes Theorem 2.
+\section*{Rooted four-cycles in the Sidorenko counterexample}\label{rooted-four-cycles-in-the-sidorenko-counterexample}
 
-Lee and Noel {[}4, p.~3{]} note that all previously known bipartite common graphs were Sidorenko. The present separation concerns two colors, even in the strong sense. It does not assert commonness for the 35-vertex graph itself or decide whether every bipartite graph is common.
+Keep the dimension, type laws, thinning and dilution from {[}2, Section 3{]} fixed as the odd prime \(q\) tends to infinity. This use of \(q\) is independent of the density parameter above. Equations (3.24)--(3.28) give a symmetric nonnegative kernel \(V_q\) of mean one, bounded separately for each \(q\), and \(t(H,V_q)\to c_*<1\).
+
+We need the additional statement that the rooted four-cycle densities of \(V_q\) tend to one uniformly in the root. For the asymmetric kernel \(W_q\) of {[}2, Eq. (3.6){]}, use the four-cycle consisting of a point pair and its two faces. At each rank layer, the only possible four-incidence factor in the expansion of {[}2, Lemma 3.1 and Eq. (3.4){]} is this quartet. Expand in the subsets \(\alpha\) of coordinates where the quartet term is selected. Given any fixed type assignment, the four incidence activations are sampled independently, and for every nonempty \(\alpha\), the expectation of its sign monomial at each incidence is zero by Eq. (3.7). Only the empty term survives. The same argument applies to \(W_q^\top\). It is valid even with repeated types.
+
+Fixing the root's matrix vector changes no conditional integral: in each coordinate translate all matrices by the negative of that vector. The other matrix variables are independent uniform and the factors depend only on differences. The convergence is therefore uniform in the root's matrix values and its finitely many types. For \(V_q((x,y),(x',y'))=W_q(x,y')W_q(x',y)\), the two oriented four-cycle factors still integrate independently when the root is fixed. This proves \(\sup_x|c_{V_q}(x)-1|\to0\).
+
+For each fixed finite \(k\), it follows that \(t(G_k,V_q)\to c_*<1\): the error from multiplying the nonnegative rooted \(H\) integrand by \(c_{V_q}^k\) is at most \(t(H,V_q)\sup_x|c_{V_q}(x)^k-1|\). For sufficiently large \(q\), rescale \(V_q\) by its finite maximum to obtain a graphon in \([0,1]\). Homogeneity preserves the strict Sidorenko deficit, completing the proof.
+
+This separates two-color strong commonness from Sidorenko; it does not assert commonness of \(H\) itself. Lee and Noel {[}4, p.~3{]} discuss the earlier state of the question.
 
 \section*{References}\label{references}
 
@@ -91,5 +95,5 @@ Lee and Noel {[}4, p.~3{]} note that all previously known bipartite common graph
 
 \section*{AI Usage}\label{ai-usage}
 
-OpenAI's Dot identified the question, developed and cross-checked both parts of the proof, and drafted this note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+OpenAI's Dot found the question, developed and checked the proof, and drafted this note. Alexey Kravatskiy directs and curates OpenSmallProblems.
 \end{document}
