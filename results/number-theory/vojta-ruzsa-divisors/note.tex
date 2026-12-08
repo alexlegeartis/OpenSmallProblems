@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Vojta's Conjecture Implies Ruzsa's Near-Square Divisor Conjecture},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Affine}{\mathbb A}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Vojta's Conjecture Implies Ruzsa's\\ Near-Square Divisor Conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The rational-point case of Vojta's truncated-counting conjecture implies that, for each $\varepsilon>0$, the number of positive divisors of $n$ in $[x,x(1+n^{-\varepsilon})]$ is bounded independently of $n$ and $x$. At $x=\sqrt n$ this gives the near-square divisor conjecture attributed to Ruzsa by Erd\H{o}s and Rosenfeld in 1997.
+\end{abstract}
+
+\begin{theorem}
+Assume Vojta's Conjecture~2.3 \cite{vojta} for rational points on products of projective lines, with the coordinate divisors over $0,1,\infty$. For every real $\varepsilon>0$ there is an integer $B_\varepsilon$ such that, for all positive integers $n$ and real $x>0$,
+\[
+  \#\{d\in\ZZ_{>0}: d\mid n,\ x\le d\le x(1+n^{-\varepsilon})\}
+  \le B_\varepsilon .
+\]
+\end{theorem}
+
+The interval in the question recorded on p.~358 of Erd\H{o}s and Rosenfeld \cite{erdosrosenfeld} has length $(\sqrt n)^{1-\eta}=n^{1/2-\eta/2}$ for fixed $\eta>0$. Taking $x=\sqrt n$ and $\varepsilon=\eta/2$ gives that bound, including the endpoints. In the modern formulation with length $n^{1/2-\varepsilon}$ this is Erd\H{o}s Problem~\href{https://www.erdosproblems.com/886}{\#886}. More generally, $x=n^\theta$ gives Letendre's Conjecture~2 \cite{letendre}, with a bound depending only on $\varepsilon$ and not on $\theta$. Letendre's Theorem~1 gives an unconditional estimate in terms of arithmetic functions of $n$; the bound here is conditional.
+
+\begin{proof}
+It suffices to take $0<\varepsilon\le1$. Fix an integer $m>2/\varepsilon$ and set $\delta=\varepsilon/2$. Let $X=(\PP^1_{\QQ})^m$ with projections $\pi_i$, and put
+\[
+ D=\sum_{i=1}^m\pi_i^*([0]+[1]+[\infty]),
+ \qquad L=\mathcal O_X(1,\ldots,1).
+\]
+The three points in each factor are distinct. Locally the components of $D$ are distinct coordinate hyperplanes. Thus $D$ has simple normal crossings. Also $K_X+D\sim L$, and $L$ is ample. Write $h(u/v)=\log\max(|u|,|v|)$ for coprime integers $u,v$. Vojta's conjecture with $r=1$ and $S=\{\infty\}$ gives a proper Zariski-closed set $Z\subsetneq X$ and a constant $C$ such that
+\begin{equation}\label{eq:vojta}
+ (1-\delta)\sum_{i=1}^m h(z_i)\le N^{(1)}(D,P)+C
+ \qquad(P=(z_1,\ldots,z_m)\in X(\QQ)\setminus(Z\cup D)).
+\end{equation}
+The discriminant term vanishes over $\QQ$. For the product model over $\ZZ$, the count
+$N^{(1)}(D,P)$ charges $\log p$ once whenever $P$ reduces into the support of $D$ modulo $p$.
+Even an intersection of several components counts only once, since the truncation in
+\cite[\S1]{vojta} is applied to the whole divisor. Changing the fixed model changes
+the count by a bounded amount.
+
+Let $A$ be the set of divisors in the theorem, and suppose $A$ is nonempty. Take $a=\min A$ and let $T=\{b/a:b\in A\setminus\{a\}\}$. For any tuple $P\in T^m$, write $z_i=b_i/a=u_i/v_i$ in lowest terms with $u_i,v_i>0$. Then $u_i$ and $v_i$ divide $n$ and $u_i>v_i$. Since $b_i-a\le xn^{-\varepsilon}\le b_i n^{-\varepsilon}$, we have
+\[
+ 1\le u_i-v_i\le u_i n^{-\varepsilon},\qquad h(z_i)=\log u_i\le\log n .
+\]
+A prime contributes to $N^{(1)}(D,P)$ exactly when it divides $\prod_i u_iv_i(u_i-v_i)$. All primes from the factors $u_iv_i$ already divide $n$; the remaining primes are bounded by the prime support of the differences. Therefore
+\[
+\begin{aligned}
+ N^{(1)}(D,P)
+ &\le \log\rad(n)+\sum_{i=1}^m\log(u_i-v_i)\\
+ &\le \sum_{i=1}^m h(z_i)+(1-m\varepsilon)\log n .
+\end{aligned}
+\]
+If $P\notin Z$, then \eqref{eq:vojta} implies
+\[
+ (m\varepsilon-1)\log n
+ \le \delta\sum_{i=1}^m h(z_i)+C
+ \le m\delta\log n+C .
+\]
+As $m\varepsilon/2>1$, for all sufficiently large $n$ this is impossible. The threshold depends only on $\varepsilon$ and the fixed data in \eqref{eq:vojta}, not on $x$. Thus $T^m\subset Z$ for those $n$.
+
+The affine chart $\Affine^m\subset X$ is dense, so $Z\cap\Affine^m$ is contained in the zero set of a nonzero polynomial $f$ in $m$ variables. Let $d$ be the maximum degree of $f$ in any one variable. A nonzero polynomial of these degrees cannot vanish everywhere on $T^m$ when $|T|>d$: fixing the first $m-1$ coordinates, the univariate root bound makes every coefficient in the last variable vanish on $T^{m-1}$, and induction on $m$ concludes the argument. Hence $|A|=|T|+1\le d+1$. The finitely many smaller $n$ have at most $n$ positive divisors. This gives the claimed uniform constant.
+\end{proof}
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identifies open problems in the literature, develops proofs and reductions, checks the arguments, and drafts the notes. Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{vojta}
+P.~Vojta, A more general ABC conjecture, \emph{International Mathematics Research Notices} 1998 (1998), no.~21, 1103--1116.
+\href{https://doi.org/10.1155/S1073792898000658}{doi:10.1155/S1073792898000658};
+\href{https://arxiv.org/pdf/math/9806171#page=6}{arXiv:math/9806171, Conjecture~2.3}.
+
+\bibitem{erdosrosenfeld}
+P.~Erd\H{o}s and M.~Rosenfeld, The factor-difference set of integers, \emph{Acta Arithmetica} 79 (1997), no.~4, 353--359.
+\href{https://doi.org/10.4064/aa-79-4-353-359}{doi:10.4064/aa-79-4-353-359};
+\href{https://bibliotekanauki.pl/articles/1390928.pdf#page=6}{p.~358}.
+
+\bibitem{letendre}
+P.~Letendre, Divisors of an integer in a short interval, \emph{Integers} 26 (2026), Paper A115.
+\href{https://math.colgate.edu/~integers/aa115/aa115.pdf#page=2}{Conjectures~1--2 and Theorem~1};
+\href{https://doi.org/10.5281/zenodo.23217012}{doi:10.5281/zenodo.23217012}.
+\end{thebibliography}
+
+\end{document}

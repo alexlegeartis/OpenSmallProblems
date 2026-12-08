@@ -52,5 +52,6 @@
   "meyer-bounded-projection": "Sharp polynomial exponent; logarithmic gap remains",
   "bezdek-litvak-vertex-index": "Improved unrestricted lower bound; exact conjecture open",
   "vojta-erdos-powerful-gap": "Full positive-power gap under Vojta’s truncated conjecture",
-  "css-discrete-surface-area": "Conjecture C in all dimensions; refutation of the equality classification in A"
+  "css-discrete-surface-area": "Conjecture C in all dimensions; refutation of the equality classification in A",
+  "vojta-ruzsa-divisors": "Full Ruzsa #886 and Letendre Conjecture 2 under rational truncated Vojta"
 }

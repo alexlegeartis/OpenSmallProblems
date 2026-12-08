@@ -81,5 +81,6 @@
   "meyer-bounded-projection": "Proof",
   "bezdek-litvak-vertex-index": "Proof",
   "vojta-erdos-powerful-gap": "Reduction",
-  "css-discrete-surface-area": "Proof"
+  "css-discrete-surface-area": "Proof",
+  "vojta-ruzsa-divisors": "Reduction"
 }
