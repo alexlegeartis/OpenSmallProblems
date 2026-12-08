@@ -6,6 +6,7 @@
 
 **Result.** Yes for every length $6\le N\le156$, without a restriction on the common difference. The latest endpoint computation rules out 21 square terms at length 155. The reference has 20 squares at lengths 146–155 and 21 at length 156; monotonicity and one-term deletion fill the new interval. This verifies the optimum, not uniqueness. The general conjecture is open.
 
+- **Large-step theorem (8 December 2026).** Any sufficiently long counterexample with $K$ squares needs $\log q\ge(1-o(1))K\log K$ and at least $K-O(1)$ distinct prime divisors of the step. [PDF](large-step.pdf) · [Source](large-step.tex).
 - Through 156: [PDF addendum](through156.pdf), [LaTeX source](through156.tex), [Markdown proof](solution.md), [new verifier and archived run logs](verify/README-155.md).
 - Through 146: [original PDF](note.pdf), [LaTeX source](note.tex), [bibliography](references.bib), and [earlier verifier](verify/).
 - [Historical checkpoints through 211 and 223](ARCHIVE.md) are reported results, not publicly replayed ranges.

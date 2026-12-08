@@ -92,9 +92,24 @@ $$
 $$
 reference square positions. This restricts **overlap**, not the total number of squares in the second progression. It does not establish the strong conjecture for all large $N$.
 
+
+## Large steps in a counterexample
+
+**Theorem (8 December 2026).** Let $\eta>0$. For all sufficiently large $N$, any integer progression of length $N$ and positive step $q$ with $K>Q_{24}(N)$ squares satisfies
+$
+\log q\ge (1-\eta) K\log K,\qquad \omega(q)\ge K-O(1).
+$
+Here $\omega(q)$ counts the distinct prime divisors of $q$, and the second bound has an absolute constant. In particular, a counterexample would require $\log q\ge(\sqrt{2/3}-o(1))\sqrt N\log N$.
+
+For a primitive progression, discard at most a factor four from $q$ to get a modulus $Q$ with exactly two possible signs for a square root at each retained prime power. Encode the hit roots by these signs, weighting a coordinate by the square root of the logarithm of its prime power. If $d_{ij}$ is the product of the factors on which roots $x_i,x_j$ have opposite signs, the two quotients $(x_i+x_j)/d_{ij}$ and $(x_j-x_i)/(Q/d_{ij})$ multiply to $(q/Q)(n_j-n_i)$. This bounds the variation of $\log d_{ij}$ by $O(\log N)$. The all-ones quadratic form of the Gram matrix, together with $x_i+x_j\ge\sqrt q$, bounds its normalized off-diagonal entries by $1/(K-1)+O(\log N/\log Q)$.
+
+[Alon's perturbed-identity rank bound](https://doi.org/10.1017/S0963548307008917) excludes the range between fixed multiples of $\log N$ and $\sqrt K\log N$ for $\log Q$; the trace and Frobenius bounds then exclude the rest of the interval through $(1-\eta)K\log K$. Both use that the rank is at most $\omega(Q)\le(1+o(1))\log Q/\log\log Q$. For polynomially bounded $q$, the Chinese remainder theorem instead bounds the leading square-root coefficient by $\sqrt{32/15}<\sqrt{8/3}$ except at $q=24$, which is handled exactly. Stripping the square part of the common gcd, then passing to a single residue class for any remaining squarefree gcd, transfers the result to all progressions. The complete estimates and the rank argument are in the [proof PDF](large-step.pdf) and [LaTeX source](large-step.tex).
+
 ## References
 
 1. E. González-Jiménez and X. Xarles, [*On a conjecture of Rudin on squares in arithmetic progressions*](https://doi.org/10.1112/S1461157013000259), LMS Journal of Computation and Mathematics **17** (2014), 58–76.
+
+2. N. Alon, [*Perturbed identity matrices have high rank: proof and applications*](https://doi.org/10.1017/S0963548307008917), Combin. Probab. Comput. **18** (2009), 3–15.
 
 ## AI Usage
 

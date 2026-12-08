@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\hypersetup{pdftitle={Large Steps in a Counterexample to the Strong Rudin Conjecture},pdfauthor={Alexey Kravatskiy}}
+\title{Large Steps in a Counterexample to the Strong Rudin Conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that a sufficiently long arithmetic progression that beats $24n+1$ in square count must have very large common difference. If it has $K$ squares and positive step $q$, then $\log q\ge (1-o(1))K\log K$ and $q$ has at least $K-O(1)$ distinct prime divisors. The proof encodes the square roots by their local signs at prime powers and shows that the resulting weighted sign vectors are nearly orthogonal.
+\end{abstract}
+
+\section{Statement}
+Write $Q_{24}(N)$ for the square count in $1,25,\ldots,24(N-1)+1$, including zero as a square when counting other progressions. The strong conjecture studied by Gonz\'alez-Jim\'enez and Xarles \cite{GJX} asserts that no nonconstant length-$N$ progression beats $Q_{24}(N)$ for $N\ge6$.
+\begin{theorem}
+For every $\eta>0$ and all sufficiently large $N$, if a length-$N$ integer progression of positive step $q$ contains $K>Q_{24}(N)$ squares, then
+\[
+ \log q\ge (1-\eta)K\log K,\qquad \omega(q)\ge K-C ,
+\]
+where $C$ is absolute and $\omega$ counts distinct prime divisors. In particular, such a progression would need $\log q\ge (\sqrt{2/3}-o(1))\sqrt N\log N$.
+\end{theorem}
+All logarithms are natural. We first work with a primitive progression, meaning $\gcd(a,q)=1$.
+
+\section{A Gram matrix from the local signs}
+Let $M=N-1$ and write the hit roots as $0\le x_1<\cdots<x_K$, with $x_i^2=a+q n_i$, $0\le n_1<\cdots<n_K\le M$. Put $e=v_2(q)$ and remove from $q$ a factor $c$ as follows: $c=1$ for $e=0$, $c=4$ for $e=2$, and $c=2$ otherwise. Set $Q=q/c$ and $W=\log Q$.
+For every odd prime-power factor of $Q$, the roots are $\pm x_1$ modulo that factor. If $e\ge3$, then at the retained factor $2^{e-1}$ the same assertion holds: for odd roots the smaller of the two valuations of $x_i-x_j$ and $x_i+x_j$ is one, while their sum is at least $e$. In every retained prime power the two signs are distinct.
+
+Let $d_{ij}$ be the product of factors on which roots $x_i,x_j$ have opposite signs. Then $x_i+x_j=d_{ij}u_{ij}$ and $x_j-x_i=(Q/d_{ij})v_{ij}$ with positive integers $u_{ij},v_{ij}$ and
+\[
+ u_{ij}v_{ij}=c(n_j-n_i)\le cM .
+\]
+Write $D_{ij}=\log d_{ij}$. Since $x_i+x_j\ge\sqrt q$ and the ratio of its largest to smallest possible value is at most $2\sqrt M$, we have
+\[
+ D_{ij}\ge \tfrac12W-\tfrac12\log c-\log M,\qquad
+ \max_{i<j}D_{ij}-\min_{i<j}D_{ij}\le B:=\log(2cM^{3/2}).
+\]
+The ratio bound follows from $x_K^2\le x_1^2+qM$ and $x_2^2\ge x_1^2+q$. Weight each sign coordinate by the square root of the logarithm of its prime power. The Gram matrix $G$ has diagonal $W$, off-diagonal $W-2D_{ij}$, and rank at most $\omega(Q)$. Positivity on the all-ones vector gives
+$\operatorname{mean}_{i<j} D_{ij}\le KW/[2(K-1)]$.
+Consequently, when $W>0$ the normalized Gram matrix has diagonal one and off-diagonal bounded in absolute value by
+\begin{equation}
+ \epsilon=\frac1{K-1}+\frac{2B}{W}.
+ \label{eq:eps}
+\end{equation}
+
+\section{The forbidden interval for the step}
+For a symmetric unit-diagonal matrix with off-diagonal magnitude at most $\epsilon$, the trace and Frobenius norms give rank at least $K/[1+(K-1)\epsilon^2]$. In the regime $K^{-1/2}\le\epsilon\le1/5$ we also use the rank bound
+\begin{equation}
+ \rank\gg \frac{\log K}{\epsilon^2\log(1/\epsilon)}.
+ \label{eq:alon}
+\end{equation}
+This is the perturbed-identity bound of Alon \cite{Alon}. For completeness in the Gram case, choose $t=\lfloor\log K/(2\log(1/\epsilon))\rfloor\ge1$, keep $\lfloor\epsilon^{-2t}\rfloor$ vectors, and take their symmetric $t$-fold tensors. Their Gram matrix has rank $\ge\epsilon^{-2t}/4$ by the trace bound, and at most $\binom{r+t-1}{t}\le(\mathrm{e}(r+t)/t)^t$ if the original rank is $r$. This gives $r\gg t/\epsilon^2$ and hence \eqref{eq:alon}.
+
+The elementary bound $Q\ge (\omega(Q)+1)!$ yields $\omega(Q)\le(1+o(1))W/\log W$ for $W\to\infty$. Assume $K\gg\sqrt N$; then $B\asymp\log N\asymp\log K$. We now compare the two rank bounds to $\omega(Q)$.
+\begin{itemize}
+\item If $20B\le W\le B\sqrt K$, put $y=W/B$. Then $K^{-1/2}\le\epsilon\le3/y\le 1/5$ for large $K$. By \eqref{eq:alon}, the ratio of the rank lower bound to $W/\log W$ is bounded below by a positive constant times
+\[
+ \frac{\log K}{B}\,\frac{y}{\log y}\,\log W ,
+\]
+which diverges uniformly in this interval.
+\item If $B\sqrt K\le W\le K^{3/4}$, the trace bound is $\gg K$, whereas $W/\log W=o(K)$.
+\item If $K^{3/4}\le W\le(1-\eta)K\log K$, the trace bound is $(1-o(1))K$, whereas $W/\log W\le(1-\eta+o(1))K$.
+\end{itemize}
+These intervals are impossible for large $N$. In the remaining large-step regime, use $\eta=1/2$ in the resulting cutoff: $W\ge\frac12K\log K$ makes \eqref{eq:eps} $O(1/K)$, so the trace bound gives $\omega(Q)\ge K-O(1)$.
+
+\section{Comparison with the benchmark}
+It remains to exclude $W<20B$ for a counterexample, including $Q=1$. Here $q$ is polynomially bounded in $N$. If $R$ is the number of unit square roots of $a$ modulo $q$, the root interval has length at most $\sqrt{qM}$ and hence
+\[
+ K\le R\sqrt{N/q}+R.
+\]
+Chinese remaindering gives $R=N^{o(1)}$ uniformly in this range by the same factorial estimate. The local factors of $R/\sqrt q$ maximize uniquely at $q=24$: the factors at $2$ and $3$ peak at $2^3$ and $3$, respectively, and every prime $p\ge5$ contributes a factor at most $2/\sqrt p$ if present. For $q\ne24$, the product is at most $\sqrt{32/15}$, strictly below $\sqrt{8/3}$, the leading coefficient of $Q_{24}(N)$, obtained by counting residues $1,5$ modulo $6$ up to $\sqrt{24N-23}$. For $q=24$ only the class $1$ can give squares. Its nonnegative roots are $1,5$ modulo $6$; the minimum squared span of $k$ consecutive roots starts at $1$. Indeed within each starting parity the root gap is fixed and the squared span grows with the starting root; for odd $k$ the two gaps are equal, and for $k=2s$ the squared span starting at $5$ exceeds the one at $1$ by $24(s-1)$. Thus $q=24$ cannot beat the benchmark.
+
+Finally strip the largest common square factor from a nonprimitive progression. If the remaining $\gcd$ is squarefree $g>1$, the square hits are all in one index class modulo $g$. On that class, division by $g^2$ gives a primitive progression of length at most $N$ with the same $K$ hits and step dividing $q$. It still beats its own $Q_{24}$ by monotonicity, and its length tends to infinity with $K$. This transfers the lower bounds to the original step.
+
+\begin{thebibliography}{9}
+\bibitem{GJX} E. Gonz\'alez-Jim\'enez and X. Xarles, \href{https://doi.org/10.1112/S1461157013000259}{On a conjecture of Rudin on squares in arithmetic progressions}, LMS J. Comput. Math. \textbf{17} (2014), 58--76.
+\bibitem{Alon} N. Alon, \href{https://doi.org/10.1017/S0963548307008917}{Perturbed identity matrices have high rank: proof and applications}, Combin. Probab. Comput. \textbf{18} (2009), 3--15.
+\end{thebibliography}
+\section*{AI Usage}
+OpenAI's Dot developed and checked the argument and drafted this note as part of OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+\end{document}
