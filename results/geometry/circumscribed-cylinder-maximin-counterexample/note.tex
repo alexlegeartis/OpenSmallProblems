@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={A Counterexample to the Ellipsoidal Bound for Circumscribed Cylinders},pdfauthor={Alexey Kravatskiy}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\title{A Counterexample to the Ellipsoidal Bound for Circumscribed Cylinders}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Martini and Mustafaev asked whether every origin-symmetric convex body has a direction in which the normalized circumscribed-cylinder volume is below the ellipsoidal value. A polytope in $\R^3$ disproves even the corresponding non-strict bound: its minimum over all directions is $77/50$, whereas the ellipsoidal value is $3/2$.
+\end{abstract}
+
+\section{Question and answer}
+For an origin-symmetric convex body $K\subset\R^n$, write $P_{u^\perp}K$ for its orthogonal projection and $\rho_K(u)=\max\{r:ru\in K\}$ for its radial function, for $|u|=1$. The statistic in Problem~2 of \cite{MM} is
+\[
+ F_K(u)=\frac{2\vol_{n-1}(P_{u^\perp}K)\rho_K(u)}{\vol_n(K)}.
+\]
+The length is the central chord, not the width perpendicular to $u^\perp$. This gives the least volume among possibly oblique circumscribed cylinders with generators parallel to $u$: the central chord bounds the generator length from below, and opposite supporting planes at $\pm\rho_K(u)u$ realize that length. The cited problem asks whether some direction gives a value strictly below the ball's value $2\kappa_{n-1}/\kappa_n$, where $\kappa_j$ denotes Euclidean unit ball volume. An ellipsoid itself already precludes a strict inequality for all bodies. Our example precludes even the non-strict bound. The later article \cite{MMZ}, immediately after equation (2), asks for the value of $\sup_K\min_u F_K(u)$; we give a lower bound, not its exact value.
+\begin{theorem}
+Let $K=\operatorname{conv}\bigl(\{\pm e_1,\pm e_2,\pm e_3\}\cup(4/7)[-1,1]^3\bigr)$. Then
+\[
+ \min_{|u|=1} F_K(u)=\frac{77}{50}>\frac32.
+\]
+\end{theorem}
+
+\section{Proof}
+Use $K_t=\operatorname{conv}(\{\pm e_i\}_{i=1}^3\cup t[-1,1]^3)$ with $t=4/7$ and let $s=(1-t)/t=3/4$. Let $N$ consist of the 24 vectors $\pm e_i\pm se_j$ with $i\ne j$ and independent signs. Then
+\[
+ K_t=\{z:v\cdot z\le 1\ \text{for all }v\in N\}.
+\]
+Indeed, all the listed generators satisfy the inequalities. In the chamber $z_1\ge z_2\ge z_3\ge0$, these inequalities reduce to $z_1+sz_2\le1$. Intersecting this halfspace with the chamber gives the simplex with vertices $0,e_1,t(1,1,0),t(1,1,1)$. They belong to $K_t$, with $t(1,1,0)$ the midpoint of two cube vertices. The other chambers follow by symmetry.
+
+The facet at $v=(1,s,0)$ is precisely the triangle with vertices $e_1,(t,t,t),(t,t,-t)$, as these are the only generators attaining $v\cdot z=1$. Its outward area vector is $t^2v$ by the cross product, and it forms a pyramid of volume $t^2/3$ with the origin. By symmetry and the halfspace description these are all 24 facets, so $\vol_3(K_t)=8t^2$. Cauchy's projection formula gives
+\[
+ \vol_2(P_{u^\perp}K_t)=\tfrac12 t^2\sum_{v\in N}|v\cdot u|.
+\]
+This formula also follows by summing projected facet areas: almost every point of the projection's interior is counted by exactly two facets.
+
+By symmetry and scaling the direction, write $x=(1,b,c)$ with $0\le c\le b\le1$ and $u=x/|x|$. The gauge of $x$ is $1+sb$, so $\rho_{K_t}(u)=|x|/(1+sb)$. The four absolute values from one ordered pair $i\ne j$ sum to $4\max(x_i,sx_j)$. Hence
+\[
+ \frac{F_{K_t}(u)}2=
+ \frac{\sum_{i\ne j}\max(x_i,sx_j)}{4(1+sb)}.
+\]
+For fixed $b$ the numerator is nondecreasing in $c$, so it suffices to take $c=0$. The numerator then equals $2+\max(b,s)+b+s+sb$. For $b\le s$ the ratio is $(1+s)(2+b)/[4(1+sb)]$ and is decreasing because $1-2s<0$. For $b\ge s$ it is $(2+s)(1+b)/[4(1+sb)]$ and is increasing because $1-s>0$. Its minimum occurs at $b=s$ and equals
+\[
+ \frac{F_{K_t}((1,s,0)/\sqrt{1+s^2})}{2}
+ =\frac{(2+s)(1+s)}{4(1+s^2)}=\frac{77}{100}.
+\]
+The unit ball in dimension three gives $2\kappa_2/\kappa_3=3/2$.
+
+\begin{thebibliography}{9}
+\bibitem{MM} H. Martini and Z. Mustafaev, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/87738?download.pdf=\#page=5}{On unit balls and isoperimetrices in normed spaces}, Colloq. Math. \textbf{127} (2012), 133--142, Problem~2.
+\bibitem{MMZ} H. Martini, Z. Mustafaev, and S. M. Zarbaliev, \href{https://doi.org/10.1007/s00010-024-01109-6}{Some new minimax inequalities for centered convex bodies}, Aequationes Math. \textbf{99} (2025), 1143--1152.
+\end{thebibliography}
+\section*{AI Usage}
+OpenAI's Dot found the candidate, developed and independently checked the proof, and drafted this note as part of OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+\end{document}

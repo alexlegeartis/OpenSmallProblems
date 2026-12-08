@@ -58,5 +58,6 @@
   "green69-implies-big-line-big-clique": "Reduction",
   "rectangle-ramsey-gyarfas-lehel": "Reduction",
   "dynamical-lang-implies-elliptic-lang": "Reduction",
-  "abc-square-implies-brocard-ramanujan": "Reduction"
+  "abc-square-implies-brocard-ramanujan": "Reduction",
+  "circumscribed-cylinder-maximin-counterexample": "Refutation"
 }
