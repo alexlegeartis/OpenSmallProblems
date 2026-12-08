@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tv}{\operatorname{Tv}}
+\title{A three-quarter logarithmic rate for Tverberg partitions of arbitrary order}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the large-order growth bound for the number of affine Tverberg partitions. For the minimum $T_r(d)$ at the Tverberg threshold, the logarithm of the exponential rate in $d$ is at least $(3/4-o(1))r\log r$ as $r$ tends to infinity through all integers. The proof uses small balanced triangulations of cyclic lens-space covers as four-slot constraint blocks and applies the Blagojevi\'c--Blagojevi\'c incidence argument to a simplicial source mapping to the label join.
+\end{abstract}
+
+\section{Statement}
+Set $N=(r-1)(d+1)$. For an affine map $a:\Delta_N\to\R^d$, let $\Tv(a)$ count unordered partitions of all its vertices into $r$ nonempty parts with intersecting image convex hulls, and let $T_r(d)$ be the minimum of $\Tv(a)$. Sierksma's 1979 conjecture predicts $T_r(d)=((r-1)!)^d$; see \cite[Conjecture~1.2 and Fig.~1]{BB}. The lower bound of Blagojevi\'c and Blagojevi\'c for all orders has leading logarithmic rate $(1/2+o(1))r\log r$ in the large-order limit \cite[Corollary~1.6]{BB}. We increase the leading coefficient to $3/4$.
+
+\begin{theorem}\label{thm:main}
+Let $r\ge4$, $d\ge1$, and let $3\le p<r$ be an odd prime. Put $s=r-p$. For any $1\le q<p$, let $S(p,q)$ be the sum of the positive continued-fraction quotients of $p/q$. Every affine $a:\Delta_N\to\R^d$ satisfies
+\begin{equation}\label{eq:finite}
+ \Tv(a)\ \ge\ \frac{p}{r!}
+ \left(\max\!\left\{1,\frac{p^3}{24^2S(p,q)}\right\}\right)^{
+   \max\{0,\lfloor(N+1)/4\rfloor-s(d+1)\}} .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:rate}
+ \liminf_{r\to\infty}\frac{1}{r\log r}
+ \left(\liminf_{d\to\infty}\frac{\log T_r(d)}{d}\right)\ge\frac34.
+\end{equation}
+\end{theorem}
+This is an affine lower bound. The order of the two limits in \eqref{eq:rate} matters, and the exact Sierksma bound remains open in general.
+
+\section{The incidence argument with a simplicial source}
+Let $G=\Z/p$ rotate $p$ labels and fix the other $s$ labels. The label join $\mathcal K=[r]^{*(N+1)}$ has one slot for each input vertex. A box is a choice, at each slot, of a nonempty union of $G$-orbits. Given an equivariant simplicial map $\phi:X\to\mathcal K$, for any box $U$ let $X_U$ be the subcomplex on source vertices whose labels and slots lie in $U$.
+
+We use the following source form of the incidence criterion. If $X$ is homologically $(N-1)$-connected over $\Fp$ and all $X_U$ are homologically $(N-2)$-connected, some source face maps to a Tverberg face for $a$. Here and below, homological $j$-connectivity means vanishing reduced homology through degree $j$. We give the verification because $\phi$ need not be injective.
+
+Put $E=W_r^{\oplus(d+1)}$, where $W_r=\{z\in\R^r:\sum_i z_i=0\}$, so $\dim E=N$. A source vertex mapped to label $i$ in slot $j$ receives the vector
+\[
+ A(j,i)=(e_i-\mathbf1/r)\otimes(1,a(e_j)) .
+\]
+Extend this test map affinely on each source simplex. For an affine $a$, a zero in a simplex is exactly a common image point of its labeled faces: equality of the first-coordinate masses forces each mass to be $1/r$, and equality of the remaining columns forces equal barycenters \cite[Lemmas~2.3, 2.5 and 2.6]{BB}. For $y\in S(E)$ let $U_y$ consist of the label-slot pairs whose test-vector inner product with $y$ is nonpositive. The test vectors sum to zero within each slot, so the list is nonempty. If $y$ is $G$-fixed, the inner product is constant on each orbit, so $U_y$ is a box.
+
+Suppose no source face gives a zero. Define the compact incidence space
+\[
+ T=\{(y,x)\in S(E)\times X:
+       \langle y,A(\phi(v))\rangle\le0
+       \text{ for each vertex }v\text{ in the support of }x\}.
+\]
+Equivalently it is a finite union of closed simplices times closed hemisphere intersections. Let $\pi_1,\pi_2$ be its projections. At each $x$, its supporting simplex's test hull avoids zero, so there is a strictly negative separator $y_0$. Normalized linear interpolation to $y_0$ contracts the hemisphere intersection: the path cannot hit zero, as $-y_0$ is not in that intersection. Thus $\pi_2$ is surjective with contractible fibers. The equivariant Vietoris--Begle lemma \cite[Lemma~3.5]{BB} gives an isomorphism in Borel cohomology. The connectivity of $X$ gives an isomorphism $H^{N-1}(BG)\to H_G^{N-1}(X)$ by applying the same lemma to $X\to\{*\}$. Hence $H^{N-1}(BG)\to H_G^{N-1}(T)$ is also an isomorphism. Coefficients are $\Fp$ throughout.
+
+Write $S_0=S(E^G)$ and $m=\dim S_0=s(d+1)-1\ge1$. The normal representation is $W_p^{\oplus(d+1)}$. Its Euler class $e\in H^{N-1-m}(BG)$ is nonzero: up to orientation it is $\bigl(((p-1)/2)!\bigr)^{d+1}v^{(p-1)(d+1)/2}$, where $v\in H^2(BG;\Fp)$ generates the polynomial part. The equivariant Poincar\'e dual of a fixed point gives a class $\Theta\in H_G^{N-1}(S(E))$ which restricts to $e\times[S_0]^*$ \cite[Lemmas~3.4 and 3.7]{BB}. By the isomorphism just proved, $\pi_1^*\Theta$ is pulled back from some $\omega\in H^{N-1}(BG)$. Restrict to $T'=\pi_1^{-1}(S_0)$, and write $\rho:T'\to S_0$. We get
+\[
+ \rho_G^*(e\times[S_0]^*)=\rho_G^*(\omega\times1).
+\]
+Every fiber of $\rho$ is exactly $X_{U_y}$, including when $\phi$ identifies vertices in distinct simplices. It is nonempty and homologically $(N-2)$-connected. Equivariant Vietoris--Begle therefore makes $\rho_G^*$ injective in degree $N-1$. But $e\times[S_0]^*$ is nonzero and lies in a different K\"unneth summand from $\omega\times1$. This contradiction proves the source form of the criterion.
+
+\section{Four-slot blocks}
+By Lackenby and Purcell \cite[Theorem~1.1]{LP}, the lens space $L(p,q)$ has a generalized triangulation with at most $S(p,q)$ tetrahedra. Lift it to the universal $S^3$ with its free $G$-action and take two equivariant barycentric subdivisions. The first makes each simplex embedded: vertices in a subdivided simplex have different original face ranks and identifications preserve ranks. There can still be parallel faces, but the second subdivision is the genuine face-poset triangulation. The resulting balanced simplicial sphere $D$ has at most $24^2pS(p,q)$ tetrahedra, with its four colors given by the last subdivision ranks. The deck group preserves the colors. At every vertex orbit, label one representative $0\in G$ and its translate by $g$ with $g$. Sending each vertex to its finite label in its color slot gives an equivariant map with at most $24^2pS(p,q)$ all-finite full words.
+
+Add to every color one vertex for each fixed label. Its faces are original faces of $D$ together with any choice of at most one fixed vertex on each unused color. The result $\widehat D$ is pure, and every simplex extends to a full assignment. Its box restrictions are Cohen--Macaulay of dimension 3 over $\Fp$, as follows.
+
+A balanced Cohen--Macaulay complex stays Cohen--Macaulay after deleting a whole color. Indeed, in the pair $(L,L')$ of the link of a retained simplex and its rank deletion, relative chains split over the removed vertices, with each summand equal to the cone on its link relative to its link. No face contains two removed vertices. If $L$ has dimension $D_0$, its relative homology therefore vanishes below $D_0$; the long exact sequence gives reduced homology of $L'$ vanishing below $D_0-1$. Purity follows by extending retained faces to full facets, and the argument applies in every link. Iterate to select any subset of colors.
+
+The sphere $D$ is Cohen--Macaulay. In a box, retain exactly the finite colors where the whole finite orbit is enabled. Join this rank selection with the nonempty discrete sets of permitted fixed vertices on the other colors (the empty rank selection is the join unit). Joins preserve Cohen--Macaulayness by the reduced join K\"unneth formula in all links. On each finite-enabled color, add its allowed optional fixed vertices one at a time. Each is a cone on the previous full rank deletion. In links not using that rank, this attaches a cone over a Cohen--Macaulay subcomplex of codimension one, so Mayer--Vietoris preserves the required homology vanishing. Links containing the new vertex are links of the rank-deleted base, and old links using the same rank are unchanged. Purity persists because each facet of the base has all other colors. This proves the box claim, also for the unrestricted block.
+
+Use $h=\lfloor(N+1)/4\rfloor$ copies of $\widehat D$ and unrestricted discrete sets of $r$ labels on the leftover slots, taking their join as $X$. Its box restrictions are joins of the corresponding restrictions. The join homology formula makes both $X$ and those restrictions homologically $(N-1)$-connected. The incidence criterion thus applies.
+
+\section{Counting and the asymptotic rate}
+Shift the finite labels independently in each slot, always fixing the other labels. This commutes with $G$ and does not change which source vertices appear in any box pullback. For each shift the criterion yields a labeled Tverberg face, which can be extended to a full assignment by purity without losing its common point. Its $p$ cyclic translates are distinct compatible ordered partitions since every part is nonempty.
+
+For a generic affine input, every Tverberg part has size at most $d+1$. Indeed, if an oversized part occurred, Carath\'eodory's theorem at the common point would give disjoint supports of size at most $d+1$ using fewer than $N+1$ vertices. Their affine-span codimensions would sum to more than $d$, which precludes intersection in strong general position \cite[discussion preceding Theorem~1.4]{BB}. The $s$ fixed-label parts therefore contaminate at most $s(d+1)$ blocks. A prescribed ordered partition has, on an all-finite block, compatibility probability at most $24^2S(p,q)/p^3$, by uniform independent shifts and the count of full words. Ignoring contaminated blocks and leftover slots, the expected number of compatible ordered partitions is at most
+\[
+ r!\Tv(a)\left(\min\{1,24^2S(p,q)/p^3\}\right)^{\max\{0,h-s(d+1)\}},
+\]
+and is at least $p$. This proves \eqref{eq:finite} in general position. It passes to any affine input by a generic approximation: pass to a subsequence on which the finite list of partitions is fixed, then use compactness of the faces to retain each common image point.
+
+For any large prime $p$ some $q$ has $S(p,q)=O((\log p)^2)$. If a quotient of $q/p$ is at least $B$, the preceding convergent $a/b$, including $0/1$, satisfies $1\le b<p$ and $0<|qb-pa|\le p/(Bb)$. For fixed $b$, multiplication by $b$ permutes residues modulo $p$, so at most $2p/(Bb)$ choices of $q$ are excluded. Their total over $b$ is at most $2p(1+\log p)/B$. Taking $B=\lceil8(1+\log p)\rceil$ leaves a choice of $q$; denominators grow at least as Fibonacci numbers, so there are $O(\log p)$ quotients. The positive list of quotients agrees for $p/q$ and $q/p$.
+
+Now use the largest prime strictly below $r$. The prime number theorem gives $p=r-o(r)$ and $s=o(r)$. First taking the lower exponential rate in $d$ in \eqref{eq:finite} gives
+\[
+ \left(\frac{r-1}{4}-s\right)_+
+ \bigl(3\log p-O(\log\log p)\bigr)
+ = (3/4-o(1))r\log r.
+\]
+This proves \eqref{eq:rate}.
+
+\section*{AI Usage}
+This note is part of OpenSmallProblems. OpenAI's Dot identified the counting approach, developed and checked the argument, and helped prepare the manuscript. Alexey Kravatskiy directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{BB} M.~Blagojevi\'c and P.~V.~M.~Blagojevi\'c.
+The number of Tverberg partitions beyond prime powers.
+\href{https://arxiv.org/abs/2610.32086v1}{arXiv:2610.32086v1}, October 2026.
+
+\bibitem{LP} M.~Lackenby and J.~S.~Purcell.
+The triangulation complexity of elliptic and sol 3-manifolds.
+\emph{Mathematische Annalen} \textbf{390} (2024), 1623--1667.
+\href{https://doi.org/10.1007/s00208-023-02790-9}{doi:10.1007/s00208-023-02790-9}.
+\end{thebibliography}
+\end{document}
+

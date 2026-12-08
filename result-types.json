@@ -86,5 +86,6 @@
   "vojta-cilleruelo-granville-short-arcs": "Reduction",
   "css-weighted-tetrahedron-projections": "Refutation",
   "sierksma-prime-logarithmic-bound": "Proof",
-  "abc-square-implies-primitive-jesmanowicz": "Reduction"
+  "abc-square-implies-primitive-jesmanowicz": "Reduction",
+  "sierksma-all-orders-affine-bound": "Proof"
 }
