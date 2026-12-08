@@ -7,7 +7,8 @@ distinct distances to the other vertices?
 
 **Answer.** Yes, and a regular decagon shows the bound is sharp. This is the
 ten-vertex case of Erdős's [pinned-distance conjecture, #982](https://www.erdosproblems.com/982),
-for arbitrary real coordinates. The general conjecture remains open.
+for arbitrary real coordinates. The same exact value holds for eleven
+vertices. The general conjecture remains open.
 
 ## Geometric constraints
 
@@ -89,6 +90,14 @@ of precision, or external data. The last column excludes a
 counterexample in both cap configurations. The five chord lengths
 of a regular decagon, corresponding to step sizes $1$ through $5$,
 show sharpness.
+
+**Corollary (eleven vertices).** Any ten vertices of a strictly
+convex eleven-gon are again in strictly convex position. Their
+five-distance vertex retains those distances in the full polygon.
+A regular eleven-gon has exactly five chord lengths, since a step
+of size $j$ gives the same length as a step of size $11-j$.
+Thus $f_{\rm conv}(10)=f_{\rm conv}(11)=5$. The Lean replay for this
+note covers the decagon theorem and its sharpness.
 
 ## AI Usage
 

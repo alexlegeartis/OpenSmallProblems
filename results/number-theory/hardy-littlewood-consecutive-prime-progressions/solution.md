@@ -20,10 +20,12 @@ $$
 For $k=3$, $\mathfrak C_3=2C_2$, where
 $C_2=\prod_{\ell>2}(1-1/(\ell-1)^2)$. The number of ties of successive
 gaps with common gap at most $T\log x$ is therefore asymptotic to
-$C_2(1-e^{-2T})x/\log^2 x$ for fixed $T>0$. This gives infinitely many
-progressions of every fixed length, conditionally answering
-[Erdős #141](https://www.erdosproblems.com/141). We also obtain both
-half-density statements in [Erdős #218](https://www.erdosproblems.com/218).
+$C_2(1-e^{-2T})x/\log^2 x$ for fixed $T>0$. For
+[Erdős #141](https://www.erdosproblems.com/141), Schinzel and
+Sierpiński [5, $C_1$ and $C_{1.4}$] already derived existence
+from Hypothesis H. The result here is the frequency in a prescribed
+logarithmic window. We also obtain both half-density statements in
+[Erdős #218](https://www.erdosproblems.com/218).
 
 ## Uniform hypothesis
 
@@ -120,3 +122,4 @@ error term [2] or an untruncated asymptotic for ties.
 2. W. D. Banks, [On ratios of consecutive prime gaps](https://doi.org/10.5281/zenodo.8174512), *Integers* **23** (2023), A50.
 3. P. Erdős, [On some of my problems in number theory I would most like to see solved](https://static.renyi.hu/~p_erdos/1985-17.pdf) (1985).
 4. J. Pintz, [Polignac numbers, conjectures of Erdős on gaps between primes, arithmetic progressions in primes, and the bounded gap conjecture](https://arxiv.org/abs/1305.6289) (2013).
+5. A. Schinzel and W. Sierpiński, [Sur certaines hypothèses concernant les nombres premiers](https://doi.org/10.4064/aa-4-3-185-208), *Acta Arith.* **4** (1958), 185–208.
