@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Vojta's Conjecture Implies Erdos's Gap Conjecture for Powerful Numbers},
+  pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\rad}{rad}
+\title{Vojta's Conjecture Implies Erd\H{o}s's\\ Gap Conjecture for Powerful Numbers}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s conjectured that the gap from the first to the third of any three consecutive powerful numbers exceeds a fixed positive power of the first. We prove this from Vojta's truncated counting conjecture. The conjectural inequality for five lines in the projective plane reduces the problem to finitely many curves. A height estimate on each curve yields the full gap bound, without any assumption of equal spacing.
+\end{abstract}
+
+A positive integer is \emph{powerful} if each of its prime divisors occurs to exponent at least two. Writing the sequence of such integers as $u_1<u_2<\cdots$, Erd\H{o}s~\cite[p.~31]{erdos} conjectured in 1976 that there is a fixed $\eta>0$ such that $u_{k+2}-u_k>u_k^\eta$ for all $k$. Under the ordinary $abc$ conjecture, Chan proves a square-root-scale exponent for equally spaced triples~\cite[Theorem~7]{ap} and recalls the resulting finiteness statement for triples of consecutive integers~\cite{consecutive}. Our result treats all gap ratios, using Vojta's stronger conjecture. It does not exclude every triple of consecutive powerful integers.
+
+\begin{theorem}
+Assume the rational-point case of Vojta's truncated counting conjecture~\cite[Conjecture~2.3]{vojta}. There exist $C,\eta>0$ such that $c-a\ge Cc^\eta$ for every triple of positive powerful integers $a<b<c$. Consequently Erd\H{o}s's gap conjecture holds.
+\end{theorem}
+
+\begin{proof}
+For a smooth projective variety $X/\mathbb Q$, a reduced normal crossings divisor $D$, an ample bundle $A$ and $\epsilon>0$, the assumed inequality is
+\begin{equation}\label{eq:vojta}
+ h_{K_X+D}(P)\le N^{(1)}(D,P)+\epsilon h_A(P)+O(1)
+\end{equation}
+on rational points outside a proper Zariski-closed set. This is \cite[(2.3.1)]{vojta} with the archimedean place omitted from the counting function and the discriminant term zero. The truncated count counts each finite prime of incidence with $D$ once. Since $N^{(1)}\le N=h_D-m_\infty+O(1)$, the same assumption also gives
+\begin{equation}\label{eq:proximity}
+ m_\infty(D,P)+h_{K_X}(P)\le \epsilon h_A(P)+O(1).
+\end{equation}
+Vojta's bounded-degree conjecture~\cite[Conjecture~2.1]{vojta} implies the full truncated conjecture by~\cite[Theorem~3.1]{vojta}.
+
+\paragraph{Five lines.}
+Put $H=c-a$, $g=\gcd(a,b,c)$, $P=[a:b:c]$ and $P_0=[1:1:1]$. On $\mathbb P^2$ take the divisor
+\[
+ XYZ(X+Y-2Z)(X+2Y-3Z)=0 .
+\]
+The last two lines meet at $P_0$ off the coordinate lines, and neither passes through a coordinate vertex. Thus no three lines concur and $D$ is simple normal crossings. Also $K_X+D=\mathcal O(2)$. The two linear forms evaluated at $(a,b,c)$, denoted by $L_1,L_2$, are nonzero and satisfy $|L_1|\le 2H$, $|L_2|\le 3H$. In the primitive coordinates $(a/g,b/g,c/g)$,
+\[
+\begin{aligned}
+ N^{(1)}(D,P)
+ &\le \log\rad\big((a/g)(b/g)(c/g)(L_1/g)(L_2/g)\big)+O(1)\\
+ &\le \tfrac32\log c+2\log H-2\log g+O(1),
+\end{aligned}
+\]
+since $\rad(abc)\le\sqrt{abc}$. Here the radical is the product of the distinct prime divisors of a nonzero integer. Taking $A=\mathcal O(1)$ in \eqref{eq:vojta} gives
+\[
+ 2\log H\ge (\tfrac12-\epsilon)\log c+\epsilon\log g-O(1).
+\]
+Fixing $\epsilon=1/8$, it remains to treat points on finitely many curves and finitely many isolated points.
+
+\paragraph{The branches over the diagonal.}
+Only components through $P_0$ matter: if $H/c\to 0$, then $(a/c,b/c)\to(1,1)$. Every fixed projective point other than $P_0$ that represents a strict triple gives a linear bound in $c$. Components not defined over $\mathbb Q$ have rational points only in their finite intersections with distinct Galois conjugates. Normalize each remaining geometrically irreducible curve, $\nu:\widetilde C\to C$. Away from the finitely many singular image points, rational points lift rationally. By compactness of $\widetilde C(\mathbb R)$, for small enough $H/c$ these lifts lie near the finitely many real points $q$ over $P_0$. Let $z$ be a local parameter at $q$, and let $m_q$ be the lesser vanishing order there of
+\[
+ (Y-X)/Z\quad\text{and}\quad (Z-X)/Z
+\]
+pulled back to $\widetilde C$. Neither function is identically zero on a component supporting strict triples. The maximum of their absolute values at $P$ is $H/c$, so
+\begin{equation}\label{eq:branch}
+ \log(c/H)=m_q(-\log |z|)+O(1)
+\end{equation}
+near each branch.
+
+\paragraph{Positive genus.}
+Apply \eqref{eq:proximity} on $\widetilde C$ to $D=(\nu^{-1}(P_0))_{\mathrm{red}}$ and $A=\nu^*\mathcal O(1)$. The canonical height is bounded below because the canonical bundle is trivial in genus one and ample in higher genus. Near $q$ the proximity equals $-\log|z|+O(1)$, hence $-\log|z|\le\epsilon\log(c/g)+O(1)$ outside a finite set. Choose $\epsilon\le 1/(2\max_q m_q)$ and use \eqref{eq:branch}. This gives $H\gg_C c^{1/2}$, also at the finitely many omitted strict-triple points after reducing the constant.
+
+\paragraph{Genus zero, image not a line.}
+If there is a rational lift, $\widetilde C\simeq\mathbb P^1$ over $\mathbb Q$. Write $\nu=[F_0:F_1:F_2]$ using basepoint-free homogeneous binary forms of degree $e$. The irreducible binary form $Q_q$ defining the closed point of a real branch $q$ has degree $d=[\mathbb Q(q):\mathbb Q]$. Its $m_q$-th power divides both $F_1-F_0$ and $F_2-F_0$. These forms are not proportional, since the image is not a line. Hence $dm_q\le e-1$: if $dm_q=e$ both forms would be scalar multiples of $Q_q^{m_q}$.
+
+At a rational lift $t=[u:v]$ near $q$, use coprime integers $u,v$ and clear the denominators of $Q_q$ once. Then $|Q_q(u,v)|\ge1$, since a zero maps to $P_0$. The absolute value of $Q_q(u,v)/\max(|u|,|v|)^d$ is comparable to $|z(t)|$ near its simple zero at $q$. Thus $-\log|z(t)|\le dh(t)+O(1)$. Since $\log(c/g)=eh(t)+O(1)$, \eqref{eq:branch} yields
+\[
+ \log(c/H)\le (e-1)h(t)+O(1)
+       \le (1-1/e)\log c+O(1),
+\]
+giving $H\gg_C c^{1/e}$.
+
+\paragraph{Lines through $P_0$.}
+On a rational line supporting strict triples, $(a,b,c)=(a,a+ru,a+su)$ with fixed coprime integers $0<r<s$ and a positive integer $u$. Here $g=\gcd(a,u)$. Apply \eqref{eq:vojta} to $[a:u]\in\mathbb P^1$ and the four distinct points cut out by $A(A+rU)(A+sU)U=0$ in coordinates $[A:U]$. Their log canonical bundle has degree two; the height of $[a:u]$ is $\log(c/g)+O_{r,s}(1)$. Thus outside finitely many points
+\[
+ (2-\epsilon)\log(c/g)\le
+ \log\rad\big((a/g)(b/g)(c/g)(u/g)\big)+O(1).
+\]
+The radical of the first three factors is at most $(abc)^{1/2}/g$. Indeed, for $p\nmid g$ dividing the radical, powerfulness supplies exponent at least one on the right. For $p\mid g$, put $j=v_p(g)\ge2$; the right-hand exponent is at least $3j/2-j\ge1$. Since $\rad(u/g)\le u/g$, we obtain
+\[
+ \log u\ge (\tfrac12-\epsilon)\log c+\epsilon\log g-O(1).
+\]
+With $\epsilon=1/4$ this bounds $H=su$ by a positive power of $c$ from below.
+
+The minimum over the finitely many exponents is positive. A common constant yields the claimed bound. Shrink the exponent to absorb the constant at large $c$, and then further, if necessary, for the finitely many smaller triples, where $H\ge2$. This gives the strict inequality of Erd\H{o}s. No numerical exponent is extracted from the conjectural exceptional locus.
+\end{proof}
+
+\section*{AI Usage}
+OpenSmallProblems is a project in automated mathematical research. OpenAI's Dot identified this implication, developed and checked the proof, and drafted the note. Alexey Kravatskiy directs the project and curates the results.
+
+\begin{thebibliography}{9}
+\bibitem{erdos}
+P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1976-39.pdf#page=7}
+{Problems and results on number theoretic properties of consecutive integers and related questions},
+in \textit{Proceedings of the Fifth Manitoba Conference on Numerical Mathematics}, 1976, pp.~25--44.
+\bibitem{vojta}
+P.~Vojta, \href{https://arxiv.org/pdf/math/9806171#page=6}{A more general ABC conjecture},
+\textit{Int.\ Math.\ Res.\ Notices} (1998), no.~21, 1103--1116.
+\href{https://doi.org/10.1155/S1073792898000658}{doi:10.1155/S1073792898000658}.
+\bibitem{ap}
+T.~H.~Chan, \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf#page=3}
+{Arithmetic progressions among powerful numbers},
+\textit{J.\ Integer Seq.} \textbf{26} (2023), Article~23.1.1.
+\bibitem{consecutive}
+T.~H.~Chan, \href{https://math.colgate.edu/~integers/z7/z7.pdf}
+{A note on three consecutive powerful numbers},
+\textit{Integers} \textbf{25} (2025), Paper~A7.
+\end{thebibliography}
+\end{document}
+

@@ -78,5 +78,7 @@
   "koldobsky-discrete-slicing-linear": "Proof",
   "hilbert-eisenstein-zeta-residue": "Refutation",
   "elliott-halberstam-murty-murty": "Reduction",
-  "meyer-bounded-projection": "Proof"
+  "meyer-bounded-projection": "Proof",
+  "bezdek-litvak-vertex-index": "Proof",
+  "vojta-erdos-powerful-gap": "Reduction"
 }

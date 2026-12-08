@@ -49,5 +49,7 @@
   "koldobsky-discrete-slicing-linear": "Optimal order in all dimensions",
   "hilbert-eisenstein-zeta-residue": "Standard Eisenstein series at the principal cusp",
   "elliott-halberstam-murty-murty": "Leading asymptotic under Elliott–Halberstam",
-  "meyer-bounded-projection": "Sharp polynomial exponent; logarithmic gap remains"
+  "meyer-bounded-projection": "Sharp polynomial exponent; logarithmic gap remains",
+  "bezdek-litvak-vertex-index": "Improved unrestricted lower bound; exact conjecture open",
+  "vojta-erdos-powerful-gap": "Full positive-power gap under Vojta’s truncated conjecture"
 }
