@@ -25,5 +25,6 @@
   "fuglede-odd-prime-power-elimination": "external",
   "conway-thrackle-curvature-bound": "external",
   "barker-larman-even-period": "mathlib",
-  "erdos-matching-two-orders": "mathlib"
+  "erdos-matching-two-orders": "mathlib",
+  "frankl-regular-bipartite-graphs": "mathlib"
 }
