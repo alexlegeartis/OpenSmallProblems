@@ -21,5 +21,6 @@
   "lee-noel-disjoint-edge-threshold": "external",
   "erdos-912-factorial-exponents": "external",
   "borg-cross-intersecting-hereditary": "mathlib",
-  "pal-isominwidth-three": "external"
+  "pal-isominwidth-three": "external",
+  "fuglede-odd-prime-power-elimination": "external"
 }

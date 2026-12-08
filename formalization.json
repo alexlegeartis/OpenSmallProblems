@@ -149,5 +149,9 @@
   "pal-isominwidth-three": {
     "inputs": "Five classical inputs are explicit: [planar Pál (1921)](https://doi.org/10.1007/BF01458387), the Cauchy and Minkowski area identities, planar Steiner for a triangle, the elementary triangle determinant area, and unit coordinate-simplex volume.",
     "work": "[Lean checks the full three-dimensional volume lower bound](lean/README.md) for every compact convex body of minimum width at least w>0. It verifies the enclosing-ball contacts, disjoint frusta, opposite-edge cap volumes, overlap multiplicity and the 221-node exact interval certificate."
+  },
+  "fuglede-odd-prime-power-elimination": {
+    "inputs": "Theorem 1 and the full cyclic reduction use only Mathlib. The prime-power cardinality and small-prime-support corollaries take [Song–Wang, Theorem 1](https://arxiv.org/abs/2611.38476v1) as one explicit theorem parameter.",
+    "work": "[Lean checks the full result](lean/README.md): prime-power digit elimination for actual spectral pairs, injectivity on both sides, and exact cyclic reduction preserving both tilings and the full exponents of retained primes."
   }
 }
