@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\N}{\mathrm{N}}
+\hypersetup{pdftitle={Exact Renyi Radii for Locally Perfect Confusability Graphs},pdfauthor={Alexey Kravatskiy}}
+\title{Exact R\'enyi Radii for Locally Perfect Confusability Graphs}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any graph whose open neighborhoods induce perfect graphs, its minimum order-$\alpha$ Petz--R\'enyi information radius equals the logarithm of its fractional packing number for $1/2\le\alpha\le2$. In particular the minimum Holevo capacity and the two no-signalling simulation costs in the Duan--Winter chain coincide. The class includes all triangle-free graphs and all line graphs. The proof combines weighted neighborhood coloring and a Hilbert--Schmidt estimate.
+\end{abstract}
+
+\section{Result}
+Let $G$ be a nonempty finite simple graph. States $(\rho_i)_{i\in V(G)}$ are compatible with $G$ when their support projections $P_i$ satisfy $P_iP_j=0$ for distinct nonadjacent vertices. A state is a positive semidefinite matrix of trace one. For $0<\alpha\ne1$ and positive definite center $\sigma$, put
+\[
+ D_\alpha(\rho\Vert\sigma)=\frac{1}{\alpha-1}\log_2\tr(\rho^\alpha\sigma^{1-\alpha}).
+\]
+At $\alpha=1$ use quantum relative entropy. Write $\log_2\vartheta_\alpha(G)$ for the infimum of $\max_i D_\alpha(\rho_i\Vert\sigma)$ over compatible states and centers in any common finite dimension \cite{MD}. Write $A=\alpha^*(G)$ for the maximum of $\sum_i a_i$ subject to $a_i\ge0$ and $\sum_{i\in C}a_i\le1$ for every clique $C$.
+\begin{theorem}
+If the graph induced by each open neighborhood $\N(i)$ is perfect, then
+\[
+ \vartheta_\alpha(G)=A\qquad(1/2\le\alpha\le2).
+\]
+Consequently $C_{\min}(G)=S_{0,\mathrm{NS}}(G)=\log_2\Sigma(G)=\log_2 A$.
+\end{theorem}
+Here $C_{\min}$ is the least compatible Holevo capacity, $S_{0,\mathrm{NS}}$ the regularized graph-level no-signalling simulation cost, and $\Sigma$ the compatible single-letter simulation value. The last assertion follows from the Duan--Winter chain \cite{DW} and the endpoint identifications $\vartheta_1=2^{C_{\min}}$, $\vartheta_2=\Sigma$ \cite[Proposition 3.3]{MD}. The pentagon case was conjectured in \cite[Section V, after (53) of the preprint]{DW} and proved in \cite[Theorem 5.2]{MD}.
+
+\section{Proof}
+\paragraph{Local compression.}
+Take a rational optimal packing $(a_i)$ and any compatible projections. Every clique of $G[\N(i)]$ has weight at most $1-a_i$, since it can be enlarged by $i$. Choose an integer $M$ with all $Ma_i$ integral. Replicate each neighbor $j$ into a clique of $Ma_j$ twins (delete it if $Ma_j=0$). Lov\'asz's replication lemma \cite{Lov} gives a perfect graph, and its clique number is at most $M(1-a_i)$. Each class in a coloring with that many colors corresponds to an independent set of original neighbors, whose projections are mutually orthogonal. Summing the projection sums of the color classes and dividing by $M$ gives $\sum_{j\in\N(i)}a_jP_j\preceq(1-a_i)I$. Hence for $T=\sum_j a_jP_j$ we have $P_iTP_i\preceq P_i$.
+
+\paragraph{Hilbert--Schmidt estimate.}
+We extend the synthesis argument of \cite[Lemma 5.1]{MD} to the weights $a_i$. If $Y_i=P_iY_iP_i$, then cyclicity of trace and Cauchy--Schwarz give
+\[
+ |\tr(Y_i^*Y_j)|\le
+ \tfrac12\bigl(\|P_jY_i\|_2^2+\|Y_jP_i\|_2^2\bigr).
+\]
+Sum with coefficients $a_i a_j$. The bound on $P_iTP_i$ gives
+\[
+ \left\|\sum_i a_iY_i\right\|_2^2
+ \le \tfrac12\sum_i a_i\bigl(\tr(Y_i^*TY_i)+\tr(Y_iTY_i^*)\bigr)
+ \le\sum_i a_i\|Y_i\|_2^2.
+\]
+The adjoint of this synthesis map, for the weighted direct-sum norm on indices with $a_i>0$, is $X\mapsto(P_iXP_i)_i$. Thus $\sum_i a_i\|P_iXP_i\|_2^2\le\|X\|_2^2$. For $X=\sqrt{\sigma}$ some index of positive weight has $\|P_iXP_i\|_2^2\le 1/A$. Since $\sqrt{\rho_i}=P_i\sqrt{\rho_i}P_i$ and $\|\sqrt{\rho_i}\|_2=1$, we get
+\[
+ D_{1/2}(\rho_i\Vert\sigma)
+ =-2\log_2\tr(\sqrt{\rho_i}\sqrt{\sigma})
+ \ge -\log_2\|P_i\sqrt{\sigma}P_i\|_2^2
+ \ge\log_2 A.
+\]
+Monotonicity of the Petz divergence in its order gives the lower bound for every $\alpha\in[1/2,2]$.
+
+\paragraph{Matching classical channel.}
+Let $(w_C)$ be an optimal fractional clique cover, of total weight $A$ by linear programming duality, and let $s_i=\sum_{C\ni i}w_C\ge1$. Use the positive-weight cliques as output symbols and diagonal states $\sigma(C)=w_C/A$ and $\rho_i(C)=w_C\mathbf{1}_{i\in C}/s_i$. These states are compatible; the likelihood ratio is constant $A/s_i$ on the support of $\rho_i$. Every positive order therefore gives $D_\alpha(\rho_i\Vert\sigma)=\log_2(A/s_i)\le\log_2 A$. This proves equality.
+
+\paragraph{Examples.}
+Triangle-free graphs have independent neighborhoods. In the line graph of a simple graph, the neighbors of an edge form two cliques corresponding to its endpoints. The complement of their induced graph is bipartite, so the neighborhood is perfect by the perfect graph theorem \cite{Lov}. In particular $\vartheta_\alpha(C_{2k+1})=(2k+1)/2$ for $k\ge2$: half weight on each vertex attains this value, and summing the edge constraints proves optimality. The equalities concern the Duan--Winter quantities, not the Shannon capacity of the odd cycles.
+
+\begin{thebibliography}{9}
+\bibitem{DW} R. Duan and A. Winter, \href{https://arxiv.org/abs/1409.3426}{No-signalling-assisted zero-error capacity of quantum channels and an information theoretic interpretation of the Lov\'asz number}, IEEE Trans. Inform. Theory \textbf{62} (2016), 891--914.
+\bibitem{MD} N. Mghirbi and S. Douglas, \href{https://arxiv.org/html/2610.20775v1}{The Lov\'asz number is not alone: a continuum of R\'enyi points in the entanglement-assisted spectrum of graphs}, arXiv:2610.20775 (2026).
+\bibitem{Lov} L. Lov\'asz, \href{https://doi.org/10.1016/0012-365X(72)90006-4}{Normal hypergraphs and the perfect graph conjecture}, Discrete Math. \textbf{2} (1972), 253--267.
+\end{thebibliography}
+\section*{AI Usage}
+OpenAI's Dot developed and checked the weighted extension and drafted this note as part of OpenSmallProblems. Alexey Kravatskiy directs and curates the project.
+\end{document}

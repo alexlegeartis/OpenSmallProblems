@@ -59,5 +59,6 @@
   "rectangle-ramsey-gyarfas-lehel": "Reduction",
   "dynamical-lang-implies-elliptic-lang": "Reduction",
   "abc-square-implies-brocard-ramanujan": "Reduction",
-  "circumscribed-cylinder-maximin-counterexample": "Refutation"
+  "circumscribed-cylinder-maximin-counterexample": "Refutation",
+  "renyi-locally-perfect": "Proof"
 }

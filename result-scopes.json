@@ -29,5 +29,6 @@
   "rectangle-ramsey-gyarfas-lehel": "Bidirectional implication between the diagonal rectangle Ramsey and linear piercing conjectures",
   "dynamical-lang-implies-elliptic-lang": "Uniform over number fields of bounded degree",
   "abc-square-implies-brocard-ramanujan": "All integer solutions conditional on explicit abc",
-  "circumscribed-cylinder-maximin-counterexample": "3D counterexample to the ellipsoidal threshold"
+  "circumscribed-cylinder-maximin-counterexample": "3D counterexample to the ellipsoidal threshold",
+  "renyi-locally-perfect": "All locally perfect confusability graphs; Rényi orders 1/2 to 2"
 }
