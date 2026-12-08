@@ -60,5 +60,6 @@
   "dynamical-lang-implies-elliptic-lang": "Reduction",
   "abc-square-implies-brocard-ramanujan": "Reduction",
   "circumscribed-cylinder-maximin-counterexample": "Refutation",
-  "renyi-locally-perfect": "Proof"
+  "renyi-locally-perfect": "Proof",
+  "busemann-self-area-counterexample": "Refutation"
 }

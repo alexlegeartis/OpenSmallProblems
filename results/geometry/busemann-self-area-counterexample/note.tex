@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\F}{\mathcal F}
+\title{The Busemann Area of a Normed Unit Sphere near the Euclidean Ball}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\hypersetup{pdftitle={The Busemann Area of a Normed Unit Sphere near the Euclidean Ball},pdfauthor={Alexey Kravatskiy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove the conjecture that the Busemann area of a normed unit sphere is at least that of a Euclidean sphere for every dimension $n\ge3$. In dimension three an arbitrarily small, smooth, origin-symmetric perturbation in a spherical harmonic of degree six has Busemann area less than $4\pi$. We compute the second variation in all dimensions. In dimension three, degree six is the only decreasing harmonic mode; in dimensions $n\ge4$, the ball is a strict $C^2$ local minimizer modulo linear transformations.
+\end{abstract}
+
+\section{The conjecture}
+For an origin-symmetric convex body $K\subset\mathbb R^n$ with interior, take $K$ as the unit ball of its Minkowski norm. Write $\kappa_j$ for the Euclidean volume of the unit $j$-ball. The Busemann area of its own boundary is
+\begin{equation}
+ \A(K)=\int_{\partial K}\frac{\kappa_{n-1}}
+ {\operatorname{vol}_{n-1}(K\cap\nu(x)^\perp)}\,dS(x). \label{eq:area}
+\end{equation}
+Here $dS$ and $\nu$ are the Euclidean area measure and unit normal. The denominator is the volume of the unit ball of the induced norm on the tangent space. The norm in the area definition changes with the surface; this is not an isoperimetric problem in a fixed norm. The Euclidean ball has $\A=n\kappa_n$, and linear equivalence preserves $\A$ because it is an isometry between the respective normed spaces.
+
+The proposed inequality $\A(K)\ge n\kappa_n$ for $n\ge3$ appears in \cite[\S6.2]{AT} and is stated as Conjecture~9 in \cite{MM}.
+\begin{theorem}\label{thm:counterexample}
+In $\mathbb R^3$ let $K_t$ have radial function
+\[
+ \rho_t(u)=1+tP_6(u_3),\qquad
+ P_6(z)=\frac{231z^6-315z^4+105z^2-5}{16}.
+\]
+For sufficiently small $|t|$, the body is smooth, strictly convex and origin-symmetric, and
+\[
+ \A(K_t)=4\pi-\frac{231\pi}{208}\,t^2+O(t^3).
+\]
+Thus $\A(K_t)<4\pi$ for all sufficiently small nonzero $t$. The companion exact interval certificate verifies the explicit choice $t=-1/25$ and gives $\A(K_{-1/25})<(9997/10000)\,4\pi$.
+\end{theorem}
+\begin{theorem}\label{thm:local}
+On even radial perturbations the kernel of the second variation at the Euclidean ball consists precisely of degrees $0$ and $2$. In dimension three its only negative eigenspace is degree $6$, of dimension $13$. In dimensions $n\ge4$ the other even harmonic modes all have positive second variation. Moreover, in these dimensions, in a $C^2$ neighborhood of the ball, $\A(K)\ge n\kappa_n$ with equality exactly for ellipsoids.
+\end{theorem}
+
+\section{A uniform quadratic expansion}
+Let $m=n-1$, and let $du$ denote Euclidean surface measure on $\mathbb S^m$. The normalized Funk transform $\F g(v)$ averages $g$ over the equator $\mathbb S^m\cap v^\perp$. It preserves integrals and is an $L^2$ contraction by rotation invariance and Jensen's inequality. It commutes with rotations and their infinitesimal generators. Writing the squared gradient norm as the sum of squares of rotation derivatives shows that it is also an $H^1$ contraction. The same derivatives control the $C^2$ norm, on which $\F$ is bounded.
+
+Write $\rho=1+f$ and $\delta=\|f\|_{C^2}$. If $\delta$ is small and $f$ is even, this radial function defines a strictly convex symmetric body: the transverse Hessian of its homogeneous gauge $|x|/\rho(x/|x|)$ stays positive, as at the Euclidean ball. The radial graph has Euclidean surface Jacobian $J$ and normal $\nu$ given by
+\[
+ J=\rho^m\sqrt{1+|\nabla\log\rho|^2},\qquad
+ \nu=\frac{u-\nabla\log\rho}{\sqrt{1+|\nabla\log\rho|^2}}.
+\]
+Polar coordinates in the central section give $\operatorname{vol}_m(K\cap v^\perp)=\kappa_m\F(\rho^m)(v)$. Consequently $\A(K)=\int J/[\F(\rho^m)\circ\nu]\,du$. With $b=\binom m2$, the numerator and denominator expand as
+\begin{align*}
+ J &= 1+mf+bf^2+\tfrac12|\nabla f|^2+R_J,\\
+ \F(\rho^m)\circ\nu&=1+m\F f+b\F(f^2)-m\langle\nabla\F f,\nabla f\rangle+R_D,
+\end{align*}
+where $\|R_J\|_1+\|R_D\|_1\le C_n\delta\|f\|_{H^1}^2$.
+
+Here are details of the denominator estimate. The geodesic displacement $w$ from $u$ to $\nu(u)$ equals $-\arctan(|\nabla f|/(1+f))\,\nabla f/|\nabla f|$, with zero at $\nabla f=0$. Hence $|w|\le C|\nabla f|$ and $|w+\nabla f|\le C\delta|\nabla f|$. Taylor's formula for $\F f$ along $w$ has the required integrated error by the $C^2$ and $H^1$ bounds on $\F$. The maps $u\mapsto\exp_u(sw(u))$, $0\le s\le1$, are uniformly $C^1$-close to identity. Differentiating along this path and changing variables gives
+\[
+ \|\F(f^2)\circ\nu-\F(f^2)\|_1
+ \le C_n\|\nabla f\|_2 \|\nabla\F(f^2)\|_2
+ \le C_n\delta\|\nabla f\|_2^2.
+\]
+The pointwise remainder in the expansion of $(1+f)^m$ is bounded by $C_n\delta f^2$. Positivity and integral preservation of $\F$, followed by the bounded Jacobian for $\nu$, give the remaining error estimate. The estimate for $J$ follows directly from its formula.
+
+Both numerator and denominator differ uniformly from one by $O_n(\delta)$. Their first-order terms have size $O_n(\|f\|_2)$ in $L^2$, while their second-order remainders have size $O_n(\|f\|_{H^1}^2)$ in $L^1$. Thus in expanding the reciprocal and the product, replacing a factor by its linear part in the quadratic products costs at most $C_n\delta\|f\|_{H^1}^2$. The integral of the first variation cancels, and so does that of $bf^2-b\F(f^2)$. This yields
+\begin{equation}
+ \A(K)=n\kappa_n+\Q(f)+O_n(\delta\|f\|_{H^1}^2),\qquad
+ \Q(f)=\tfrac12\|\nabla f\|_2^2
+ +m\langle\nabla\F f,\nabla f\rangle
+ +m^2(\|\F f\|_2^2-\langle f,\F f\rangle).
+ \label{eq:Q}
+\end{equation}
+
+\section{Harmonic signs and affine normalization}
+On degree $\ell$, the Laplacian eigenvalue is $L_\ell=\ell(\ell+m-1)$ for $-\Delta$. The Funk--Hecke formula gives the eigenvalue of the equatorial average, by evaluating the normalized zonal Gegenbauer polynomial at zero. For even degrees,
+\[
+ \lambda_{2k}=(-1)^k\frac{(2k-1)!!}{m(m+2)\cdots(m+2k-2)},\qquad \lambda_0=1.
+\]
+The ratio follows by comparing the coefficient of $z^{2k}$ at $x=0$ and at $x=1$ in the Gegenbauer generating function $(1-2xz+z^2)^{-(m-1)/2}$. The coefficient of the squared $L^2$ norm of each degree in $\Q$ is therefore
+\begin{equation}
+ c_\ell=\frac{L_\ell}{2}+m(L_\ell-m)\lambda_\ell+m^2\lambda_\ell^2. \label{eq:symbol}
+\end{equation}
+The degree-zero and degree-two coefficients vanish. For $\ell\ge4$, a positive $\lambda_\ell$ gives a positive coefficient. For negative $\lambda_\ell$, write
+$c_\ell=(1/2+m\lambda_\ell)L_\ell+m^2(\lambda_\ell^2-\lambda_\ell)$.
+
+For $m=2$, $\lambda_6=-5/16$, giving $c_6=-231/64$. The magnitudes of the $\lambda_{2k}$ decrease with $k$, and $2|\lambda_{10}|=126/256<1/2$. Thus all other even degrees $\ell\ge4$ are positive. Since $\int_{\mathbb S^2}P_6(u_3)^2du=4\pi/13$, equation~\eqref{eq:Q} proves Theorem~\ref{thm:counterexample}.
+For $m\ge3$ and $\ell\ge6$, the bound
+$|m\lambda_\ell|\le15/[(m+2)(m+4)]\le3/7$ gives $c_\ell\ge L_\ell/14$; the same lower bound holds at degree four. It follows that $\Q$ controls the squared $H^1$ norm on the complement of degrees zero and two.
+
+To remove those modes, take $T=e^A$ for symmetric $A$ near zero and project $\rho_{TK}-1$ onto the degree-zero and degree-two spaces. The identity
+$\rho_{TK}(Tu/|Tu|)=|Tu|\rho_K(u)$ and the angular Jacobian $\det(T)/|Tu|^n$ give a continuously differentiable finite moment map in $A$ and $\rho$ after change of variables. At $(A,\rho)=(0,1)$ its derivative in $A$ is $A\mapsto (u\mapsto u^TAu)$, an isomorphism onto those two spaces. The implicit function theorem gives a near-identity $T$ annihilating both modes for each nearby $\rho$. The transformed radial function is still $C^2$-close to one. Now \eqref{eq:Q}, the spectral gap and $\A(TK)=\A(K)$ prove Theorem~\ref{thm:local}.
+
+\section*{AI Usage}
+OpenAI's Dot identified the question in the literature, developed and cross-checked the proof, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{AT}
+J.~C. \'{A}lvarez Paiva and A.~C. Thompson,
+Volumes on normed and Finsler spaces.
+In \emph{A Sampler of Riemann-Finsler Geometry}, MSRI Publications \textbf{50},
+Cambridge University Press, 2004, 1--48.
+\href{https://library.slmath.org/books/Book50/files/02AT.pdf#page=39}{\S6.2, p. 39}.
+\bibitem{MM}
+H. Martini and Z. Mustafaev,
+On unit balls and isoperimetrices in normed spaces.
+\emph{Colloq. Math.} \textbf{127} (2012), 133--142.
+\href{https://doi.org/10.4064/cm127-1-10}{doi:10.4064/cm127-1-10}.
+\end{thebibliography}
+\end{document}
