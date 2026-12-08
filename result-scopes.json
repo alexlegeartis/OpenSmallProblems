@@ -15,5 +15,6 @@
   "seymour-even-faithful-circuit-cover": "Two vertex types; matching equivalence for even half-degrees",
   "pach-planar-circle-upper": "Planar upper bound; sharp on the circle",
   "pal-isominwidth-three": "Unconditional volume lower bound",
-  "borg-cross-intersecting-hereditary": "Both conjectures, all finite hereditary families"
+  "borg-cross-intersecting-hereditary": "Both conjectures, all finite hereditary families",
+  "fuglede-odd-prime-power-elimination": "Spectral-to-tiling; odd prime powers coprime to the spectral size"
 }

@@ -45,5 +45,6 @@
   "seymour-even-faithful-circuit-cover": "Reduction",
   "pach-planar-circle-upper": "Proof",
   "pal-isominwidth-three": "Proof",
-  "borg-cross-intersecting-hereditary": "Proof"
+  "borg-cross-intersecting-hereditary": "Proof",
+  "fuglede-odd-prime-power-elimination": "Reduction"
 }
