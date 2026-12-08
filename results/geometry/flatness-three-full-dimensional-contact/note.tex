@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[hmargin=0.82in,vmargin=0.72in,letterpaper]{geometry}
+\usepackage[hmargin=0.80in,vmargin=0.72in,a4paper]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,microtype,longtable,booktabs,array}
@@ -21,7 +21,10 @@ that some flatness maximizer has a full-dimensional empty contact
 polytope, so the planar case can be removed from the extremal search. A
 first-order argument identifies a deformation of a square-contact
 tetrahedron that cannot decrease any directional width and can be
-continued to a new lattice contact. An exact enumeration then leaves at most 62 candidate contact polytopes up to affine unimodular equivalence, each of volume at most $17/6$.
+continued to a new lattice contact. An exact enumeration then leaves at
+most 62 candidate contact polytopes up to affine unimodular equivalence,
+each of volume at most \(17/6\). Directional estimates from planar
+sections exclude 19 of those types, leaving 43.
 \end{abstract}
 \section{Statement}\label{statement}
 
@@ -233,11 +236,127 @@ and maximum per layer type; \texttt{-\/-objects} prints all 62
 representative vertex sets. A second implementation gives the same
 counts.
 
+\section{Excluding 19 contact shapes by their planar
+sections}\label{excluding-19-contact-shapes-by-their-planar-sections}
+
+Suppose the vertices of an empty inscribed polytope \(P\) are distinct
+lattice points chosen one from the relative interior of each facet of
+\(K\). Take a lattice width-one direction \(z\) of \(P\) and put its two
+layers \(A,B\) at heights 0 and 1. If a layer has two or more blockers,
+it is at a nonextreme height of \(K\): a horizontal supporting plane
+cannot contain relative-interior points of two different facets. Its
+section is hollow, and every selected point in that plane lies on the
+relative interior of a distinct section edge. A maximal planar hollow
+extension of the section retains these supporting lines, because the
+small section edge segment through each selected lattice point must
+remain on its boundary.
+
+If a translate of \(sB\) can fit in the section at \(A\) only for
+\(s\le \rho(A,B)<1\), convexity with a point at height \(-h\) gives
+\(h/(1+h)\le\rho(A,B)\). The reverse holds at height 1. When both caps
+are below one, \[
+ w_z(K)\le1+\frac{\rho(A,B)}{1-\rho(A,B)}
+             +\frac{\rho(B,A)}{1-\rho(B,A)}.
+\] We use three planar caps. They apply to the prescribed sections, not
+to arbitrary polytopes that merely happen to contain \(P\).
+
+\textbf{Square.} If the section contains a unit square, its coordinate
+widths satisfy \((W_x-1)(W_y-1)\le1\), the quadrilateral inequality in
+{[}5, Eq. (5.3){]}. It also holds when some corner supports are parallel
+to the axes. For completeness, choose a support at each corner. For
+strictly positive coefficients write their inward inequalities as \[
+ x+t_0y\ge0,\quad 1-x+t_1y\ge0,\quad
+ 1-x+t_2(1-y)\ge0,\quad x+t_3(1-y)\ge0.
+\] The total horizontal excess width is at most
+\(t_0t_3/(t_0+t_3)+t_1t_2/(t_1+t_2)\), and the vertical excess is at
+most \(1/(t_0+t_1)+1/(t_2+t_3)\). Subtracting the product of these
+bounds from one gives \((t_0t_2-t_1t_3)^2\) divided by the product of
+the four positive denominators. For a zero coefficient, shrink the
+compact section slightly toward the square center, perturb the
+supporting normals into the open quadrants so they still contain the
+shrunken section, then pass to the limit. If \(b,c>0\) are the two
+coordinate widths of \(B\), the bound gives
+\(\rho(A,B)\le\min(1,1/b+1/c)\); use one when either width is zero.
+
+\textbf{Triangle.} Use unimodular coordinates with blockers
+\(0,e_1,e_2\) and compare the three widths of \(B\) in directions
+\(x,y,x+y\). If the maximal planar extension has an additional lattice
+point, its integer barycentric coordinates at these blockers have two
+positive entries: otherwise a blocker lies in a segment or triangle with
+the other blockers and the extra point, impossible for its distinct
+supporting line. The coordinates have the form \((-m,n,m+1-n)\), with
+\(1\le n\le m\). The square completion \((-1,1,1)\) lies in the convex
+hull of that point and the other two blockers, with coefficients
+\(1/m,(m-n)/m,(n-1)/m\). The square argument bounds the scale by the
+reciprocal sum of the two smallest opposing widths.
+
+If the extension has no additional lattice point, it is a type 3
+triangle. In {[}5, Lemmas 4.2 and 5.1{]}, orient its cyclic indexing so
+\(0<x_i<1\), \(x_i+x_j>1\), and put \(D=1-\sum x_i+\sum_{i<j}x_ix_j\).
+Equation (4.2), evaluated in the three individual directions before
+taking its minimum, gives widths \(x_i/D\) in some order. Write the
+corresponding opposing widths as \(b_i\). If one is zero use the trivial
+cap 1; otherwise put \(\tau=\min_i x_i/b_i\). A scale of \(B\) contained
+in the extension is at most \(\tau/D\). Decrease \(x\) coordinatewise
+toward \(\tau b\); \(D\) cannot increase while all pair sums are at
+least one. At a first boundary \(x_i+x_j=1\), \(D=x_ix_j\) and the scale
+is at most \(\min(1/(b_i x_j),1/(b_j x_i))\le1/b_i+1/b_j\).
+
+If no boundary is crossed, the sorted widths \((a,b,c)\) of an empty
+segment, unimodular triangle or unit parallelogram satisfy \(c=a+b\),
+except for \((1,1,1)\), where the trivial cap suffices. To see this,
+consider the three projective sectors cut out by \(x=0,y=0,x+y=0\). An
+integer vector \((p,q)\) in the open positive quadrant has determinant
+at least two in magnitude with a vector \((r,-s)\) in another open
+sector or on the nonincident boundary, since \(ps+qr\ge2\). Thus
+unimodular pairs lie in a common closed sector. For a parallelogram this
+applies to its generators; for a triangle it applies to its three
+pairwise unimodular edges. In the latter case the vertices are totally
+ordered in compatible coordinates and the same two realize all three
+widths. If all triangle edges are on boundary rays, the primitive
+directions give \((1,1,1)\). For a segment the identity follows from
+\(|x|,|y|,|x+y|\). Now \(a+b=c\), \(\tau(a+b)\ge1\) and \(\tau c\le1\),
+so \(\tau=1/c\). Substituting in \(\tau/D(\tau b)\) again gives
+\(1/a+1/b\).
+
+\textbf{Segment.} Put the primitive segment at \(0,e_1\). A split has
+primitive normal \((1,k)\) up to sign. Otherwise a third
+relative-interior lattice contact on another edge completes the segment
+to an empty triangle, and therefore has coordinates \((k,\pm1)\). Its
+three relevant opposing widths are \(b_0=w_y(B)\) and
+\(w_{x+ky}(B),w_{x+(k+1)y}(B)\), up to reindexing. If \(b_0\le1\), use
+the cap 1. Otherwise put \(a_0=w_x(B)\) and \(J=a_0+2\). By the reverse
+triangle inequality, \(w_{x+ky}(B)\ge |k|b_0-a_0\). An adjacent pair
+omitted by the range \([-J,J]\) has both widths at least \(a_0+b_0\), so
+its reciprocal-sum cap is no worse than the retained pair \((0,1)\). The
+same comparison handles omitted split normals. It is therefore enough to
+maximize the clipped square/triangle cap over the finite set of
+completions and splits. Use cap 1 when either layer is a point.
+
+The \href{check-layer-widths.py}{exact checker} enumerates every
+width-one direction by using the three differences from an affinely
+independent flag of vertices. A candidate direction takes values in
+\(\{-1,0,1\}\) on these differences, so solving the three linear
+equations and testing lattice integrality and width one is exhaustive.
+The largest of the certified vertical widths in the deleted rows is
+\(23/7<2+\sqrt2\), the known lower bound {[}4{]} on
+\(\operatorname{Flt}(3)\). The other certificates are \(31/11\) and
+\(53/27\). This excludes 19 of the 62 types for hulls of distinct facet
+blockers.
+
+In the square-deformation branch of Theorem 1 the witness may instead be
+a square pyramid whose apex was not chosen from a facet interior. It is
+not excluded: none of the three deleted five-vertex types has four
+coplanar vertices (also checked by the replay). Thus a necessary
+extremal search can retain just 43 types, with the same distinction
+between the two kinds of witnesses. The exact value of
+\(\operatorname{Flt}(3)\) remains open.
+
 \section*{References}\label{references}
+\enlargethispage{3\baselineskip}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
-\tightlist
 \item
   G. Averkov. A proof of Lovász's theorem on maximal lattice-free sets.
   \emph{Beiträge zur Algebra und Geometrie} \textbf{54} (2013),
@@ -257,6 +376,11 @@ counts.
   \emph{Proceedings of the American Mathematical Society} \textbf{148}
   (2020), 835--850.
   \href{https://arxiv.org/abs/1812.00916}{arXiv:1812.00916}.
+\item
+  G. Averkov and C. Wagner. Inequalities for the lattice width of
+  lattice-free convex sets in the plane. \emph{Beiträge zur Algebra und
+  Geometrie} \textbf{53} (2012), 1--23.
+  \href{https://arxiv.org/abs/1003.4365}{arXiv:1003.4365}.
 \end{enumerate}
 
 \section*{AI Usage}\label{ai-usage}
