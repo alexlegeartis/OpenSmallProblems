@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Counterexamples to Thomass\'e's Circular-Interval Conjecture}
+\author{Alexey Kravatskiy}
+\date{8 December 2026}
+\hypersetup{pdftitle={Counterexamples to Thomasse's Circular-Interval Conjecture},pdfauthor={Alexey Kravatskiy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(k\geq 3\), the digraph on \(\mathbb Z/(3k+2)\) with clockwise steps \(1,\ldots,k-1,k+1\) is maximal without directed cycles of length at most three and has no nontrivial module. It is \(k\)-out-regular but has no circular-interval ordering. This refutes the structural conjecture of Thomass\'e recorded by Sullivan in 2006, even if the minimum outdegree threshold is replaced by any fixed fraction less than \(1/3\).
+\end{abstract}
+
+A \emph{module} is a set \(M\) of vertices such that each outside vertex sends edges to all of \(M\), receives edges from all of \(M\), or is nonadjacent to all of \(M\). A nontrivial module has size from two to \(n-1\). Thomass\'e asked whether every \(n\)-vertex digraph that is maximal without directed cycles of length at most three, has no nontrivial module, and has minimum outdegree at least \(4n/15\) must be the circular digraph on \(3r+1\) vertices with steps \(1,\ldots,r\) \cite{Sullivan}. Sullivan notes a construction at the threshold. The examples below have strictly larger minimum outdegree and fail even the more general circular-interval conclusion.
+
+\begin{theorem}
+Let \(k\geq3\), \(n=3k+2\), and \(S=\{1,\ldots,k-1\}\cup\{k+1\}\). Give \(\mathbb Z/n\mathbb Z\) the arcs \(x\to x+s\) for \(s\in S\). This digraph is maximal without directed cycles of length at most three, has no nontrivial module, and is not a circular interval digraph.
+\end{theorem}
+
+\begin{proof}
+\emph{Short cycles and maximality.}
+The step sum of a cycle vanishes modulo \(n\). No step or sum of two steps does so, since \(2(k+1)<n\). A sum of three steps either is at most \(3k+1\), if any step is at most \(k-1\), or equals \(3k+3\). Neither case gives a multiple of \(n\). The nonzero differences absent from \(S\cup(-S)\) are
+\[
+\{k\}\ \cup\ \{k+2,\ldots,2k\}\ \cup\ \{2k+2\}.
+\]
+They all lie in \(S+S=\{2,\ldots,2k\}\cup\{2k+2\}\), since the two integer intervals \([2,2k-2]\) and \([k+2,2k]\) meet or are consecutive. If \(x,y\) are nonadjacent, there is a length-two directed path in each direction. Hence either added arc creates a triangle. Reversing an existing adjacency by adding the opposite arc creates a digon.
+
+\
+ewpage
+\newpage
+\emph{Modules.}
+Suppose \(M\) is a largest proper module with \(|M|>1\). Each translate of \(M\) is a module. The union of two intersecting modules is again a module: a vertex outside the union has a constant relation to each, and the relations agree on their intersection.
+
+If \(2|M|\le n\), distinct translates cannot intersect, since they would have a larger proper module as their union. Translate \(M\) so that \(0\in M\). For every \(x\in M\), \(x+M\) intersects \(M\) at \(x\), so \(x+M=M\). Thus \(M\) is the subgroup \(d\mathbb Z_n\) for some \(2\le d\le n/2\). Vertex \(0\) is outside the module \(1+M\) and sends an arc to \(1\), so it must send an arc to every vertex of \(1+M\). But \(n-d+1\) lies in \(1+M\) and its representative exceeds \(k+1\), a contradiction.
+
+If \(2|M|>n\), distinct translates of \(M\) intersect and must unite to the whole vertex set. Their complements partition the vertex set, because the complements are pairwise disjoint and translations cover every vertex. There are at least three blocks, since each block has size less than \(n/2\). For each vertex \(z\) the complement of its block is a module, so \(z\) has a constant relation to all other blocks. An arc \(z\to w\) between distinct blocks would force a vertex \(u\) in a third block to satisfy \(z\to u\to w\), which contradicts \(u\)'s constant relation to the outside of its block. Thus no arcs cross these blocks, contradicting strong connectivity by step \(1\).
+
+\emph{Circular intervals.}
+In a circular interval digraph \cite{CSS}, two outneighbors of a vertex must be adjacent: in the clockwise order \(x,y,z\), the arc \(x\to z\) forces \(y\to z\). At vertex \(0\) in our graph, \(1\) and \(k+1\) are nonadjacent outneighbors, since their difference is \(k\).
+\end{proof}
+
+The minimum outdegree is \(k>4(3k+2)/15\), with \(k/(3k+2)\) tending to \(1/3\) from below. In particular the construction does not give an outdegree-\(n/3\) counterexample to Caccetta--H\"aggkvist.
+
+\section*{AI Usage}
+OpenAI's Dot located the problem, found and generalized the counterexample, checked the proof, and drafted the note. Alexey Kravatskiy directs OpenSmallProblems and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{Sullivan} B.~D. Sullivan, \emph{A summary of problems and results related to the Caccetta--H\"aggkvist conjecture}, arXiv:math/0605646 (2006), Conjecture 6.36.
+\href{https://arxiv.org/pdf/math/0605646v1\#page=12}{arXiv}.
+\bibitem{CSS} M. Chudnovsky, P. Seymour, and B. Sullivan, \emph{Cycles in dense digraphs}, Combinatorica \textbf{28} (2008), 1--18, Section 5.
+\href{https://arxiv.org/abs/math/0702147}{arXiv}.
+\end{thebibliography}
+\end{document}
+
