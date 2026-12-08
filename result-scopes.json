@@ -16,5 +16,6 @@
   "pach-planar-circle-upper": "Planar upper bound; sharp on the circle",
   "pal-isominwidth-three": "Unconditional volume lower bound",
   "borg-cross-intersecting-hereditary": "Both conjectures, all finite hereditary families",
-  "fuglede-odd-prime-power-elimination": "Spectral-to-tiling; odd prime powers coprime to the spectral size"
+  "fuglede-odd-prime-power-elimination": "Spectral-to-tiling; odd prime powers coprime to the spectral size",
+  "kneser-poulsen-spanning-tree": "Intersection reduction; refutation of individual-wall convexity for nine balls"
 }
