@@ -28,5 +28,6 @@
   "erdos-matching-two-orders": "mathlib",
   "frankl-regular-bipartite-graphs": "mathlib",
   "pach-planar-circle-upper": "mathlib",
-  "kneser-poulsen-spanning-tree": "external"
+  "kneser-poulsen-spanning-tree": "external",
+  "split-order-arithmetic-chaos": "external"
 }

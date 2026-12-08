@@ -8,4 +8,4 @@
 | --- | --- |
 | 8 December 2026 | Conditional implication |
 
-[Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex)
+[Proof](solution.md) · [PDF](note.pdf) · [LaTeX](note.tex) · [Lean formalization](lean/README.md)
