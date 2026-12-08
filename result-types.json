@@ -52,5 +52,6 @@
   "barker-larman-even-period": "Reduction",
   "erdos-matching-two-orders": "Reduction",
   "flatness-three-full-dimensional-contact": "Reduction",
-  "frankl-regular-bipartite-graphs": "Reduction"
+  "frankl-regular-bipartite-graphs": "Reduction",
+  "grunbaum-typical-barycentric-cuts": "Restricted proof"
 }
