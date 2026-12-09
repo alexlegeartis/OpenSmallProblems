@@ -107,8 +107,8 @@
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
   "borsuk-upper-bounds": {
-    "work": "[Lean checks](lean/README.md) all thirteen upper bounds in dimensions 8–20 for arbitrary diameter-one sets: the closed angular covers, their orthogonal products, the strict lens partition, and improvement against every admissible Tolmachev factorization for horizontal dimension at least seven.",
-    "inputs": "The only external geometric input is the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). The separate bounds in dimensions 6 and 7 are not part of this replay."
+    "work": "[Lean checks](lean/README.md) the upper bound 30 in dimension 6, all thirteen rows in dimensions 8–20, and strict improvement against each admissible Tolmachev factorization for horizontal dimension at least seven. The actual angular cells and strict lens partitions are included.",
+    "inputs": "The only external geometric input is the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). The separate bound in dimension 7 is not part of this replay."
   },
   "smooth-fourfold-nonintegral-adjoint": {
     "inputs": "No external theorem hypotheses are used for the explicit rational-coordinate counterexample. The general denominator theorem and the bridge to a real-polytope API are outside this replay.",
