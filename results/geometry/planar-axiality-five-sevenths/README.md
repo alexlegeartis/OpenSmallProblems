@@ -6,3 +6,4 @@ Every planar convex body overlaps a Euclidean line reflection of itself in at le
 
 [Proof PDF](note.pdf) · [Full proof](solution.md) · [LaTeX source](note.tex) · [Exact verifier](planar-axiality-5over7-check.cjs)
 
+[Lean formalization](lean/README.md) (9 December 2026): the full theorem from named geometric inputs. Includes the exact certificate and a reproducible build.

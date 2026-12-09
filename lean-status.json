@@ -43,5 +43,6 @@
   "green69-implies-big-line-big-clique": "external",
   "harmonic-distance-turan": "mathlib",
   "erdos-982-convex-decagons": "mathlib",
-  "brannen-symmetric-projection-volume": "external"
+  "brannen-symmetric-projection-volume": "external",
+  "planar-axiality-five-sevenths": "external"
 }
