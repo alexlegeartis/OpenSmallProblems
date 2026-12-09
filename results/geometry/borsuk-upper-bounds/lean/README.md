@@ -1,4 +1,4 @@
-# Lean proof of the Borsuk bounds in dimensions 6 and 8–20
+# Lean proof of the Borsuk bounds in dimensions 6 and 8–20, and the small-radius case in 7D
 
 **What Lean verifies.** Given the Jung–Lassak placement theorem below, any diameter-one subset of real Euclidean space has a finite partition into sets of uniformly smaller diameter, with these upper bounds on the number of parts:
 
@@ -10,11 +10,15 @@
 |---|---:|---:|---:|---:|---:|---:|
 | Parts | 6085 | 11233 | 20737 | 39457 | 75077 | 145769 |
 
-The proof builds the angular cells as closed sets of real coordinate vectors and verifies a nonnegative inner product for any two vectors in the same cell. This includes the six-dimensional angular block used in the bounds for dimensions 13 and 14. Lean then verifies the orthogonal product and the strict diameter bound in the lens, including the additional cap. The bound for dimensions at least 20 is strictly smaller than every admissible factorization in Tolmachev's formula. The separate six-dimensional proof uses 26 original labels and four additional labels. Lean verifies their coverage, the lower and cross-layer angular estimates, every scalar diameter case, and the final choice of tags. The separate seven-dimensional construction is not included in this replay.
+The proof builds the angular cells as closed sets of real coordinate vectors and verifies a nonnegative inner product for any two vectors in the same cell. This includes the six-dimensional angular block used in the bounds for dimensions 13 and 14. Lean then verifies the orthogonal product and the strict diameter bound in the lens, including the additional cap. The bound for dimensions at least 20 is strictly smaller than every admissible factorization in Tolmachev's formula. The separate six-dimensional proof uses 26 original labels and four additional labels. Lean verifies their coverage, the lower and cross-layer angular estimates, every scalar diameter case, and the final choice of tags. 
 
-**Only external geometric input.** [`LassakInput`](BorsukNormalized.lean) states that every diameter-one set in dimension \(m+1\) admits a distance-preserving placement in the intersection of the ball of radius \(\sqrt{(m+1)/(2m+4)}\) centered at zero and the unit ball at height \(\sqrt{(m+1)/(2m+4)}\). This is the Jung–Lassak placement used in [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). Lean proves the partition of this lens, rather than assuming Tolmachev's partition or the new angular cover. The comparison treats his list of admissible factors as given.
+**External input for dimensions 6 and 8–20.** [`LassakInput`](BorsukNormalized.lean) states that every diameter-one set in dimension \(m+1\) admits a distance-preserving placement in the intersection of the ball of radius \(\sqrt{(m+1)/(2m+4)}\) centered at zero and the unit ball at height \(\sqrt{(m+1)/(2m+4)}\). This is the Jung–Lassak placement used in [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). Lean proves the partition of this lens, rather than assuming Tolmachev's partition or the new angular cover. The comparison treats his list of admissible factors as given.
+
+**Dimension 7: enclosing radius at most 0.651.** For a diameter-one subset of real Euclidean 7-space contained in a ball of radius \(651/1000\), Lean constructs a partition into at most 44 sets with uniformly smaller diameter. It checks the compact-closure contact argument, the Householder placement into the lens, all 43 lower angular classes, and the final cap. This branch does not assume Jung–Lassak or an external angular cover. It does not include the branches for larger radii in Theorem 5.
 
 **Entry points.**
+- [`borsuk_seven_small_enclosing_ball`](BorsukSevenPlacement.lean): the complete 7D small-radius branch, with within-class squared distance at most \(99999/100000\).
+- [`seven_angular_forty_three`](BorsukSevenAngularCover.lean): a 43-class unit angular cover in six-dimensional horizontal space; the same-class inner product is at least \(-17/200\). The integer certificate in `BorsukSevenXCoreData.lean` is checked using `decide +kernel`; `python generate-seven-xcore.py` regenerates that file on standard output.
 - [`borsuk_six_thirty`](BorsukSixTheorem.lean): \(b(6)\le 30\), with same-tag squared distance at most \(9999/10000\) in the normalized model.
 - [`borsuk_rows_eight_to_twenty`](BorsukRows.lean): all thirteen explicit bounds for arbitrary normalized sets, with a uniform strictly smaller squared diameter on each part.
 - [`strict_against_old`](BorsukStrict.lean): strict improvement for every admissible old list with total horizontal dimension at least seven.

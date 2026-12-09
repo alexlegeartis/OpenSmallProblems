@@ -7,8 +7,8 @@
 
 Alexey Kravatskiy · 6 December 2026
 
-[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [9–14D checks](verify.py) · [6D checks](verify-six.py) · [Acute block checks](verify-acute.py) · [7D proof appendix](proof-seven.pdf) · [7D exact checkers](verify-seven/) · [Lean: dimensions 6 and 8–20](lean/README.md)
+[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [9–14D checks](verify.py) · [6D checks](verify-six.py) · [Acute block checks](verify-acute.py) · [7D proof appendix](proof-seven.pdf) · [7D exact checkers](verify-seven/) · [Lean: dimensions 6, 8–20 and the small-radius case in 7D](lean/README.md)
 
 Theorems 1 and 2 give the bounds in dimensions 8–14. Theorem 3 gives the new bound in dimension six. Theorem 4 gives the acute angular construction and the bounds from dimension 15 onward. Theorem 5 gives the seven-dimensional bound. Run the Python files to check the parameter inequalities by exact rational arithmetic.
 
-Lean checks the 30-piece cover in dimension 6, every bound in dimensions 8–20, and the strict comparison with Tolmachev’s product formula. Jung–Lassak placement is the only external geometric input. The separate construction for dimension 7 is outside this replay.
+Lean checks the 30-piece cover in dimension 6, every bound in dimensions 8–20, and the strict comparison with Tolmachev’s product formula. Jung–Lassak placement is the only external geometric input. In dimension 7, Lean verifies the 44-piece partition for any diameter-one set contained in an enclosing ball of radius at most 0.651, with no external geometric input. The branches above that radius are not included.
