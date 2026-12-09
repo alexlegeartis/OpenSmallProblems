@@ -68,5 +68,6 @@
   "erdos-982-convex-decagons": "Exact bound of five for strictly convex ten- and eleven-gons; both cases and sharp examples are verified in Lean.",
   "erdos-413-prime-factor-barriers": "Unconditional upper bound for the number of barriers; matching rate for the small-prime relaxation only. Unit-weight infinitude remains open.",
   "erdos-538-prime-multiple-coefficients": "Unconditional leading-coefficient bounds on the known extremal scale. The sharp constant is not determined.",
-  "erdos-976-polynomial-prime-spectrum": "Conditional exact degree-scale constant and distinct-prime count; unconditional problem open."
+  "erdos-976-polynomial-prime-spectrum": "Conditional exact degree-scale constant and distinct-prime count; unconditional problem open.",
+  "erdos-827-rich-circle-transfer": "Erdős #104 implies a little-o improvement over the known circumradius-subset bound; unconditional inverse constraint."
 }
