@@ -1,10 +1,10 @@
 # A Logarithmic-Window Law for Factorial Divisor Counts
 
-**Question.** Are factorial divisor-count ratios for windows of length \(\lfloor\log n\rfloor\) dense in \((1,\infty)\)?
+**Question.** For which short windows are the factorial divisor-count ratios dense in \((1,\infty)\)?
 
-**Answer.** Yes under uniform Hardy–Littlewood for bounded-slope affine forms. At window length \(\lfloor\lambda\log n\rfloor\), the logarithm has an independent Poisson jump of size \(\log(1+1/k)\) at rate \(\lambda/k\) for every positive integer \(k\).
+**Answer.** Under uniform Hardy–Littlewood for bounded-slope affine forms, density holds for every unbounded nondecreasing window up to \(\log n\). At window length \(\lfloor\lambda\log n\rfloor\), the logarithm has independent Poisson jumps of size \(\log(1+1/k)\) at rate \(\lambda/k\).
 
-**Result.** Conditional solution of the logarithmic-window density clause of Erdős Problem 420. **Date:** 9 December 2026.
+**Result.** Conditional solution of both density clauses of Erdős Problem 420. Uniform divergence follows separately from Cramér's conjecture. **Date:** 9 December 2026.
 
 - [Proof](solution.md)
 - [PDF](note.pdf) and [LaTeX source](note.tex)

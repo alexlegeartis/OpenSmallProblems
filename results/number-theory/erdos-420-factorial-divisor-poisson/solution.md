@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Assume the uniform Hardy–Littlewood prime-tuples conjecture for finitely many affine forms with fixed leading coefficients and shifts of size $O(\log X)$. For a uniformly chosen integer $n\in[X,2X]$ and fixed $\lambda>0$, the logarithm of $\tau((n+\lfloor\lambda\log n\rfloor)!)/\tau(n!)$ converges to a sum of independent Poisson jumps. The jump of size $\log(1+1/k)$ has rate $\lambda/k$. The limit has full support on $[0,\infty)$, giving a conditional affirmative answer to the logarithmic-window density question in Erdős Problem 420.
+Assume the uniform Hardy–Littlewood prime-tuples conjecture for finitely many affine forms with fixed leading coefficients and shifts of size $O(\log X)$. For a uniformly chosen integer $n\in[X,2X]$ and fixed $\lambda>0$, the logarithm of $\tau((n+\lfloor\lambda\log n\rfloor)!)/\tau(n!)$ converges to a sum of independent Poisson jumps. The jump of size $\log(1+1/k)$ has rate $\lambda/k$. The limit has full support on $[0,\infty)$, giving a conditional affirmative answer to the logarithmic-window density question in Erdős Problem 420. The same hypothesis also gives density for every nondecreasing, unbounded window length at most $\log n$.
 
 ## Statement
 
@@ -24,7 +24,7 @@ $$
 \mathbb E e^{-sS_\lambda}
 =\exp\left(\lambda\sum_{k\ge1}\frac{(1+1/k)^{-s}-1}{k}\right).
 $$
-Every open interval in $(1,\infty)$ contains the factorial ratio for a positive lower proportion of starts in each large dyadic interval. The theorem concerns the logarithmic-window density clause of [4]. It does not address arbitrary slower windows or uniform divergence.
+Every open interval in $(1,\infty)$ contains the factorial ratio for a positive lower proportion of starts in each large dyadic interval. Theorem 2 below extends density to arbitrary nondecreasing slower windows. Uniform divergence follows separately from the upper Cramér conjecture.
 
 ## Proof
 
@@ -49,6 +49,37 @@ Hardy–Littlewood now gives the mixed factorial moment $\prod_j(\lambda/k_j)+o(
 
 **Infinite sum and density.** The expected tail of the limiting weighted sum is at most $\lambda\sum_{k>L}k^{-2}$. Together with the uniform first-moment tail estimate, finite-mark convergence proves the claimed limit and its Laplace transform. For any open interval $(u,v)\subset(0,\infty)$ choose a single, sufficiently small jump with an integer multiple strictly inside the interval. Up to a large finite cutoff require exactly that count of its mark and zero counts of the others. This event has positive probability. The independent tail fits inside the remaining margin with positive probability by Markov's inequality. Thus $S_\lambda$ gives positive probability to every such interval. Weak convergence then gives the positive lower proportion claimed in the theorem.
 
+## Slower windows
+
+**Theorem 2.** Under the same uniform Hardy–Littlewood hypothesis, if $h(n)$ is integer-valued, nondecreasing, and tends to infinity with $h(n)\le\log n$, then the values $F(h(n),n)$ are dense in $(1,\infty)$.
+
+First work on a dyadic interval of starts on which $H_1\le h(n)\le H_2$, with $H_1\to\infty$ and $H_2=o(\log X)$. Fix an open target interval for $\log F$ and choose fixed positive integers $k,r$ so $r\log(1+1/k)$ lies strictly inside it. Count ordered tuples of distinct offsets $h_1,\ldots,h_r\le H_1$ at which all $(n+h_i)/k$ are prime. The factorial moment argument above, with $H_1$ in place of $H$, gives
+$$
+\mathcal N\sim X\left(\frac{H_1}{k\log X}\right)^r .
+$$
+The singular-series argument only requires $H_1\to\infty$.
+
+We show that the total log weight of other positions, summed with multiplicity over these tuples, is $o(\mathcal N)$. For a further offset $h\le H_2$ distinct from the prescribed offsets, first require $n+h=lp'$ with $p'$ prime and $l\le L=(\log X)^{r+2}$. The divisibilities are incompatible or fix one class modulo $Q=\operatorname{lcm}(k,l)$. In that class the $r+1$ primality conditions are affine forms of slopes $Q/k$ and $Q/l$. The uniform upper sieve of Green and Tao [5, Proposition 3.1 and Lemma 4.1] gives a count $\ll_r \mathfrak S(X/Q)/(\log X)^{r+1}$. Indeed the absolute parameter is $\ll X/Q$, all coefficients are polylogarithmic in $X$, and the prime values exceed the sieve cutoff $(X/Q)^{1/3}$.
+
+Writing $h_{r+1}=h$, the corresponding singular series satisfies
+$$
+\mathfrak S\ll_{r,k}G(l)\prod_{i<j}G(|h_i-h_j|),\qquad
+G(m)=\prod_{p\mid m}(1+C_r/p).
+$$
+Outside primes dividing $kl$ or an offset difference, the forms forbid $r+1$ distinct roots; their factors are $1+O_r(p^{-2})$. The other factors are at most $1+O_r(p^{-1})$ apart from finitely many small primes. The product over offset differences has bounded average in the mixed box, excluding zero differences. Hölder reduces this to bounding the mean of a fixed power of $G(d)$. The individual difference has point probabilities $O(1/J)$ for $|d|\le J$, where $J$ is the larger of its two offset ranges. Expanding $G(d)$ to that fixed power over squarefree divisors bounds its mean by a constant times $\prod_p(1+C'_r/p^2)$.
+
+Multiply the count by the mark weight at most $1/l$ and sum: since $\sum_l G(l)/l^2<\infty$, the total is
+$$
+\ll_{r,k}\frac{X H_1^r H_2}{(\log X)^{r+1}}=o(\mathcal N).
+$$
+For $l>L$, use the unconditional expected log tail from the first proof, multiplied by the maximum $H_1^r$ tuples per start. The resulting bound is $O(XH_1^r[H_2/(L\log X)+H_2/\sqrt X])=o(\mathcal N)$. The one-step approximation error is uniform and also tends to zero. It follows that there are starts for which the prescribed $r$ marks contribute $r\log(1+1/k)$ and all other positions contribute a vanishing amount.
+
+Finally, if $\liminf h(n)/\log n=0$, take a sequence of intervals $[X/2,X]$ with $h(X)=o(\log X)$ and use the preceding argument. Otherwise there is a dyadic subsequence $X$ with $h(2X)-h(X)=o(\log X)$, by telescoping and $h(2X)\le\log(2X)$. Pass to a further subsequence with $h(X)/\log X\to\lambda>0$. The fixed-window theorem still applies: the difference from $\lfloor\lambda\log X\rfloor$ is confined to a deterministic interval of $o(\log X)$ offsets, whose expected total log weight tends to zero by the prime-cofactor first-moment bound. Full support gives starts in the target interval on this subsequence as well.
+
+## The uniform-divergence clause
+
+For comparison, the upper Cramér prime-gap conjecture answers the remaining clause of [4]. If $p_{j+1}-p_j\ll(\log p_j)^2$, every interval of length $(\log n)^C$ starting at $n$, with fixed $C>2$, contains a number of primes tending to infinity. Each prime step multiplies the divisor count by exactly two, and all other steps are nondecreasing. Thus the two density clauses follow from the stated Hardy–Littlewood hypothesis, while uniform divergence follows separately from Cramér.
+
 ## AI Usage
 
 OpenAI Dot developed and checked the marked-prime argument and drafted this note as part of OpenSmallProblems.
@@ -59,3 +90,5 @@ OpenAI Dot developed and checked the marked-prime argument and drafted this note
 2. P. Erdős, S. W. Graham, A. Ivić and C. Pomerance, On the number of divisors of $n!$, in *Analytic Number Theory*, Progress in Mathematics **138** (1996), 337–355. [DOI](https://doi.org/10.1007/978-1-4612-4086-0_19).
 3. P. X. Gallagher, On the distribution of primes in short intervals, *Mathematika* **23** (1976), 4–9. [DOI](https://doi.org/10.1112/S0025579300016442).
 4. T. F. Bloom, [Erdős Problem 420](https://www.erdosproblems.com/420).
+
+5. B. Green and T. Tao, Restriction theory of the Selberg sieve, with applications, *J. Théor. Nombres Bordeaux* **18** (2006), 147–182. [Paper](https://www.numdam.org/item/JTNB_2006__18_1_147_0/).
