@@ -107,8 +107,8 @@
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
   "borsuk-upper-bounds": {
-    "work": "[Lean checks](lean/README.md) the 30-piece bound in dimension 6, the 44-piece bound in dimension 7, all thirteen bounds in dimensions 8–20, and strict improvement against each admissible Tolmachev factorization for horizontal dimension at least seven. The complete 7D theorem applies to arbitrary subsets with diameter at most one, with no assumptions about enclosing radius or boundary contacts.",
-    "inputs": "Dimension 7 uses Mathlib only. Dimensions 6 and 8–20 take the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1) as a theorem parameter."
+    "work": "[Lean checks the complete bounds](lean/README.md) in dimensions 6–20, from arbitrary subsets of diameter at most one to partitions with a uniform smaller diameter bound. It also checks strict improvement against every admissible Tolmachev factorization for horizontal dimension at least seven.",
+    "inputs": "Mathlib only. The replay derives Jung’s radius bound and the Jung–Lassak placement internally; no external theorem or contact data is assumed."
   },
   "smooth-fourfold-nonintegral-adjoint": {
     "inputs": "No external theorem hypotheses are used for the explicit rational-coordinate counterexample. The general denominator theorem and the bridge to a real-polytope API are outside this replay.",

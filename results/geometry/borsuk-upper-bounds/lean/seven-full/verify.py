@@ -5,9 +5,15 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = pathlib.Path(__file__).resolve().parent
-ROOT = "BorsukSevenThinRoot"
-WHO = "OSP.Borsuk.ThinCertificate.borsuk_seven_upper_forty_four"
+ROOT = "BorsukCompleteAllRows"
+WHO = "OSP.Borsuk.borsuk_rows_eight_to_twenty_verified"
 EXPECTED = "[propext, Classical.choice, Quot.sound]"
+ROOTS = [
+    "OSP.Borsuk.borsuk_six_thirty_verified",
+    "OSP.Borsuk.borsuk_seven_forty_four_verified",
+    WHO,
+    "OSP.Borsuk.borsuk_strict_against_old_verified",
+]
 sources = {p.stem:p for p in BASE.glob("*.lean")}
 deps = {}
 def collect(m):
@@ -22,7 +28,7 @@ def collect(m):
     for d in ds:
         collect(d)
 collect(ROOT)
-assert len(deps)==236
+assert len(deps)==242
 if "--list" in __import__("sys").argv:
     print(json.dumps([str(sources[m].relative_to(BASE)) for m in sorted(deps)]))
     raise SystemExit
@@ -51,10 +57,11 @@ with tempfile.TemporaryDirectory(prefix="borsuk-seven-lean-") as tmp:
                 raise RuntimeError("Unresolved dependencies: "+repr(pending))
             for m,res in zip(ready,pool.map(run,ready)):
                 if m==ROOT:
-                    expected=f"'{WHO}' depends on axioms: {EXPECTED}"
-                    if expected not in res:
-                        raise RuntimeError("Unexpected final axiom report: "+repr(res))
-                    print(expected,flush=True)
+                    for name in ROOTS:
+                        expected=f"'{name}' depends on axioms: {EXPECTED}"
+                        if expected not in res:
+                            raise RuntimeError("Unexpected final axiom report: "+repr(res))
+                        print(expected,flush=True)
                 pending.remove(m)
                 done.add(m)
-    print(f"Verified {len(done)} modules and the full Borsuk 7D upper bound.",flush=True)
+    print(f"Verified {len(done)} modules and the full Borsuk upper-bound suite.",flush=True)

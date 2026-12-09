@@ -11,4 +11,4 @@ Alexey Kravatskiy · 6 December 2026
 
 Theorems 1 and 2 give the bounds in dimensions 8–14. Theorem 3 gives the new bound in dimension six. Theorem 4 gives the acute angular construction and the bounds from dimension 15 onward. Theorem 5 gives the seven-dimensional bound. Run the Python files to check the parameter inequalities by exact rational arithmetic.
 
-Lean checks the bound in every dimension from 6 to 20. In dimension 7, the [full replay](lean/seven-full/README.md) proves that any set of diameter at most one splits into at most 44 parts of uniformly smaller diameter than one, with no external geometric input. The proofs in dimensions 6 and 8–20 take the published Jung–Lassak placement theorem as an explicit input.
+The [full Lean replay](lean/seven-full/README.md) proves all fifteen bounds, including the Jung–Lassak placement used outside dimension 7. It uses Mathlib only.
