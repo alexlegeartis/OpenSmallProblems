@@ -234,5 +234,9 @@
   "planar-axiality-five-sevenths": {
     "inputs": "Standard determinant formula for triangle area, [Lassak’s boundary-inscribed hexagon lemma](https://doi.org/10.1090/S0002-9939-02-06404-3), [Buda–Mislow’s triangle bound](https://doi.org/10.5169/seals-43270), and [Goenka–Moore–Sun–White’s horizontal-cap estimate](https://doi.org/10.2140/pjm.2026.341.275), equation (8). These are explicit theorem arguments.",
     "work": "[Lean checks the full theorem](lean/README.md) for every compact convex planar body with nonempty interior, proving a Euclidean reflection with overlap strictly above five sevenths. The proof includes the geometric transitions and kernel-checked rational certificate."
+  },
+  "paley-primitive-roots-sumsets": {
+    "inputs": "The standard totient and prime-factor bounds, the simultaneous-shift estimates in equation (1) obtained from [Wu–She’s character expansion and Weil’s bound](https://arxiv.org/pdf/2202.05021v3#page=3), and [Güloğlu–Murty’s quadratic Paley conjecture](https://doi.org/10.1016/j.jcta.2019.105155). The restricted-width theorem does not use Paley.",
+    "work": "[Lean checks the sharp sumset maximum and two-element extremizer](lean/README.md), both under the quadratic Paley conjecture at unrestricted widths and without that input at the stated smaller widths. It also checks the three-quarter density bound and conditional indecomposability."
   }
 }

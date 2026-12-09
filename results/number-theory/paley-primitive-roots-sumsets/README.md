@@ -6,3 +6,4 @@ Dartyge and Sárközy (online 2011, print 2013) asked whether the primitive root
 - [Article PDF](note.pdf) and [LaTeX source](note.tex)
 - [Dartyge–Sárközy](https://link.springer.com/article/10.1007/s00605-011-0360-y)
 - [Paley conjecture: Güloğlu–Murty, Conjecture 1](https://repository.bilkent.edu.tr/server/api/core/bitstreams/22057ab0-3a1d-4e52-be40-b4a7b25798c0/content#page=3)
+- [Lean formalization](lean/README.md)

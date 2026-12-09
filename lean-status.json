@@ -45,5 +45,6 @@
   "erdos-982-convex-decagons": "mathlib",
   "brannen-symmetric-projection-volume": "external",
   "planar-axiality-five-sevenths": "external",
-  "abc-cramer-erdos-smooth-runs": "external"
+  "abc-cramer-erdos-smooth-runs": "external",
+  "paley-primitive-roots-sumsets": "external"
 }
