@@ -96,5 +96,6 @@
   "hardy-littlewood-consecutive-prime-progressions": "Reduction",
   "erdos-982-convex-decagons": "Restricted proof",
   "erdos-413-prime-factor-barriers": "Restricted proof",
-  "erdos-538-prime-multiple-coefficients": "Restricted proof"
+  "erdos-538-prime-multiple-coefficients": "Restricted proof",
+  "erdos-976-polynomial-prime-spectrum": "Reduction"
 }

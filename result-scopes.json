@@ -67,5 +67,6 @@
   "hardy-littlewood-consecutive-prime-progressions": "Uniform Hardy–Littlewood gives frequencies in fixed logarithmic windows for Erdős #141 and the gap-order limits of #218; conditional existence for #141 was already known.",
   "erdos-982-convex-decagons": "Exact bound of five for strictly convex ten- and eleven-gons; both cases and sharp examples are verified in Lean.",
   "erdos-413-prime-factor-barriers": "Unconditional upper bound for the number of barriers; matching rate for the small-prime relaxation only. Unit-weight infinitude remains open.",
-  "erdos-538-prime-multiple-coefficients": "Unconditional leading-coefficient bounds on the known extremal scale. The sharp constant is not determined."
+  "erdos-538-prime-multiple-coefficients": "Unconditional leading-coefficient bounds on the known extremal scale. The sharp constant is not determined.",
+  "erdos-976-polynomial-prime-spectrum": "Conditional exact degree-scale constant and distinct-prime count; unconditional problem open."
 }
