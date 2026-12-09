@@ -1,5 +1,23 @@
-# Borsuk acute-block reduction
+# Lean proof of the Borsuk bounds in dimensions 8–20
 
-Companion to [Theorem 4, Improved Borsuk upper bounds in low dimensions](https://github.com/alexlegeartis/OpenSmallProblems/blob/main/results/geometry/borsuk-upper-bounds/solution.md). The kernel checks the orthogonal block-count assembly, all thirteen prescribed constructions from dimensions 8–20, and strict improvement for each old list of admissible block factors `2, 88, 156` over horizontal dimensions `1, 7, 8`, respectively, once total horizontal dimension is at least seven. If there is a seven- or eight-dimensional factor, replace its count by 78 or 144, preserving dimension. Otherwise seven one-dimensional factors are replaced by one seven-dimensional factor. This comparison is per factorization and applies to a minimizing list whenever the external formula is instantiated with its minimizer. No optimizer correctness is asserted.
+**What Lean verifies.** Given the Jung–Lassak placement theorem below, any diameter-one subset of real Euclidean space has a finite partition into sets of uniformly smaller diameter, with these upper bounds on the number of parts:
 
-The typed `Geometry` input supplies actual acute closed covers (a pair has nonnegative inner product), their orthogonal product, and the horizontal-to-lens transfer using one more cap from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). The main acute angular-cover construction in Theorem 4, the analytic geometry and the external Tolmachev theorem are not checked here. No claim for dimensions six and seven or general Borsuk optimality. Replay `lean BorsukAcuteBlocks.lean`: local Lean 4.33.0-pre WASM reported Problems 0; all three printed theorems depend only on propext and Quot.sound.
+| Dimension | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Parts | 79 | 145 | 275 | 533 | 1047 | 1937 | 3433 |
+
+| Dimension | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---:|---:|---:|---:|---:|---:|
+| Parts | 6085 | 11233 | 20737 | 39457 | 75077 | 145769 |
+
+The proof builds the angular cells as closed sets of real coordinate vectors and verifies a nonnegative inner product for any two vectors in the same cell. This includes the six-dimensional angular block used in the bounds for dimensions 13 and 14. Lean then verifies the orthogonal product and the strict diameter bound in the lens, including the additional cap. The bound for dimensions at least 20 is strictly smaller than every admissible factorization in Tolmachev's formula. The separate bounds for dimensions 6 and 7 in the note use different constructions and are not included in this replay.
+
+**Only external geometric input.** [`LassakInput`](BorsukNormalized.lean) states that every diameter-one set in dimension \(m+1\) admits a distance-preserving placement in the intersection of the ball of radius \(\sqrt{(m+1)/(2m+4)}\) centered at zero and the unit ball at height \(\sqrt{(m+1)/(2m+4)}\). This is the Jung–Lassak placement used in [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). Lean proves the partition of this lens, rather than assuming Tolmachev's partition or the new angular cover. The comparison treats his list of admissible factors as given.
+
+**Entry points.**
+- [`borsuk_rows_eight_to_twenty`](BorsukRows.lean): all thirteen explicit bounds for arbitrary normalized sets, with a uniform strictly smaller squared diameter on each part.
+- [`strict_against_old`](BorsukStrict.lean): strict improvement for every admissible old list with total horizontal dimension at least seven.
+- [`block_six`](AcuteSixCover.lean) and [`block_ge_seven`](AcuteAssembly.lean): actual closed angular covers. These do not use the placement theorem.
+- [`LensEightScalar.lean`](LensEightScalar.lean): independent scalar checks for the note's alternative eight-dimensional band construction. The main eight-dimensional bound does not require it.
+
+Use Lean 4.33.1 and Mathlib revision [`0df444a360eaa60ab8c11dca51a86af692955474`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). With the project's Mathlib cache available, run `MATHLIB_ROOT=/path/to/mathlib bash verify-native.sh`. The script compiles each module into a fresh directory. The principal theorems print only `propext`, `Classical.choice`, and `Quot.sound` as axioms. `LassakInput` is a theorem parameter, not a Lean axiom.

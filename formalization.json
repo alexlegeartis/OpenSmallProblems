@@ -107,8 +107,8 @@
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
   "borsuk-upper-bounds": {
-    "inputs": "Actual acute covers from Theorem 4, their orthogonal product, and the lens transfer with one cap from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1) are explicit hypotheses. The geometric construction and the separate bounds in dimensions six and seven are outside this replay.",
-    "work": "[Lean checks](lean/BorsukAcuteBlocks.lean) the assembly of all thirteen bounds from dimensions 8–20 and strict improvement for every old admissible block factorization in horizontal dimension at least seven."
+    "work": "[Lean checks](lean/README.md) all thirteen upper bounds in dimensions 8–20 for arbitrary diameter-one sets: the closed angular covers, their orthogonal products, the strict lens partition, and improvement against every admissible Tolmachev factorization for horizontal dimension at least seven.",
+    "inputs": "The only external geometric input is the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). The separate bounds in dimensions 6 and 7 are not part of this replay."
   },
   "smooth-fourfold-nonintegral-adjoint": {
     "inputs": "No external theorem hypotheses are used for the explicit rational-coordinate counterexample. The general denominator theorem and the bridge to a real-polytope API are outside this replay.",

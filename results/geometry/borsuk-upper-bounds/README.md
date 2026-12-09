@@ -7,8 +7,8 @@
 
 Alexey Kravatskiy · 6 December 2026
 
-[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [9–14D checks](verify.py) · [6D checks](verify-six.py) · [Acute block checks](verify-acute.py) · [7D proof appendix](proof-seven.pdf) · [7D exact checkers](verify-seven/) · [Lean: acute block reduction](lean/README.md)
+[PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex) · [9–14D checks](verify.py) · [6D checks](verify-six.py) · [Acute block checks](verify-acute.py) · [7D proof appendix](proof-seven.pdf) · [7D exact checkers](verify-seven/) · [Lean: dimensions 8–20](lean/README.md)
 
 Theorems 1 and 2 give the bounds in dimensions 8–14. Theorem 3 gives the new bound in dimension six. Theorem 4 gives the acute angular construction and the bounds from dimension 15 onward. Theorem 5 gives the seven-dimensional bound. Run the Python files to check the parameter inequalities by exact rational arithmetic.
 
-The Lean file checks the cover-count reduction from the acute covers and lens transfer supplied as hypotheses. The angular construction remains in Theorem 4.
+Lean checks every bound in dimensions 8–20 and the strict comparison with Tolmachev’s product formula. Jung–Lassak placement is the only external geometric input. The separate constructions for dimensions 6 and 7 are outside this replay.
