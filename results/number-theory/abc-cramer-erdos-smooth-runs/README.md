@@ -8,4 +8,4 @@
 
 - [Proof](solution.md)
 - [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
-- [Lean formalization of the first version](lean/README.md)
+- [Lean formalization](lean/README.md)

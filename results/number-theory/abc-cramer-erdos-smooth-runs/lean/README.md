@@ -1,27 +1,28 @@
-# Lean formalization of the first version
+# Lean formalization
 
-This replay covers the coefficient \((2^\gamma C_\gamma)^{1/(1+\gamma)}\) from the 8 December version. It does not cover the stronger coefficient or the Erdős #683 result added on 9 December.
+The revised note is checked end to end from four explicit external inputs. The inputs are theorem arguments, not new Lean axioms.
 
-[`erdos961_sharp_upper`](SmoothMain.lean) gives the finite sharp upper
-limsup in the equivalent form that every strictly larger coefficient
-eventually bounds the literal least guaranteed nonsmooth run length
-`erdosF k`. [`erdos961_cramer`](SmoothMain.lean) specializes it to
-the Cramér exponent 2 and proves the power upper bound with exponent 2/3.
-The logarithmic-squared conjecture is not resolved.
+| Result | Lean statement |
+| --- | --- |
+| For a prime-free block of length `L` starting at `n ≥ L`, each $A<C^{-1/\gamma}$ eventually gives a largest prime factor at least $A L^{1+1/\gamma}$. | [`primefree_cutoff`](SmoothPrimefree.lean), expressed for every cutoff bounding all prime divisors |
+| Erdős #961: every $D>C^{1/(1+\gamma)}$ eventually bounds the least guaranteed nonsmooth run length by $Dk^{\gamma/(1+\gamma)}$. | [`erdos961_improved_upper`](SmoothSharp.lean) |
+| Uniform binomial bound for $n\ge 2k$ and large $k$. With the Cramér exponent, every fixed $c<1/2$ works for sufficiently large $k$. | [`binomial_sharp` and `erdos683_eventual`](SmoothBinomial.lean) |
+| Full conditional Erdős #683: one positive $c$ works for every $1\le k\le n$, including the small widths. | [`erdos683`](SmoothBinomial.lean) |
 
-The three typed inputs are classical abc in logarithmic form, the
-upper bound on the consecutive-prime gaps, and the upper half of the
-prime number theorem for Chebyshev's theta. Lean checks the divisor
-incidences, log-radical sums, disjoint pairing, prime enclosure, and
-the asymptotic passage with the exact coefficient. The replay uses
-Legendre's factorial formula to bound the incidence remainder by
-`log (L!)`, and does not require the Sylvester–Schur theorem.
+## External inputs
+
+- [Shorey and Tijdeman (2016), Theorem 8.1(b)](https://arxiv.org/abs/1612.05438): the fixed-length radical bound conditional on classical abc, in logarithmic form (`FixedBlockRadical`).
+- The upper half of the prime number theorem for Chebyshev’s theta (`ThetaUpper`).
+- The assumed eventual upper bound on consecutive-prime gaps (`PrimeGapUpper`), with exponent 2 for [Cramér (1936)](https://doi.org/10.4064/aa-2-1-23-46).
+- [Sylvester–Schur](https://arxiv.org/abs/1612.05438), §3.1, in its usual binomial form (`SylvesterSchur`). Only the uniform all-width Erdős #683 statement uses it.
+
+The bounds are conditional. The logarithmic-squared prediction in Erdős #961 remains open. The first-version proof via adjacent pairs is retained in [`SmoothMain.lean`](SmoothMain.lean).
 
 ## Replay
 
 Use Lean 4.33.1 and Mathlib
 [`0df444a360eaa60ab8c11dca51a86af692955474`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474).
-Run `lake exe cache get` in the Mathlib checkout, then use
-`bash verify.sh /absolute/path/to/mathlib` from this directory. The
-script cleanly rebuilds all four modules and prints the endpoints'
-axioms: `propext`, `Classical.choice`, and `Quot.sound`.
+Run `lake exe cache get` in the Mathlib checkout, then
+`bash verify.sh /absolute/path/to/mathlib` from this directory.
+The script rebuilds all eight modules in a temporary directory and prints the
+endpoints’ axioms: `propext`, `Classical.choice`, and `Quot.sound`.

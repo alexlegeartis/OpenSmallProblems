@@ -221,8 +221,8 @@
     "work": "[Lean verifies](lean/README.md) both unique optimizers and both closed-form values (including the antipodal term) using Mathlib only. The blocker-count corollaries take the one-unit charge estimate as a hypothesis and verify the resulting lower bounds."
   },
   "abc-cramer-erdos-smooth-runs": {
-    "inputs": "[Classical abc](https://www.ams.org/notices/200210/fea-granville.pdf), the stated consecutive-prime-gap coefficient (exponent 2 for [Cramér](https://doi.org/10.4064/aa-2-1-23-46)), and the upper half of the prime number theorem for Chebyshev’s theta.",
-    "work": "[Lean verifies the first version](lean/README.md): the two-thirds exponent and its original coefficient via disjoint pairs. The improved coefficient in the revised note and the deduction for #683 are not included in this replay."
+    "inputs": "[Shorey–Tijdeman (2016), Theorem 8.1(b)](https://arxiv.org/abs/1612.05438) gives the fixed-length radical bound under classical abc. The other inputs are the upper half of the prime number theorem for Chebyshev’s theta, the stated consecutive-prime-gap upper bound ([Cramér](https://doi.org/10.4064/aa-2-1-23-46) for exponent 2), and Sylvester–Schur for the all-width binomial result.",
+    "work": "[Lean checks the revised note](lean/README.md): the prime-free block bound, the improved leading coefficient for Erdős #961, and the full conditional implication for Erdős #683, including small widths."
   },
   "erdos-982-convex-decagons": {
     "work": "[Lean verifies](lean/README.md) the exact ten- and eleven-vertex theorems for real Euclidean distances and sharpness at every vertex of both regular polygons. Both decagon order certificates are ordinary Lean proof terms. The proof uses Mathlib only."

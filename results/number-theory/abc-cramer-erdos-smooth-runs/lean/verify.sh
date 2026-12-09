@@ -8,7 +8,8 @@ cd "$mathlib"
 lake env bash -euc '
   export LEAN_PATH="$2:${3:+$3:}${LEAN_PATH:-}"
   cd "$1"
-  for m in SmoothIncidence SmoothPairs SmoothAsymptotic SmoothMain; do
+  for m in SmoothIncidence SmoothPairs SmoothAsymptotic SmoothMain SmoothBlocks SmoothSharp SmoothPrimefree SmoothBinomial; do
     lean -j1 -o "$2/$m.olean" "$m.lean"
   done
 ' _ "$src" "$out" "${LEAN_OVERLAY:-}"
+
