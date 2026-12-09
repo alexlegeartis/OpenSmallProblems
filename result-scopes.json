@@ -72,5 +72,6 @@
   "erdos-827-rich-circle-transfer": "Erdős #104 implies a little-o improvement over the known circumradius-subset bound; unconditional inverse constraint.",
   "erdos-660-spherical-latitudes": "Unconditional for regular polygons on few spherical latitudes; the rational equal-order case allows arbitrarily many latitudes. The general polyhedron question remains open.",
   "erdos-945-distinct-divisor-count-runs": "Unconditional lower bound for the longest run of distinct divisor counts. The polylogarithmic upper bound remains open.",
-  "erdos-420-factorial-divisor-poisson": "Both density clauses under uniform Hardy–Littlewood for bounded-slope affine forms; uniform divergence follows separately from the upper Cramér conjecture."
+  "erdos-420-factorial-divisor-poisson": "Both density clauses under uniform Hardy–Littlewood for bounded-slope affine forms; uniform divergence follows separately from the upper Cramér conjecture.",
+  "convex-heilbronn-square-rounding-deficit": "Sharp order of the rounding loss for points in convex position in a unit square. The unrestricted Heilbronn problem and the exact finite optima are not settled."
 }
