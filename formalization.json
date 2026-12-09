@@ -95,8 +95,8 @@
     "work": "[Lean checks the full visibility theorem](lean/README.md): the explicit construction for every k ≥ 2, arbitrary translations and independent positive dilations, with visibility bounded by C ε⁻⁽ᵏ⁺¹⁾ᐟ⁽ᵏ⁻¹⁾. The finite-field, determinant, and geometric steps are all checked."
   },
   "green25-monochromatic-sums": {
-    "inputs": "[Hoeffding’s inequality (1963), Theorem 2](https://doi.org/10.1080/01621459.1963.10500830) for independent bounded variables.",
-    "work": "Check the mixed-radix encoding, the midpoint at the highest differing bit, and the coloring and concentration bounds. The package does not contain a Lean proof."
+    "inputs": "No external mathematical hypotheses. Lean derives the finite concentration bounds from an exponential-moment argument, then checks the digit construction, palette, and asymptotic parameter choice using Mathlib.",
+    "work": "[Lean checks the full theorem of this note](lean/README.md): for every 0 ≤ β < 1 and all sufficiently large N, there is a partition of [N] into nonempty classes with the stated color bound and at most (N/100) exp(−(log N)^β) restricted monochromatic sums. This is the upper-bound side of Green’s problem."
   },
   "cubic-uniformly-discrete-three-grid-forest": {
     "inputs": "[Xiao (2024), Theorem 2.1 and Lemma 2.11](https://arxiv.org/html/2110.01751v3): the Subspace Theorem and finiteness of nondegenerate almost-unit equations.",

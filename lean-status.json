@@ -47,5 +47,6 @@
   "planar-axiality-five-sevenths": "external",
   "abc-cramer-erdos-smooth-runs": "external",
   "paley-primitive-roots-sumsets": "external",
-  "borsuk-upper-bounds": "mathlib"
+  "borsuk-upper-bounds": "mathlib",
+  "green25-monochromatic-sums": "mathlib"
 }

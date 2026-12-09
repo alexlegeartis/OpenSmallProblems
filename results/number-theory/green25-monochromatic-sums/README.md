@@ -8,3 +8,7 @@
 Alexey Kravatskiy · 6 December 2026
 
 [PDF](note.pdf) · [Proof in Markdown](solution.md) · [LaTeX source](note.tex)
+
+## Lean formalization
+
+[Lean checks the complete theorem in this note](lean/README.md), including the asymptotic palette bound and the count of restricted sums. It uses Mathlib only. A matching lower bound for Green’s Problem 25 remains open.
