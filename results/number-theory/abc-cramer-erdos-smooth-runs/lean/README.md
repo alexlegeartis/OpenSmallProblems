@@ -1,4 +1,6 @@
-# Lean formalization
+# Lean formalization of the first version
+
+This replay covers the coefficient \((2^\gamma C_\gamma)^{1/(1+\gamma)}\) from the 8 December version. It does not cover the stronger coefficient or the Erdős #683 result added on 9 December.
 
 [`erdos961_sharp_upper`](SmoothMain.lean) gives the finite sharp upper
 limsup in the equivalent form that every strictly larger coefficient

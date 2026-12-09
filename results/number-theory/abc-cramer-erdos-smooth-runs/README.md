@@ -1,11 +1,11 @@
 # An abc–Cramér Bound on Consecutive Smooth Integers
 
-**Result:** Classical abc and Cramér’s prime-gap conjecture imply a bound of $O(k^{2/3})$ for Erdős’s smooth-run function. The theorem gives a general exponent and a leading upper constant.
+**Result.** Classical abc and the upper-bound part of Cramér give a bound of $O(k^{2/3})$ for [Erdős #961](https://www.erdosproblems.com/961), with an improved leading upper constant, and imply the prime-factor conjecture for binomial coefficients in [Erdős #683](https://www.erdosproblems.com/683).
 
-**Scope:** Conditional upper bound for [Erdős Problem 961](https://www.erdosproblems.com/961); the proposed logarithmic-squared order remains open.
+**Scope.** Both results are conditional. The proposed logarithmic-squared order in #961 remains open.
 
-**Proof date:** 8 December 2026.
+**Proof date:** 8 December 2026. **Revised:** 9 December 2026.
 
 - [Proof](solution.md)
-- [Article](note.pdf) ([LaTeX source](note.tex))
-- [Lean formalization](lean/README.md): exact upper-limit coefficient and Cramér specialization.
+- [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
+- [Lean formalization of the first version](lean/README.md)
