@@ -107,8 +107,8 @@
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
   "borsuk-upper-bounds": {
-    "work": "[Lean checks](lean/README.md) the upper bound 30 in dimension 6, all thirteen rows in dimensions 8–20, and strict improvement against each admissible Tolmachev factorization for horizontal dimension at least seven. In dimension 7, it proves the 44-piece bound for least enclosing radius at most 0.651 or at least 0.6576, and for the middle-radius branch with seven affinely independent boundary contacts whose convex hull contains the center. The remaining branch has eight contacts in the supporting simplex and least radius strictly between 0.651 and 0.6576.",
-    "inputs": "Dimensions 6 and 8–20 use the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). All three 7D results use Mathlib only. The high-radius proof derives the contact hull from the geometry of a minimum enclosing ball; only the seven-contact branch takes contact points and weights as hypotheses."
+    "work": "[Lean checks](lean/README.md) the 30-piece bound in dimension 6, the 44-piece bound in dimension 7, all thirteen bounds in dimensions 8–20, and strict improvement against each admissible Tolmachev factorization for horizontal dimension at least seven. The complete 7D theorem applies to arbitrary subsets with diameter at most one, with no assumptions about enclosing radius or boundary contacts.",
+    "inputs": "Dimension 7 uses Mathlib only. Dimensions 6 and 8–20 take the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1) as a theorem parameter."
   },
   "smooth-fourfold-nonintegral-adjoint": {
     "inputs": "No external theorem hypotheses are used for the explicit rational-coordinate counterexample. The general denominator theorem and the bridge to a real-polytope API are outside this replay.",
