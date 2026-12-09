@@ -1,4 +1,4 @@
-# Lean proof of the Borsuk bounds in dimensions 6 and 8–20, and two cases in 7D
+# Lean proof of the Borsuk bounds in dimensions 6 and 8–20, and three cases in 7D
 
 **What Lean verifies.** Given the Jung–Lassak placement theorem below, any diameter-one subset of real Euclidean space has a finite partition into sets of uniformly smaller diameter, with these upper bounds on the number of parts:
 
@@ -18,7 +18,10 @@ The proof builds the angular cells as closed sets of real coordinate vectors and
 
 **Dimension 7: middle radius with seven contacts.** Given a diameter-one subset of real Euclidean 7-space in a centered ball with radius between 0.651 and \(\sqrt{3/7}\), Lean constructs a strict cover by at most 44 sets if seven affinely independent points on the ball boundary belong to the set and their convex hull contains the center. Lean chooses the pole, constructs an orthonormal frame, checks the width of the projected contact lens, and verifies the recoloring. No external theorem or angular-cover premise is used for this branch. The contact assumptions are explicit geometric hypotheses, not an assertion that every set supplies them.
 
+**Dimension 7: least enclosing radius at least 0.6576.** For every nonempty subset of Euclidean 7-space of diameter at most one whose least enclosing radius is at least \(411/625\), Lean constructs a partition into at most 44 sets with uniformly smaller diameter. The proof takes the compact closure, constructs a least enclosing ball, and proves that its center lies in the convex hull of its boundary contacts. Carathéodory's theorem and the radius constraint give eight affinely independent contacts in a supporting simplex. The projected lens estimates use exact rational checks in 145 feasible boxes, evaluated by the Lean kernel. No external input or assumed contact data is used. The remaining case has eight contacts in the supporting simplex and least radius strictly between 0.651 and 0.6576.
+
 **Entry points.**
+- [`borsuk_seven_high_minimum_enclosing_radius`](BorsukSevenHighRadius.lean): the complete high-radius branch in Euclidean space, including passage from a general set to its compact closure.
 - [`borsuk_seven_middle_seven_contacts`](BorsukSevenMiddleEuclidean.lean): the middle-radius, seven-contact theorem in real Euclidean space.
 - [`borsuk_seven_small_enclosing_ball`](BorsukSevenPlacement.lean): the complete 7D small-radius branch, with within-class squared distance at most \(99999/100000\).
 - [`seven_angular_forty_three`](BorsukSevenAngularCover.lean): a 43-class unit angular cover in six-dimensional horizontal space; the same-class inner product is at least \(-17/200\). The integer certificate in `BorsukSevenXCoreData.lean` is checked using `decide +kernel`; `python generate-seven-xcore.py` regenerates that file on standard output.
@@ -31,3 +34,5 @@ The proof builds the angular cells as closed sets of real coordinate vectors and
 Use Lean 4.33.1 and Mathlib revision [`0df444a360eaa60ab8c11dca51a86af692955474`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). With the project's Mathlib cache available, run `MATHLIB_ROOT=/path/to/mathlib bash verify-native.sh`. The script compiles each module into a fresh directory. The principal theorems print only `propext`, `Classical.choice`, and `Quot.sound` as axioms. `LassakInput` is a theorem parameter, not a Lean axiom.
 
 For the middle branch run `MATHLIB_ROOT=/path/to/mathlib bash verify-seven-middle.sh`. The replay compiles 89 project modules, including the new contact, lens, and coordinate proofs. If the Mathlib cache is partial, build `Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional` in the pinned Mathlib checkout before running this script.
+
+For the high-radius branch run `MATHLIB_ROOT=/path/to/mathlib bash verify-seven-high.sh`. It compiles 113 project modules into a fresh directory. With a partial Mathlib cache, build `Mathlib.Analysis.InnerProductSpace.Dual`, `Mathlib.Analysis.LocallyConvex.Separation` and the Mathlib dependencies of the earlier branches first.
