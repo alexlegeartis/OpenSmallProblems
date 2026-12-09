@@ -1,4 +1,4 @@
-# Lean proof of the Borsuk bounds in dimensions 6 and 8–20, and the small-radius case in 7D
+# Lean proof of the Borsuk bounds in dimensions 6 and 8–20, and two cases in 7D
 
 **What Lean verifies.** Given the Jung–Lassak placement theorem below, any diameter-one subset of real Euclidean space has a finite partition into sets of uniformly smaller diameter, with these upper bounds on the number of parts:
 
@@ -14,9 +14,12 @@ The proof builds the angular cells as closed sets of real coordinate vectors and
 
 **External input for dimensions 6 and 8–20.** [`LassakInput`](BorsukNormalized.lean) states that every diameter-one set in dimension \(m+1\) admits a distance-preserving placement in the intersection of the ball of radius \(\sqrt{(m+1)/(2m+4)}\) centered at zero and the unit ball at height \(\sqrt{(m+1)/(2m+4)}\). This is the Jung–Lassak placement used in [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). Lean proves the partition of this lens, rather than assuming Tolmachev's partition or the new angular cover. The comparison treats his list of admissible factors as given.
 
-**Dimension 7: enclosing radius at most 0.651.** For a diameter-one subset of real Euclidean 7-space contained in a ball of radius \(651/1000\), Lean constructs a partition into at most 44 sets with uniformly smaller diameter. It checks the compact-closure contact argument, the Householder placement into the lens, all 43 lower angular classes, and the final cap. This branch does not assume Jung–Lassak or an external angular cover. It does not include the branches for larger radii in Theorem 5.
+**Dimension 7: enclosing radius at most 0.651.** For a diameter-one subset of real Euclidean 7-space contained in a ball of radius \(651/1000\), Lean constructs a partition into at most 44 sets with uniformly smaller diameter. It checks the compact-closure contact argument, the Householder placement into the lens, all 43 lower angular classes, and the final cap. This branch does not assume Jung–Lassak or an external angular cover.
+
+**Dimension 7: middle radius with seven contacts.** Given a diameter-one subset of real Euclidean 7-space in a centered ball with radius between 0.651 and \(\sqrt{3/7}\), Lean constructs a strict cover by at most 44 sets if seven affinely independent points on the ball boundary belong to the set and their convex hull contains the center. Lean chooses the pole, constructs an orthonormal frame, checks the width of the projected contact lens, and verifies the recoloring. No external theorem or angular-cover premise is used for this branch. The contact assumptions are explicit geometric hypotheses, not an assertion that every set supplies them.
 
 **Entry points.**
+- [`borsuk_seven_middle_seven_contacts`](BorsukSevenMiddleEuclidean.lean): the middle-radius, seven-contact theorem in real Euclidean space.
 - [`borsuk_seven_small_enclosing_ball`](BorsukSevenPlacement.lean): the complete 7D small-radius branch, with within-class squared distance at most \(99999/100000\).
 - [`seven_angular_forty_three`](BorsukSevenAngularCover.lean): a 43-class unit angular cover in six-dimensional horizontal space; the same-class inner product is at least \(-17/200\). The integer certificate in `BorsukSevenXCoreData.lean` is checked using `decide +kernel`; `python generate-seven-xcore.py` regenerates that file on standard output.
 - [`borsuk_six_thirty`](BorsukSixTheorem.lean): \(b(6)\le 30\), with same-tag squared distance at most \(9999/10000\) in the normalized model.
@@ -26,3 +29,5 @@ The proof builds the angular cells as closed sets of real coordinate vectors and
 - [`LensEightScalar.lean`](LensEightScalar.lean): independent scalar checks for the note's alternative eight-dimensional band construction. The main eight-dimensional bound does not require it.
 
 Use Lean 4.33.1 and Mathlib revision [`0df444a360eaa60ab8c11dca51a86af692955474`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). With the project's Mathlib cache available, run `MATHLIB_ROOT=/path/to/mathlib bash verify-native.sh`. The script compiles each module into a fresh directory. The principal theorems print only `propext`, `Classical.choice`, and `Quot.sound` as axioms. `LassakInput` is a theorem parameter, not a Lean axiom.
+
+For the middle branch run `MATHLIB_ROOT=/path/to/mathlib bash verify-seven-middle.sh`. The replay compiles 89 project modules, including the new contact, lens, and coordinate proofs. If the Mathlib cache is partial, build `Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional` in the pinned Mathlib checkout before running this script.

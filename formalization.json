@@ -107,8 +107,8 @@
     "work": "Check the explicit compact covers for orthogonal and skew cases, then formalize the divisor-square classification and the low-dimensional incidence criterion."
   },
   "borsuk-upper-bounds": {
-    "work": "[Lean checks](lean/README.md) the upper bound 30 in dimension 6, all thirteen rows in dimensions 8–20, and strict improvement against each admissible Tolmachev factorization for horizontal dimension at least seven. In dimension 7 it checks all 44 parts when the enclosing radius is at most 0.651; the branches for larger radii are not included.",
-    "inputs": "The proof in dimensions 6 and 8–20 uses the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). The 7D small-radius proof uses Mathlib only, including the placement and angular cover."
+    "work": "[Lean checks](lean/README.md) the upper bound 30 in dimension 6, all thirteen rows in dimensions 8–20, and strict improvement against each admissible Tolmachev factorization for horizontal dimension at least seven. In dimension 7 it checks all 44 parts for enclosing radius at most 0.651 and for the middle-radius case through √(3/7) when seven affinely independent contacts contain the center in their convex hull.",
+    "inputs": "Dimensions 6 and 8–20 use the named Jung–Lassak two-ball placement from [Tolmachev (2026), Proposition 3.3](https://arxiv.org/html/2611.16775v1). Both 7D branches use Mathlib only. The middle-radius theorem takes the actual seven boundary contacts and their centering weights as hypotheses."
   },
   "smooth-fourfold-nonintegral-adjoint": {
     "inputs": "No external theorem hypotheses are used for the explicit rational-coordinate counterexample. The general denominator theorem and the bridge to a real-polytope API are outside this replay.",
