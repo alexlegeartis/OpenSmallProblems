@@ -226,5 +226,9 @@
   },
   "erdos-982-convex-decagons": {
     "work": "[Lean verifies](lean/README.md) the exact ten- and eleven-vertex theorems for real Euclidean distances and sharpness at every vertex of both regular polygons. Both decagon order certificates are ordinary Lean proof terms. The proof uses Mathlib only."
+  },
+  "brannen-symmetric-projection-volume": {
+    "inputs": "The Irwin–Hall cumulative volume formula (Hall, 1927), Cauchy’s polyhedral projection formula in affine facet charts (Gruber, 2007, proof of Theorem 6.15), and projection bodies of orthogonal products (OpenAI, 2026, Proposition 3, equation (5)).",
+    "work": "[Lean proof and replay instructions](lean/README.md). Lean checks the maximum-volume symmetric section in an affine copy of the standard simplex and the strict comparison with the compact, centrally symmetric product, using actual orthogonal projection and Lebesgue volume."
   }
 }

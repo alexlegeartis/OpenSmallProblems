@@ -9,4 +9,4 @@
 - [Proof](solution.md)
 - [Article (PDF)](note.pdf) and [LaTeX source](note.tex)
 - [Exact checker](check.py), run with `python3 -B check.py`
-
+- [Lean proof and replay](lean/README.md)
