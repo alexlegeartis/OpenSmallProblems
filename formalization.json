@@ -238,5 +238,9 @@
   "paley-primitive-roots-sumsets": {
     "inputs": "The standard totient and prime-factor bounds, the simultaneous-shift estimates in equation (1) obtained from [Wu–She’s character expansion and Weil’s bound](https://arxiv.org/pdf/2202.05021v3#page=3), and [Güloğlu–Murty’s quadratic Paley conjecture](https://doi.org/10.1016/j.jcta.2019.105155). The restricted-width theorem does not use Paley.",
     "work": "[Lean checks the sharp sumset maximum and two-element extremizer](lean/README.md), both under the quadratic Paley conjecture at unrestricted widths and without that input at the stated smaller widths. It also checks the three-quarter density bound and conditional indecomposability."
+  },
+  "marcus-block-permanent-rank-two": {
+    "inputs": "[Tubbenhauer, Theorem 1A.1](https://arxiv.org/html/2611.22058v1) supplies the comparison only for at most three blocks or four blocks of size two. It is an explicit input to the Lean theorem.",
+    "work": "[Lean checks the full rank-two theorem](lean/README.md): the Gram representation of every positive semidefinite matrix of rank at most two, all remaining block sizes, and the five- and six-block rational comparisons. The endpoint is `OSP.MarcusPSD.marcus_psd_rank_two`."
   }
 }

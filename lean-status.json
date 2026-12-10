@@ -48,5 +48,6 @@
   "abc-cramer-erdos-smooth-runs": "external",
   "paley-primitive-roots-sumsets": "external",
   "borsuk-upper-bounds": "mathlib",
-  "green25-monochromatic-sums": "mathlib"
+  "green25-monochromatic-sums": "mathlib",
+  "marcus-block-permanent-rank-two": "external"
 }

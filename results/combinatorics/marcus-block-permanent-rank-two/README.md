@@ -9,3 +9,5 @@
 **Date:** 10 December 2026
 
 [Proof](solution.md) · [PDF](note.pdf) · [LaTeX source](note.tex) · [Exact checker](verify.cjs)
+
+[Lean verification](lean/README.md)
