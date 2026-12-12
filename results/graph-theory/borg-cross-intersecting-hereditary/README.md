@@ -8,4 +8,4 @@
 
 **Date:** 8 December 2026
 
-[Proof](solution.md) · [PDF](note.pdf) · [LaTeX source](note.tex) · [Lean](lean/README.md)
+[Proof](solution.md) · [Alternative proof of the two-family bound](alternate-proof.md) · [PDF](note.pdf) · [LaTeX source](note.tex) · [Lean](lean/README.md)
